@@ -5,6 +5,7 @@ import {
   levelLabel,
 } from "@/lib/domain/format";
 import { isObjective } from "@/lib/domain/scoring";
+import { BASE_PATH } from "@/lib/base-path";
 import type { Paper, PaperMeta, Question, StudyItem } from "@/lib/domain/types";
 
 /* ---------------- 视图模型：组件只认识这一层 ---------------- */
@@ -133,7 +134,7 @@ function questionView(q: Question, mediaBase: string): QuestionView {
 }
 
 export function toPracticePaper(paper: Paper): PracticePaperView {
-  const mediaBase = `/media/${paper.id}`;
+  const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return {
     id: paper.id,
     boardCode: paper.boardCode,
@@ -172,7 +173,7 @@ export function toResultQuestions(
   paper: Paper,
   answers: Record<string, { answer: string[]; isCorrect: boolean }>,
 ): ResultAnswerView[] {
-  const mediaBase = `/media/${paper.id}`;
+  const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return paper.questions.map((q) => {
     const base = questionView(q, mediaBase);
     const mine = answers[q.id];
@@ -207,7 +208,7 @@ export interface StudyCardView {
 /** 错题本 / 收藏共用：带正确答案与解析的只读卡片 */
 export function toStudyCard(item: StudyItem): StudyCardView {
   const q = item.question;
-  const mediaBase = `/media/${item.paperId}`;
+  const mediaBase = `${BASE_PATH}/media/${item.paperId}`;
   return {
     id: q.id,
     paperId: item.paperId,

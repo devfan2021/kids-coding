@@ -9,7 +9,7 @@
 #   bash deploy/deploy.sh --dirty        # 允许工作区有未提交改动（仅调试用）
 #
 # 模型：nginx 只做反向代理，Node 进程常驻，代码目录不放进 nginx root。
-# 可用环境变量覆盖：APP_DIR BRANCH APP_NAME PORT SERVICE_MANAGER BACKUP_DIR KEEP_BACKUPS
+# 可用环境变量覆盖：APP_DIR BRANCH APP_NAME PORT BASE_PATH SERVICE_MANAGER BACKUP_DIR KEEP_BACKUPS
 #
 set -Eeuo pipefail
 
@@ -18,10 +18,11 @@ APP_DIR="${APP_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 BRANCH="${BRANCH:-main}"
 APP_NAME="${APP_NAME:-kids-coding-exam}"
 PORT="${PORT:-3000}"
+BASE_PATH="${BASE_PATH:-}"
 SERVICE_MANAGER="${SERVICE_MANAGER:-pm2}"   # pm2 | systemd | none
 BACKUP_DIR="${BACKUP_DIR:-$APP_DIR/backups}"
 KEEP_BACKUPS="${KEEP_BACKUPS:-10}"
-HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:$PORT/}"
+HEALTH_URL="${HEALTH_URL:-}"
 LOCK_FILE="${TMPDIR:-/tmp}/${APP_NAME}-deploy.lock"
 
 DO_PULL=1
@@ -89,9 +90,17 @@ NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
 [[ -f package.json ]] || die "当前目录不是项目根目录：$APP_DIR"
 [[ -f .env ]] || {
   if [[ -f .env.example ]]; then cp .env.example .env; fi
-  die "缺少 .env，请先配置 DATABASE_URL（已生成模板）"
+  die "缺少 .env，请先配置 DATABASE_URL 与 BASE_PATH（已生成模板）"
 }
-ok "node $(node -v) · npm $(npm -v)"
+if [[ -z "$BASE_PATH" ]]; then
+  BASE_PATH="$(grep -E '^[[:space:]]*BASE_PATH=' .env | tail -n 1 | cut -d= -f2- | tr -d '\"' | tr -d "'" | tr -d '[:space:]' || true)"
+fi
+BASE_PATH="${BASE_PATH:-/kids-coding}"
+BASE_PATH="${BASE_PATH%/}"
+[[ "$BASE_PATH" == /* ]] || die "BASE_PATH 必须以 / 开头：$BASE_PATH"
+export BASE_PATH
+HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:$PORT${BASE_PATH}/}"
+ok "node $(node -v) · npm $(npm -v) · 子路径 $BASE_PATH"
 
 # ------------------------------------------------------------------ 2 拉代码
 if [[ $DO_PULL -eq 1 ]]; then
@@ -144,8 +153,8 @@ fi
 
 # ------------------------------------------------------------------ 5 构建
 if [[ $DO_BUILD -eq 1 ]]; then
-  say "构建生产包"
-  NODE_ENV=production npm run build
+  say "构建生产包（BASE_PATH=$BASE_PATH）"
+  NODE_ENV=production BASE_PATH="$BASE_PATH" npm run build
   ok "构建完成"
 else
   warn "跳过构建（--no-build）"
@@ -177,7 +186,7 @@ fi
 # ------------------------------------------------------------------ 7 健康检查
 say "健康检查 $HEALTH_URL"
 for i in $(seq 1 30); do
-  if curl -fsS --max-time 2 "$HEALTH_URL" >/dev/null 2>&1; then
+  if curl -fsSL --max-time 2 "$HEALTH_URL" >/dev/null 2>&1; then
     ok "第 ${i} 次探活成功"
     break
   fi

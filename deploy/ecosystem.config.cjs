@@ -15,6 +15,7 @@ module.exports = {
       env: {
         NODE_ENV: "production",
         PORT: 3000,
+        BASE_PATH: process.env.BASE_PATH || "/kids-coding",
       },
       out_file: "./logs/pm2-out.log",
       error_file: "./logs/pm2-error.log",

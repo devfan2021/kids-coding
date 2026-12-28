@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { withBasePath } from "@/lib/base-path";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { gradeAnswer } from "@/lib/domain/scoring";
 
@@ -26,6 +27,6 @@ export async function saveAnswerAction(
 
 export async function submitAttemptAction(attemptId: string) {
   const record = await attemptRepository.submit(attemptId);
-  revalidatePath("/papers");
+  revalidatePath(withBasePath("/papers"));
   return record.id;
 }
