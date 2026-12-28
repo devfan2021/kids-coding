@@ -24,6 +24,13 @@ export interface AttemptRepository {
   submit(attemptId: string): Promise<AttemptRecord>;
   get(attemptId: string): Promise<AttemptRecord | null>;
   answersOf(attemptId: string): Promise<AnswerRecord[]>;
+  /** 记录编程题人工评分，并重算该次作答总分；分数超出 0..该题分值则报错 */
+  scoreCoding(
+    userId: string,
+    attemptId: string,
+    questionId: string,
+    score: number,
+  ): Promise<AttemptRecord>;
 }
 
 /** 复盘数据：错题本与收藏 */
