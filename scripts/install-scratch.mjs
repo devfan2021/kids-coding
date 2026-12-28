@@ -122,6 +122,33 @@ function installGui() {
   );
 }
 
+function patchGuiBundle() {
+  const file = path.join(dest, "scratch-gui.js");
+  if (!fs.existsSync(file)) throw new Error(`缺少 ${file}`);
+  let source = fs.readFileSync(file, "utf8");
+  let changed = 0;
+  const replacements = [
+    // 素材库缩略图/列表在打包时写死了 cdn.assets.scratch.mit.edu
+    [
+      "https://cdn.assets.scratch.mit.edu/internalapi/asset/",
+      "./scratch-assets/internalapi/asset/",
+    ],
+    // assetHost 默认值兜底，确保宿主页未传时也走本地
+    ["https://assets.scratch.mit.edu", "./scratch-assets"],
+  ];
+  for (const [from, to] of replacements) {
+    const parts = source.split(from);
+    if (parts.length > 1) {
+      changed += parts.length - 1;
+      source = parts.join(to);
+    }
+  }
+  if (changed > 0) {
+    fs.writeFileSync(file, source);
+    console.log(`已改写 scratch-gui.js 资源地址（${changed} 处）指向本地 ./scratch-assets`);
+  }
+}
+
 function collectAssetNames() {
   const names = new Set(DEFAULT_PROJECT_ASSETS);
   for (const lib of ["sprites", "backdrops", "costumes"]) {
@@ -243,7 +270,8 @@ async function installAssets() {
     while (queue.length > 0) {
       const name = queue.pop();
       try {
-        bytes += await downloadAsset(name, ips);
+        const size = await downloadAsset(name, ips);
+        bytes += size;
       } catch (e) {
         errors.push(e instanceof Error ? e.message : String(e));
       }
@@ -266,4 +294,5 @@ async function installAssets() {
 }
 
 installGui();
+patchGuiBundle();
 await installAssets();
