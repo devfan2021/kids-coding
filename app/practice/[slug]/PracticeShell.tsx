@@ -18,20 +18,6 @@ interface Props {
   initialIndex: number;
 }
 
-/** 选项均为纯文字且很短时，用两列展示，减少纵向滚动 */
-function hasShortOptions(question: QuestionView): boolean {
-  if (question.options.length < 2) return false;
-  return question.options.every((o) => {
-    if (o.blocks.some((b) => b.inlines.some((i) => i.kind === "image"))) return false;
-    const text = o.blocks
-      .flatMap((b) => b.inlines)
-      .map((i) => (i.kind === "text" ? i.text : ""))
-      .join("")
-      .trim();
-    return text.length > 0 && text.length <= 8;
-  });
-}
-
 export function PracticeShell({
   paper,
   attemptId,
@@ -172,7 +158,9 @@ export function PracticeShell({
             {question.objective ? (
               <div
                 className={`mt-5 ${
-                  hasShortOptions(question) ? "grid grid-cols-2 gap-2.5" : "space-y-2.5"
+                  question.options.every((o) => o.compact)
+                    ? "grid grid-cols-2 gap-2.5"
+                    : "space-y-2.5"
                 }`}
               >
                 {question.options.map((o) => {

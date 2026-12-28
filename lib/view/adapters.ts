@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   DIFFICULTY_LABEL,
   TYPE_LABEL,
@@ -17,6 +19,8 @@ export type Block = { inlines: Inline[] };
 export interface OptionView {
   label: string;
   blocks: Block[];
+  /** 纯短文字或小图标选项，可两列紧凑展示 */
+  compact: boolean;
 }
 
 export interface QuestionView {
@@ -147,7 +151,46 @@ export function htmlToBlocks(html: string, mediaBase: string): Block[] {
 
 /* ---------------- 适配函数 ---------------- */
 
-function questionView(q: Question, mediaBase: string): QuestionView {
+const imageDimensionCache = new Map<string, { width: number; height: number } | null>();
+
+function readImageDimension(paperId: string, file: string): { width: number; height: number } | null {
+  const path = join(process.cwd(), "data", "media", paperId, file);
+  if (imageDimensionCache.has(path)) return imageDimensionCache.get(path) ?? null;
+  let size: { width: number; height: number } | null = null;
+  try {
+    const buf = readFileSync(path);
+    if (buf.length >= 24 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+      size = { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    } else if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) { i += 1; continue; }
+        const marker = buf[i + 1];
+        if (marker === 0xd8 || marker === 0xd9) { i += 2; continue; }
+        const len = buf.readUInt16BE(i + 2);
+        if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+          size = { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+          break;
+        }
+        i += 2 + len;
+      }
+    }
+  } catch {
+    size = null;
+  }
+  imageDimensionCache.set(path, size);
+  return size;
+}
+
+function isCompactOption(o: { content: string; image: string }, paperId: string): boolean {
+  const text = (o.content ?? "").trim();
+  if (o.image && text) return false;
+  if (!o.image) return text.length > 0 && text.length <= 8;
+  const dim = readImageDimension(paperId, o.image);
+  return Boolean(dim && Math.max(dim.width, dim.height) <= 80);
+}
+
+function questionView(q: Question, mediaBase: string, paperId: string): QuestionView {
   return {
     id: q.id,
     no: q.no,
@@ -159,6 +202,7 @@ function questionView(q: Question, mediaBase: string): QuestionView {
     options: q.options.map((o) => ({
       label: o.label,
       blocks: htmlToBlocks(o.image ? `<p><img src="${o.image}" /></p>` : `<p>${o.content}</p>`, mediaBase),
+      compact: isCompactOption({ content: o.content, image: o.image }, paperId),
     })),
     objective: isObjective(q.type),
   };
@@ -191,7 +235,7 @@ export function toPracticePaper(paper: Paper): PracticePaperView {
     completeness: paper.completeness,
     missingCount: Math.max(paper.expectedCount - paper.questionCount, 0),
     completenessNote: paper.completenessNote,
-    questions: paper.questions.map((q) => questionView(q, mediaBase)),
+    questions: paper.questions.map((q) => questionView(q, mediaBase, paper.id)),
   };
 }
 
@@ -235,7 +279,7 @@ export function toResultQuestions(
 ): ResultAnswerView[] {
   const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return paper.questions.map((q) => {
-    const base = questionView(q, mediaBase);
+    const base = questionView(q, mediaBase, paper.id);
     const mine = answers[q.id];
     const manualScore = mine?.manualScore ?? null;
     const status: ResultAnswerView["status"] = !isObjective(q.type)
@@ -286,6 +330,7 @@ export function toStudyCard(item: StudyItem): StudyCardView {
         o.image ? `<p><img src="${o.image}" /></p>` : `<p>${o.content}</p>`,
         mediaBase,
       ),
+      compact: isCompactOption({ content: o.content, image: o.image }, item.paperId),
     })),
     correctAnswer: q.options.filter((o) => o.isCorrect).map((o) => o.label),
     analysisBlocks: htmlToBlocks(q.analysisHtml || q.analysis, mediaBase),
