@@ -1,0 +1,24 @@
+# systemd 托管方案（不想用 pm2 时二选一）
+# 安装：
+#   sudo cp deploy/kids-exam.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now kids-exam
+# 之后发布脚本用：SERVICE_MANAGER=systemd bash deploy/deploy.sh
+
+[Unit]
+Description=Kids coding exam (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/kids-coding-exam
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/www/kids-coding-exam/logs/systemd-out.log
+StandardError=append:/var/www/kids-coding-exam/logs/systemd-error.log
+
+[Install]
+WantedBy=multi-user.target

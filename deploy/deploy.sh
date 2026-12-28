@@ -1,0 +1,205 @@
+#!/usr/bin/env bash
+#
+# 少儿编程真题练习站 · 一键发布脚本
+#
+# 用法（在云主机上，仓库根目录执行）：
+#   bash deploy/deploy.sh                # 拉代码 → 装依赖 → 同步题库 → 构建 → 重启 → 健康检查
+#   bash deploy/deploy.sh --nginx        # 额外校验并 reload nginx
+#   bash deploy/deploy.sh --no-pull      # 已经在服务器上手动 git pull 过
+#   bash deploy/deploy.sh --dirty        # 允许工作区有未提交改动（仅调试用）
+#
+# 模型：nginx 只做反向代理，Node 进程常驻，代码目录不放进 nginx root。
+# 可用环境变量覆盖：APP_DIR BRANCH APP_NAME PORT SERVICE_MANAGER BACKUP_DIR KEEP_BACKUPS
+#
+set -Eeuo pipefail
+
+# ------------------------------------------------------------------ 配置
+APP_DIR="${APP_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+BRANCH="${BRANCH:-main}"
+APP_NAME="${APP_NAME:-kids-coding-exam}"
+PORT="${PORT:-3000}"
+SERVICE_MANAGER="${SERVICE_MANAGER:-pm2}"   # pm2 | systemd | none
+BACKUP_DIR="${BACKUP_DIR:-$APP_DIR/backups}"
+KEEP_BACKUPS="${KEEP_BACKUPS:-10}"
+HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:$PORT/}"
+LOCK_FILE="${TMPDIR:-/tmp}/${APP_NAME}-deploy.lock"
+
+DO_PULL=1
+DO_INSTALL=1
+DO_SEED=1
+DO_BUILD=1
+DO_NGINX=0
+ALLOW_DIRTY=0
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --no-pull)    DO_PULL=0 ;;
+    --no-install) DO_INSTALL=0 ;;
+    --no-seed)    DO_SEED=0 ;;
+    --no-build)   DO_BUILD=0 ;;
+    --nginx)      DO_NGINX=1 ;;
+    --dirty)      ALLOW_DIRTY=1 ;;
+    -h|--help)    sed -n '2,16p' "$0"; exit 0 ;;
+    *) echo "未知参数: $1"; exit 2 ;;
+  esac
+  shift
+done
+
+# ------------------------------------------------------------------ 基础
+cd "$APP_DIR"
+mkdir -p logs "$BACKUP_DIR"
+LOG_FILE="logs/deploy-$(date +%Y%m%d-%H%M%S).log"
+START_TS=$(date +%s)
+STEP=0
+
+exec > >(tee -a "$LOG_FILE") 2>&1
+
+say()  { printf '\033[36m[%02d] %s\033[0m\n' "$((++STEP))" "$*"; }
+ok()   { printf '\033[32m     ✓ %s\033[0m\n' "$*"; }
+warn() { printf '\033[33m     ! %s\033[0m\n' "$*"; }
+die()  { printf '\033[31m     ✗ %s\033[0m\n' "$*"; exit 1; }
+
+PREV_SHA=""
+DB_BACKUP=""
+
+on_error() {
+  local code=$1
+  echo
+  printf '\033[31m部署失败（退出码 %s）\033[0m\n' "$code"
+  [[ -n "$DB_BACKUP" ]] && echo "数据库备份：$DB_BACKUP"
+  [[ -n "$PREV_SHA" ]]  && echo "回滚命令：git reset --hard $PREV_SHA && npm ci && npm run db:seed && npm run build && pm2 startOrReload deploy/ecosystem.config.cjs"
+  echo "完整日志：$LOG_FILE"
+}
+trap 'on_error $?' ERR
+
+# 防并发
+exec 9>"$LOCK_FILE"
+flock -n 9 || die "另一个部署进程正在运行（$LOCK_FILE）"
+
+say "部署开始：$APP_NAME @ $APP_DIR"
+ok "分支 $BRANCH · 端口 $PORT · 进程管理 $SERVICE_MANAGER"
+
+# ------------------------------------------------------------------ 1 环境检查
+say "检查运行环境"
+command -v node >/dev/null || die "未安装 node（建议 20 LTS 及以上）"
+command -v npm  >/dev/null || die "未安装 npm"
+command -v git  >/dev/null || die "未安装 git"
+NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
+(( NODE_MAJOR >= 20 )) || die "Node 版本过低：$(node -v)，需要 >= 20"
+[[ -f package.json ]] || die "当前目录不是项目根目录：$APP_DIR"
+[[ -f .env ]] || {
+  if [[ -f .env.example ]]; then cp .env.example .env; fi
+  die "缺少 .env，请先配置 DATABASE_URL（已生成模板）"
+}
+ok "node $(node -v) · npm $(npm -v)"
+
+# ------------------------------------------------------------------ 2 拉代码
+if [[ $DO_PULL -eq 1 ]]; then
+  say "拉取最新代码（$BRANCH）"
+  git rev-parse --git-dir >/dev/null 2>&1 || die "不是 git 仓库"
+  if [[ $ALLOW_DIRTY -eq 0 ]] && [[ -n "$(git status --porcelain)" ]]; then
+    die "工作区有未提交改动，先提交或用 --dirty 跳过检查"
+  fi
+  PREV_SHA=$(git rev-parse HEAD)
+  git fetch --prune origin "$BRANCH"
+  git checkout "$BRANCH"
+  git reset --hard "origin/$BRANCH"
+  ok "当前版本 $(git rev-parse --short HEAD) · $(git log -1 --pretty=%s)"
+else
+  PREV_SHA=$(git rev-parse HEAD 2>/dev/null || echo "")
+  warn "跳过 git 拉取（--no-pull）"
+fi
+
+# ------------------------------------------------------------------ 3 依赖
+if [[ $DO_INSTALL -eq 1 ]]; then
+  say "安装依赖"
+  if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
+  ok "依赖安装完成"
+else
+  warn "跳过依赖安装（--no-install）"
+fi
+
+# ------------------------------------------------------------------ 4 数据库备份与同步
+say "备份数据库"
+if [[ -f prisma/dev.db ]]; then
+  DB_BACKUP="$BACKUP_DIR/dev-$(date +%Y%m%d-%H%M%S).db"
+  cp prisma/dev.db "$DB_BACKUP"
+  ok "已备份到 $DB_BACKUP"
+  # 只保留最近 N 份
+  ls -1t "$BACKUP_DIR"/dev-*.db 2>/dev/null | tail -n +$((KEEP_BACKUPS + 1)) | xargs -r rm -f
+else
+  warn "还没有数据库文件，首次部署会新建"
+fi
+
+say "同步表结构"
+npx prisma generate
+npx prisma db push --skip-generate
+ok "表结构已同步"
+
+if [[ $DO_SEED -eq 1 ]]; then
+  say "题库入库（data/papers/*.json → SQLite，幂等）"
+  npm run db:seed
+  ok "题库同步完成"
+fi
+
+# ------------------------------------------------------------------ 5 构建
+if [[ $DO_BUILD -eq 1 ]]; then
+  say "构建生产包"
+  NODE_ENV=production npm run build
+  ok "构建完成"
+else
+  warn "跳过构建（--no-build）"
+fi
+
+# ------------------------------------------------------------------ 6 重启进程
+say "重启应用进程（$SERVICE_MANAGER）"
+case "$SERVICE_MANAGER" in
+  pm2)
+    command -v pm2 >/dev/null || die "未安装 pm2：npm i -g pm2"
+    pm2 startOrReload deploy/ecosystem.config.cjs --update-env
+    pm2 save
+    ;;
+  systemd)
+    sudo systemctl restart "$APP_NAME"
+    sudo systemctl is-active --quiet "$APP_NAME" || die "systemd 服务未启动：systemctl status $APP_NAME"
+    ;;
+  none)
+    warn "未托管进程，请自行重启（例如手动 node ./node_modules/next/dist/bin/next start -p $PORT）"
+    ;;
+  *)
+    die "未知 SERVICE_MANAGER：$SERVICE_MANAGER"
+    ;;
+esac
+if [[ "$SERVICE_MANAGER" != "none" ]]; then
+  ok "进程已重启"
+fi
+
+# ------------------------------------------------------------------ 7 健康检查
+say "健康检查 $HEALTH_URL"
+for i in $(seq 1 30); do
+  if curl -fsS --max-time 2 "$HEALTH_URL" >/dev/null 2>&1; then
+    ok "第 ${i} 次探活成功"
+    break
+  fi
+  [[ $i -eq 30 ]] && die "健康检查失败，请查看 pm2 logs $APP_NAME 或 logs/pm2-error.log"
+  sleep 1
+done
+
+# ------------------------------------------------------------------ 8 nginx
+if [[ $DO_NGINX -eq 1 ]]; then
+  say "校验并 reload nginx"
+  sudo nginx -t
+  if command -v systemctl >/dev/null; then
+    sudo systemctl reload nginx
+  else
+    sudo nginx -s reload
+  fi
+  ok "nginx 已重载"
+fi
+
+# ------------------------------------------------------------------ 完成
+COST=$(( $(date +%s) - START_TS ))
+echo
+printf '\033[32m部署完成\033[0m  版本 %s · 耗时 %ss\n' "$(git rev-parse --short HEAD 2>/dev/null || echo unknown)" "$COST"
+echo "日志：$LOG_FILE"
+echo "访问：$HEALTH_URL"

@@ -1,0 +1,124 @@
+// 数据层契约：所有字段以 docs/plan.md §4 为准
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String?    @unique
+  nickname  String
+  role      String     @default("learner") // learner | admin
+  createdAt DateTime   @default(now())
+  attempts  Attempt[]
+  favorites Favorite[]
+}
+
+model Paper {
+  id               String          @id // 用 slug 作主键，保证重复导入不产生新卷
+  boardCode        String
+  subjectCode      String
+  level            Int
+  year             Int
+  month            Int
+  title            String
+  durationMin      Int             @default(60)
+  totalScore       Int             @default(0)
+  source           String          @default("official") // official | adapted | original
+  status           String          @default("draft") // draft | published
+  expectedCount    Int             @default(0)
+  completeness     String          @default("unknown") // complete | incomplete | unknown
+  completenessNote String          @default("")
+  createdAt        DateTime        @default(now())
+  questions        PaperQuestion[]
+  attempts         Attempt[]
+
+  @@unique([boardCode, subjectCode, level, year, month])
+  @@index([boardCode, subjectCode, level])
+}
+
+model Question {
+  id           String           @id @default(cuid())
+  type         String           @default("single") // single | multiple | judge | coding
+  difficulty   String           @default("medium") // easy | medium | hard
+  stem         String
+  stemHtml     String           @default("")
+  images       String           @default("[]")
+  analysis     String           @default("")
+  analysisHtml String           @default("")
+  kpCode       String           @default("")
+  status       String           @default("draft") // draft | verified
+  options      QuestionOption[]
+  papers       PaperQuestion[]
+  answers      AttemptAnswer[]
+  favorites    Favorite[]
+}
+
+model QuestionOption {
+  id         String   @id @default(cuid())
+  questionId String
+  label      String
+  content    String   @default("")
+  image      String   @default("")
+  isCorrect  Boolean  @default(false)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, label])
+}
+
+model PaperQuestion {
+  paperId    String
+  questionId String
+  no         Int
+  score      Int      @default(2)
+  paper      Paper    @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([paperId, questionId])
+  @@unique([paperId, no])
+}
+
+model Attempt {
+  id          String          @id @default(cuid())
+  userId      String
+  paperId     String
+  mode        String          @default("exam") // exam | practice
+  status      String          @default("in_progress") // in_progress | submitted
+  startedAt   DateTime        @default(now())
+  submittedAt DateTime?
+  elapsedSec  Int             @default(0)
+  score       Int             @default(0)
+  correctCount Int            @default(0)
+  user        User            @relation(fields: [userId], references: [id])
+  paper       Paper           @relation(fields: [paperId], references: [id])
+  answers     AttemptAnswer[]
+
+  @@index([userId, paperId])
+}
+
+model AttemptAnswer {
+  id         String   @id @default(cuid())
+  attemptId  String
+  questionId String
+  answer     String   @default("[]") // JSON 数组，如 ["C"]
+  isCorrect  Boolean  @default(false)
+  spentMs    Int      @default(0)
+  attempt    Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+}
+
+model Favorite {
+  userId     String
+  questionId String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([userId, questionId])
+}

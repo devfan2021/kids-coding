@@ -1,0 +1,129 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Blocks } from "@/components/Blocks";
+import { attemptRepository, paperRepository } from "@/lib/data";
+import { formatDuration } from "@/lib/domain/format";
+import { toResultQuestions } from "@/lib/view/adapters";
+
+export const dynamic = "force-dynamic";
+
+export default async function ResultPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const attempt = await attemptRepository.get(id);
+  if (!attempt) notFound();
+
+  const paper = await paperRepository.get(attempt.paperId);
+  if (!paper) notFound();
+
+  const rows = await attemptRepository.answersOf(id);
+  const map = Object.fromEntries(rows.map((r) => [r.questionId, r]));
+  const questions = toResultQuestions(paper, map);
+
+  const graded = questions.filter((q) => q.status !== "pending");
+  const pending = questions.length - graded.length;
+  const maxScore = paper.questions.reduce((s, q) => s + q.score, 0);
+  const accuracy = graded.length
+    ? Math.round((attempt.correctCount / graded.length) * 100)
+    : 0;
+  const backHref = `/papers?board=${paper.boardCode}&subject=${paper.subjectCode}&level=${paper.level}`;
+  const missing = Math.max(paper.expectedCount - paper.questionCount, 0);
+
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6">
+      <div className="flex items-center gap-3">
+        <Link
+          href={backHref}
+          aria-label="返回列表"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
+        >
+          ←
+        </Link>
+        <div className="min-w-0">
+          <h1 className="truncate text-base font-medium">练习结果</h1>
+          <p className="truncate text-xs text-muted">{paper.title}</p>
+        </div>
+      </div>
+
+      <section className="mt-4 rounded-2xl border border-line bg-white p-5">
+        <div className="flex items-end gap-2">
+          <span className="text-3xl font-semibold tabular-nums">{attempt.score}</span>
+          <span className="pb-1 text-sm text-muted">/ {maxScore} 分</span>
+        </div>
+        <div className="mt-4 grid grid-cols-3 divide-x divide-line text-center">
+          <Stat label="正确率" value={`${accuracy}%`} />
+          <Stat label="正确题数" value={`${attempt.correctCount}/${graded.length}`} />
+          <Stat label="用时" value={formatDuration(attempt.elapsedSec)} />
+        </div>
+        {pending > 0 && (
+          <p className="mt-4 rounded-lg bg-page px-3 py-2 text-xs leading-5 text-muted">
+            另有 {pending} 道编程题未自动判分，请对照下方评分标准自行估分。
+          </p>
+        )}
+      </section>
+
+      {paper.completeness === "incomplete" && (
+        <p className="mt-3 rounded-lg border border-warn/40 bg-warn/5 px-3 py-2 text-xs text-warn">
+          本卷缺 {missing} 题，得分仅代表已收录题目。
+        </p>
+      )}
+
+      <div className="mt-5 flex items-center justify-between">
+        <h2 className="text-sm font-medium">逐题解析</h2>
+        <Link href={`/practice/${paper.id}`} className="text-xs text-brand">
+          再练一次
+        </Link>
+      </div>
+
+      <section className="mt-3 space-y-3">
+        {questions.map((q) => (
+          <article key={q.id} className="rounded-xl border border-line bg-white p-4">
+            <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <span className="text-muted">第 {q.no} 题</span>
+              <span className="rounded bg-page px-1.5 py-0.5 text-muted">{q.typeLabel}</span>
+              <span
+                className={
+                  q.status === "correct"
+                    ? "text-good"
+                    : q.status === "wrong"
+                      ? "font-medium text-red-600"
+                      : "text-muted"
+                }
+              >
+                {q.status === "correct" ? "正确" : q.status === "wrong" ? "错误" : "待自评"}
+              </span>
+            </div>
+
+            <Blocks blocks={q.blocks} className="mt-2" />
+
+            <div className="mt-3 space-y-1 rounded-lg bg-page px-3 py-2 text-xs leading-5">
+              <p>
+                <span className="text-muted">我的答案：</span>
+                {q.userAnswer.length ? q.userAnswer.join("、") : "未作答"}
+              </p>
+              <p>
+                <span className="text-muted">正确答案：</span>
+                {q.correctAnswer.length ? q.correctAnswer.join("、") : "见解析"}
+              </p>
+            </div>
+
+            {q.analysisBlocks.length > 0 && (
+              <details className="mt-2">
+                <summary className="cursor-pointer text-xs text-muted">查看解析</summary>
+                <Blocks blocks={q.analysisBlocks} className="mt-2" />
+              </details>
+            )}
+          </article>
+        ))}
+      </section>
+    </main>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="px-2">
+      <p className="text-[13px] font-medium tabular-nums">{value}</p>
+      <p className="mt-0.5 text-[11px] text-muted">{label}</p>
+    </div>
+  );
+}
