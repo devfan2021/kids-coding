@@ -3,22 +3,56 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Block } from "@/lib/view/adapters";
 
+type ImageInline = { kind: "image"; src: string; index: number };
+type TextInline = { kind: "text"; text: string };
+
+/** 渲染序列：连续的纯图片块合并成一行，文字块保持段落 */
+type Row =
+  | { kind: "images"; items: ImageInline[] }
+  | { kind: "paragraph"; inlines: (TextInline | ImageInline)[] };
+
 /**
  * 只负责把结构化块渲染出来：换展示方式时改这里即可。
- * 同一题（同一个 Blocks 实例）内的图片会被串成一个图集，
- * 放大后可以左右切换，编程题的多张参考图不必反复关闭再点。
+ *
+ * - 连续的多张图（如「声音资源 + 程序截图」）并排成一行，自动换行，横向留大间隔；
+ *   小图不再一张占一行造成大片空白，大图放不下时自然退化为独占一行。
+ * - 同一题（同一个 Blocks 实例）内的图片串成一个图集，放大后可左右切换。
  */
 export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?: string }) {
-  const { view, images } = useMemo(() => {
+  const { rows, images } = useMemo(() => {
     const srcs: string[] = [];
-    const rows = blocks.map((block) =>
-      block.inlines.map((inline) => {
-        if (inline.kind === "text") return inline;
-        const index = srcs.push(inline.src) - 1;
-        return { kind: "image" as const, src: inline.src, index };
-      }),
-    );
-    return { view: rows, images: srcs };
+    const rows: Row[] = [];
+    let buffer: ImageInline[] = [];
+
+    const flush = () => {
+      if (buffer.length) {
+        rows.push({ kind: "images", items: buffer });
+        buffer = [];
+      }
+    };
+
+    for (const block of blocks) {
+      const onlyImages = block.inlines.length > 0 && block.inlines.every((i) => i.kind === "image");
+      if (onlyImages) {
+        for (const inline of block.inlines) {
+          if (inline.kind !== "image") continue;
+          buffer.push({ kind: "image", src: inline.src, index: srcs.push(inline.src) - 1 });
+        }
+        continue;
+      }
+      flush();
+      rows.push({
+        kind: "paragraph",
+        inlines: block.inlines.map((inline) =>
+          inline.kind === "text"
+            ? inline
+            : { kind: "image" as const, src: inline.src, index: srcs.push(inline.src) - 1 },
+        ),
+      });
+    }
+    flush();
+
+    return { rows, images: srcs };
   }, [blocks]);
 
   const [index, setIndex] = useState<number | null>(null);
@@ -41,34 +75,52 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
   }, [index, total]);
 
   return (
-    <div className={`space-y-2 ${className}`}>
-      {view.map((inlines, i) => (
-        <p key={i} className="text-[15px] leading-7">
-          {inlines.map((inline, j) =>
-            inline.kind === "text" ? (
-              <span key={j}>{inline.text}</span>
-            ) : (
+    <div className={`space-y-3 ${className}`}>
+      {rows.map((row, i) =>
+        row.kind === "images" ? (
+          <div key={i} className="flex flex-wrap items-start gap-x-6 gap-y-3">
+            {row.items.map((img) => (
               <button
-                key={j}
+                key={img.index}
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIndex(inline.index);
-                }}
+                onClick={() => setIndex(img.index)}
                 aria-label="查看大图"
-                className="my-2 block w-fit max-w-full cursor-zoom-in"
+                className="block min-w-0 max-w-full cursor-zoom-in"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={inline.src}
+                  src={img.src}
                   alt=""
                   className="block max-w-full rounded-lg border border-line bg-white"
                 />
               </button>
-            ),
-          )}
-        </p>
-      ))}
+            ))}
+          </div>
+        ) : (
+          <p key={i} className="text-[15px] leading-7">
+            {row.inlines.map((inline, j) =>
+              inline.kind === "text" ? (
+                <span key={j}>{inline.text}</span>
+              ) : (
+                <button
+                  key={j}
+                  type="button"
+                  onClick={() => setIndex(inline.index)}
+                  aria-label="查看大图"
+                  className="mx-1 my-1 inline-block max-w-full cursor-zoom-in align-middle"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={inline.src}
+                    alt=""
+                    className="block max-w-full rounded-lg border border-line bg-white"
+                  />
+                </button>
+              ),
+            )}
+          </p>
+        ),
+      )}
 
       {index !== null && images[index] && (
         <div
