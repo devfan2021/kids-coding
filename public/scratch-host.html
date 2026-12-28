@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Scratch 编辑器</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #e9f1fc;
+        overflow: hidden;
+      }
+      #root {
+        height: 100%;
+        width: 100%;
+      }
+      #root > div {
+        height: 100%;
+      }
+      #hint {
+        margin: 0;
+        padding: 16px;
+        font: 14px/1.7 system-ui, -apple-system, "PingFang SC", sans-serif;
+        color: #575e75;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"><p id="hint">编辑器加载中…</p></div>
+
+    <!--
+      自托管 scratch-gui 的宿主页（方案 A 的 POC）。
+      资源由 `npm run scratch:install` 生成到 public/scratch/，不纳入版本库。
+      本文件必须留在 public/scratch 之外，重装产物时才不会被覆盖。
+    -->
+    <script src="./scratch/react.production.min.js"></script>
+    <script src="./scratch/react-dom.production.min.js"></script>
+    <script>
+      // scratch-gui 的 dist 把 react / react-dom 外部化成 UMD，需要先挂到全局
+      window.react = window.React;
+      window["react-dom"] = window.ReactDOM;
+    </script>
+    <script src="./scratch/scratch-gui.js"></script>
+    <script>
+      (function () {
+        var root = document.getElementById("root");
+        var mod = window.GUI;
+        var notify = function (payload) {
+          if (window.parent !== window) window.parent.postMessage(payload, "*");
+        };
+        var fail = function (message) {
+          root.innerHTML = '<p id="hint">编辑器初始化失败：' + message + "</p>";
+          notify({ type: "scratch-error", message: message });
+        };
+
+        if (!mod || typeof mod.default !== "function") {
+          fail("未找到 GUI 导出，请确认 public/scratch 已安装。");
+          return;
+        }
+
+        try {
+          // dist 的 default 是 connect 到 Redux 的容器组件，
+          // 必须用 AppStateHOC 包裹才会创建 store，否则报
+          // Could not find "store" in ... "Connect(o)"。
+          // 注意 AppStateHOC 只有两个参数 (WrappedComponent, isPlayerOnly)，
+          // 第二个位置传语言会被当成分离播放器模式，导致脚手架 store 里没有 scratchGui。
+          // 语言改为读 URL 的 ?lang=zh-cn，由组件内部自行识别。
+          var App = mod.AppStateHOC ? mod.AppStateHOC(mod.default) : mod.default;
+          ReactDOM.render(React.createElement(App, { canSave: false }), root);
+          notify({ type: "scratch-ready" });
+        } catch (e) {
+          fail(e && e.message ? e.message : String(e));
+        }
+      })();
+    </script>
+  </body>
+</html>
