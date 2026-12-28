@@ -1,4 +1,5 @@
 import type { Block } from "@/lib/view/adapters";
+import { ZoomableImage } from "@/components/ZoomableImage";
 
 /** 只负责把结构化块渲染出来：换展示方式时改这里即可 */
 export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?: string }) {
@@ -10,13 +11,7 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
             inline.kind === "text" ? (
               <span key={j}>{inline.text}</span>
             ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={j}
-                src={inline.src}
-                alt=""
-                className="my-2 block max-w-full rounded-lg border border-line bg-white"
-              />
+              <ZoomableImage key={j} src={inline.src} />
             ),
           )}
         </p>
