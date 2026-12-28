@@ -85,6 +85,9 @@ say "检查运行环境"
 command -v node >/dev/null || die "未安装 node（建议 20 LTS 及以上）"
 command -v npm  >/dev/null || die "未安装 npm"
 command -v git  >/dev/null || die "未安装 git"
+if [[ $DO_SEED -eq 1 ]]; then
+  command -v python3 >/dev/null || die "题库入库前校验需要 Python 3"
+fi
 NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
 (( NODE_MAJOR >= 20 )) || die "Node 版本过低：$(node -v)，需要 >= 20"
 [[ -f package.json ]] || die "当前目录不是项目根目录：$APP_DIR"
@@ -146,9 +149,10 @@ npx prisma db push --skip-generate
 ok "表结构已同步"
 
 if [[ $DO_SEED -eq 1 ]]; then
-  say "题库入库（data/papers/*.json → SQLite，幂等）"
+  say "校验并同步题库（JSON/图片 → 独立校验 → SQLite，幂等）"
+  # predb:seed 会先执行 validate:data；校验失败时 npm 不会启动 seed。
   npm run db:seed
-  ok "题库同步完成"
+  ok "题库校验与同步完成"
 fi
 
 # ------------------------------------------------------------------ 5 构建

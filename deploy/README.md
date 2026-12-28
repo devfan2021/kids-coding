@@ -15,7 +15,8 @@
 ```bash
 # 1. 服务器装依赖（Rocky/Alma 示例）
 sudo dnf install -y nginx git
-# Node >= 20 与 pm2 按机器已有安装
+# Node >= 20、Python 3 与 pm2 按机器已有安装
+# Python 3 用于发布前的独立题库校验，不可省略
 sudo npm i -g pm2
 
 # 2. 拉代码
@@ -37,7 +38,7 @@ sudo /usr/sbin/nginx -t && sudo systemctl reload nginx
 bash deploy/deploy.sh --nginx
 ```
 
-首次运行会自动：装依赖 → 建库 → 导入 `data/papers/*.json` → 构建 → pm2 启动 → 健康检查。
+首次运行会自动：装依赖 → 建库 → **独立校验正式题库 JSON 与图片** → 导入 `data/papers/*.json` → 构建 → pm2 启动 → 健康检查。题库校验失败会阻断 seed 和后续发布。
 
 首次部署后设置开机自启：
 
@@ -67,15 +68,16 @@ bash deploy/deploy.sh --nginx    # 改了 nginx 配置时加上
 
 ## 脚本做了什么
 
-1. 环境检查（Node ≥ 20、.env、git 仓库、无并发部署），读取 `BASE_PATH`（默认 `/kids-coding`）
+1. 环境检查（Node ≥ 20、Python 3、.env、git 仓库、无并发部署），读取 `BASE_PATH`（默认 `/kids-coding`）
 2. `git fetch` + `reset --hard origin/main`（工作区不干净会直接拒绝）
 3. `npm ci`
 4. 备份 `prisma/dev.db` 到 `backups/`，只保留最近 10 份
-5. `prisma generate` + `db push`（非破坏性）+ `npm run db:seed`（幂等，题库 JSON 是唯一来源）
-6. 以 `BASE_PATH=$BASE_PATH` 执行 `npm run build`
-7. `pm2 startOrReload` 或 `systemctl restart`
-8. 探活 `http://127.0.0.1:3000$BASE_PATH/` 最多 30 秒，失败即报错退出
-9. 可选 reload nginx
+5. `prisma generate` + `db push`（非破坏性）
+6. `npm run db:seed`：先由 `predb:seed` 执行 `validate:data`，独立重算题量、答案、图片与完整性；通过后才幂等入库
+7. 以 `BASE_PATH=$BASE_PATH` 执行 `npm run build`
+8. `pm2 startOrReload` 或 `systemctl restart`
+9. 探活 `http://127.0.0.1:3000$BASE_PATH/` 最多 30 秒，失败即报错退出
+10. 可选 reload nginx
 
 ## 访问
 

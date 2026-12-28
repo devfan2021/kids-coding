@@ -11,6 +11,9 @@ __pycache__
 next-env.d.ts
 tsconfig.tsbuildinfo
 
+# 题库候选解析与校验临时产物
+.import/
+
 # 部署产物
 backups/
 logs/

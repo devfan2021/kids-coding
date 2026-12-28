@@ -1,0 +1,76 @@
+{
+  "slug": "cie-scratch-l1-202609",
+  "sourceSha256": "f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6",
+  "questionCount": 35,
+  "sectionCounts": {
+    "单选题": 25,
+    "判断题": 8,
+    "问答题": 2
+  },
+  "actualTotalScore": 96,
+  "expectedTotalScore": 100,
+  "completeness": "incomplete",
+  "droppedCount": 2,
+  "mediaFileCount": 80,
+  "questionChecks": [
+    {
+      "no": 1,
+      "type": "single",
+      "answer": ["A"],
+      "optionCount": 4,
+      "imageCount": 4,
+      "score": 2,
+      "stemContains": "添加新角色"
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "answer": ["C"],
+      "optionCount": 4,
+      "imageCount": 4,
+      "stemContains": "切换到指定的背景"
+    },
+    {
+      "no": 25,
+      "type": "single",
+      "answer": ["B"],
+      "optionCount": 4,
+      "imageCount": 5,
+      "score": 2
+    },
+    {
+      "no": 26,
+      "type": "judge",
+      "answer": ["A"],
+      "optionCount": 2,
+      "imageCount": 1,
+      "score": 2
+    },
+    {
+      "no": 33,
+      "type": "judge",
+      "answer": ["A"],
+      "optionCount": 2,
+      "imageCount": 1,
+      "score": 2
+    },
+    {
+      "no": 34,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 4,
+      "score": 15,
+      "stemContains": "恐龙穿越"
+    },
+    {
+      "no": 35,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 3,
+      "score": 15,
+      "stemContains": "神奇魔法"
+    }
+  ]
+}

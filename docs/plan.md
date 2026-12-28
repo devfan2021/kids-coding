@@ -307,27 +307,31 @@ export const BOARDS = [
 
 ## 6. Word 真题导入方案（一期核心工程）
 
-这是本项目最大的工作量，也是最容易出问题的环节。设计原则：**解析产出的中间文件是 JSON，入库是可重跑的**。
+> **执行标准已独立成文：[真题 Word 结构化解析：实施与校验规范](exam-import-spec.md)。** 后续由其他模型实现或重跑时，以该文档、独立校验器和样本 fixture 为准；本节保留产品背景与首份样本结论。当前实际支持 MHTML 单文件 `.doc`，不是通用 docx 导入。
+
+这是本项目最大的工作量，也是最容易出问题的环节。设计原则：**解析产出的中间文件是 JSON，入库是可重跑的，机器校验与人工校对缺一不可**。
 
 ### 6.1 三段式流水线
 
 ```
-真题 .docx
-   │  ① 解析（scripts/import-docx.ts）
+原始真题（先识别真实格式，计算 SHA-256）
+   │  ① 候选解析（scripts/import_exam.py，只写 .import/）
    ▼
-data/papers/<paper-slug>.json  +  data/media/<paper-slug>/*.webp
-   │  ② 校验（scripts/validate-paper.ts）
+.import/<run>/papers/<slug>.json + media/<slug>/* + preview.html
+   │  ② 独立校验（scripts/validate_exam.py，可加 fixture 与双次对比）
    ▼
-   │  ③ 校对（/admin/import 预览页，人工改 JSON 或页面内编辑）
+   │  ③ 人工对照原文校对，确认 warning / incomplete / dropped
    ▼
-   │  ④ 入库（scripts/import-paper.ts，幂等 upsert）
+   │  ④ 提升为正式 data/，npm run db:seed（前置校验 + 幂等 upsert）
    ▼
-Postgres / SQLite
+SQLite（一期单用户）
 ```
 
 为什么中间要有 JSON：Word 原文无法 diff，JSON 可以版本化、可以回滚、可以只改错的那一道题重跑。
 
 ### 6.2 对 Word 文档的格式要求
+
+> 以下是早期为 docx 模板设想的规则，不是当前 MHTML 适配器已全部实现的能力。当前输入边界、真实选择器与校验级别以独立规范为准。
 
 导入前对文档的约定（先按这套模板整理真题，解析成功率最高）：
 

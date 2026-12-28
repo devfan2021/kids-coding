@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import email
+import hashlib
 import json
 import os
 import re
@@ -210,10 +211,13 @@ class Source:
         self.path = path
         self.html = ""
         self.images = {}  # basename -> (bytes, ext)
+        self.sha256 = ""
 
     def load(self):
         with open(self.path, "rb") as f:
-            head = f.read(512)
+            raw = f.read()
+        self.sha256 = hashlib.sha256(raw).hexdigest()
+        head = raw[:512]
         if head[:2] == b"PK":
             raise SystemExit("这是 .docx（ZIP）文件，当前仅实现 MHTML 单文件 .doc 分支")
         if head[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
@@ -718,7 +722,7 @@ def main():
     paper["dropped"] = dropped
     paper["completeness"] = assess_completeness(paper, questions)
     for q in questions:
-        q.pop("_order", None)
+        q["sourceOrder"] = q.pop("_order", None)
 
     errors, warns = validate(paper, questions)
 
@@ -737,9 +741,24 @@ def main():
     for base in missing:
         errors.append(f"图片附件缺失: {base}")
 
+    paper["extraction"] = {
+        "format": "mhtml",
+        "parser": "scripts/import_exam.py",
+        "parserVersion": "1.1",
+        "sourceSha256": src.sha256,
+        "attachmentCount": len(src.images),
+        "referencedImageCount": len(parser.media_plan),
+        "exportedImageCount": exported,
+        "missingAttachments": missing,
+        "warnings": parser.warnings + warns,
+    }
+
     doc = {"paper": paper, "questions": questions}
     os.makedirs(os.path.join(args.out, "papers"), exist_ok=True)
-    out_json = os.path.join(args.out, "papers", f"{slug}.json")
+    # 有阻断错误时只留调试产物，绝不生成 seed 会读取的正式 .json。
+    out_json = os.path.join(
+        args.out, "papers", f"{slug}.json" if not errors else f"{slug}.rejected"
+    )
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
 
