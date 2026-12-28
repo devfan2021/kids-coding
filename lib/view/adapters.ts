@@ -1,0 +1,193 @@
+import {
+  DIFFICULTY_LABEL,
+  TYPE_LABEL,
+  formatYearMonth,
+  levelLabel,
+} from "@/lib/domain/format";
+import { isObjective } from "@/lib/domain/scoring";
+import type { Paper, PaperMeta, Question } from "@/lib/domain/types";
+
+/* ---------------- 视图模型：组件只认识这一层 ---------------- */
+
+export type Inline = { kind: "text"; text: string } | { kind: "image"; src: string };
+export type Block = { inlines: Inline[] };
+
+export interface OptionView {
+  label: string;
+  blocks: Block[];
+}
+
+export interface QuestionView {
+  id: string;
+  no: number;
+  type: Question["type"];
+  typeLabel: string;
+  difficultyLabel: string;
+  score: number;
+  blocks: Block[];
+  options: OptionView[];
+  objective: boolean;
+}
+
+export interface PracticePaperView {
+  id: string;
+  boardCode: string;
+  subjectCode: string;
+  level: number;
+  title: string;
+  yearMonth: string;
+  levelLabel: string;
+  durationMin: number;
+  totalScore: number;
+  questionCount: number;
+  completeness: PaperMeta["completeness"];
+  missingCount: number;
+  completenessNote: string;
+  questions: QuestionView[];
+}
+
+export interface PaperCardView {
+  id: string;
+  href: string;
+  title: string;
+  year: number;
+  month: number;
+  levelLabel: string;
+  questionCount: number;
+  expectedCount: number;
+  completeness: PaperMeta["completeness"];
+  missingCount: number;
+  completenessNote: string;
+}
+
+export interface ResultAnswerView extends QuestionView {
+  userAnswer: string[];
+  correctAnswer: string[];
+  status: "correct" | "wrong" | "pending";
+  analysisBlocks: Block[];
+  analysisText: string;
+}
+
+/* ---------------- HTML -> 结构化块 ---------------- */
+
+const ENTITIES: Record<string, string> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+  "&nbsp;": " ",
+};
+
+function unescapeHtml(s: string): string {
+  return s.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (m) => ENTITIES[m] ?? m).trim();
+}
+
+function paragraphFragments(html: string): string[] {
+  const parts = html.match(/<p[^>]*>[\s\S]*?<\/p>/g);
+  if (!parts?.length) return html.trim() ? [html] : [];
+  return parts.map((p) => p.replace(/^<p[^>]*>/, "").replace(/<\/p>$/, ""));
+}
+
+function toBlock(fragment: string, mediaBase: string): Block | null {
+  const inlines: Inline[] = [];
+  const img = /<img[^>]*src="([^"]+)"[^>]*>/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = img.exec(fragment))) {
+    const text = unescapeHtml(fragment.slice(last, m.index));
+    if (text) inlines.push({ kind: "text", text });
+    const file = m[1].startsWith("http") ? m[1] : `${mediaBase}/${m[1]}`;
+    inlines.push({ kind: "image", src: file });
+    last = m.index + m[0].length;
+  }
+  const tail = unescapeHtml(fragment.slice(last));
+  if (tail) inlines.push({ kind: "text", text: tail });
+  return inlines.length ? { inlines } : null;
+}
+
+export function htmlToBlocks(html: string, mediaBase: string): Block[] {
+  if (!html) return [];
+  return paragraphFragments(html)
+    .map((f) => toBlock(f, mediaBase))
+    .filter((b): b is Block => Boolean(b));
+}
+
+/* ---------------- 适配函数 ---------------- */
+
+function questionView(q: Question, mediaBase: string): QuestionView {
+  return {
+    id: q.id,
+    no: q.no,
+    type: q.type,
+    typeLabel: TYPE_LABEL[q.type],
+    difficultyLabel: DIFFICULTY_LABEL[q.difficulty],
+    score: q.score,
+    blocks: htmlToBlocks(q.stemHtml || q.stem, mediaBase),
+    options: q.options.map((o) => ({
+      label: o.label,
+      blocks: htmlToBlocks(o.image ? `<p><img src="${o.image}" /></p>` : `<p>${o.content}</p>`, mediaBase),
+    })),
+    objective: isObjective(q.type),
+  };
+}
+
+export function toPracticePaper(paper: Paper): PracticePaperView {
+  const mediaBase = `/media/${paper.id}`;
+  return {
+    id: paper.id,
+    boardCode: paper.boardCode,
+    subjectCode: paper.subjectCode,
+    level: paper.level,
+    title: paper.title,
+    yearMonth: formatYearMonth(paper.year, paper.month),
+    levelLabel: levelLabel(paper.level),
+    durationMin: paper.durationMin,
+    totalScore: paper.totalScore,
+    questionCount: paper.questionCount,
+    completeness: paper.completeness,
+    missingCount: Math.max(paper.expectedCount - paper.questionCount, 0),
+    completenessNote: paper.completenessNote,
+    questions: paper.questions.map((q) => questionView(q, mediaBase)),
+  };
+}
+
+export function toPaperCard(meta: PaperMeta): PaperCardView {
+  return {
+    id: meta.id,
+    href: `/practice/${meta.id}`,
+    title: meta.title,
+    year: meta.year,
+    month: meta.month,
+    levelLabel: levelLabel(meta.level),
+    questionCount: meta.questionCount,
+    expectedCount: meta.expectedCount,
+    completeness: meta.completeness,
+    missingCount: Math.max(meta.expectedCount - meta.questionCount, 0),
+    completenessNote: meta.completenessNote,
+  };
+}
+
+export function toResultQuestions(
+  paper: Paper,
+  answers: Record<string, { answer: string[]; isCorrect: boolean }>,
+): ResultAnswerView[] {
+  const mediaBase = `/media/${paper.id}`;
+  return paper.questions.map((q) => {
+    const base = questionView(q, mediaBase);
+    const mine = answers[q.id];
+    const status: ResultAnswerView["status"] = !isObjective(q.type)
+      ? "pending"
+      : mine?.isCorrect
+        ? "correct"
+        : "wrong";
+    return {
+      ...base,
+      userAnswer: mine?.answer ?? [],
+      correctAnswer: q.options.filter((o) => o.isCorrect).map((o) => o.label),
+      status,
+      analysisBlocks: htmlToBlocks(q.analysisHtml || q.analysis, mediaBase),
+      analysisText: q.analysis,
+    };
+  });
+}

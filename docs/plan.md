@@ -446,34 +446,60 @@ Postgres / SQLite
 
 ```
 app/
-  page.tsx                     选择考试
-  papers/page.tsx              真题列表
-  practice/[paperId]/page.tsx  答题
-  result/[attemptId]/page.tsx  成绩与解析
-  wrong/page.tsx               错题本
-  favorites/page.tsx           收藏
-  me/page.tsx                  练习记录
-  admin/import/page.tsx        导入校对
-  api/attempts/...             作答、交卷
+  layout.tsx / globals.css
+  page.tsx                     选择考试（主办方/科目/等级）
+  papers/page.tsx              真题列表（含「缺 N 题」标记）
+  practice/[slug]/
+    page.tsx                   答题页：取数、建/续作答、下发视图模型
+    PracticeShell.tsx          客户端交互：选项、计时、答题卡、交卷
+    actions.ts                 server actions：单题落库、交卷判分
+  result/[id]/page.tsx         成绩与逐题解析
+  media/[...path]/route.ts     题图直读 data/media
 components/
-  exam/  PaperCard, ExamFilter
-  question/ StemView, OptionList, AnswerCard, Countdown
+  Blocks.tsx                   结构化块渲染（文本块 / 图片块）
+lib/
+  domain/                      纯逻辑：types、scoring、format
+  data/                        repository 接口 + Prisma 实现
+  view/adapters.ts             领域对象 → 视图模型（含 HTML 拆块）
+  auth.ts                      当前用户（二期换 Auth.js）
 config/
   exams.ts                     主办方/科目/等级
-  knowledge.ts                 知识点字典
 data/
-  papers/*.json                题库源文件
-  media/<paper-slug>/*.webp    题图
+  papers/*.json                题库源文件（含 completeness 结论）
+  media/<paper-slug>/*.png     题图
 scripts/
-  import-docx.ts               文档解析
-  validate-paper.ts            校验
-  import-paper.ts              入库
+  import_exam.py               真题解析：MHTML/docx → JSON + 图片
 prisma/
   schema.prisma
-  seed.ts
+  seed.ts                      JSON → SQLite（幂等）
 ```
 
-### 7.2 关键接口
+> 尚未实现：错题本、收藏、练习记录、导入校对页（对应 P3 与 P1 剩余项）。
+
+
+### 7.2 数据与结构分离（硬约束）
+
+页面不允许直接读 JSON / Prisma，所有数据必须穿过四层，任一层可独立替换：
+
+```
+data/*.json ──► repository（数据层）──► domain（领域模型）──► adapter（视图模型）──► components（渲染）
+```
+
+| 层 | 位置 | 职责 | 允许依赖 |
+|---|---|---|---|
+| 数据层 | `lib/data/*` | 只负责取数：JSON 文件 / Prisma / 未来远端 API | prisma、fs |
+| 领域层 | `lib/domain/*` | 纯类型 + 纯函数：题型、判分、完整性判定 | 无（不含 React、不碰 IO） |
+| 适配层 | `lib/view/*` | 领域对象 → 视图模型（题干块、选项、导航态） | domain |
+| 渲染层 | `components/*` | 只吃视图模型，不感知数据来源 | view 类型 |
+
+约束：
+
+- 页面（`app/**`）只能调 repository + adapter，不出现 `prisma.` 或 `fs.readFile`
+- 组件 props 一律用 `view` 层类型，换成卡片流、图形化或游戏化时只重写 `components` + `adapter`
+- 判分、完整性判定、题目排序等规则只写在 `lib/domain`，前后端共用同一份实现
+- 题目正文以「结构化块」传递（文本块 / 图片块），不把整段 HTML 字符串塞给组件，避免换渲染方式时被 HTML 绑死
+
+### 7.3 关键接口
 
 | 方法 | 路径 | 用途 |
 |---|---|---|
