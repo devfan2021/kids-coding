@@ -10,3 +10,7 @@ __pycache__
 .DS_Store
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# 部署产物
+backups/
+logs/

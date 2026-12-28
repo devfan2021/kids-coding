@@ -1,0 +1,44 @@
+# nginx 站点配置示例
+# 放到 /etc/nginx/conf.d/kids-exam.conf 或 sites-available 后软链
+# 注意：代码目录不作为 root，nginx 只做反向代理
+
+server {
+    listen 80;
+    server_name exam.example.com;   # 改成你的域名或公网 IP
+
+    client_max_body_size 10m;
+
+    gzip on;
+    gzip_comp_level 5;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
+    # Next.js 静态资源长缓存（文件名带 hash）
+    location /_next/static/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # 题图（data/media 由应用路由输出）
+    location /media/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        expires 1h;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 60s;
+    }
+}
+
+# HTTPS 用 certbot 一步生成（会自动补 443 段）：
+#   sudo apt install certbot python3-certbot-nginx
+#   sudo certbot --nginx -d exam.example.com
