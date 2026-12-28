@@ -1,12 +1,47 @@
 # 真题 Word 结构化解析：实施与校验规范
 
-> 版本：1.1
-> 状态：一期执行标准
+> 版本：1.2
+> 状态：一期执行标准，可交付外部模型独立执行
 > 参考实现：[import_exam.py](../scripts/import_exam.py)
 > 独立校验器：[validate_exam.py](../scripts/validate_exam.py)
-> 首份回归基线：[cie-scratch-l1-202609.expected.json](../tests/fixtures/cie-scratch-l1-202609.expected.json)
 
-本文是跨模型、跨语言复用的**输出契约与验收流程**。其他模型可以重写解析器，但必须生成相同语义的数据、保留异常证据，并通过同一个独立校验器。不能只在对话里给出一段 JSON 就算完成。
+本文自包含：只读这一份文档、加上原始真题文件和校验器，就能独立完成解析与验收，不依赖任何对话历史或隐含上下文。仓库总入口与全局硬约束见 [AGENT.md](../AGENT.md)。
+
+**已固化的回归样本**
+
+| 样本 | 题量 / 分值 | 完整性 | 原文 SHA-256（前 12 位） | 基线文件 |
+|---|---|---|---|---|
+| `cie-scratch-l1-202606` | 37 题 / 100 分 | `complete` | `15fb442be4c5` | [fixture](../tests/fixtures/cie-scratch-l1-202606.expected.json) |
+| `cie-scratch-l1-202609` | 35 题 / 96 分 | `incomplete`（缺 2 道判断题） | `f617a88e83fd` | [fixture](../tests/fixtures/cie-scratch-l1-202609.expected.json) |
+
+两份都是同系列 MHTML 模板，但细节不同（202606 的编程题把参考程序截图放在答案区）。**新样本必须另建 fixture，不能套用这两份的题数或答案。**
+
+---
+
+## 0. 快速开始
+
+在仓库根目录执行。`<file>` 指原始 `.doc`，`<slug>` 由卷名决定（如 `cie-scratch-l1-202606`）。
+
+```bash
+# 1) 解析到候选目录（不要直接写 data/）
+python3 scripts/import_exam.py "<file>" --out .import/run1
+
+# 2) 独立校验：结构 + 图片 + 完整性；有 fixture 时同时跑基线
+python3 scripts/validate_exam.py \
+  --data .import/run1 \
+  --paper <slug> \
+  --expect tests/fixtures/<slug>.expected.json \
+  --report .import/run1/validation-report.json
+
+# 3) 第二次解析并对比，证明结果可复现（无 fixture 时也可用）
+python3 scripts/import_exam.py "<file>" --out .import/run2
+python3 scripts/validate_exam.py --data .import/run2 --paper <slug> --compare .import/run1
+```
+
+**通过判据**：三步退出码均为 `0`，且第 2 步报告里 `releaseGate.machineValidationPassed` 为 `true`。
+`warnings` 非空不等于失败，但每一条都必须在人工校对时逐项确认，不能删除后重跑。
+
+校验器单卷参数：`--paper <slug>` 可重复传入，只校验指定卷；省略则校验 `--data/papers/*.json` 全部。
 
 ---
 
@@ -23,7 +58,7 @@
 
 ### 1.2 当前支持范围
 
-本规范基于首份样本实测：文件后缀为 `.doc`，实际内容是 **MHTML 单文件网页**，不是传统 Word 二进制，也不是 docx。
+当前实现基于两份实测样本：文件后缀为 `.doc`，实际内容是 **MHTML 单文件网页**，不是传统 Word 二进制，也不是 docx。
 
 | 文件特征 | 判断方式 | 当前处理 |
 |---|---|---|
@@ -85,6 +120,8 @@
 
 ## 3. 标准执行方式
 
+运行环境：Python 3.8+，解析器与校验器只依赖标准库；只有入库（`npm run db:seed`）需要 Node 20+ 与已安装依赖。
+
 在仓库根目录执行。候选目录统一用 `.import/`，避免污染正式 `data/`。
 
 ### 3.1 解析到候选目录
@@ -109,14 +146,17 @@ python3 scripts/validate_exam.py \
   --report .import/run1/validation-report.json
 ```
 
-首份样本还必须加回归基线：
+样本已有固定基线时，必须同时跑基线：
 
 ```bash
 python3 scripts/validate_exam.py \
   --data .import/run1 \
+  --paper cie-scratch-l1-202609 \
   --expect tests/fixtures/cie-scratch-l1-202609.expected.json \
   --report .import/run1/validation-report.json
 ```
+
+`--expect` 可重复传入多份 fixture；基线按 `slug` 匹配，不会串卷。
 
 退出码统一为：
 
@@ -134,9 +174,12 @@ python3 scripts/validate_exam.py \
 python3 scripts/import_exam.py "/path/to/真题.doc" --out .import/run2
 python3 scripts/validate_exam.py \
   --data .import/run2 \
-  --expect tests/fixtures/cie-scratch-l1-202609.expected.json \
+  --paper <slug> \
+  --expect tests/fixtures/<slug>.expected.json \
   --compare .import/run1
 ```
+
+`--compare` 的基准可以是另一次候选解析，也可以是已接受的正式目录（例如 `--compare data`），用于确认“重跑不会改动已发布内容”。
 
 `--compare` 会忽略 `parsedAt`、`checkedAt`、来源文件名和解析器实现信息，但会严格比较：
 
@@ -239,7 +282,7 @@ data/
 | `missingAttachments[]` | 引用但找不到附件的原图名 |
 | `warnings[]` | 解析阶段所有非阻断异常，不得只打印后丢失 |
 
-附件数与导出图数不要求永远相等：装饰图可以不入题库，但必须在审计信息或解析报告中解释。首份样本三者均为 80。
+附件数与导出图数不要求永远相等：装饰图可以不入题库，但必须在审计信息或解析报告中解释。202606、202609 两份样本三者均为 104 / 80，与实际文件数一致。
 
 ### 5.3 question
 
@@ -398,7 +441,7 @@ data/
 | 图片清单 | `images[]` 与题干/选项/解析实际引用完全相等，顺序正确且无重复 |
 | 图片文件 | 所有引用文件存在；目录中无孤儿图片；导出数与引用统计一致 |
 | 完整性 | 状态、期望/实际题量与分值全部由校验器重算并一致；缺题必须有 issues |
-| 回归 | 提供 `--expect` 时，题量、章节、关键题答案、图片数和原文哈希符合基线 |
+| 回归 | 提供 `--expect` 时，题量、章节、关键题答案、文字选项、题干/解析图片数、图片总数和原文哈希符合基线 |
 | 重跑 | 提供 `--compare` 时，语义 JSON 和每个图片哈希一致 |
 
 ### 7.2 人工复核提示（不自动改数据）
@@ -414,7 +457,11 @@ data/
 
 ---
 
-## 8. 首份样本的固定验收基线
+## 8. 回归样本的固定验收基线
+
+两份样本的价值不同：202609 覆盖“缺题 + 重复导出”的异常分支，202606 覆盖“完整卷 + 答案区参考程序图片”的正常分支。新模型应至少让这两份都通过，再处理新样本。
+
+### 8.1 202609 Scratch 一级（异常分支）
 
 原始文件：
 
@@ -435,13 +482,12 @@ SHA-256: f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6
 | 图片 | 80 个引用，80 个实际文件，无缺失、无孤儿 |
 | 第 1 题 | 单选，4 个图片选项，答案 A |
 | 第 2 题 | 单选，4 个图片选项，答案 C |
+| 第 3 题 | 单选，文字选项为 `Castle 2 / Castle 3 / Castle 4 / 可能切换到四个背景中的任意一个`（不得重复拼接） |
 | 第 25 题 | 单选，答案 B，5 张图 |
-| 第 26、33 题 | 判断，答案均为 A |
+| 第 26、33 题 | 判断，答案均为 A，文字选项恰为 `正确 / 错误` |
 | 第 34、35 题 | 编程，无字母答案，保留评分标准 |
 
-这些值只用于这份固定原文。换一份真题时不能直接复用题数和答案基线，必须为新原文建立独立 fixture。
-
-### 8.1 第二份回归样本（202606 Scratch 一级）
+### 8.2 202606 Scratch 一级（正常分支）
 
 原始文件 SHA-256：`15fb442be4c5b14be149f2a4375128b02ec909e69824da0d0bd02904964eda69`。
 
@@ -459,6 +505,8 @@ SHA-256: f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6
 | 第 37 题 | 3 张题干图 + 1 张参考程序图，共 4 张 |
 
 对应 fixture：`tests/fixtures/cie-scratch-l1-202606.expected.json`。这份样本证明“答案区只有图片、解析区为空”的编程题可以合法解析，但必须有参考程序图，不能只凭 `参考程序：` 四个字通过。
+
+**基线只用于锁定已确认样本**。新卷没有 fixture 时，先完成人工校对，再把关键值写进新 fixture；不能把“未校对但机器通过”的卷直接当作基线。
 
 ---
 
@@ -478,7 +526,7 @@ SHA-256: f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6
 - [ ] 预览页在桌面和 Pad 宽度下可看清题目与图片；
 - [ ] 校验报告随本次结果保存，人工确认记录原文 SHA-256。
 
-对现有 202609 试卷，用户已决定暂不补齐两道判断题，因此 `incomplete` 是**已知的源文档缺陷**，不是解析器要修复的问题。
+202609 的两道判断题属于**原始导出缺失**，不是解析器应修复的问题：允许以 `incomplete` 进入练习，但不得补写、不得把状态改成 `complete`。若拿到其他版本的原始卷补题，应按新样本流程重新解析并更新 fixture。
 
 ---
 
@@ -489,7 +537,7 @@ SHA-256: f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6
 1. 原始 Word 文件及其 SHA-256；
 2. 本文档；
 3. `scripts/validate_exam.py`；
-4. 对应样本的 `tests/fixtures/*.expected.json`（若是首份回归样本）；
+4. 若该样本已有基线，提供对应 `tests/fixtures/<slug>.expected.json`；没有则明确说明“本卷无基线，需人工建立”；
 5. 输出目录和运行环境说明。
 
 若目标是验证“独立实现”，不要同时提供现成正式 JSON，避免直接复制答案；可以提供参考解析器代码，但要求说明复用了哪些规则。
@@ -511,12 +559,33 @@ SHA-256: f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6
 其他模型的结果只有同时满足以下条件才算完成：
 
 - 产物真实落盘，不是聊天中的示例；
-- 校验器退出码为 0；
-- 首份样本通过固定基线；
-- 图片逐文件存在且哈希可复算；
+- 校验器退出码为 `0`；
+- 样本已有基线时，基线校验通过（无基线的新卷需明确声明并人工建立）；
+- 两次解析通过 `--compare`，图片逐文件存在且哈希可复算；
 - 明确报告所有 warning 与实现限制；
 - 提供可重复执行的一条或一组命令；
 - 没有覆盖原始文件，也没有绕开人工复核直接发布。
+
+### 10.4 交付报告模板
+
+其他模型交付时按下面格式回填，缺项视为未完成：
+
+```text
+样本      <卷名> / <slug>
+原文      <文件名>，SHA-256 <64 位十六进制>
+产物      <候选目录>/papers/<slug>.json
+          <候选目录>/media/<slug>/（<N> 个文件）
+解析命令  <实际执行的完整命令>
+解析退出码 <0/1/其他>
+校验命令  <实际执行的完整命令>
+校验退出码 <0/1/2>
+校验报告  <report 路径>
+机器结论  <题数> 题 / <图数> 图 / 完整性 <complete|incomplete> / <X> 错误 / <Y> 提示
+人工复核  已确认：<逐条列 checklist 中已核项>
+          未确认：<无法确认的语义项，例如“第 12 题选项图是否为官方原图”>
+异常说明  <incomplete 缺题位置、dropped 去重块、单选项多图等>
+实现差异  <与参考实现不同的规则；若复用了现成 JSON 必须说明>
+```
 
 ---
 
@@ -544,5 +613,6 @@ SHA-256: f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6
 
 ### 变更记录
 
+- **1.2（2026-12-28）**：补齐跨模型交付形态：新增第 0 节快速开始（解析 → 校验 → 双跑对比的固定命令与通过判据）、第 10.4 节交付报告模板；样本清单含两份 fixture 与原文 SHA-256；校验示例改用 `--paper` 按卷限定，并说明 `--compare` 可对比正式目录。
 - **1.1（2026-12-28）**：新增 202606 样本；支持编程题 answer 区参考程序图片和一般解析区图片；修复文字选项正文重复拼接；校验器增加 `optionContents`、题干/解析图片数基线检查，解析器版本升级为 1.2。
 - **1.0（2026-12-28）**：建立首份 202609 MHTML 样本的解析、独立校验、人工复核与跨模型执行契约。

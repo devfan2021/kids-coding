@@ -1,0 +1,118 @@
+# AGENT.md
+
+给在本仓库工作的 AI agent 与协作者的入口文件。**先读完这一页，再按任务跳转到对应文档。**
+
+项目：少儿编程等级考试（电子学会 Scratch）真题练习站。一期定位是单用户自用，但数据层已按未来多用户隔离设计。
+
+---
+
+## 1. 30 秒了解
+
+| 项 | 内容 |
+|---|---|
+| 技术栈 | Next.js 15（App Router）+ TypeScript + Tailwind v4 + Prisma 6 + SQLite |
+| 辅助脚本 | Python 3.8+ 标准库，负责真题解析与题库校验 |
+| 数据链路 | 官方真题 `.doc`（实为 MHTML）→ 结构化 JSON + 独立图片 → 独立校验 → 幂等入库 |
+| 部署形态 | nginx 子路径反代 → Node 常驻进程（pm2）→ SQLite |
+| 已上线 | 选考试、真题列表、答题（答题卡/计时/续答）、成绩解析、错题本、收藏 |
+
+---
+
+## 2. 按任务找文档
+
+| 你要做的事 | 必读 | 不要只读 |
+|---|---|---|
+| 新增/重做真题解析、题库校验 | [docs/exam-import-spec.md](docs/exam-import-spec.md) | 只读代码会漏掉验收流程 |
+| 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7 | plan 偏产品规划，部分设想未实现 |
+| 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | — |
+| 发布到云主机 | [deploy/README.md](deploy/README.md) | — |
+| 只想确认现状 | 本文 §6 | — |
+
+`docs/exam-import-spec.md` 是题库工作的**唯一执行契约**，包含输入边界、JSON 契约、双跑对比、人工校对清单和交付报告模板。改动该文档必须同步校验器与 fixture。
+
+---
+
+## 3. 硬约束
+
+违反其中任何一条，即使功能跑通也算返工。
+
+1. **分层单向**：`app/` → `lib/view/` → `lib/domain/`。页面不得直接引用 Prisma；只有 [lib/data/prisma-repository.ts](lib/data/prisma-repository.ts) 访问数据库，且对外只暴露 [lib/data/repository.ts](lib/data/repository.ts) 的接口。
+2. **判分只有一处**：[lib/domain/scoring.ts](lib/domain/scoring.ts) 是纯函数。`exam` 模式下不得把 `isCorrect`、`analysis` 下发到客户端。
+3. **题库唯一事实来源是 `data/papers/*.json`**。不得手改数据库、不得在页面里补数据；改题库只能改 JSON 并重跑 seed。
+4. **解析产物必须先过独立校验**，再提升到 `data/`。校验器报错时，优先级高于“构建能跑”。
+5. **不得编造内容**：原卷没有的题目、答案、解析不补；`incomplete` 不得改成 `complete`；不得删除 `dropped`、`warnings` 来制造通过结果。
+6. **不得为让校验通过而修改 fixture 或原文哈希**。fixture 只在人工确认内容后更新。
+7. **配置收敛**：主办方、科目、等级的取值集中在 [config/exams.ts](config/exams.ts)，不要散落在页面里。
+8. **一期不做多用户**（登录、注册、权限后台、Postgres）。但 `Attempt`、`Favorite` 继续带 `userId`，不要为省事去掉。
+
+---
+
+## 4. 常用命令
+
+```bash
+# 开发与构建
+npm run dev
+npm run build
+
+# 题库：解析 → 独立校验 → 入库
+python3 scripts/import_exam.py "<真题文件>" --out .import/run1
+python3 scripts/validate_exam.py --data .import/run1 --paper <slug> \
+  --expect tests/fixtures/<slug>.expected.json
+python3 scripts/validate_exam.py --data data          # 全量校验（db:seed 前置门禁）
+npm run db:seed                                      # 会先自动跑 validate:data
+
+# 数据库
+npx prisma db push
+```
+
+本地缺少 `.env` 时，命令前显式补 `DATABASE_URL="file:./dev.db"`。
+
+发布到服务器见 [deploy/deploy.sh](deploy/deploy.sh)，不要手改服务器上的 JSON 或数据库。
+
+---
+
+## 5. 完成定义
+
+| 改动类型 | 必须完成 |
+|---|---|
+| 题库 / 解析器 / 校验器 | 连续解析两次 → `--compare` 一致 → 基线校验通过 → 人工校对清单逐项确认 |
+| 页面 / 交互 | `npm run build` 通过 → 手机与 Pad 横竖屏各走一遍答题闭环（答案、题号、倒计时不丢） |
+| 部署脚本 | `bash -n deploy/deploy.sh` 通过，并在本机以跳过项演练一次 |
+| 数据结构 | `prisma db push` + `db:seed` 通过，旧卷答案与图片不变 |
+
+只跑通构建，不算完成。
+
+---
+
+## 6. 当前状态
+
+- **题库两卷**：
+  - `cie-scratch-l1-202606`：37 题 / 100 分 / `complete`
+  - `cie-scratch-l1-202609`：35 题 / 96 分 / `incomplete`（原始导出缺 2 道判断题，属已知缺陷，不补写）
+- **解析器版本** 1.2，支持 MHTML 模板、答案区/解析区图片
+- **未实现**：练习记录 `/me`、PWA、编程题自评打分、做题后台 `/admin/import`
+- **已知风险**（详见 review.md）：server actions 未校验资源归属（二期前必修）、SQLite 热备份未用 `.backup`、`BASE_PATH` 多处配置
+
+---
+
+## 7. 目录职责
+
+```text
+app/            页面与 server actions（只做取数编排与渲染）
+  practice/     答题页与客户端交互
+  wrong/  favorites/  result/     复盘页面
+lib/
+  data/         仓储层：唯一访问数据库的位置
+  domain/       纯逻辑：判分、题型、格式化，无 IO、无 React
+  view/         Prisma 行 → 视图模型，HTML → 结构化块
+components/     渲染组件，唯一 HTML 转块的出口
+config/         考试分类与等级配置
+data/
+  papers/       题库 JSON（唯一事实来源）+ 校对页
+  media/        题图，按 slug 分目录
+  validation/   机器校验报告
+scripts/        import_exam.py（解析）、validate_exam.py（独立校验）
+tests/fixtures/ 回归基线
+deploy/         发布脚本、nginx、pm2、systemd 模板
+docs/           规划、评审、解析规范
+```
