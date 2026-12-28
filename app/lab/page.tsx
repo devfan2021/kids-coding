@@ -1,50 +1,59 @@
-import Link from "next/link";
-import { paperRepository } from "@/lib/data";
-import { ScratchFrame } from "./ScratchFrame";
+import { getCurrentUserId } from "@/lib/auth";
+import { BASE_PATH } from "@/lib/base-path";
+import { attemptRepository, paperRepository, scratchDraftRepository } from "@/lib/data";
+import { toLabQuestion } from "@/lib/view/adapters";
+import { LabWorkbench } from "./LabWorkbench";
 
 export const dynamic = "force-dynamic";
 
-/** 在线编程 POC：独立静态页嵌 scratch-gui，验证 Pad 端可用性与加载成本 */
+/** 在线编程：题目抽屉 + 可恢复 .sb3 草稿；编辑器用 iframe 隔离自托管 scratch-gui */
 export default async function LabPage({
   searchParams,
 }: {
-  searchParams: Promise<{ paper?: string; no?: string }>;
+  searchParams: Promise<{
+    paper?: string;
+    no?: string;
+    attempt?: string;
+    from?: string;
+  }>;
 }) {
-  const { paper: paperId, no } = await searchParams;
+  const sp = await searchParams;
+  const paperId = typeof sp.paper === "string" ? sp.paper : undefined;
+  const noRaw = typeof sp.no === "string" ? sp.no : undefined;
+  const no = noRaw && /^\d+$/.test(noRaw) ? Number(noRaw) : NaN;
+  const attemptId = typeof sp.attempt === "string" ? sp.attempt : undefined;
+  const from = sp.from === "result" || sp.from === "practice" ? sp.from : undefined;
+
   const paper = paperId ? await paperRepository.get(paperId) : null;
-  const question = paper && no ? paper.questions.find((q) => q.no === Number(no)) : null;
-  const backHref = paper ? `/practice/${paper.id}` : "/papers";
+  const rawQuestion =
+    paper && Number.isInteger(no) ? paper.questions.find((q) => q.no === no) : null;
+  const codingQuestion = rawQuestion?.type === "coding" ? rawQuestion : null;
+
+  let closeHref = "/papers";
+  if (paper && codingQuestion) {
+    let fromResult = false;
+    if (from !== "practice" && (from === "result" || attemptId)) {
+      const attempt = attemptId ? await attemptRepository.get(attemptId) : null;
+      if (attempt && attempt.paperId === paper.id) {
+        closeHref = `/result/${attempt.id}?q=${codingQuestion.no}#q-${codingQuestion.no}`;
+        fromResult = true;
+      }
+    }
+    if (!fromResult) closeHref = `/practice/${paper.id}?q=${codingQuestion.no}`;
+  }
+
+  const question = paper && codingQuestion ? toLabQuestion(paper, codingQuestion) : null;
+  const draft = question
+    ? await scratchDraftRepository.getMeta(getCurrentUserId(), question.id)
+    : null;
 
   return (
-    <div className="flex h-[100dvh] flex-col gap-3 p-3 md:p-4">
-      <header className="flex shrink-0 items-center gap-3">
-        <Link
-          href={backHref}
-          aria-label="返回"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-muted"
-        >
-          ←
-        </Link>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate text-sm font-medium">在线编程 · 验证版</h1>
-          <p className="truncate text-xs text-muted">
-            {question && paper
-              ? `${paper.title} · 第 ${question.no} 题`
-              : "Scratch 编辑器"}
-          </p>
-        </div>
-        <span className="shrink-0 rounded bg-warn/10 px-2 py-1 text-[11px] text-warn">POC</span>
-      </header>
-
-      <p className="shrink-0 rounded-lg bg-page px-3 py-2 text-[11px] leading-5 text-muted landscape:hidden">
-        建议横屏使用。竖屏下积木区与舞台会非常拥挤。
-      </p>
-
-      <ScratchFrame />
-
-      <p className="shrink-0 text-[11px] leading-5 text-muted">
-        本页仅验证编辑器可用性：作品不会保存，也不影响练习记录。做完后请回到结果页自评打分。
-      </p>
-    </div>
+    <LabWorkbench
+      paperTitle={paper?.title ?? null}
+      question={question}
+      closeHref={closeHref}
+      hasDraft={Boolean(draft)}
+      basePath={BASE_PATH}
+    />
   );
 }

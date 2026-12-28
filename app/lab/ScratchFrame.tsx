@@ -1,47 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 import { BASE_PATH } from "@/lib/base-path";
 
 type State = "loading" | "ready" | "error";
 
-/** POC：用 iframe 隔离自托管的 scratch-gui，避免其 18MB bundle 进入站点主包 */
-export function ScratchFrame() {
-  const [state, setState] = useState<State>("loading");
-  const [ms, setMs] = useState(0);
-  const [error, setError] = useState("");
-  const startRef = useRef(0);
+interface Props {
+  frameRef: RefObject<HTMLIFrameElement | null>;
+  state: State;
+  elapsedMs: number;
+  error?: string;
+}
 
-  useEffect(() => {
-    startRef.current = performance.now();
-    const timer = window.setInterval(() => {
-      setMs(Math.round(performance.now() - startRef.current));
-    }, 100);
-
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin !== window.location.origin) return;
-      const type = (e.data as { type?: string } | null)?.type;
-      if (type === "scratch-ready") {
-        setMs(Math.round(performance.now() - startRef.current));
-        setState("ready");
-        window.clearInterval(timer);
-      } else if (type === "scratch-error") {
-        setError(String((e.data as { message?: string }).message ?? ""));
-        setState("error");
-        window.clearInterval(timer);
-      }
-    };
-
-    window.addEventListener("message", onMessage);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener("message", onMessage);
-    };
-  }, []);
-
+/** 用 iframe 隔离自托管的 scratch-gui，避免其 18MB bundle 进入站点主包 */
+export function ScratchFrame({ frameRef, state, elapsedMs, error = "" }: Props) {
   return (
-    <div className="relative flex-1 overflow-hidden rounded-xl border border-line bg-white">
+    <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-line bg-white">
       <iframe
+        ref={frameRef}
         src={`${BASE_PATH}/scratch-host.html?lang=zh-cn`}
         title="Scratch 编辑器"
         allow="fullscreen; clipboard-read; clipboard-write"
@@ -51,7 +27,7 @@ export function ScratchFrame() {
       {state === "loading" && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/90">
           <p className="text-sm text-muted">编辑器加载中…</p>
-          <p className="text-xs tabular-nums text-muted">{(ms / 1000).toFixed(1)}s</p>
+          <p className="text-xs tabular-nums text-muted">{(elapsedMs / 1000).toFixed(1)}s</p>
         </div>
       )}
 
@@ -64,7 +40,7 @@ export function ScratchFrame() {
 
       {state === "ready" && (
         <div className="pointer-events-none absolute left-2 top-2 rounded bg-black/60 px-2 py-1 text-[11px] tabular-nums text-white">
-          就绪 {(ms / 1000).toFixed(1)}s
+          就绪 {(elapsedMs / 1000).toFixed(1)}s
         </div>
       )}
     </div>

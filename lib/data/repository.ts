@@ -42,3 +42,22 @@ export interface StudyRepository {
   /** 返回切换后的状态：true 表示已收藏 */
   toggleFavorite(userId: string, questionId: string): Promise<boolean>;
 }
+
+export interface ScratchDraftMeta {
+  questionId: string;
+  sizeBytes: number;
+  sha256: string;
+  updatedAt: Date;
+}
+
+export interface ScratchDraftRecord {
+  meta: ScratchDraftMeta;
+  data: Uint8Array;
+}
+
+/** Scratch 编程题草稿：按「用户 + 题目」只保留一份最新 .sb3 */
+export interface ScratchDraftRepository {
+  getMeta(userId: string, questionId: string): Promise<ScratchDraftMeta | null>;
+  read(userId: string, questionId: string): Promise<ScratchDraftRecord | null>;
+  save(userId: string, questionId: string, data: Uint8Array): Promise<ScratchDraftMeta>;
+}

@@ -50,8 +50,13 @@
       (function () {
         var root = document.getElementById("root");
         var mod = window.GUI;
-        var notify = function (payload) {
-          if (window.parent !== window) window.parent.postMessage(payload, "*");
+        var notify = function (payload, transfer) {
+          if (window.parent !== window) {
+            window.parent.postMessage(payload, window.location.origin, transfer || []);
+          }
+        };
+        var errorText = function (err) {
+          return err && err.message ? String(err.message) : "操作失败";
         };
         var fail = function (message) {
           root.innerHTML = '<p id="hint">编辑器初始化失败：' + message + "</p>";
@@ -62,6 +67,146 @@
           fail("未找到 GUI 导出，请确认 public/scratch 已安装。");
           return;
         }
+
+        var vm = null;
+        var readySent = false;
+        var suppressDirty = false;
+
+        // scratch-gui 的 App 由 connect 包裹，vm 挂在 React fiber 的 memoizedProps 上。
+        // 版本由 scripts/install-scratch.mjs 锁定为 5.2.16，升级时必须回归这段查找逻辑。
+        var findVm = function () {
+          var seen = new WeakSet();
+          var check = function (fiber) {
+            if (!fiber || typeof fiber !== "object") return null;
+            if (seen.has(fiber)) return null;
+            seen.add(fiber);
+            var props = fiber.memoizedProps;
+            if (
+              props &&
+              props.vm &&
+              typeof props.vm.saveProjectSb3 === "function" &&
+              props.vm.runtime
+            ) {
+              return props.vm;
+            }
+            return check(fiber.child) || check(fiber.sibling);
+          };
+          var starts = [];
+          var collect = function (el) {
+            if (!el) return;
+            var keys = Object.keys(el);
+            for (var i = 0; i < keys.length; i++) {
+              var k = keys[i];
+              if (k.indexOf("__reactContainer") === 0) starts.push(el[k]);
+              if (k.indexOf("__reactFiber") === 0) {
+                var f = el[k];
+                while (f && f.return) f = f.return;
+                starts.push(f);
+              }
+            }
+          };
+          collect(root);
+          if (root.firstElementChild) collect(root.firstElementChild);
+          for (var j = 0; j < starts.length; j++) {
+            var s = starts[j];
+            if (s && s.current) s = s.current;
+            var found = check(s);
+            if (found) return found;
+          }
+          return null;
+        };
+
+        var handleLoad = async function (data) {
+          var requestId = data.requestId;
+          if (!vm) {
+            notify({
+              type: "scratch-load-result",
+              requestId: requestId,
+              ok: false,
+              error: "编辑器尚未就绪",
+            });
+            return;
+          }
+          suppressDirty = true;
+          try {
+            var target = new URL(String(data.url || ""), window.location.href);
+            if (target.origin !== window.location.origin) {
+              throw new Error("不允许加载其他来源的草稿");
+            }
+            var res = await fetch(target.href, {
+              credentials: "same-origin",
+              cache: "no-store",
+            });
+            if (!res.ok) {
+              throw new Error(res.status === 404 ? "未找到草稿" : "加载草稿失败");
+            }
+            var buf = await res.arrayBuffer();
+            await vm.loadProject(buf);
+            // 吞掉 loadProject 异步触发的 PROJECT_CHANGED，避免刚恢复就标脏
+            await new Promise(function (resolve) {
+              setTimeout(resolve, 120);
+            });
+            suppressDirty = false;
+            notify({ type: "scratch-load-result", requestId: requestId, ok: true });
+          } catch (err) {
+            suppressDirty = false;
+            notify({
+              type: "scratch-load-result",
+              requestId: requestId,
+              ok: false,
+              error: errorText(err),
+            });
+          }
+        };
+
+        var handleExport = async function (data) {
+          var requestId = data.requestId;
+          if (!vm) {
+            notify({
+              type: "scratch-export-result",
+              requestId: requestId,
+              ok: false,
+              error: "编辑器尚未就绪",
+            });
+            return;
+          }
+          try {
+            var result = await vm.saveProjectSb3();
+            var buffer;
+            if (result instanceof ArrayBuffer) {
+              buffer = result;
+            } else if (ArrayBuffer.isView(result)) {
+              buffer = result.buffer.slice(result.byteOffset, result.byteOffset + result.byteLength);
+            } else if (result && typeof result.arrayBuffer === "function") {
+              buffer = await result.arrayBuffer();
+            } else {
+              throw new Error("导出结果格式错误");
+            }
+            notify(
+              { type: "scratch-export-result", requestId: requestId, ok: true, buffer: buffer },
+              [buffer]
+            );
+          } catch (err) {
+            notify({
+              type: "scratch-export-result",
+              requestId: requestId,
+              ok: false,
+              error: errorText(err),
+            });
+          }
+        };
+
+        window.addEventListener("message", function (event) {
+          if (event.origin !== window.location.origin) return;
+          if (event.source !== window.parent) return;
+          var data = event.data;
+          if (!data || typeof data !== "object") return;
+          if (data.type === "scratch-load") {
+            void handleLoad(data);
+          } else if (data.type === "scratch-export") {
+            void handleExport(data);
+          }
+        });
 
         try {
           // dist 的 default 是 connect 到 Redux 的容器组件，
@@ -89,10 +234,37 @@
             }),
             root
           );
-          notify({ type: "scratch-ready" });
         } catch (e) {
           fail(e && e.message ? e.message : String(e));
+          return;
         }
+
+        var startedAt = Date.now();
+        var findTimer = window.setInterval(function () {
+          if (vm) {
+            window.clearInterval(findTimer);
+            return;
+          }
+          var found = findVm();
+          if (found) {
+            vm = found;
+            try {
+              vm.on("PROJECT_CHANGED", function () {
+                if (readySent && !suppressDirty) notify({ type: "scratch-changed" });
+              });
+            } catch (err) {
+              fail("监听作品改动失败：" + errorText(err));
+              window.clearInterval(findTimer);
+              return;
+            }
+            readySent = true;
+            window.clearInterval(findTimer);
+            notify({ type: "scratch-ready", bridgeVersion: 1 });
+          } else if (Date.now() - startedAt > 5000) {
+            window.clearInterval(findTimer);
+            fail("无法获取编辑器实例，请刷新页面重试");
+          }
+        }, 100);
       })();
     </script>
   </body>

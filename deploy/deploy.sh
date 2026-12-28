@@ -146,6 +146,15 @@ else
   warn "还没有数据库文件，首次部署会新建"
 fi
 
+if [[ -d "$APP_DIR/.uploads/scratch" ]] && [[ -n "$(find "$APP_DIR/.uploads/scratch" -type f -print -quit)" ]]; then
+  UPLOADS_BACKUP="$BACKUP_DIR/uploads-scratch-$(date +%Y%m%d-%H%M%S).tar.gz"
+  tar -czf "$UPLOADS_BACKUP" -C "$APP_DIR/.uploads" scratch
+  ok "Scratch 草稿已备份到 $UPLOADS_BACKUP"
+  ls -1t "$BACKUP_DIR"/uploads-scratch-*.tar.gz 2>/dev/null | tail -n +$((KEEP_BACKUPS + 1)) | xargs -r rm -f
+else
+  warn "还没有 Scratch 草稿，跳过备份"
+fi
+
 say "同步表结构"
 npx prisma generate
 npx prisma db push --skip-generate

@@ -15,6 +15,7 @@ interface Props {
   initialAnswers: Record<string, string[]>;
   initialFavorites: string[];
   remainingSec: number;
+  initialIndex: number;
 }
 
 export function PracticeShell({
@@ -23,9 +24,12 @@ export function PracticeShell({
   initialAnswers,
   initialFavorites,
   remainingSec,
+  initialIndex,
 }: Props) {
   const router = useRouter();
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(
+    Math.min(Math.max(initialIndex, 0), Math.max(paper.questions.length - 1, 0)),
+  );
   const [answers, setAnswers] = useState<Record<string, string[]>>(initialAnswers);
   const [remaining, setRemaining] = useState(remainingSec);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -183,9 +187,17 @@ export function PracticeShell({
                 )}
               </div>
             ) : (
-              <p className="mt-5 rounded-xl border border-dashed border-line bg-page p-3 text-xs leading-5 text-muted">
-                本题为编程创作题，一期不支持在线作答；交卷后按评分标准自评。
-              </p>
+              <div className="mt-5 rounded-xl border border-dashed border-line bg-page p-3">
+                <p className="text-xs leading-5 text-muted">
+                  本题为编程创作题，可在 Scratch 编辑器中完成并保存草稿；交卷后按评分标准自评。
+                </p>
+                <Link
+                  href={`/lab?paper=${paper.id}&no=${question.no}&from=practice`}
+                  className="mt-3 flex h-11 items-center justify-center rounded-lg border border-brand/40 bg-brand/5 text-sm font-medium text-brand"
+                >
+                  在 Scratch 编辑器中完成
+                </Link>
+              </div>
             )}
           </section>
 

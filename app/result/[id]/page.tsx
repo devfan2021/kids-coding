@@ -77,7 +77,11 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
 
       <section className="mt-3 space-y-3">
         {questions.map((q) => (
-          <article key={q.id} className="rounded-xl border border-line bg-white p-4">
+          <article
+            key={q.id}
+            id={`q-${q.no}`}
+            className="scroll-mt-4 rounded-xl border border-line bg-white p-4"
+          >
             <div className="flex flex-wrap items-center gap-2 text-[11px]">
               <span className="text-muted">第 {q.no} 题</span>
               <span className="rounded bg-page px-1.5 py-0.5 text-muted">{q.typeLabel}</span>
@@ -118,7 +122,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
             ) : (
               <>
                 <Link
-                  href={`/lab?paper=${paper.id}&no=${q.no}`}
+                  href={`/lab?paper=${paper.id}&no=${q.no}&attempt=${attempt.id}&from=result`}
                   className="mt-3 flex h-11 items-center justify-center rounded-lg border border-brand/40 bg-brand/5 text-sm font-medium text-brand"
                 >
                   在 Scratch 编辑器里试做

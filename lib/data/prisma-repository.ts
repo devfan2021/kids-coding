@@ -1,11 +1,22 @@
+import { createHash } from "node:crypto";
 import { prisma } from "./prisma-client";
+import { scratchFileStore } from "./scratch-file-store";
 import type {
   AttemptRepository,
   PaperFilter,
   PaperRepository,
+  ScratchDraftMeta,
+  ScratchDraftRepository,
+  ScratchDraftRecord,
   StudyRepository,
 } from "./repository";
 import { gradePaper, manualScoreTotal } from "@/lib/domain/scoring";
+import {
+  isSafeScratchId,
+  isSb3Buffer,
+  MAX_SB3_BYTES,
+  ScratchDraftError,
+} from "@/lib/domain/scratch";
 import type {
   AttemptRecord,
   CompletenessStatus,
@@ -324,6 +335,75 @@ export const attemptRepository: AttemptRepository = {
         manualScore: r.manualScore,
       };
     });
+  },
+};
+
+function mapScratchDraftMeta(row: {
+  questionId: string;
+  sizeBytes: number;
+  sha256: string;
+  updatedAt: Date;
+}): ScratchDraftMeta {
+  return {
+    questionId: row.questionId,
+    sizeBytes: row.sizeBytes,
+    sha256: row.sha256,
+    updatedAt: row.updatedAt,
+  };
+}
+
+export const scratchDraftRepository: ScratchDraftRepository = {
+  async getMeta(userId, questionId) {
+    if (!isSafeScratchId(userId) || !isSafeScratchId(questionId)) return null;
+    const row = await prisma.scratchDraft.findUnique({
+      where: { userId_questionId: { userId, questionId } },
+      select: { questionId: true, sizeBytes: true, sha256: true, updatedAt: true },
+    });
+    return row ? mapScratchDraftMeta(row) : null;
+  },
+
+  async read(userId, questionId): Promise<ScratchDraftRecord | null> {
+    const meta = await this.getMeta(userId, questionId);
+    if (!meta) return null;
+    const data = await scratchFileStore.read(userId, questionId);
+    if (!data) return null;
+    return { meta, data };
+  },
+
+  async save(userId, questionId, data) {
+    if (!isSafeScratchId(userId) || !isSafeScratchId(questionId)) {
+      throw new ScratchDraftError("INVALID_INPUT", "非法的草稿标识");
+    }
+    if (data.byteLength === 0) {
+      throw new ScratchDraftError("INVALID_FORMAT", "草稿内容为空");
+    }
+    if (data.byteLength > MAX_SB3_BYTES) {
+      throw new ScratchDraftError("TOO_LARGE", "作品超过 20MB 上限");
+    }
+    if (!isSb3Buffer(data)) {
+      throw new ScratchDraftError("INVALID_FORMAT", "草稿文件不是有效的 .sb3");
+    }
+
+    const question = await prisma.question.findUnique({
+      where: { id: questionId },
+      select: { type: true },
+    });
+    if (!question) throw new ScratchDraftError("NOT_FOUND", "题目不存在");
+    if (question.type !== "coding") {
+      throw new ScratchDraftError("NOT_CODING", "仅编程题支持保存草稿");
+    }
+
+    const sha256 = createHash("sha256").update(data).digest("hex");
+    const storageKey = `${userId}/${questionId}.sb3`;
+    await scratchFileStore.write(userId, questionId, data);
+
+    const row = await prisma.scratchDraft.upsert({
+      where: { userId_questionId: { userId, questionId } },
+      update: { storageKey, sizeBytes: data.byteLength, sha256 },
+      create: { userId, questionId, storageKey, sizeBytes: data.byteLength, sha256 },
+      select: { questionId: true, sizeBytes: true, sha256: true, updatedAt: true },
+    });
+    return mapScratchDraftMeta(row);
   },
 };
 

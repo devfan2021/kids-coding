@@ -74,7 +74,7 @@ bash deploy/deploy.sh --nginx    # 改了 nginx 配置时加上
 1. 环境检查（Node ≥ 20、Python 3、.env、git 仓库、无并发部署），读取 `BASE_PATH`（默认 `/kids-coding`）
 2. `git fetch` + `reset --hard origin/main`（工作区不干净会直接拒绝）
 3. `npm ci`
-4. 备份 `prisma/dev.db` 到 `backups/`，只保留最近 10 份
+4. 备份 `prisma/dev.db` 与 `.uploads/scratch/` 草稿到 `backups/`，只保留最近 10 份
 5. `prisma generate` + `db push`（非破坏性）
 6. `npm run db:seed`：先由 `predb:seed` 执行 `validate:data`，独立重算题量、答案、图片与完整性；通过后才幂等入库
 7. 以 `BASE_PATH=$BASE_PATH` 执行 `npm run build`

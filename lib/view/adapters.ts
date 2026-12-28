@@ -30,6 +30,15 @@ export interface QuestionView {
   objective: boolean;
 }
 
+/** /lab 题目抽屉使用的视图模型：只含题干与配图，不含选项、答案、解析 */
+export interface LabQuestionView {
+  id: string;
+  no: number;
+  typeLabel: string;
+  score: number;
+  blocks: Block[];
+}
+
 export interface PracticePaperView {
   id: string;
   boardCode: string;
@@ -132,6 +141,17 @@ function questionView(q: Question, mediaBase: string): QuestionView {
       blocks: htmlToBlocks(o.image ? `<p><img src="${o.image}" /></p>` : `<p>${o.content}</p>`, mediaBase),
     })),
     objective: isObjective(q.type),
+  };
+}
+
+export function toLabQuestion(paper: Paper, question: Question): LabQuestionView {
+  const mediaBase = `${BASE_PATH}/media/${paper.id}`;
+  return {
+    id: question.id,
+    no: question.no,
+    typeLabel: TYPE_LABEL[question.type],
+    score: question.score,
+    blocks: htmlToBlocks(question.stemHtml || question.stem, mediaBase),
   };
 }
 
