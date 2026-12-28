@@ -64,8 +64,8 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIndex(null);
-      else if (total > 1 && e.key === "ArrowLeft") setIndex((i) => (i === null ? i : (i - 1 + total) % total));
-      else if (total > 1 && e.key === "ArrowRight") setIndex((i) => (i === null ? i : (i + 1) % total));
+      else if (e.key === "ArrowLeft") setIndex((i) => (i === null || i === 0 ? i : i - 1));
+      else if (e.key === "ArrowRight") setIndex((i) => (i === null || i >= total - 1 ? i : i + 1));
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -78,7 +78,7 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
     <div className={`space-y-3 ${className}`}>
       {rows.map((row, i) =>
         row.kind === "images" ? (
-          <div key={i} className="flex flex-wrap items-start gap-x-6 gap-y-3">
+          <div key={i} className="flex flex-wrap items-start gap-x-8 gap-y-4">
             {row.items.map((img) => (
               <button
                 key={img.index}
@@ -146,34 +146,37 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
             ×
           </button>
 
+          {/* 首张不显示上一张、末张不显示下一张，不做循环切换 */}
+          {index > 0 && (
+            <button
+              type="button"
+              aria-label="上一张"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIndex(index - 1);
+              }}
+              className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-2xl leading-none text-ink"
+            >
+              ‹
+            </button>
+          )}
+          {index < total - 1 && (
+            <button
+              type="button"
+              aria-label="下一张"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIndex(index + 1);
+              }}
+              className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-2xl leading-none text-ink"
+            >
+              ›
+            </button>
+          )}
           {total > 1 && (
-            <>
-              <button
-                type="button"
-                aria-label="上一张"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIndex((index - 1 + total) % total);
-                }}
-                className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-2xl leading-none text-ink"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                aria-label="下一张"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIndex((index + 1) % total);
-                }}
-                className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-2xl leading-none text-ink"
-              >
-                ›
-              </button>
-              <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs tabular-nums text-white">
-                {index + 1} / {total}
-              </p>
-            </>
+            <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs tabular-nums text-white">
+              {index + 1} / {total}
+            </p>
           )}
         </div>
       )}
