@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-28T12:43:21",
+  "dataDir": ".import/run2",
+  "papers": [
+    {
+      "slug": "cie-scratch-l1-202609",
+      "questionCount": 35,
+      "sectionCounts": {
+        "单选题": 25,
+        "判断题": 8,
+        "问答题": 2
+      },
+      "actualTotalScore": 96,
+      "expectedTotalScore": 100,
+      "referencedImageCount": 80,
+      "mediaFileCount": 80,
+      "completeness": "incomplete",
+      "droppedCount": 2,
+      "sourceSha256": "f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "paper.incomplete",
+      "path": "$.paper.completeness",
+      "message": "试卷缺题，必须人工确认后使用"
+    },
+    {
+      "code": "paper.scoreMismatch",
+      "path": "$.paper.totalScore",
+      "message": "卷面总分 100，有效题分值合计 96"
+    },
+    {
+      "code": "paper.dropped",
+      "path": "$.paper.dropped",
+      "message": "存在去重剔除块，必须人工核对"
+    }
+  ],
+  "releaseGate": {
+    "machineValidationPassed": true,
+    "manualReviewRequired": true,
+    "note": "机器通过不等于内容正确；缺题、去重和分值警告必须人工核对原文。"
+  }
+}
