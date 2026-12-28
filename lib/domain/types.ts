@@ -63,6 +63,8 @@ export interface AnswerRecord {
   questionId: string;
   answer: string[];
   isCorrect: boolean;
+  /** 编程题人工评分；客观题为 null */
+  manualScore: number | null;
 }
 
 /** 错题本 / 收藏里的条目：题目 + 出处 */

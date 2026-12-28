@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
+import { CodingScoreForm } from "@/components/CodingScoreForm";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { formatDuration } from "@/lib/domain/format";
 import { toResultQuestions } from "@/lib/view/adapters";
@@ -19,11 +20,11 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
   const map = Object.fromEntries(rows.map((r) => [r.questionId, r]));
   const questions = toResultQuestions(paper, map);
 
-  const graded = questions.filter((q) => q.status !== "pending");
-  const pending = questions.length - graded.length;
+  const objective = questions.filter((q) => q.objective);
+  const pendingCoding = questions.filter((q) => q.status === "pending");
   const maxScore = paper.questions.reduce((s, q) => s + q.score, 0);
-  const accuracy = graded.length
-    ? Math.round((attempt.correctCount / graded.length) * 100)
+  const accuracy = objective.length
+    ? Math.round((attempt.correctCount / objective.length) * 100)
     : 0;
   const backHref = `/papers?board=${paper.boardCode}&subject=${paper.subjectCode}&level=${paper.level}`;
   const missing = Math.max(paper.expectedCount - paper.questionCount, 0);
@@ -51,12 +52,12 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
         </div>
         <div className="mt-4 grid grid-cols-3 divide-x divide-line text-center">
           <Stat label="正确率" value={`${accuracy}%`} />
-          <Stat label="正确题数" value={`${attempt.correctCount}/${graded.length}`} />
+          <Stat label="正确题数" value={`${attempt.correctCount}/${objective.length}`} />
           <Stat label="用时" value={formatDuration(attempt.elapsedSec)} />
         </div>
-        {pending > 0 && (
+        {pendingCoding.length > 0 && (
           <p className="mt-4 rounded-lg bg-page px-3 py-2 text-xs leading-5 text-muted">
-            另有 {pending} 道编程题未自动判分，请对照下方评分标准自行估分。
+            还有 {pendingCoding.length} 道编程题待评分，在下方对应题目按评分标准给自己打分，记录后总分自动更新。
           </p>
         )}
       </section>
@@ -86,29 +87,48 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                     ? "text-good"
                     : q.status === "wrong"
                       ? "font-medium text-red-600"
-                      : "text-muted"
+                      : q.status === "scored"
+                        ? "text-brand"
+                        : "text-muted"
                 }
               >
-                {q.status === "correct" ? "正确" : q.status === "wrong" ? "错误" : "待自评"}
+                {q.status === "correct"
+                  ? "正确"
+                  : q.status === "wrong"
+                    ? "错误"
+                    : q.status === "scored"
+                      ? `已评 ${q.manualScore}/${q.score} 分`
+                      : "待自评"}
               </span>
             </div>
 
             <Blocks blocks={q.blocks} className="mt-2" />
 
-            <div className="mt-3 space-y-1 rounded-lg bg-page px-3 py-2 text-xs leading-5">
-              <p>
-                <span className="text-muted">我的答案：</span>
-                {q.userAnswer.length ? q.userAnswer.join("、") : "未作答"}
-              </p>
-              <p>
-                <span className="text-muted">正确答案：</span>
-                {q.correctAnswer.length ? q.correctAnswer.join("、") : "见解析"}
-              </p>
-            </div>
+            {q.objective ? (
+              <div className="mt-3 space-y-1 rounded-lg bg-page px-3 py-2 text-xs leading-5">
+                <p>
+                  <span className="text-muted">我的答案：</span>
+                  {q.userAnswer.length ? q.userAnswer.join("、") : "未作答"}
+                </p>
+                <p>
+                  <span className="text-muted">正确答案：</span>
+                  {q.correctAnswer.length ? q.correctAnswer.join("、") : "见解析"}
+                </p>
+              </div>
+            ) : (
+              <CodingScoreForm
+                attemptId={attempt.id}
+                questionId={q.id}
+                maxScore={q.score}
+                current={q.manualScore}
+              />
+            )}
 
             {q.analysisBlocks.length > 0 && (
-              <details className="mt-2">
-                <summary className="cursor-pointer text-xs text-muted">查看解析</summary>
+              <details className="mt-2" open={!q.objective}>
+                <summary className="cursor-pointer text-xs text-muted">
+                  {q.objective ? "查看解析" : "评分标准"}
+                </summary>
                 <Blocks blocks={q.analysisBlocks} className="mt-2" />
               </details>
             )}

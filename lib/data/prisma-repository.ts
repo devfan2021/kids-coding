@@ -5,7 +5,7 @@ import type {
   PaperRepository,
   StudyRepository,
 } from "./repository";
-import { gradePaper } from "@/lib/domain/scoring";
+import { gradePaper, manualScoreTotal } from "@/lib/domain/scoring";
 import type {
   AttemptRecord,
   CompletenessStatus,
@@ -176,6 +176,40 @@ function mapAttempt(a: {
   };
 }
 
+/** 读出判分所需的一卷数据：题目、已作答、人工评分 */
+async function loadGradable(attemptId: string) {
+  const attempt = await prisma.attempt.findUnique({
+    where: { id: attemptId },
+    include: {
+      paper: {
+        include: {
+          questions: {
+            orderBy: { no: "asc" },
+            include: { question: { include: { options: true } } },
+          },
+        },
+      },
+      answers: true,
+    },
+  });
+  if (!attempt) return null;
+
+  const questions: Question[] = attempt.paper.questions.map((link) =>
+    mapQuestionRow(link.question, link.no, link.score),
+  );
+  const answers: Record<string, string[]> = {};
+  const manual: Record<string, number | null> = {};
+  for (const a of attempt.answers) {
+    try {
+      answers[a.questionId] = JSON.parse(a.answer);
+    } catch {
+      answers[a.questionId] = [];
+    }
+    manual[a.questionId] = a.manualScore;
+  }
+  return { attempt, questions, answers, manual };
+}
+
 export const attemptRepository: AttemptRepository = {
   async start(userId, paperId, mode) {
     const existing = await prisma.attempt.findFirst({
@@ -215,55 +249,13 @@ export const attemptRepository: AttemptRepository = {
   },
 
   async submit(attemptId) {
-    const attempt = await prisma.attempt.findUnique({
-      where: { id: attemptId },
-      include: {
-        paper: {
-          include: {
-            questions: {
-              orderBy: { no: "asc" },
-              include: { question: { include: { options: true } } },
-            },
-          },
-        },
-        answers: true,
-      },
-    });
-    if (!attempt) throw new Error("作答记录不存在");
+    const loaded = await loadGradable(attemptId);
+    if (!loaded) throw new Error("作答记录不存在");
 
-    const questions: Question[] = attempt.paper.questions.map((link) => ({
-      id: link.questionId,
-      no: link.no,
-      type: link.question.type as QuestionType,
-      score: link.score,
-      difficulty: link.question.difficulty as Difficulty,
-      stem: link.question.stem,
-      stemHtml: link.question.stemHtml,
-      images: parseImages(link.question.images),
-      analysis: link.question.analysis,
-      analysisHtml: link.question.analysisHtml,
-      kpCode: link.question.kpCode,
-      options: link.question.options.map((o) => ({
-        label: o.label,
-        content: o.content,
-        image: o.image,
-        isCorrect: o.isCorrect,
-      })),
-    }));
-
-    const answers: Record<string, string[]> = {};
-    for (const a of attempt.answers) {
-      try {
-        answers[a.questionId] = JSON.parse(a.answer);
-      } catch {
-        answers[a.questionId] = [];
-      }
-    }
-
-    const graded = gradePaper(questions, answers);
+    const graded = gradePaper(loaded.questions, loaded.answers);
     const elapsedSec = Math.max(
       0,
-      Math.round((Date.now() - attempt.startedAt.getTime()) / 1000),
+      Math.round((Date.now() - loaded.attempt.startedAt.getTime()) / 1000),
     );
 
     const updated = await prisma.attempt.update({
@@ -271,10 +263,42 @@ export const attemptRepository: AttemptRepository = {
       data: {
         status: "submitted",
         submittedAt: new Date(),
-        score: graded.score,
+        score: graded.score + manualScoreTotal(loaded.questions, loaded.manual),
         correctCount: graded.correctCount,
         elapsedSec,
       },
+    });
+    return mapAttempt(updated);
+  },
+
+  async scoreCoding(userId, attemptId, questionId, score) {
+    const attempt = await prisma.attempt.findFirst({
+      where: { id: attemptId, userId },
+      select: { id: true, paperId: true },
+    });
+    if (!attempt) throw new Error("作答记录不存在");
+
+    const link = await prisma.paperQuestion.findUnique({
+      where: { paperId_questionId: { paperId: attempt.paperId, questionId } },
+    });
+    if (!link) throw new Error("该题不属于本卷");
+    if (!Number.isInteger(score) || score < 0 || score > link.score) {
+      throw new Error(`分数需为 0-${link.score} 之间的整数`);
+    }
+
+    await prisma.attemptAnswer.upsert({
+      where: { attemptId_questionId: { attemptId, questionId } },
+      update: { manualScore: score },
+      create: { attemptId, questionId, answer: "[]", isCorrect: false, manualScore: score },
+    });
+
+    const loaded = await loadGradable(attemptId);
+    if (!loaded) throw new Error("作答记录不存在");
+    const graded = gradePaper(loaded.questions, loaded.answers);
+
+    const updated = await prisma.attempt.update({
+      where: { id: attemptId },
+      data: { score: graded.score + manualScoreTotal(loaded.questions, loaded.manual) },
     });
     return mapAttempt(updated);
   },
@@ -293,7 +317,12 @@ export const attemptRepository: AttemptRepository = {
       } catch {
         answer = [];
       }
-      return { questionId: r.questionId, answer, isCorrect: r.isCorrect };
+      return {
+        questionId: r.questionId,
+        answer,
+        isCorrect: r.isCorrect,
+        manualScore: r.manualScore,
+      };
     });
   },
 };

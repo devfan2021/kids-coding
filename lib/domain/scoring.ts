@@ -28,6 +28,21 @@ export interface GradeResult {
   answers: { questionId: string; answer: string[]; isCorrect: boolean }[];
 }
 
+/** 编程题人工评分合计：未评分不计，超出该题分值按上限截断 */
+export function manualScoreTotal(
+  questions: Question[],
+  manual: Record<string, number | null>,
+): number {
+  let total = 0;
+  for (const q of questions) {
+    if (isObjective(q.type)) continue;
+    const score = manual[q.id];
+    if (score == null) continue;
+    total += Math.min(Math.max(score, 0), q.score);
+  }
+  return total;
+}
+
 export function gradePaper(
   questions: Question[],
   answers: Record<string, string[]>,

@@ -64,7 +64,9 @@ export interface PaperCardView {
 export interface ResultAnswerView extends QuestionView {
   userAnswer: string[];
   correctAnswer: string[];
-  status: "correct" | "wrong" | "pending";
+  /** scored 仅用于编程题：已人工评分 */
+  status: "correct" | "wrong" | "pending" | "scored";
+  manualScore: number | null;
   analysisBlocks: Block[];
   analysisText: string;
 }
@@ -171,14 +173,17 @@ export function toPaperCard(meta: PaperMeta): PaperCardView {
 
 export function toResultQuestions(
   paper: Paper,
-  answers: Record<string, { answer: string[]; isCorrect: boolean }>,
+  answers: Record<string, { answer: string[]; isCorrect: boolean; manualScore?: number | null }>,
 ): ResultAnswerView[] {
   const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return paper.questions.map((q) => {
     const base = questionView(q, mediaBase);
     const mine = answers[q.id];
+    const manualScore = mine?.manualScore ?? null;
     const status: ResultAnswerView["status"] = !isObjective(q.type)
-      ? "pending"
+      ? manualScore == null
+        ? "pending"
+        : "scored"
       : mine?.isCorrect
         ? "correct"
         : "wrong";
@@ -187,6 +192,7 @@ export function toResultQuestions(
       userAnswer: mine?.answer ?? [],
       correctAnswer: q.options.filter((o) => o.isCorrect).map((o) => o.label),
       status,
+      manualScore,
       analysisBlocks: htmlToBlocks(q.analysisHtml || q.analysis, mediaBase),
       analysisText: q.analysis,
     };
