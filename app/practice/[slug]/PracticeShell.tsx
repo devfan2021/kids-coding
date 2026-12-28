@@ -139,13 +139,6 @@ export function PracticeShell({
 
       <main className="mx-auto w-full max-w-5xl px-4 pt-4 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:gap-6">
         <div>
-          {paper.completeness === "incomplete" && (
-            <p className="mb-3 rounded-lg border border-warn/40 bg-warn/5 px-3 py-2 text-xs text-warn">
-              本卷缺 {paper.missingCount} 题（{paper.completenessNote || "原始文档缺失"}
-              ），不影响练习。
-            </p>
-          )}
-
           <section className="rounded-2xl border border-line bg-white p-4 md:p-6">
             <div className="flex flex-wrap items-center gap-2 text-[11px]">
               <span className="rounded bg-brand-soft px-2 py-0.5 font-medium text-brand">
@@ -334,21 +327,53 @@ function AnswerGrid({
   current: number;
   onJump: (i: number) => void;
 }) {
+  // 按题型分组：保持卷面出现顺序，同题型归到一组
+  const groups: {
+    type: QuestionView["type"];
+    label: string;
+    items: { question: QuestionView; index: number }[];
+  }[] = [];
+  questions.forEach((question, index) => {
+    let group = groups.find((g) => g.type === question.type);
+    if (!group) {
+      group = { type: question.type, label: question.typeLabel, items: [] };
+      groups.push(group);
+    }
+    group.items.push({ question, index });
+  });
+
   return (
-    <div className="grid grid-cols-5 gap-2">
-      {questions.map((q, i) => {
-        const answered = (answers[q.id]?.length ?? 0) > 0;
-        const active = i === current;
+    <div className="space-y-3">
+      {groups.map((group) => {
+        const done = group.items.filter(
+          ({ question }) => (answers[question.id]?.length ?? 0) > 0,
+        ).length;
         return (
-          <button
-            key={q.id}
-            onClick={() => onJump(i)}
-            className={`flex h-9 items-center justify-center rounded-lg border text-[13px] transition-colors ${
-              active ? "border-brand" : "border-line"
-            } ${answered ? "bg-brand-soft text-brand" : "bg-white text-muted"}`}
-          >
-            {q.no}
-          </button>
+          <div key={group.type}>
+            <div className="mb-1.5 flex items-baseline justify-between">
+              <span className="text-[11px] font-medium text-ink">{group.label}</span>
+              <span className="text-[11px] tabular-nums text-muted">
+                {done}/{group.items.length}
+              </span>
+            </div>
+            <div className="grid grid-cols-5 gap-2">
+              {group.items.map(({ question, index }) => {
+                const answered = (answers[question.id]?.length ?? 0) > 0;
+                const active = index === current;
+                return (
+                  <button
+                    key={question.id}
+                    onClick={() => onJump(index)}
+                    className={`flex h-9 items-center justify-center rounded-lg border text-[13px] transition-colors ${
+                      active ? "border-brand" : "border-line"
+                    } ${answered ? "bg-brand-soft text-brand" : "bg-white text-muted"}`}
+                  >
+                    {question.no}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         );
       })}
     </div>
