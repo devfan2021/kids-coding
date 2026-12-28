@@ -135,6 +135,14 @@ function patchGuiBundle() {
     ],
     // assetHost 默认值兜底，确保宿主页未传时也走本地
     ["https://assets.scratch.mit.edu", "./scratch-assets"],
+    // scratch-gui 打包时把 fetch-worker chunk 的路径写成 webpack publicPath "/"，
+    // 且 npm 包 dist 根本没带这个 chunk（404）。Worker 加载失败不会报错，
+    // 素材 fetch 会一直挂起（选角色/背景/声音后无反应）。直接禁用 Worker 工具，
+    // scratch-storage 会自动回退到主线程 FetchTool。
+    [
+      "new Worker(new URL(__nested_webpack_require_133493__.p+__nested_webpack_require_133493__.u(836),__nested_webpack_require_133493__.b))",
+      '(()=>{throw new Error("fetch-worker disabled: use FetchTool")})()',
+    ],
   ];
   for (const [from, to] of replacements) {
     const parts = source.split(from);
@@ -151,17 +159,19 @@ function patchGuiBundle() {
 
 function collectAssetNames() {
   const names = new Set(DEFAULT_PROJECT_ASSETS);
-  for (const lib of ["sprites", "backdrops", "costumes"]) {
-    const data = JSON.parse(fs.readFileSync(path.join(dest, "libraries", `${lib}.json`), "utf8"));
-    for (const item of data) {
-      for (const costume of item.costumes ?? []) {
-        if (costume.md5ext) names.add(costume.md5ext);
-      }
+  // 递归抓取素材库 JSON 里所有 md5ext：
+  // 角色有 costumes + sounds，背景/造型/声音条目自身带 md5ext，结构不统一。
+  const walk = (value) => {
+    if (Array.isArray(value)) {
+      for (const item of value) walk(item);
+    } else if (value && typeof value === "object") {
+      if (typeof value.md5ext === "string") names.add(value.md5ext);
+      for (const item of Object.values(value)) walk(item);
     }
-  }
-  const sounds = JSON.parse(fs.readFileSync(path.join(dest, "libraries", "sounds.json"), "utf8"));
-  for (const sound of sounds) {
-    if (sound.md5ext) names.add(sound.md5ext);
+  };
+  for (const lib of ["sprites", "backdrops", "costumes", "sounds"]) {
+    const data = JSON.parse(fs.readFileSync(path.join(dest, "libraries", `${lib}.json`), "utf8"));
+    walk(data);
   }
   return [...names];
 }

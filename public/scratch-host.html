@@ -81,6 +81,9 @@
           ReactDOM.render(
             React.createElement(App, {
               canSave: false,
+              // 不传 projectId 时 redux 停在 NOT_LOADED，不会加载默认项目/创建舞台，
+              // 也导致后续“添加角色”失败；scratch-gui 用 "0" 表示内置默认项目。
+              projectId: "0",
               basePath: absUrl("./scratch/"),
               assetHost: absUrl("./scratch-assets").replace(/\/$/, ""),
             }),
