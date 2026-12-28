@@ -41,7 +41,7 @@
     "month": 9,
     "title": "电子学会 Scratch 1级 2026年09月真题",
     "sourceFile": "aa0890db-a679-45c1-838f-9e25800de00b_202609 青少年软件编程等级考试Scratch一级真题.doc",
-    "parsedAt": "2026-12-28T12:43:01",
+    "parsedAt": "2026-12-28T13:03:55",
     "dropped": [
       {
         "order": 33,
@@ -75,12 +75,12 @@
           "suspectedCause": "该位置内容与其它题重复或导出错位，原文已无有效题目"
         }
       ],
-      "checkedAt": "2026-12-28T12:43:01"
+      "checkedAt": "2026-12-28T13:03:55"
     },
     "extraction": {
       "format": "mhtml",
       "parser": "scripts/import_exam.py",
-      "parserVersion": "1.1",
+      "parserVersion": "1.2",
       "sourceSha256": "f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6",
       "attachmentCount": 80,
       "referencedImageCount": 80,
@@ -208,25 +208,25 @@
       "options": [
         {
           "label": "A",
-          "content": "Castle 2 Castle 2",
+          "content": "Castle 2",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "Castle 3 Castle 3",
+          "content": "Castle 3",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "Castle 4 Castle 4",
+          "content": "Castle 4",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "可能切换到四个背景中的任意一个 可能切换到四个背景中的任意一个",
+          "content": "可能切换到四个背景中的任意一个",
           "image": "",
           "isCorrect": true
         }
@@ -454,25 +454,25 @@
       "options": [
         {
           "label": "A",
-          "content": "50 50",
+          "content": "50",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "200 200",
+          "content": "200",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "C",
-          "content": "10 10",
+          "content": "10",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "150 150",
+          "content": "150",
           "image": "",
           "isCorrect": false
         }
@@ -501,25 +501,25 @@
       "options": [
         {
           "label": "A",
-          "content": "0 0",
+          "content": "0",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "180 180",
+          "content": "180",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "C",
-          "content": "270 270",
+          "content": "270",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "-90 -90",
+          "content": "-90",
           "image": "",
           "isCorrect": false
         }
@@ -547,25 +547,25 @@
       "options": [
         {
           "label": "A",
-          "content": "小猫先面朝右移动，再面朝左移动 小猫先面朝右移动，再面朝左移动",
+          "content": "小猫先面朝右移动，再面朝左移动",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "小猫面朝右前进，再面朝右后退 小猫面朝右前进，再面朝右后退",
+          "content": "小猫面朝右前进，再面朝右后退",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "C",
-          "content": "小猫先向左移动，再向右移动 小猫先向左移动，再向右移动",
+          "content": "小猫先向左移动，再向右移动",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "小猫一共向右移动200步 小猫一共向右移动200步",
+          "content": "小猫一共向右移动200步",
           "image": "",
           "isCorrect": false
         }
@@ -593,25 +593,25 @@
       "options": [
         {
           "label": "A",
-          "content": "程序结束 程序结束",
+          "content": "程序结束",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "角色声音和背景音乐的音量变为0 角色声音和背景音乐的音量变为0",
+          "content": "角色声音和背景音乐的音量变为0",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "角色声音和背景音乐全部停止播放 角色声音和背景音乐全部停止播放",
+          "content": "角色声音和背景音乐全部停止播放",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "D",
-          "content": "程序暂停 程序暂停",
+          "content": "程序暂停",
           "image": "",
           "isCorrect": false
         }
@@ -637,25 +637,25 @@
       "options": [
         {
           "label": "A",
-          "content": "5 5",
+          "content": "5",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "6 6",
+          "content": "6",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "C",
-          "content": "7 7",
+          "content": "7",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "8 8",
+          "content": "8",
           "image": "",
           "isCorrect": false
         }
@@ -681,25 +681,25 @@
       "options": [
         {
           "label": "A",
-          "content": "红花 红花",
+          "content": "红花",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "蓝花 蓝花",
+          "content": "蓝花",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "黄花 黄花",
+          "content": "黄花",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "D",
-          "content": "不确定 不确定",
+          "content": "不确定",
           "image": "",
           "isCorrect": false
         }
@@ -776,25 +776,25 @@
       "options": [
         {
           "label": "A",
-          "content": "春天 春天",
+          "content": "春天",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "夏天 夏天",
+          "content": "夏天",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "秋天 秋天",
+          "content": "秋天",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "D",
-          "content": "冬天 冬天",
+          "content": "冬天",
           "image": "",
           "isCorrect": false
         }
@@ -823,25 +823,25 @@
       "options": [
         {
           "label": "A",
-          "content": "bear-a bear-a",
+          "content": "bear-a",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "bear-b bear-b",
+          "content": "bear-b",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "bear-c bear-c",
+          "content": "bear-c",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "bear-d bear-d",
+          "content": "bear-d",
           "image": "",
           "isCorrect": true
         }
@@ -867,25 +867,25 @@
       "options": [
         {
           "label": "A",
-          "content": "11 11",
+          "content": "11",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "12 12",
+          "content": "12",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "13 13",
+          "content": "13",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "D",
-          "content": "14 14",
+          "content": "14",
           "image": "",
           "isCorrect": false
         }
@@ -914,25 +914,25 @@
       "options": [
         {
           "label": "A",
-          "content": "ballerina-a ballerina-a",
+          "content": "ballerina-a",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "B",
-          "content": "ballerina-b ballerina-b",
+          "content": "ballerina-b",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "ballerina-c ballerina-c",
+          "content": "ballerina-c",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "ballerina-d ballerina-d",
+          "content": "ballerina-d",
           "image": "",
           "isCorrect": false
         }
@@ -961,25 +961,25 @@
       "options": [
         {
           "label": "A",
-          "content": "每隔0.5秒切换一次背景，最终切换为Castle 4背景 每隔0.5秒切换一次背景，最终切换为Castle 4背景",
+          "content": "每隔0.5秒切换一次背景，最终切换为Castle 4背景",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "B",
-          "content": "等待0.5秒后，直接切换为Castle 4背景 等待0.5秒后，直接切换为Castle 4背景",
+          "content": "等待0.5秒后，直接切换为Castle 4背景",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "Castle 1 和 Castle 2背景之间交替切换 Castle 1 和 Castle 2背景之间交替切换",
+          "content": "Castle 1 和 Castle 2背景之间交替切换",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "背景不会发生任何变化 背景不会发生任何变化",
+          "content": "背景不会发生任何变化",
           "image": "",
           "isCorrect": false
         }
@@ -1056,25 +1056,25 @@
       "options": [
         {
           "label": "A",
-          "content": "4 4",
+          "content": "4",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "6 6",
+          "content": "6",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "2 2",
+          "content": "2",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "D",
-          "content": "5 5",
+          "content": "5",
           "image": "",
           "isCorrect": false
         }
@@ -1152,25 +1152,25 @@
       "options": [
         {
           "label": "A",
-          "content": "3 3",
+          "content": "3",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "1 1",
+          "content": "1",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "2 2",
+          "content": "2",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "D",
-          "content": "4 4",
+          "content": "4",
           "image": "",
           "isCorrect": false
         }
@@ -1298,13 +1298,13 @@
       "options": [
         {
           "label": "A",
-          "content": "正确 正确",
+          "content": "正确",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "B",
-          "content": "错误 错误",
+          "content": "错误",
           "image": "",
           "isCorrect": false
         }
@@ -1333,13 +1333,13 @@
       "options": [
         {
           "label": "A",
-          "content": "正确 正确",
+          "content": "正确",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "错误 错误",
+          "content": "错误",
           "image": "",
           "isCorrect": true
         }
@@ -1365,13 +1365,13 @@
       "options": [
         {
           "label": "A",
-          "content": "正确 正确",
+          "content": "正确",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "错误 错误",
+          "content": "错误",
           "image": "",
           "isCorrect": true
         }
@@ -1397,13 +1397,13 @@
       "options": [
         {
           "label": "A",
-          "content": "正确 正确",
+          "content": "正确",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "错误 错误",
+          "content": "错误",
           "image": "",
           "isCorrect": true
         }
@@ -1429,13 +1429,13 @@
       "options": [
         {
           "label": "A",
-          "content": "正确 正确",
+          "content": "正确",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "错误 错误",
+          "content": "错误",
           "image": "",
           "isCorrect": true
         }
@@ -1463,13 +1463,13 @@
       "options": [
         {
           "label": "A",
-          "content": "正确 正确",
+          "content": "正确",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "B",
-          "content": "错误 错误",
+          "content": "错误",
           "image": "",
           "isCorrect": false
         }
@@ -1497,13 +1497,13 @@
       "options": [
         {
           "label": "A",
-          "content": "正确 正确",
+          "content": "正确",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "B",
-          "content": "错误 错误",
+          "content": "错误",
           "image": "",
           "isCorrect": false
         }
@@ -1531,13 +1531,13 @@
       "options": [
         {
           "label": "A",
-          "content": "正确 正确",
+          "content": "正确",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "B",
-          "content": "错误 错误",
+          "content": "错误",
           "image": "",
           "isCorrect": false
         }

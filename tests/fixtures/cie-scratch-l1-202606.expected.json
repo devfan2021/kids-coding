@@ -1,0 +1,94 @@
+{
+  "slug": "cie-scratch-l1-202606",
+  "sourceSha256": "15fb442be4c5b14be149f2a4375128b02ec909e69824da0d0bd02904964eda69",
+  "questionCount": 37,
+  "sectionCounts": {
+    "单选题": 25,
+    "判断题": 10,
+    "问答题": 2
+  },
+  "actualTotalScore": 100,
+  "expectedTotalScore": 100,
+  "completeness": "complete",
+  "droppedCount": 0,
+  "mediaFileCount": 104,
+  "questionChecks": [
+    {
+      "no": 1,
+      "type": "single",
+      "answer": ["C"],
+      "optionCount": 4,
+      "imageCount": 6,
+      "stemImageCount": 2,
+      "analysisImageCount": 0,
+      "score": 2,
+      "stemContains": "小猫初始位置"
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "answer": ["B"],
+      "optionCount": 4,
+      "imageCount": 4,
+      "score": 2
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "answer": ["D"],
+      "optionCount": 4,
+      "optionContents": ["11", "10", "9", "8"],
+      "imageCount": 0,
+      "score": 2,
+      "stemContains": "大猴子原来摘了几个桃子"
+    },
+    {
+      "no": 25,
+      "type": "single",
+      "answer": ["C"],
+      "optionCount": 4,
+      "imageCount": 2,
+      "score": 2
+    },
+    {
+      "no": 26,
+      "type": "judge",
+      "answer": ["A"],
+      "optionCount": 2,
+      "optionContents": ["正确", "错误"],
+      "imageCount": 1,
+      "score": 2
+    },
+    {
+      "no": 35,
+      "type": "judge",
+      "answer": ["A"],
+      "optionCount": 2,
+      "optionContents": ["正确", "错误"],
+      "imageCount": 2,
+      "score": 2
+    },
+    {
+      "no": 36,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 3,
+      "stemImageCount": 2,
+      "analysisImageCount": 1,
+      "score": 15,
+      "stemContains": "我变成一只喷火龙啦"
+    },
+    {
+      "no": 37,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 4,
+      "stemImageCount": 3,
+      "analysisImageCount": 1,
+      "score": 15,
+      "stemContains": "丛林探险"
+    }
+  ]
+}

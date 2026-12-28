@@ -175,17 +175,6 @@ def merge_segments(segs):
     return merged
 
 
-def render_blocks(blocks):
-    parts = []
-    for seg in blocks:
-        seg = merge_segments(seg)
-        if not seg:
-            continue
-        buf = [s[1] if isinstance(s, tuple) else escape_html(s) for s in seg]
-        parts.append("<p>" + "".join(buf) + "</p>")
-    return "".join(parts)
-
-
 def truncate_section_leak(blocks):
     """截掉段落中混入的题型小节标题及其后内容。"""
     out, hit = [], False
@@ -339,6 +328,28 @@ class PaperParser:
         qtype = next((t for kw, t in SECTION_TYPES if kw in name), "single")
         return {"name": name, "type": qtype, "count": count, "scorePer": per}
 
+    def render_rich_blocks(self, blocks, no):
+        """渲染答案/解析等内容，并把其中的原附件改登记为本题图片。"""
+        images, text_parts, html_parts = [], [], []
+        for seg in blocks:
+            buf = []
+            for s in seg:
+                if isinstance(s, tuple):
+                    name = self.register_image(s[1], no)
+                    if not name:
+                        continue
+                    images.append(name)
+                    buf.append(f'<img src="{name}" />')
+                else:
+                    text = clean_text(s)
+                    if not text:
+                        continue
+                    buf.append(escape_html(text))
+                    text_parts.append(text)
+            if buf:
+                html_parts.append("<p>" + "".join(buf) + "</p>")
+        return clean_text(" ".join(text_parts)), "".join(html_parts), images
+
     def parse_question(self, container, section, no):
         self.seq = 0
         kids = [c for c in container.children if isinstance(c, Node) and c.tag == "div"]
@@ -403,13 +414,43 @@ class PaperParser:
             elif answer_raw:
                 self.warnings.append(f"第 {no} 题答案格式无法识别: {answer_raw[:24]}")
 
-        # ---- 解析（可能混入下一节的标题） ----
-        analysis_blocks = []
+        # ---- 解析与编程题参考答案（可能混入下一节标题或包含图片） ----
+        answer_blocks, analysis_blocks = [], []
+        if qtype == "coding" and answer_node is not None:
+            # 新模板把「参考程序：」及程序截图放在 answer 区，应作为解析内容保留。
+            collect_blocks(answer_node, answer_blocks)
         if analysis_node is not None:
             collect_blocks(analysis_node, analysis_blocks)
+        if answer_blocks and analysis_blocks:
+            answer_text = re.sub(
+                r"\s+", "", " ".join(s for seg in answer_blocks for s in seg if isinstance(s, str))
+            )
+            analysis_text = re.sub(
+                r"\s+", "", " ".join(s for seg in analysis_blocks for s in seg if isinstance(s, str))
+            )
+            if answer_text == analysis_text:
+                # 旧模板在两区重复保存评分标准；保留 analysis，仅补 answer 独有图片。
+                known_images = {
+                    s[1] for seg in analysis_blocks for s in seg if isinstance(s, tuple)
+                }
+                for seg in answer_blocks:
+                    extra = [
+                        s for s in seg
+                        if isinstance(s, tuple) and s[1] not in known_images
+                    ]
+                    if extra:
+                        analysis_blocks.append(extra)
+                        known_images.update(s[1] for s in extra)
+            else:
+                analysis_blocks = answer_blocks + analysis_blocks
+        elif answer_blocks:
+            analysis_blocks = answer_blocks
         analysis_blocks, leaked = truncate_section_leak(analysis_blocks)
         if leaked:
             self.warnings.append(f"第 {no} 题解析末尾混入题型标题，已截断")
+        analysis_text, analysis_html, analysis_images = self.render_rich_blocks(
+            analysis_blocks, no
+        )
 
         for o in options:
             o["isCorrect"] = o["label"] in letters
@@ -419,7 +460,7 @@ class PaperParser:
                 self.warnings.append(f"第 {no} 题答案 {lab} 不在选项中")
         if qtype != "coding" and not letters:
             self.warnings.append(f"第 {no} 题未解析到正确答案")
-        if not render_blocks(analysis_blocks):
+        if not analysis_html:
             self.warnings.append(f"第 {no} 题缺少解析")
 
         return {
@@ -431,13 +472,11 @@ class PaperParser:
             "kpCode": "",
             "stem": stem_text,
             "stemHtml": "".join(stem_html_parts),
-            "images": stem_images + opt_images,
+            "images": stem_images + opt_images + analysis_images,
             "options": options,
             "answer": letters,
-            "analysis": clean_text(" ".join(
-                s for seg in analysis_blocks for s in seg if isinstance(s, str)
-            )),
-            "analysisHtml": render_blocks(analysis_blocks),
+            "analysis": analysis_text,
+            "analysisHtml": analysis_html,
             "status": "draft",
         }
 
@@ -456,7 +495,8 @@ class PaperParser:
             if m:
                 label, rest = m.group(1), clean_text(m.group(2))
                 options.append({"label": label, "content": rest, "image": "", "isCorrect": False})
-                seg = ([rest] if rest else []) + list(seg[1:])
+                # rest 已写入 content；后续片段只保留图片或换段后的追加内容。
+                seg = list(seg[1:])
             elif not options:
                 self.warnings.append(f"第 {no} 题选项段无标号，已跳过: {head[:30]}")
                 continue
@@ -529,8 +569,8 @@ def validate(paper, questions):
     for q in questions:
         n = q["no"]
         if q["type"] == "coding":
-            if not q["analysis"]:
-                errors.append(f"第 {n} 题（问答）缺少评分标准")
+            if not q["analysis"] and not q["analysisHtml"]:
+                errors.append(f"第 {n} 题（问答）缺少评分标准或参考程序")
             continue
         if not q["stem"] and not q["images"]:
             errors.append(f"第 {n} 题题干为空")
@@ -624,7 +664,10 @@ def write_preview(doc, path, media_prefix):
         stem_html = re.sub(
             r'src="([^"]+)"', lambda m: f'src="{media_prefix}{m.group(1)}"', q["stemHtml"]
         )
-        answer = "、".join(q["answer"]) or "按评分标准给分"
+        analysis_html = re.sub(
+            r'src="([^"]+)"', lambda m: f'src="{media_prefix}{m.group(1)}"', q["analysisHtml"]
+        )
+        answer = "、".join(q["answer"]) or "按评分标准或参考程序给分"
         cards.append(
             f'<section class="q"><header><span class="no">{q["no"]}</span>'
             f'<span class="tag">{q["type"]}</span><span class="tag">{q["score"]} 分</span>'
@@ -632,7 +675,7 @@ def write_preview(doc, path, media_prefix):
             f'<div class="stem">{stem_html}</div>'
             f'<ul class="opts">{"".join(opts)}</ul>'
             f'<details><summary>解析</summary>'
-            f'<div class="analysis">{q["analysisHtml"] or escape_html(q["analysis"])}</div>'
+            f'<div class="analysis">{analysis_html or escape_html(q["analysis"])}</div>'
             f"</details></section>"
         )
 
@@ -744,7 +787,7 @@ def main():
     paper["extraction"] = {
         "format": "mhtml",
         "parser": "scripts/import_exam.py",
-        "parserVersion": "1.1",
+        "parserVersion": "1.2",
         "sourceSha256": src.sha256,
         "attachmentCount": len(src.images),
         "referencedImageCount": len(parser.media_plan),

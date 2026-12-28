@@ -11,6 +11,9 @@ __pycache__
 next-env.d.ts
 tsconfig.tsbuildinfo
 
+# 用户上传的原始文件（只读，不入库）
+.uploads/
+
 # 题库候选解析与校验临时产物
 .import/
 

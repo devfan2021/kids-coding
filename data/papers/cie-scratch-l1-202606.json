@@ -1,0 +1,1659 @@
+{
+  "paper": {
+    "slug": "cie-scratch-l1-202606",
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 1,
+    "source": "official",
+    "status": "draft",
+    "originalTitle": "202606 青少年软件编程等级考试Scratch一级真题",
+    "durationMin": 60,
+    "totalScore": 100,
+    "passScore": 60,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 25,
+        "scorePer": 2,
+        "startNo": 1,
+        "actualCount": 25
+      },
+      {
+        "name": "判断题",
+        "type": "judge",
+        "count": 10,
+        "scorePer": 2,
+        "startNo": 26,
+        "actualCount": 10
+      },
+      {
+        "name": "问答题",
+        "type": "coding",
+        "count": 2,
+        "scorePer": 15,
+        "startNo": 36,
+        "actualCount": 2
+      }
+    ],
+    "questionCount": 37,
+    "year": 2026,
+    "month": 6,
+    "title": "电子学会 Scratch 1级 2026年06月真题",
+    "sourceFile": "a4cac374-e2c6-4a97-b938-fa24cd6eb3e4_202606 青少年软件编程等级考试Scratch一级真题.doc",
+    "parsedAt": "2026-12-28T13:03:54",
+    "dropped": [],
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 37,
+      "actualQuestionCount": 37,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 100,
+      "actualTotalScore": 100,
+      "issues": [],
+      "checkedAt": "2026-12-28T13:03:54"
+    },
+    "extraction": {
+      "format": "mhtml",
+      "parser": "scripts/import_exam.py",
+      "parserVersion": "1.2",
+      "sourceSha256": "15fb442be4c5b14be149f2a4375128b02ec909e69824da0d0bd02904964eda69",
+      "attachmentCount": 104,
+      "referencedImageCount": 104,
+      "exportedImageCount": 104,
+      "missingAttachments": [],
+      "warnings": []
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小猫初始位置如下左图所示，运行下列哪个选项的程序后，小猫位置和方向如下右图所示？（ ）",
+      "stemHtml": "<p>小猫初始位置如下左图所示，运行下列哪个选项的程序后，小猫位置和方向如下右图所示？（ ）</p><p><img src=\"q01-1.jpg\" /></p><p><img src=\"q01-2.jpg\" /></p>",
+      "images": [
+        "q01-1.jpg",
+        "q01-2.jpg",
+        "q01-3.jpg",
+        "q01-4.jpg",
+        "q01-5.jpg",
+        "q01-6.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q01-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q01-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q01-5.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q01-6.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "右边的小猫位于舞台中心偏左，可知x坐标是一个负数，移动后方向未变，仍是向右，答案为选项C。",
+      "analysisHtml": "<p>右边的小猫位于舞台中心偏左，可知x坐标是一个负数，移动后方向未变，仍是向右，答案为选项C。</p>",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "想让小猫向左移动10步，需要使用下列哪个模块的积木？（ ）",
+      "stemHtml": "<p>想让小猫向左移动10步，需要使用下列哪个模块的积木？（ ）</p>",
+      "images": [
+        "q02-1.jpg",
+        "q02-2.jpg",
+        "q02-3.jpg",
+        "q02-4.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q02-1.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q02-2.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q02-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q02-4.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "移动使用运动类的积木。",
+      "analysisHtml": "<p>移动使用运动类的积木。</p>",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "如下图所示，小狗的当前造型是第一个造型，执行两次“下一个造型”，小狗的造型变为下列哪个选项？（ ）",
+      "stemHtml": "<p>如下图所示，小狗的当前造型是第一个造型，执行两次“下一个造型”，小狗的造型变为下列哪个选项？（ ）</p><p><img src=\"q03-1.jpg\" /></p>",
+      "images": [
+        "q03-1.jpg",
+        "q03-2.jpg",
+        "q03-3.jpg",
+        "q03-4.jpg",
+        "q03-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q03-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q03-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q03-4.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q03-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "执行一次“下一个造型”，换到 dot-b，再执行一次“下一个造型”，换到 dot-c。",
+      "analysisHtml": "<p>执行一次“下一个造型”，换到 dot-b，再执行一次“下一个造型”，换到 dot-c。</p>",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "如下图所示，气球的当前造型为蓝色，想让气球从蓝色直接变成紫色，应该运行下列哪个选项的程序？（ ）",
+      "stemHtml": "<p>如下图所示，气球的当前造型为蓝色，想让气球从蓝色直接变成紫色，应该运行下列哪个选项的程序？（ ）</p><p><img src=\"q04-1.jpg\" /></p>",
+      "images": [
+        "q04-1.jpg",
+        "q04-2.jpg",
+        "q04-3.jpg",
+        "q04-4.jpg",
+        "q04-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q04-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q04-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q04-4.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q04-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "紫色是 ballon1-c 造型，直接切换到这个造型即可。",
+      "analysisHtml": "<p>紫色是 ballon1-c 造型，直接切换到这个造型即可。</p>",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列哪个选项的程序，可以将背景变为小溪？（ ）",
+      "stemHtml": "<p>运行下列哪个选项的程序，可以将背景变为小溪？（ ）</p><p><img src=\"q05-1.jpg\" /></p>",
+      "images": [
+        "q05-1.jpg",
+        "q05-2.jpg",
+        "q05-3.jpg",
+        "q05-4.jpg",
+        "q05-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q05-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q05-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q05-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q05-5.jpg",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "将背景变为小溪，需要切换到“小溪”背景，只有选项D有这个积木。",
+      "analysisHtml": "<p>将背景变为小溪，需要切换到“小溪”背景，只有选项D有这个积木。</p>",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "编写一个打篮球的程序，下列哪一个背景符合打篮球的情境？（ ）",
+      "stemHtml": "<p>编写一个打篮球的程序，下列哪一个背景符合打篮球的情境？（ ）</p>",
+      "images": [
+        "q06-1.jpg",
+        "q06-2.jpg",
+        "q06-3.jpg",
+        "q06-4.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q06-1.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q06-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q06-3.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q06-4.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "显然应该是在篮球场。",
+      "analysisHtml": "<p>显然应该是在篮球场。</p>",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小甲虫在玩认字母游戏，初始位置如下图所示，运行下列哪个程序，按下空格键后可以实现让小甲虫走到字母A上？（ ）",
+      "stemHtml": "<p>小甲虫在玩认字母游戏，初始位置如下图所示，运行下列哪个程序，按下空格键后可以实现让小甲虫走到字母A上？（ ）</p><p><img src=\"q07-1.jpg\" /></p>",
+      "images": [
+        "q07-1.jpg",
+        "q07-2.jpg",
+        "q07-3.jpg",
+        "q07-4.jpg",
+        "q07-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q07-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q07-3.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q07-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q07-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "按下空格键后，甲虫向上移动（面向0方向）。",
+      "analysisHtml": "<p>按下空格键后，甲虫向上移动（面向0方向）。</p>",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "点击下列哪个选项的按钮，可以录制一段声音？（ ）",
+      "stemHtml": "<p>点击下列哪个选项的按钮，可以录制一段声音？（ ）</p><p><img src=\"q08-1.jpg\" /></p>",
+      "images": [
+        "q08-1.jpg",
+        "q08-2.jpg",
+        "q08-3.jpg",
+        "q08-4.jpg",
+        "q08-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q08-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q08-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q08-4.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q08-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "录制声音的图标，是那个麦克风的图样。",
+      "analysisHtml": "<p>录制声音的图标，是那个麦克风的图样。</p>",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "大猴子和小猴子一起摘桃子。小猴子摘了10个桃子，大猴子摘的桃子比小猴子少。后来小猴子给了大猴子1个桃子，这时两只猴子的桃子就一样多了。想一想，大猴子原来摘了几个桃子？（ ）",
+      "stemHtml": "<p>大猴子和小猴子一起摘桃子。小猴子摘了10个桃子，大猴子摘的桃子比小猴子少。后来小猴子给了大猴子1个桃子，这时两只猴子的桃子就一样多了。想一想，大猴子原来摘了几个桃子？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "11",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "10",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "9",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "8",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "小猴子给了大猴子1个桃子，此时大小猴子都有9个桃子，说明大猴子原来是8个桃子。",
+      "analysisHtml": "<p>小猴子给了大猴子1个桃子，此时大小猴子都有9个桃子，说明大猴子原来是8个桃子。</p>",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "大白兔、小松鼠和小鸭子在玩天平游戏：1只大白兔和2只小松鼠一样重，1只小松鼠和3只小鸭子一样重。想一想，1只大白兔和几只小鸭子一样重？（ ）",
+      "stemHtml": "<p>大白兔、小松鼠和小鸭子在玩天平游戏：1只大白兔和2只小松鼠一样重，1只小松鼠和3只小鸭子一样重。想一想，1只大白兔和几只小鸭子一样重？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "4",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "5",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "6",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "7",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "大白兔 = 2 * 小松鼠，小松鼠 = 3 * 小鸭子，所以 大白兔 = 6 * 小鸭子。",
+      "analysisHtml": "<p>大白兔 = 2 * 小松鼠，小松鼠 = 3 * 小鸭子，所以 大白兔 = 6 * 小鸭子。</p>",
+      "status": "draft",
+      "sourceOrder": 9
+    },
+    {
+      "no": 11,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，说法正确的是？（ ）",
+      "stemHtml": "<p>运行下列程序后，说法正确的是？（ ）</p><p><img src=\"q11-1.jpg\" /></p><p><img src=\"q11-2.jpg\" /></p>",
+      "images": [
+        "q11-1.jpg",
+        "q11-2.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "A Guitar没播完，A Piano播完",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "A Guitar播完，A Piano播完",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "A Guitar没播完，A Piano没播完",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "A Guitar播完，A Piano没播完",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "由左边图可以看出，A Guitar声音时长1.45秒，播放后等待5秒，是可以播放完的。A Piano使用了等待播完，也是可以播放完的。",
+      "analysisHtml": "<p>由左边图可以看出，A Guitar声音时长1.45秒，播放后等待5秒，是可以播放完的。A Piano使用了等待播完，也是可以播放完的。</p>",
+      "status": "draft",
+      "sourceOrder": 10
+    },
+    {
+      "no": 12,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "我们可以在下列哪个区域编写程序？（ ）",
+      "stemHtml": "<p>我们可以在下列哪个区域编写程序？（ ）</p>",
+      "images": [
+        "q12-1.png",
+        "q12-2.png",
+        "q12-3.png",
+        "q12-4.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "舞台区",
+          "image": "q12-1.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "角色区",
+          "image": "q12-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "脚本区",
+          "image": "q12-3.png",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "造型区",
+          "image": "q12-4.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "代码区位于中间。",
+      "analysisHtml": "<p>代码区位于中间。</p>",
+      "status": "draft",
+      "sourceOrder": 11
+    },
+    {
+      "no": 13,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "编写程序让小熊角色实现走路的动画效果，应该使用下列哪个积木？（ ）",
+      "stemHtml": "<p>编写程序让小熊角色实现走路的动画效果，应该使用下列哪个积木？（ ）</p><p><img src=\"q13-1.jpg\" /></p>",
+      "images": [
+        "q13-1.jpg",
+        "q13-2.jpg",
+        "q13-3.jpg",
+        "q13-4.jpg",
+        "q13-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q13-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q13-3.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q13-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q13-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "实现走路的动画效果，需要切换造型。",
+      "analysisHtml": "<p>实现走路的动画效果，需要切换造型。</p>",
+      "status": "draft",
+      "sourceOrder": 12
+    },
+    {
+      "no": 14,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小红正在制作介绍校园足球赛的主题作品，想要让操场上的人物角色看起来离镜头更近，应该怎么操作？（ ）",
+      "stemHtml": "<p>小红正在制作介绍校园足球赛的主题作品，想要让操场上的人物角色看起来离镜头更近，应该怎么操作？（ ）</p><p><img src=\"q14-1.jpg\" /></p>",
+      "images": [
+        "q14-1.jpg",
+        "q14-2.jpg",
+        "q14-3.jpg",
+        "q14-4.jpg",
+        "q14-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q14-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q14-3.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q14-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q14-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "让操场上的人物角色看起来离镜头更近，即人物角色变得更大，可以使用：“将大小增加”积木。",
+      "analysisHtml": "<p>让操场上的人物角色看起来离镜头更近，即人物角色变得更大，可以使用：“将大小增加”积木。</p>",
+      "status": "draft",
+      "sourceOrder": 13
+    },
+    {
+      "no": 15,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列哪个选项的程序可以让和平鸽消失？（ ）",
+      "stemHtml": "<p>运行下列哪个选项的程序可以让和平鸽消失？（ ）</p><p><img src=\"q15-1.jpg\" /></p>",
+      "images": [
+        "q15-1.jpg",
+        "q15-2.jpg",
+        "q15-3.jpg",
+        "q15-4.jpg",
+        "q15-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q15-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q15-3.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q15-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q15-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "让和平鸽消失，可以使用“隐藏”积木，另外需要在对 和平鸽 角色编程。",
+      "analysisHtml": "<p>让和平鸽消失，可以使用“隐藏”积木，另外需要在对 和平鸽 角色编程。</p>",
+      "status": "draft",
+      "sourceOrder": 14
+    },
+    {
+      "no": 16,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下列哪个选项的积木可以让声音的音量变小？（ ）",
+      "stemHtml": "<p>下列哪个选项的积木可以让声音的音量变小？（ ）</p>",
+      "images": [
+        "q16-1.jpg",
+        "q16-2.jpg",
+        "q16-3.jpg",
+        "q16-4.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q16-1.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q16-2.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q16-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q16-4.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "让声音的音量变小即增加一个负数。",
+      "analysisHtml": "<p>让声音的音量变小即增加一个负数。</p>",
+      "status": "draft",
+      "sourceOrder": 15
+    },
+    {
+      "no": 17,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "走迷宫游戏，当角色达到终点后，停止所有正在播放的音乐，应该使用下列哪个积木？（ ）",
+      "stemHtml": "<p>走迷宫游戏，当角色达到终点后，停止所有正在播放的音乐，应该使用下列哪个积木？（ ）</p>",
+      "images": [
+        "q17-1.jpg",
+        "q17-2.jpg",
+        "q17-3.jpg",
+        "q17-4.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q17-1.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q17-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q17-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q17-4.jpg",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "“停止所有声音”积木。",
+      "analysisHtml": "<p>“停止所有声音”积木。</p>",
+      "status": "draft",
+      "sourceOrder": 16
+    },
+    {
+      "no": 18,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "观察下列垃圾分类规律：可回收物、厨余垃圾、有害垃圾、可回收物、厨余垃圾、 ？ ，请问问号处应该是什么类型的垃圾？（ ）",
+      "stemHtml": "<p>观察下列垃圾分类规律：可回收物、厨余垃圾、有害垃圾、可回收物、厨余垃圾、 ？ ，请问问号处应该是什么类型的垃圾？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "可回收物",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "厨余垃圾",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "有害垃圾",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "其他垃圾",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "可以看出规律，每三个重复，所以？处是：有害垃圾。",
+      "analysisHtml": "<p>可以看出规律，每三个重复，所以？处是：有害垃圾。</p>",
+      "status": "draft",
+      "sourceOrder": 17
+    },
+    {
+      "no": 19,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "点击下列哪个按钮，可以添加一个新角色？（ ）",
+      "stemHtml": "<p>点击下列哪个按钮，可以添加一个新角色？（ ）</p>",
+      "images": [
+        "q19-1.jpg",
+        "q19-2.jpg",
+        "q19-3.jpg",
+        "q19-4.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q19-1.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q19-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q19-3.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q19-4.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "A是添加扩展的图标，B是添加背景的图标，C是添加角色，D是菜单。",
+      "analysisHtml": "<p>A是添加扩展的图标，B是添加背景的图标，C是添加角色，D是菜单。</p>",
+      "status": "draft",
+      "sourceOrder": 18
+    },
+    {
+      "no": 20,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小猫角色初始位置位于舞台中央（0，0）且面向90方向，运行下列程序后，小猫在舞台的哪个位置？（ ）",
+      "stemHtml": "<p>小猫角色初始位置位于舞台中央（0，0）且面向90方向，运行下列程序后，小猫在舞台的哪个位置？（ ）</p><p><img src=\"q20-1.jpg\" /></p>",
+      "images": [
+        "q20-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "右下角",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "左下角",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "左上角",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "右上角",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "从（0，0）向右移动200步，到舞台右边；面向180度向下，再移到150度，到舞台右下。",
+      "analysisHtml": "<p>从（0，0）向右移动200步，到舞台右边；面向180度向下，再移到150度，到舞台右下。</p>",
+      "status": "draft",
+      "sourceOrder": 19
+    },
+    {
+      "no": 21,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列哪个选项的程序，可以在点击绿旗后让小猫一直说“欢迎！”？（ ）",
+      "stemHtml": "<p>运行下列哪个选项的程序，可以在点击绿旗后让小猫一直说“欢迎！”？（ ）</p><p><img src=\"q21-1.jpg\" /></p>",
+      "images": [
+        "q21-1.jpg",
+        "q21-2.jpg",
+        "q21-3.jpg",
+        "q21-4.jpg",
+        "q21-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q21-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q21-3.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q21-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q21-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "说“欢迎”2秒，则欢迎 2 秒后消失，一直说欢迎，直接使用：说“欢迎” 即可。",
+      "analysisHtml": "<p>说“欢迎”2秒，则欢迎 2 秒后消失，一直说欢迎，直接使用：说“欢迎” 即可。</p>",
+      "status": "draft",
+      "sourceOrder": 20
+    },
+    {
+      "no": 22,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序后，最终面向的方向是？（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序后，最终面向的方向是？（ ）</p><p><img src=\"q22-1.jpg\" /></p>",
+      "images": [
+        "q22-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "45",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "90",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "120",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "0",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "初始90，左转30再右转60度相当于右转30度，小猫面向120度。",
+      "analysisHtml": "<p>初始90，左转30再右转60度相当于右转30度，小猫面向120度。</p>",
+      "status": "draft",
+      "sourceOrder": 21
+    },
+    {
+      "no": 23,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下方图形中的数字按照一定规律排列，问号处应填的数字是？（ ）",
+      "stemHtml": "<p>下方图形中的数字按照一定规律排列，问号处应填的数字是？（ ）</p><p><img src=\"q23-1.jpg\" /></p>",
+      "images": [
+        "q23-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "14",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "19",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "16",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "15",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "规律是，第一行3个数字，每两个差是1；第三行3个数字，每两个差是3；则第二行数字，每两个差是2，填入：15。",
+      "analysisHtml": "<p>规律是，第一行3个数字，每两个差是1；第三行3个数字，每两个差是3；则第二行数字，每两个差是2，填入：15。</p>",
+      "status": "draft",
+      "sourceOrder": 22
+    },
+    {
+      "no": 24,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "当前背景为“Blue Sky”，运行下列哪个程序后，不能使背景切换为“Boardwalk”？（ ）",
+      "stemHtml": "<p>当前背景为“Blue Sky”，运行下列哪个程序后，不能使背景切换为“Boardwalk”？（ ）</p><p><img src=\"q24-1.jpg\" /></p>",
+      "images": [
+        "q24-1.jpg",
+        "q24-2.jpg",
+        "q24-3.jpg",
+        "q24-4.jpg",
+        "q24-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q24-2.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q24-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q24-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q24-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "选项A，直接换成：Blue Sky2，不能换成 Boardwalk。",
+      "analysisHtml": "<p>选项A，直接换成：Blue Sky2，不能换成 Boardwalk。</p>",
+      "status": "draft",
+      "sourceOrder": 23
+    },
+    {
+      "no": 25,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "按下空格键运行下列程序后，说法正确的是？（ ）",
+      "stemHtml": "<p>按下空格键运行下列程序后，说法正确的是？（ ）</p><p><img src=\"q25-1.jpg\" /></p><p><img src=\"q25-2.jpg\" /></p>",
+      "images": [
+        "q25-1.jpg",
+        "q25-2.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "按下空格键，1秒后，背景一定会切换为“Arctic”",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "按下空格键，1秒后，一定会切换为下一个背景",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "按下空格键，1秒后，背景可能切换为“Hill”",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "按下空格键，1秒后，背景不可能切换为“Canyon”",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "切换到随机背景，可能切换到任何一个。故选项C正确。",
+      "analysisHtml": "<p>切换到随机背景，可能切换到任何一个。故选项C正确。</p>",
+      "status": "draft",
+      "sourceOrder": 24
+    },
+    {
+      "no": 26,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "点击红框按钮，可以随机选中一个背景。（ ）",
+      "stemHtml": "<p>点击红框按钮，可以随机选中一个背景。（ ）</p><p><img src=\"q26-1.jpg\" /></p>",
+      "images": [
+        "q26-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "正确，是随机选择背景的图标。",
+      "analysisHtml": "<p>正确，是随机选择背景的图标。</p>",
+      "status": "draft",
+      "sourceOrder": 25
+    },
+    {
+      "no": 27,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "我们只能给角色添加声音，不能给舞台背景添加声音。（ ）",
+      "stemHtml": "<p>我们只能给角色添加声音，不能给舞台背景添加声音。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "舞台也是可以添加声音的。",
+      "analysisHtml": "<p>舞台也是可以添加声音的。</p>",
+      "status": "draft",
+      "sourceOrder": 26
+    },
+    {
+      "no": 28,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在给程序添加角色时，只能选择角色库里的角色。（ ）",
+      "stemHtml": "<p>在给程序添加角色时，只能选择角色库里的角色。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "在给程序添加角色时，还可以上传外部文件作为角色。",
+      "analysisHtml": "<p>在给程序添加角色时，还可以上传外部文件作为角色。</p>",
+      "status": "draft",
+      "sourceOrder": 27
+    },
+    {
+      "no": 29,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "想要保存当前作品，可以点击“文件”，然后从下拉列表中点击“保存到电脑”，选择位置保存。（ ）",
+      "stemHtml": "<p>想要保存当前作品，可以点击“文件”，然后从下拉列表中点击“保存到电脑”，选择位置保存。（ ）</p><p><img src=\"q29-1.jpg\" /></p>",
+      "images": [
+        "q29-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "正确，保存的步骤。",
+      "analysisHtml": "<p>正确，保存的步骤。</p>",
+      "status": "draft",
+      "sourceOrder": 28
+    },
+    {
+      "no": 30,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "分别运行下列两个程序，都可以同时听到“music1”和“music2”的声音。（ ）",
+      "stemHtml": "<p>分别运行下列两个程序，都可以同时听到“music1”和“music2”的声音。（ ）</p><p><img src=\"q30-1.jpg\" /></p>",
+      "images": [
+        "q30-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "右边的程序，播放music1后马上播放music2，会导致music1听不到。",
+      "analysisHtml": "<p>右边的程序，播放music1后马上播放music2，会导致music1听不到。</p>",
+      "status": "draft",
+      "sourceOrder": 29
+    },
+    {
+      "no": 31,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小猫和恐龙的初始位置如下图所示，小猫运行下列程序后，会远离恐龙。（ ）",
+      "stemHtml": "<p>小猫和恐龙的初始位置如下图所示，小猫运行下列程序后，会远离恐龙。（ ）</p><p><img src=\"q31-1.jpg\" /></p><p><img src=\"q31-2.jpg\" /></p>",
+      "images": [
+        "q31-1.jpg",
+        "q31-2.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "小猫面向-90度，即向左，移动会远离恐龙。",
+      "analysisHtml": "<p>小猫面向-90度，即向左，移动会远离恐龙。</p>",
+      "status": "draft",
+      "sourceOrder": 30
+    },
+    {
+      "no": 32,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小宇想要将一根木头锯成5段，每锯一次需要3分钟，一共需要15分钟才能完成。（ ）",
+      "stemHtml": "<p>小宇想要将一根木头锯成5段，每锯一次需要3分钟，一共需要15分钟才能完成。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "要将一根木头锯成5段，最多只需要锯4次即可。",
+      "analysisHtml": "<p>要将一根木头锯成5段，最多只需要锯4次即可。</p>",
+      "status": "draft",
+      "sourceOrder": 31
+    },
+    {
+      "no": 33,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "某角色共3个不同造型，当前为最后一个造型，运行一次下列程序，角色造型不会发生变化。（ ）",
+      "stemHtml": "<p>某角色共3个不同造型，当前为最后一个造型，运行一次下列程序，角色造型不会发生变化。（ ）</p><p><img src=\"q33-1.jpg\" /></p>",
+      "images": [
+        "q33-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "角色处于最后一个造型时，在执行“下一个造型”，会切换到第一个造型。",
+      "analysisHtml": "<p>角色处于最后一个造型时，在执行“下一个造型”，会切换到第一个造型。</p>",
+      "status": "draft",
+      "sourceOrder": 32
+    },
+    {
+      "no": 34,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序，会随机新添加一个背景并切换为新背景。（ ）",
+      "stemHtml": "<p>运行下列程序，会随机新添加一个背景并切换为新背景。（ ）</p><p><img src=\"q34-1.jpg\" /></p><p><img src=\"q34-2.jpg\" /></p>",
+      "images": [
+        "q34-1.jpg",
+        "q34-2.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "只有切换背景，不会随机添加背景。",
+      "analysisHtml": "<p>只有切换背景，不会随机添加背景。</p>",
+      "status": "draft",
+      "sourceOrder": 33
+    },
+    {
+      "no": 35,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小猫和甲壳虫的初始位置如下图所示，小猫运行下列程序后，可以走到甲壳虫位置。（ ）",
+      "stemHtml": "<p>小猫和甲壳虫的初始位置如下图所示，小猫运行下列程序后，可以走到甲壳虫位置。（ ）</p><p><img src=\"q35-1.jpg\" /></p><p><img src=\"q35-2.jpg\" /></p>",
+      "images": [
+        "q35-1.jpg",
+        "q35-2.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "正确，小猫先向右移动100步，再左转90度向上移动100步，可以到达甲壳虫位置。",
+      "analysisHtml": "<p>正确，小猫先向右移动100步，再左转90度向上移动100步，可以到达甲壳虫位置。</p>",
+      "status": "draft",
+      "sourceOrder": 34
+    },
+    {
+      "no": 36,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "我变成一只喷火龙啦 一、准备工作 （1）删除默认小猫角色，添加角色：Dragon，Wizard； （2）删除默认空白背景，添加背景：Forest。 二、功能实现 （1）点击绿旗，设置恐龙大小为50，初始造型为dragon-b，初始位置在舞台左侧；设置巫师旋转方式为左右翻转，初始位置在舞台右侧，面向-90°方向； （2）1秒后，恐龙移动到巫师面前，并切换造型为dragon-c变成喷火龙，同时巫师说“你好！”2秒。",
+      "stemHtml": "<p>我变成一只喷火龙啦</p><p>一、准备工作</p><p>（1）删除默认小猫角色，添加角色：Dragon，Wizard；</p><p>（2）删除默认空白背景，添加背景：Forest。</p><p>二、功能实现</p><p>（1）点击绿旗，设置恐龙大小为50，初始造型为dragon-b，初始位置在舞台左侧；设置巫师旋转方式为左右翻转，初始位置在舞台右侧，面向-90°方向；</p><p>（2）1秒后，恐龙移动到巫师面前，并切换造型为dragon-c变成喷火龙，同时巫师说“你好！”2秒。</p><p><img src=\"q36-1.jpg\" /></p><p><img src=\"q36-2.jpg\" /></p>",
+      "images": [
+        "q36-1.jpg",
+        "q36-2.jpg",
+        "q36-3.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "参考程序：",
+      "analysisHtml": "<p>参考程序：</p><p><img src=\"q36-3.png\" /></p>",
+      "status": "draft",
+      "sourceOrder": 35
+    },
+    {
+      "no": 37,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "丛林探险 一、准备工作 （1）删除默认小猫角色，添加角色：Avery Walking； （2）添加背景：Bedroom 3、Jungle。 二、功能实现 （1）点击绿旗，初始背景为Bedroom 3，小女孩初始造型为avery walking-a，初始位置在舞台左侧，面向右方； （2） 1秒后，小女孩从舞台左侧切换着造型移动到舞台右侧； （3） 舞台切换为Jungle背景。",
+      "stemHtml": "<p>丛林探险</p><p>一、准备工作</p><p>（1）删除默认小猫角色，添加角色：Avery Walking；</p><p>（2）添加背景：Bedroom 3、Jungle。</p><p>二、功能实现</p><p>（1）点击绿旗，初始背景为Bedroom 3，小女孩初始造型为avery walking-a，初始位置在舞台左侧，面向右方；</p><p>（2） 1秒后，小女孩从舞台左侧切换着造型移动到舞台右侧；</p><p>（3） 舞台切换为Jungle背景。</p><p><img src=\"q37-1.jpg\" /></p><p><img src=\"q37-2.jpg\" /></p><p><img src=\"q37-3.jpg\" /></p>",
+      "images": [
+        "q37-1.jpg",
+        "q37-2.jpg",
+        "q37-3.jpg",
+        "q37-4.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "参考程序：",
+      "analysisHtml": "<p>参考程序：</p><p><img src=\"q37-4.png\" /></p>",
+      "status": "draft",
+      "sourceOrder": 36
+    }
+  ]
+}

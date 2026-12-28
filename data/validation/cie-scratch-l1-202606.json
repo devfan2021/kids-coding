@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-28T13:05:03",
+  "dataDir": "data",
+  "papers": [
+    {
+      "slug": "cie-scratch-l1-202606",
+      "questionCount": 37,
+      "sectionCounts": {
+        "单选题": 25,
+        "判断题": 10,
+        "问答题": 2
+      },
+      "actualTotalScore": 100,
+      "expectedTotalScore": 100,
+      "referencedImageCount": 104,
+      "mediaFileCount": 104,
+      "completeness": "complete",
+      "droppedCount": 0,
+      "sourceSha256": "15fb442be4c5b14be149f2a4375128b02ec909e69824da0d0bd02904964eda69"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "releaseGate": {
+    "machineValidationPassed": true,
+    "manualReviewRequired": false,
+    "note": "机器通过不等于内容正确；缺题、去重和分值警告必须人工核对原文。"
+  }
+}

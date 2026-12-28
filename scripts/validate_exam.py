@@ -314,8 +314,16 @@ def validate_paper(doc, data_dir, json_path, report):
         if qtype == "coding":
             if options or answers:
                 report.error("coding.options", path, "编程题不应有客观选项或字母答案")
-            if not q.get("analysis", "").strip():
-                report.error("coding.rubric", f"{path}.analysis", "编程题必须保留评分标准")
+            analysis_detail = re.sub(
+                r"[【】]?(?:参考程序|评分标准|试题解析)[【】]?\s*[：:]?",
+                "",
+                q.get("analysis", ""),
+            ).strip()
+            if not analysis_detail and not analysis_refs:
+                report.error(
+                    "coding.rubric", f"{path}.analysis",
+                    "编程题必须保留评分标准或参考程序（文字/图片）",
+                )
         else:
             if len(options) < 2:
                 report.error("question.options", f"{path}.options", "客观题至少需要 2 个选项")
@@ -455,7 +463,10 @@ def check_expectations(summary, expected, report):
             "type": q.get("type"),
             "answer": q.get("answer"),
             "optionCount": len(q.get("options", [])),
+            "optionContents": [o.get("content") for o in q.get("options", [])],
             "imageCount": len(q.get("images", [])),
+            "stemImageCount": q.get("stemHtml", "").count("<img"),
+            "analysisImageCount": q.get("analysisHtml", "").count("<img"),
             "score": q.get("score"),
         }
         for key, wanted in item.items():
@@ -505,6 +516,7 @@ def load_json(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", default="data", help="包含 papers/ 与 media/ 的目录")
+    ap.add_argument("--paper", action="append", default=[], help="只校验指定 slug，可重复传入")
     ap.add_argument("--expect", action="append", default=[], help="可选回归基线，可重复传入")
     ap.add_argument("--compare", help="与另一份已接受输出做语义及图片哈希对比")
     ap.add_argument("--report", help="将机器可读校验报告写入指定 JSON 文件")
@@ -512,6 +524,14 @@ def main():
 
     data_dir = Path(args.data)
     files = sorted((data_dir / "papers").glob("*.json"))
+    if args.paper:
+        selected = set(args.paper)
+        files = [path for path in files if path.stem in selected]
+        found = {path.stem for path in files}
+        missing = sorted(selected - found)
+        if missing:
+            print(f"错误：未找到指定试卷 {', '.join(missing)}", file=sys.stderr)
+            return 2
     if not files:
         print(f"错误：{data_dir / 'papers'} 下没有题库 JSON", file=sys.stderr)
         return 2

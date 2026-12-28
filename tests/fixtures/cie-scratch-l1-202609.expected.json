@@ -31,6 +31,15 @@
       "stemContains": "切换到指定的背景"
     },
     {
+      "no": 3,
+      "type": "single",
+      "answer": ["D"],
+      "optionCount": 4,
+      "optionContents": ["Castle 2", "Castle 3", "Castle 4", "可能切换到四个背景中的任意一个"],
+      "imageCount": 2,
+      "score": 2
+    },
+    {
       "no": 25,
       "type": "single",
       "answer": ["B"],
@@ -43,6 +52,7 @@
       "type": "judge",
       "answer": ["A"],
       "optionCount": 2,
+      "optionContents": ["正确", "错误"],
       "imageCount": 1,
       "score": 2
     },
@@ -51,6 +61,7 @@
       "type": "judge",
       "answer": ["A"],
       "optionCount": 2,
+      "optionContents": ["正确", "错误"],
       "imageCount": 1,
       "score": 2
     },
