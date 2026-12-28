@@ -320,9 +320,11 @@ def validate_paper(doc, data_dir, json_path, report):
                 q.get("analysis", ""),
             ).strip()
             if not analysis_detail and not analysis_refs:
-                report.error(
+                # 有原卷整卷缺参考答案的先例（如三级 202606），这类缺失属于原始导出缺陷，
+                # 不补写、不阻断入库，但必须作为人工复核项保留。
+                report.warn(
                     "coding.rubric", f"{path}.analysis",
-                    "编程题必须保留评分标准或参考程序（文字/图片）",
+                    "编程题缺少评分标准或参考程序（文字/图片），需人工确认原卷是否确实没有",
                 )
         else:
             if len(options) < 2:

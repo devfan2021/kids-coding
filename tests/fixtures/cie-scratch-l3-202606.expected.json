@@ -1,0 +1,97 @@
+{
+  "slug": "cie-scratch-l3-202606",
+  "sourceSha256": "b0585033700ca6ff54e703715a0ce5b7c27981767a9d7045f40739067ea9343a",
+  "questionCount": 31,
+  "sectionCounts": {
+    "单选题": 18,
+    "判断题": 10,
+    "问答题": 3
+  },
+  "actualTotalScore": 101,
+  "expectedTotalScore": 101,
+  "completeness": "complete",
+  "droppedCount": 0,
+  "mediaFileCount": 58,
+  "questionChecks": [
+    {
+      "no": 1,
+      "type": "single",
+      "answer": [
+        "B"
+      ],
+      "optionCount": 4,
+      "imageCount": 2,
+      "score": 2,
+      "optionContents": [
+        "5 90 60",
+        "5 90 72",
+        "6 60 72",
+        "6 90 60"
+      ]
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "answer": [
+        "D"
+      ],
+      "optionCount": 4,
+      "imageCount": 1,
+      "score": 2,
+      "optionContents": [
+        "先说“成功了”再说“失败了”",
+        "说“成功了”",
+        "说“失败了”",
+        "什么都不会说"
+      ]
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "answer": [
+        "B"
+      ],
+      "optionCount": 4,
+      "imageCount": 5,
+      "score": 2
+    },
+    {
+      "no": 28,
+      "type": "judge",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 2,
+      "imageCount": 1,
+      "score": 2,
+      "optionContents": [
+        "正确",
+        "错误"
+      ]
+    },
+    {
+      "no": 29,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 5,
+      "score": 15
+    },
+    {
+      "no": 30,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 2,
+      "score": 15
+    },
+    {
+      "no": 31,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 5,
+      "score": 15
+    }
+  ]
+}

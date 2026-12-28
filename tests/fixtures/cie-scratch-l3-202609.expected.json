@@ -1,0 +1,97 @@
+{
+  "slug": "cie-scratch-l3-202609",
+  "sourceSha256": "f1bf8f463f8a674233405d588e908b2c7fbd9d4b5d9b858b2c9d32834d316598",
+  "questionCount": 31,
+  "sectionCounts": {
+    "单选题": 18,
+    "判断题": 10,
+    "问答题": 3
+  },
+  "actualTotalScore": 101,
+  "expectedTotalScore": 101,
+  "completeness": "complete",
+  "droppedCount": 0,
+  "mediaFileCount": 55,
+  "questionChecks": [
+    {
+      "no": 1,
+      "type": "single",
+      "answer": [
+        "B"
+      ],
+      "optionCount": 4,
+      "imageCount": 1,
+      "score": 2,
+      "optionContents": [
+        "0",
+        "50",
+        "240",
+        "-240"
+      ]
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "answer": [
+        "C"
+      ],
+      "optionCount": 4,
+      "imageCount": 5,
+      "score": 2
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "answer": [
+        "C"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "optionContents": [
+        "让角色每隔1秒切换一次造型",
+        "让角色移动到鼠标指针的位置",
+        "统计小猫吃到苹果的次数，并显示在舞台上",
+        "让角色一直跟随鼠标移动"
+      ]
+    },
+    {
+      "no": 28,
+      "type": "judge",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 2,
+      "imageCount": 0,
+      "score": 2,
+      "optionContents": [
+        "正确",
+        "错误"
+      ]
+    },
+    {
+      "no": 29,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 3,
+      "score": 15
+    },
+    {
+      "no": 30,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 2,
+      "score": 15
+    },
+    {
+      "no": 31,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 6,
+      "score": 15
+    }
+  ]
+}

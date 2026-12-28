@@ -1,0 +1,1327 @@
+{
+  "paper": {
+    "slug": "cie-scratch-l3-202606",
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 3,
+    "source": "official",
+    "status": "draft",
+    "originalTitle": "202606 青少年软件编程等级考试Scratch三级真题",
+    "durationMin": 60,
+    "totalScore": 100,
+    "passScore": 60,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 18,
+        "scorePer": 2,
+        "startNo": 1,
+        "actualCount": 18
+      },
+      {
+        "name": "判断题",
+        "type": "judge",
+        "count": 10,
+        "scorePer": 2,
+        "startNo": 19,
+        "actualCount": 10
+      },
+      {
+        "name": "问答题",
+        "type": "coding",
+        "count": 3,
+        "scorePer": 15,
+        "startNo": 29,
+        "actualCount": 3
+      }
+    ],
+    "questionCount": 31,
+    "year": 2026,
+    "month": 6,
+    "title": "电子学会 Scratch 3级 2026年06月真题",
+    "sourceFile": "db9c0725-b292-40b1-a249-0f68fc5b9771_202606 青少年软件编程等级考试Scratch三级真题.doc",
+    "parsedAt": "2026-12-28T18:17:41",
+    "dropped": [],
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 31,
+      "actualQuestionCount": 31,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 101,
+      "actualTotalScore": 101,
+      "issues": [
+        {
+          "type": "scoreMismatch",
+          "detail": "有效题分值合计 101，卷面声明 100"
+        }
+      ],
+      "checkedAt": "2026-12-28T18:17:41"
+    },
+    "extraction": {
+      "format": "mhtml",
+      "parser": "scripts/import_exam.py",
+      "parserVersion": "1.3",
+      "sourceSha256": "b0585033700ca6ff54e703715a0ce5b7c27981767a9d7045f40739067ea9343a",
+      "attachmentCount": 58,
+      "referencedImageCount": 58,
+      "exportedImageCount": 58,
+      "missingAttachments": [],
+      "warnings": [
+        "第 29 题缺少解析",
+        "第 30 题缺少解析",
+        "第 31 题缺少解析",
+        "题目分值合计 0，与卷面总分 100 不一致",
+        "原卷各小节每题分值导出为 0（单选/判断/问答均写“每题0分”），已按同系列 202603、202609 卷补为 2/2/15，需人工确认"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "要想绘制出如下图所示的图案，程序①②③空缺处应填的数值分别是？（ ）",
+      "stemHtml": "<p>要想绘制出如下图所示的图案，程序①②③空缺处应填的数值分别是？（ ）</p><p><img src=\"q01-1.jpg\" /></p><p><img src=\"q01-2.jpg\" /></p>",
+      "images": [
+        "q01-1.jpg",
+        "q01-2.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "5 90 60",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "5 90 72",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "6 60 72",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "6 90 60",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "图形由5个正方形组成，使用两层循环，则1处为5，2处为绘制一个正方形，右转90度。外层循环旋转角度为360/5=72度，3处填72。",
+      "analysisHtml": "<p>图形由5个正方形组成，使用两层循环，则1处为5，2处为绘制一个正方形，右转90度。外层循环旋转角度为360/5=72度，3处填72。</p>",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，程序运行后输入 9，小猫会说出？（ ）",
+      "stemHtml": "<p>默认小猫角色，程序运行后输入 9，小猫会说出？（ ）</p><p><img src=\"q02-1.jpg\" /></p>",
+      "images": [
+        "q02-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "先说“成功了”再说“失败了”",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "说“成功了”",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "说“失败了”",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "什么都不会说",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "输入9，则 我的变量 初值为9。首先判断 我的变量 是否为偶数，不成立，程序结束，小猫 什么都不会说。",
+      "analysisHtml": "<p>输入9，则 我的变量 初值为9。首先判断 我的变量 是否为偶数，不成立，程序结束，小猫 什么都不会说。</p>",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下列哪个选项可以绘制出如下图所示的图案？（ ）",
+      "stemHtml": "<p>下列哪个选项可以绘制出如下图所示的图案？（ ）</p><p><img src=\"q03-1.jpg\" /></p>",
+      "images": [
+        "q03-1.jpg",
+        "q03-2.jpg",
+        "q03-3.jpg",
+        "q03-4.jpg",
+        "q03-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q03-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q03-3.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q03-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q03-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "图形可以看做5个 / 组成，循环5次，AD排除。每个 / 是先面向45度，再面向135度绘制，选项B正确，选项C则是颜色不对。",
+      "analysisHtml": "<p>图形可以看做5个 / 组成，循环5次，AD排除。每个 / 是先面向45度，再面向135度绘制，选项B正确，选项C则是颜色不对。</p>",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小猫和螃蟹运行下列程序后，舞台上能看到？（ ）",
+      "stemHtml": "<p>小猫和螃蟹运行下列程序后，舞台上能看到？（ ）</p><p><img src=\"q04-1.jpg\" /></p><p><img src=\"q04-2.jpg\" /></p><p><img src=\"q04-3.jpg\" /></p>",
+      "images": [
+        "q04-1.jpg",
+        "q04-2.jpg",
+        "q04-3.jpg",
+        "q04-4.jpg",
+        "q04-5.jpg",
+        "q04-6.jpg",
+        "q04-7.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q04-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q04-5.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q04-6.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q04-7.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "小猫是先克隆，在移动，故有4只小猫。螃蟹则是先移动再克隆，最后一个克隆体和本体重叠，只能看到3个螃蟹。",
+      "analysisHtml": "<p>小猫是先克隆，在移动，故有4只小猫。螃蟹则是先移动再克隆，最后一个克隆体和本体重叠，只能看到3个螃蟹。</p>",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下列场景中，必须使用变量才能实现的是？（ ）",
+      "stemHtml": "<p>下列场景中，必须使用变量才能实现的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "让角色移动10步",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "随时记录剩余生命值并实时变化",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "切换角色造型",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "播放背景音乐",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "变量一般用于程序运行过程中可能产生变化的量，本题答案为选项B。",
+      "analysisHtml": "<p>变量一般用于程序运行过程中可能产生变化的量，本题答案为选项B。</p>",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，点击绿旗后，一直按住鼠标指针，小猫会？（ ）",
+      "stemHtml": "<p>默认小猫角色，点击绿旗后，一直按住鼠标指针，小猫会？（ ）</p><p><img src=\"q06-1.jpg\" /></p>",
+      "images": [
+        "q06-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "旋转一次",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "永远旋转",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "原地不动",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "走来走去",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "点击绿旗后，一直按住鼠标指针，循环的判断条件一开始就满足，循环直接结束，小猫不动。",
+      "analysisHtml": "<p>点击绿旗后，一直按住鼠标指针，循环的判断条件一开始就满足，循环直接结束，小猫不动。</p>",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "使用下列积木在舞台区印出的图案，可以通过下列哪个选项的积木将这些图案全部清除？（ ）",
+      "stemHtml": "<p>使用下列积木在舞台区印出的图案，可以通过下列哪个选项的积木将这些图案全部清除？（ ）</p><p><img src=\"q07-1.jpg\" /></p>",
+      "images": [
+        "q07-1.jpg",
+        "q07-2.jpg",
+        "q07-3.jpg",
+        "q07-4.jpg",
+        "q07-5.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q07-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q07-3.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q07-4.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q07-5.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "图章的图案属于画笔绘制，可以使用“全部清除”清掉。",
+      "analysisHtml": "<p>图章的图案属于画笔绘制，可以使用“全部清除”清掉。</p>",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "关于克隆体的说法，下列说法正确的是？（ ）",
+      "stemHtml": "<p>关于克隆体的说法，下列说法正确的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "克隆体可以执行“当绿旗被点击”中的代码",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "不能修改克隆体的大小和颜色，必须与本体完全相同",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "克隆体可以被再次克隆",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "克隆体无法接收广播消息",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "克隆体只能执行“克隆体启动”的程序和一些事件程序，不能执行“当绿旗被点击”中的代码；克隆体可以修改大小和颜色等属性；克隆体也可以再次被克隆；克隆体可以接收处理广播消息，也可以发生消息。",
+      "analysisHtml": "<p>克隆体只能执行“克隆体启动”的程序和一些事件程序，不能执行“当绿旗被点击”中的代码；克隆体可以修改大小和颜色等属性；克隆体也可以再次被克隆；克隆体可以接收处理广播消息，也可以发生消息。</p>",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小明制作了一个“智能穿衣系统”，系统会根据输入的气温自动帮助小明更换衣服，当输入的气温为20度时，小明会穿上什么服装？（ ）",
+      "stemHtml": "<p>小明制作了一个“智能穿衣系统”，系统会根据输入的气温自动帮助小明更换衣服，当输入的气温为20度时，小明会穿上什么服装？（ ）</p><p><img src=\"q09-1.jpg\" /></p>",
+      "images": [
+        "q09-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "睡衣",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "T恤",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "长袖",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "羽绒服",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "输入20，首先判断 >28 不成立，执行“否则”里的程序；再判断 > 15 成立，执行换成长袖。",
+      "analysisHtml": "<p>输入20，首先判断 &gt;28 不成立，执行“否则”里的程序；再判断 &gt; 15 成立，执行换成长袖。</p>",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序后，小猫会说出？（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序后，小猫会说出？（ ）</p><p><img src=\"q10-1.jpg\" /></p>",
+      "images": [
+        "q10-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "2",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "3",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "4",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "5",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "重复执行直到 i>4，即i>4时循环结束，当 i 为5时，满足 i>4 的条件。",
+      "analysisHtml": "<p>重复执行直到 i&gt;4，即i&gt;4时循环结束，当 i 为5时，满足 i&gt;4 的条件。</p>",
+      "status": "draft",
+      "sourceOrder": 9
+    },
+    {
+      "no": 11,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，按下空格键后，想要让角色小猫原地跳跃 6 次，程序红框处应该填写的数字是？（ ）",
+      "stemHtml": "<p>默认小猫角色，按下空格键后，想要让角色小猫原地跳跃 6 次，程序红框处应该填写的数字是？（ ）</p><p><img src=\"q11-1.jpg\" /></p>",
+      "images": [
+        "q11-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "2",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "3",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "4",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "6",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "内循环执行2次，每次小猫y坐标增加再减小，相当于跳跃1次，所以内循环小猫跳跃2次。要让角色小猫原地跳跃 6 次，则外循环为 3 次。",
+      "analysisHtml": "<p>内循环执行2次，每次小猫y坐标增加再减小，相当于跳跃1次，所以内循环小猫跳跃2次。要让角色小猫原地跳跃 6 次，则外循环为 3 次。</p>",
+      "status": "draft",
+      "sourceOrder": 10
+    },
+    {
+      "no": 12,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下列哪个选项积木的值为 true？（ ）",
+      "stemHtml": "<p>下列哪个选项积木的值为 true？（ ）</p>",
+      "images": [
+        "q12-1.jpg",
+        "q12-2.jpg",
+        "q12-3.jpg",
+        "q12-4.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q12-1.jpg",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q12-2.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q12-3.jpg",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q12-4.jpg",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "选项A，5>3（true），2>1（true），与运算结果为：true；选项B，3>5（false），与运算结果为：false；选项C，6>8（false），9>10（false），或运算结果为：false；选项D，7>2（true），再使用不成立取反，结果为：false。",
+      "analysisHtml": "<p>选项A，5&gt;3（true），2&gt;1（true），与运算结果为：true；选项B，3&gt;5（false），与运算结果为：false；选项C，6&gt;8（false），9&gt;10（false），或运算结果为：false；选项D，7&gt;2（true），再使用不成立取反，结果为：false。</p>",
+      "status": "draft",
+      "sourceOrder": 11
+    },
+    {
+      "no": 13,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序后，小猫的坐标【不可能】是？（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序后，小猫的坐标【不可能】是？（ ）</p><p><img src=\"q13-1.jpg\" /></p>",
+      "images": [
+        "q13-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "（-200，50）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "（150，100）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "（200，-50）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "（0，150）",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "选项D的y坐标150，不在 [-100, 100] 范围。",
+      "analysisHtml": "<p>选项D的y坐标150，不在 [-100, 100] 范围。</p>",
+      "status": "draft",
+      "sourceOrder": 12
+    },
+    {
+      "no": 14,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，变量“现价”的范围是？（ ）",
+      "stemHtml": "<p>运行下列程序后，变量“现价”的范围是？（ ）</p><p><img src=\"q14-1.jpg\" /></p>",
+      "images": [
+        "q14-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "10-30",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "60-80",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "70-90",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "90-100",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "原价设为100，折扣为10到30的随机数。则现价的最小为，折扣为30时，即：100-30=70；则现价的最大为，折扣为10时，即：100-10=90。",
+      "analysisHtml": "<p>原价设为100，折扣为10到30的随机数。则现价的最小为，折扣为30时，即：100-30=70；则现价的最大为，折扣为10时，即：100-10=90。</p>",
+      "status": "draft",
+      "sourceOrder": 13
+    },
+    {
+      "no": 15,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列倒计时器程序后，小猫一共说了几个数字？（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列倒计时器程序后，小猫一共说了几个数字？（ ）</p><p><img src=\"q15-1.jpg\" /></p>",
+      "images": [
+        "q15-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "9个",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "10个",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "11个",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "0个",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "时间初始为10，执行循环：每次先说时间，时间再减小，当时间减小到0时循环结束，小猫说的是：10、9、……、1，共10个数。",
+      "analysisHtml": "<p>时间初始为10，执行循环：每次先说时间，时间再减小，当时间减小到0时循环结束，小猫说的是：10、9、……、1，共10个数。</p>",
+      "status": "draft",
+      "sourceOrder": 14
+    },
+    {
+      "no": 16,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "列车长需要等乘客都上车后，再说“列车即将出发”。运行下列程序，列车长什么时候说“列车即将出发”？（ ）",
+      "stemHtml": "<p>列车长需要等乘客都上车后，再说“列车即将出发”。运行下列程序，列车长什么时候说“列车即将出发”？（ ）</p><p><img src=\"q16-1.jpg\" /></p><p><img src=\"q16-2.jpg\" /></p>",
+      "images": [
+        "q16-1.jpg",
+        "q16-2.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "立即就说",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "等3秒后",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "等乘客说完“我上车了”后",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "永远不会说",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "首先广播“乘客请上车”并等待消息执行完。消息“乘客请上车”的执行等待3秒和说“我上车了”2秒，共5秒。所以“列车即将出发”需要等待5秒后说出，即：等乘客说完“我上车了”后。",
+      "analysisHtml": "<p>首先广播“乘客请上车”并等待消息执行完。消息“乘客请上车”的执行等待3秒和说“我上车了”2秒，共5秒。所以“列车即将出发”需要等待5秒后说出，即：等乘客说完“我上车了”后。</p>",
+      "status": "draft",
+      "sourceOrder": 15
+    },
+    {
+      "no": 17,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小狗、棕熊和马的初始位置如下图所示，点击绿旗，执行下列程序，哪些角色移动了？（ ）",
+      "stemHtml": "<p>小狗、棕熊和马的初始位置如下图所示，点击绿旗，执行下列程序，哪些角色移动了？（ ）</p><p><img src=\"q17-1.jpg\" /></p><p><img src=\"q17-2.jpg\" /></p><p><img src=\"q17-3.jpg\" /></p><p><img src=\"q17-4.jpg\" /></p>",
+      "images": [
+        "q17-1.jpg",
+        "q17-2.jpg",
+        "q17-3.jpg",
+        "q17-4.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "只有小狗动了",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "只有小熊和马动了",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "3只动物都动了",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "只有小狗和马动了",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "广播消息后，所有角色都会收到消息并移动。",
+      "analysisHtml": "<p>广播消息后，所有角色都会收到消息并移动。</p>",
+      "status": "draft",
+      "sourceOrder": 16
+    },
+    {
+      "no": 18,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "每天日出时，每个新花苞会长出一根茎干。茎干会在白天持续生长。日落时分，茎干会分叉形成两个新的花苞并停止生长。多少天后这株花会长成如下图所示？（ ）",
+      "stemHtml": "<p>每天日出时，每个新花苞会长出一根茎干。茎干会在白天持续生长。日落时分，茎干会分叉形成两个新的花苞并停止生长。多少天后这株花会长成如下图所示？（ ）</p><p><img src=\"q18-1.jpg\" /></p><p><img src=\"q18-2.jpg\" /></p>",
+      "images": [
+        "q18-1.jpg",
+        "q18-2.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "5",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "11",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "16",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "32",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "观察树的最大层次为5，所以是5天后。",
+      "analysisHtml": "<p>观察树的最大层次为5，所以是5天后。</p>",
+      "status": "draft",
+      "sourceOrder": 17
+    },
+    {
+      "no": 19,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序后，舞台上会出现 2 个三角形。（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序后，舞台上会出现 2 个三角形。（ ）</p><p><img src=\"q19-1.jpg\" /></p>",
+      "images": [
+        "q19-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "先绘制一个三角形后抬笔，所以不会绘制出第二个三角形。",
+      "analysisHtml": "<p>先绘制一个三角形后抬笔，所以不会绘制出第二个三角形。</p>",
+      "status": "draft",
+      "sourceOrder": 18
+    },
+    {
+      "no": 20,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "如下图所示，设置变量为滑杆模式，可以通过手动拖动来改变它的值。（ ）",
+      "stemHtml": "<p>如下图所示，设置变量为滑杆模式，可以通过手动拖动来改变它的值。（ ）</p><p><img src=\"q20-1.jpg\" /></p>",
+      "images": [
+        "q20-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "正确，滑杆模式，可以通过手动拖动来改变它的值。",
+      "analysisHtml": "<p>正确，滑杆模式，可以通过手动拖动来改变它的值。</p>",
+      "status": "draft",
+      "sourceOrder": 19
+    },
+    {
+      "no": 21,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "新建变量后，不能修改变量的名字。（ ）",
+      "stemHtml": "<p>新建变量后，不能修改变量的名字。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "可以修改变量的名字。",
+      "analysisHtml": "<p>可以修改变量的名字。</p>",
+      "status": "draft",
+      "sourceOrder": 20
+    },
+    {
+      "no": 22,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "发送广播消息的角色只能发送消息，不能接收其他角色发来的消息。（ ）",
+      "stemHtml": "<p>发送广播消息的角色只能发送消息，不能接收其他角色发来的消息。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "所有角色（包括舞台）都可以接收其它角色或自己发来的消息。",
+      "analysisHtml": "<p>所有角色（包括舞台）都可以接收其它角色或自己发来的消息。</p>",
+      "status": "draft",
+      "sourceOrder": 21
+    },
+    {
+      "no": 23,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序，当按下空格键后，小猫会向上移动。（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序，当按下空格键后，小猫会向上移动。（ ）</p><p><img src=\"q23-1.jpg\" /></p>",
+      "images": [
+        "q23-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "程序逻辑是按下空格，向上移到，松开向下移动。",
+      "analysisHtml": "<p>程序逻辑是按下空格，向上移到，松开向下移动。</p>",
+      "status": "draft",
+      "sourceOrder": 22
+    },
+    {
+      "no": 24,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "程序运行后，舞台区有如下4个克隆体小球，点击舞台区左上角的停止按钮后，舞台区的克隆体小球会全部消失。（ ）",
+      "stemHtml": "<p>程序运行后，舞台区有如下4个克隆体小球，点击舞台区左上角的停止按钮后，舞台区的克隆体小球会全部消失。（ ）</p><p><img src=\"q24-1.jpg\" /></p>",
+      "images": [
+        "q24-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "正确，停止按钮会删除所有克隆体。",
+      "analysisHtml": "<p>正确，停止按钮会删除所有克隆体。</p>",
+      "status": "draft",
+      "sourceOrder": 23
+    },
+    {
+      "no": 25,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小猫初始位置如下图所示，多次按下空格键，运行下列程序，小猫有可能移到粉球位置。（ ）",
+      "stemHtml": "<p>小猫初始位置如下图所示，多次按下空格键，运行下列程序，小猫有可能移到粉球位置。（ ）</p><p><img src=\"q25-1.jpg\" /></p><p><img src=\"q25-2.jpg\" /></p>",
+      "images": [
+        "q25-1.jpg",
+        "q25-2.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "变量“位置”的值1到3，不可能移到粉球位置。",
+      "analysisHtml": "<p>变量“位置”的值1到3，不可能移到粉球位置。</p>",
+      "status": "draft",
+      "sourceOrder": 24
+    },
+    {
+      "no": 26,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "使用重复执行直到积木，是先判断条件，条件如果成立，就会执行里面的程序内容。（ ）",
+      "stemHtml": "<p>使用重复执行直到积木，是先判断条件，条件如果成立，就会执行里面的程序内容。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "使用重复执行直到积木，是先判断条件，条件如果成立，就会终止循环。",
+      "analysisHtml": "<p>使用重复执行直到积木，是先判断条件，条件如果成立，就会终止循环。</p>",
+      "status": "draft",
+      "sourceOrder": 25
+    },
+    {
+      "no": 27,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "图章积木不会改变画笔的落笔、抬笔状态。（ ）",
+      "stemHtml": "<p>图章积木不会改变画笔的落笔、抬笔状态。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "正确，图章积木只执行图章操作，不会改变画笔的落笔、抬笔状态。",
+      "analysisHtml": "<p>正确，图章积木只执行图章操作，不会改变画笔的落笔、抬笔状态。</p>",
+      "status": "draft",
+      "sourceOrder": 26
+    },
+    {
+      "no": 28,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "分别运行下列两段程序，运行效果一样：按下鼠标切换成造型2，松开鼠标切换成造型1。（ ）",
+      "stemHtml": "<p>分别运行下列两段程序，运行效果一样：按下鼠标切换成造型2，松开鼠标切换成造型1。（ ）</p><p><img src=\"q28-1.jpg\" /></p>",
+      "images": [
+        "q28-1.jpg"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "正确，两段程序判断条件相反，执行的程序也是相反，功能一样。",
+      "analysisHtml": "<p>正确，两段程序判断条件相反，执行的程序也是相反，功能一样。</p>",
+      "status": "draft",
+      "sourceOrder": 27
+    },
+    {
+      "no": 29,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "植树造林 一、准备工作 （1）删除默认小猫角色，添加角色：Tree1； （2）给Tree1添加一个小球造型Ball-a； （3）添加背景：Desert，Forest； （4）创建一个变量：数量。 二、功能实现 （1）点击绿旗，树木角色换成Ball-a造型，大小为50，舞台换成Desert背景； （2）树木角色不停地移到鼠标指针的位置； （3）每按下一次鼠标键，就在原地克隆出1个树木角色； （4）每个克隆体，等待2-3之间取随机数秒，大小设为10到40之间随机数，换成tree1造型； （5）程序开始时变量“数量”初始值为0，每当一个克隆体换成tree1造型后，“数量”增加1； （6）当数量等于10的时候，背景换成Forest，树木角色隐藏，程序结束。",
+      "stemHtml": "<p>植树造林</p><p>一、准备工作</p><p>（1）删除默认小猫角色，添加角色：Tree1；</p><p>（2）给Tree1添加一个小球造型Ball-a；</p><p>（3）添加背景：Desert，Forest；</p><p>（4）创建一个变量：数量。</p><p>二、功能实现</p><p>（1）点击绿旗，树木角色换成Ball-a造型，大小为50，舞台换成Desert背景；</p><p>（2）树木角色不停地移到鼠标指针的位置；</p><p>（3）每按下一次鼠标键，就在原地克隆出1个树木角色；</p><p>（4）每个克隆体，等待2-3之间取随机数秒，大小设为10到40之间随机数，换成tree1造型；</p><p>（5）程序开始时变量“数量”初始值为0，每当一个克隆体换成tree1造型后，“数量”增加1；</p><p>（6）当数量等于10的时候，背景换成Forest，树木角色隐藏，程序结束。</p><p><img src=\"q29-1.jpg\" /></p><p><img src=\"q29-2.jpg\" /></p><p><img src=\"q29-3.jpg\" /></p><p><img src=\"q29-4.jpg\" /></p><p><img src=\"q29-5.png\" /></p>",
+      "images": [
+        "q29-1.jpg",
+        "q29-2.jpg",
+        "q29-3.jpg",
+        "q29-4.jpg",
+        "q29-5.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 28
+    },
+    {
+      "no": 30,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "绘制“六棱心” 一、准备工作 （1）保留默认小猫角色； （2）默认白色背景。 二、功能实现 （1）小猫角色隐藏，画笔设置为红色，粗细设置为3； （2）绘制如下图所示的图形，长度自定义，不超出舞台即可。 提示：五个六边形，每个六边形画完后，右转60度，画下一个六边形。",
+      "stemHtml": "<p>绘制“六棱心”</p><p>一、准备工作</p><p>（1）保留默认小猫角色；</p><p>（2）默认白色背景。</p><p>二、功能实现</p><p>（1）小猫角色隐藏，画笔设置为红色，粗细设置为3；</p><p>（2）绘制如下图所示的图形，长度自定义，不超出舞台即可。</p><p>提示：五个六边形，每个六边形画完后，右转60度，画下一个六边形。</p><p><img src=\"q30-1.jpg\" /></p><p><img src=\"q30-2.png\" /></p>",
+      "images": [
+        "q30-1.jpg",
+        "q30-2.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 29
+    },
+    {
+      "no": 31,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "智能电梯超载预警系统 在现代智能建筑中，电梯都配备了高精度的重量传感器。为了防止危险发生，电梯的大脑（AI系统）需要在每一位新乘客进入时，瞬间计算出总重量，并判断是否超载。请你化身系统工程师，为一栋大楼的电梯编写这段“智能防超载”的程序。 一、准备工作 （1）删除默认小猫角色，添加角色：Retro Robot； （2）添加背景：Hall； （3）建立三个全局变量，分别命名为 “最大载重”、“已载重量”、“预计总重”。 二、功能实现 （1）点击绿旗后，将变量“最大载重” 设为800到1000之间的随机数（代表不同型号的电梯）；将 “已载重量” 设为700到800之间的随机数（代表电梯里原本就有的人的重量）； （2）机器人说出：“本电梯最大载重 [最大载重] kg，目前已载重 [已载重量] kg”3 秒； （3）机器人询问：“检测到新乘客进入，请输入您的体重（kg）：” 并等待； （4）程序计算出 “预计总重” （预计总重 = 已载重量 + 回答的体重）； （5）安全研判逻辑（核心测试点）： 如果 预计总重 < 最大载重 或者 预计总重 = 最大载重，机器人说：“电梯即将关门上行！”2秒。 如果 预计总重 > 最大载重，机器人需要用减法算出超出了多少重量，机器人说“警报！电梯已超载 [超出的重量] kg，请新乘客退出！”2秒。",
+      "stemHtml": "<p>智能电梯超载预警系统</p><p>在现代智能建筑中，电梯都配备了高精度的重量传感器。为了防止危险发生，电梯的大脑（AI系统）需要在每一位新乘客进入时，瞬间计算出总重量，并判断是否超载。请你化身系统工程师，为一栋大楼的电梯编写这段“智能防超载”的程序。</p><p>一、准备工作</p><p>（1）删除默认小猫角色，添加角色：Retro Robot；</p><p>（2）添加背景：Hall；</p><p>（3）建立三个全局变量，分别命名为 “最大载重”、“已载重量”、“预计总重”。</p><p>二、功能实现</p><p>（1）点击绿旗后，将变量“最大载重” 设为800到1000之间的随机数（代表不同型号的电梯）；将 “已载重量” 设为700到800之间的随机数（代表电梯里原本就有的人的重量）；</p><p>（2）机器人说出：“本电梯最大载重 [最大载重] kg，目前已载重 [已载重量] kg”3 秒；</p><p>（3）机器人询问：“检测到新乘客进入，请输入您的体重（kg）：” 并等待；</p><p>（4）程序计算出 “预计总重” （预计总重 = 已载重量 + 回答的体重）；</p><p>（5）安全研判逻辑（核心测试点）： 如果 预计总重 &lt; 最大载重 或者 预计总重 = 最大载重，机器人说：“电梯即将关门上行！”2秒。</p><p>如果 预计总重 &gt; 最大载重，机器人需要用减法算出超出了多少重量，机器人说“警报！电梯已超载 [超出的重量] kg，请新乘客退出！”2秒。</p><p><img src=\"q31-1.jpg\" /></p><p><img src=\"q31-2.jpg\" /></p><p><img src=\"q31-3.jpg\" /></p><p><img src=\"q31-4.jpg\" /></p><p><img src=\"q31-5.jpg\" /></p>",
+      "images": [
+        "q31-1.jpg",
+        "q31-2.jpg",
+        "q31-3.jpg",
+        "q31-4.jpg",
+        "q31-5.jpg"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 30
+    }
+  ]
+}

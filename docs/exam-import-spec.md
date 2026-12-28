@@ -1,6 +1,6 @@
 # 真题 Word 结构化解析：实施与校验规范
 
-> 版本：1.3
+> 版本：1.4
 > 状态：一期执行标准，可交付外部模型独立执行
 > 参考实现：[import_exam.py](../scripts/import_exam.py)
 > 独立校验器：[validate_exam.py](../scripts/validate_exam.py)
@@ -14,8 +14,11 @@
 | `cie-scratch-l1-202603` | 37 题 / 100 分 | `complete` | `ac79aafb18a0` | [fixture](../tests/fixtures/cie-scratch-l1-202603.expected.json) |
 | `cie-scratch-l1-202606` | 37 题 / 100 分 | `complete` | `15fb442be4c5` | [fixture](../tests/fixtures/cie-scratch-l1-202606.expected.json) |
 | `cie-scratch-l1-202609` | 35 题 / 96 分 | `incomplete`（缺 2 道判断题） | `f617a88e83fd` | [fixture](../tests/fixtures/cie-scratch-l1-202609.expected.json) |
+| `cie-scratch-l3-202603` | 31 题 / 101 分 | `complete` | `1e91b781e1f1` | [fixture](../tests/fixtures/cie-scratch-l3-202603.expected.json) |
+| `cie-scratch-l3-202606` | 31 题 / 101 分 | `complete`（3 道问答原卷无参考程序） | `b0585033700c` | [fixture](../tests/fixtures/cie-scratch-l3-202606.expected.json) |
+| `cie-scratch-l3-202609` | 31 题 / 101 分 | `complete` | `f1bf8f463f8a` | [fixture](../tests/fixtures/cie-scratch-l3-202609.expected.json) |
 
-三份都是同系列 MHTML 模板，但细节不同：202606 的编程题把参考程序截图放在答案区；**202603 起选项标号从「A、」改为「A：」全角冒号**。**新样本必须另建 fixture，不能套用其他卷的题数或答案。**
+同系列 MHTML 模板，细节差异：202606 一级的编程题把参考程序截图放在答案区；**202603 起选项标号从「A、」改为「A：」全角冒号**。**三级三卷的小节分值声明 18×2 + 10×2 + 3×15 = 101，与卷面「总分 100」自相矛盾，按原卷保留并记 `scoreMismatch` 提示**；三级 202606 的小节分值在原文档里导出为 0，已按 202603/202609 补为 2/2/15 并在 `extraction.warnings` 留痕，且三道问答题原卷无参考答案。**新样本必须另建 fixture，不能套用其他卷的题数或答案。**
 
 ---
 
@@ -437,7 +440,7 @@ data/
 | 题目 | 题型与小节一致，分值与小节一致，难度枚举合法，题干非空 |
 | 选项 | 标号连续且不重复；文字/图片不同时为空；`isCorrect` 为布尔值 |
 | 答案 | 标号存在；单选/判断恰一个，多选至少两个；与 `isCorrect` 完全一致 |
-| 解析 | 客观题解析非空；编程题必须有评分标准或参考程序（文字/图片），且无客观答案 |
+| 解析 | 客观题解析非空；编程题应保留评分标准或参考程序（文字/图片），缺失时降为人工复核提示而非阻断，且编程题无客观答案 |
 | HTML | 仅白名单标签和属性；无外部资源、data URI、危险路径 |
 | 图片清单 | `images[]` 与题干/选项/解析实际引用完全相等，顺序正确且无重复 |
 | 图片文件 | 所有引用文件存在；目录中无孤儿图片；导出数与引用统计一致 |
@@ -452,6 +455,7 @@ data/
 - `paper.incomplete`：原卷缺题；
 - `paper.scoreMismatch`：卷面总分与有效题分值不一致；
 - `paper.dropped`：存在去重剔除块；
+- `coding.rubric`：编程题缺少评分标准或参考程序（原卷可能整卷缺失，如三级 202606）；
 - 解析器 `extraction.warnings` 中的截断、格式、图片异常。
 
 `0` 退出码的含义仅为“机器契约通过”。只要存在 warning，报告的 `manualReviewRequired` 就为 `true`。
@@ -614,6 +618,7 @@ SHA-256: f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6
 
 ### 变更记录
 
+- **1.4（2026-12-28）**：新增 Scratch 三级 202603 / 202606 / 202609 三个样本与 fixture；校验级别调整：编程题缺少评分标准或参考程序由阻断错误改为人工复核提示 `coding.rubric`（原卷整卷缺失时不得补写，也不阻断入库）；补充小节分值缺失时的处理约定（202606 原卷每题 0 分，按同系列补 2/2/15 并在 `extraction.warnings` 留痕）。
 - **1.3（2026-12-28）**：新增 202603 样本（37 题 / 100 分 / `complete`）与 fixture；选项标号正则兼容全角冒号「A：」，旧卷「A、」不受影响；解析器版本升级为 1.3。
 - **1.2（2026-12-28）**：补齐跨模型交付形态：新增第 0 节快速开始（解析 → 校验 → 双跑对比的固定命令与通过判据）、第 10.4 节交付报告模板；样本清单含两份 fixture 与原文 SHA-256；校验示例改用 `--paper` 按卷限定，并说明 `--compare` 可对比正式目录。
 - **1.1（2026-12-28）**：新增 202606 样本；支持编程题 answer 区参考程序图片和一般解析区图片；修复文字选项正文重复拼接；校验器增加 `optionContents`、题干/解析图片数基线检查，解析器版本升级为 1.2。

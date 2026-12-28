@@ -1,0 +1,97 @@
+{
+  "slug": "cie-scratch-l3-202603",
+  "sourceSha256": "1e91b781e1f173a3d34f3ca5a43090a38212f1a6c61ed0f0225b41d30ff08bf2",
+  "questionCount": 31,
+  "sectionCounts": {
+    "单选题": 18,
+    "判断题": 10,
+    "问答题": 3
+  },
+  "actualTotalScore": 101,
+  "expectedTotalScore": 101,
+  "completeness": "complete",
+  "droppedCount": 0,
+  "mediaFileCount": 63,
+  "questionChecks": [
+    {
+      "no": 1,
+      "type": "single",
+      "answer": [
+        "C"
+      ],
+      "optionCount": 4,
+      "imageCount": 2,
+      "score": 2,
+      "optionContents": [
+        "0",
+        "5",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "answer": [
+        "C"
+      ],
+      "optionCount": 4,
+      "imageCount": 2,
+      "score": 2,
+      "optionContents": [
+        "点击绿旗后，气球会变换颜色三次后消失",
+        "点击绿旗后，按下空格键，气球会变换颜色三次，不会消失",
+        "点击绿旗后，按下空格键，气球会变换颜色三次后消失",
+        "点击绿旗后，按下空格键，气球没有任何变化"
+      ]
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "answer": [
+        "D"
+      ],
+      "optionCount": 4,
+      "imageCount": 5,
+      "score": 2
+    },
+    {
+      "no": 28,
+      "type": "judge",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 2,
+      "imageCount": 1,
+      "score": 2,
+      "optionContents": [
+        "正确",
+        "错误"
+      ]
+    },
+    {
+      "no": 29,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 5,
+      "score": 15
+    },
+    {
+      "no": 30,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 7,
+      "score": 15
+    },
+    {
+      "no": 31,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 2,
+      "score": 15
+    }
+  ]
+}
