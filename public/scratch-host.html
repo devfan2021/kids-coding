@@ -71,10 +71,19 @@
           // 第二个位置传语言会被当成分离播放器模式，导致脚手架 store 里没有 scratchGui。
           // 语言改为读 URL 的 ?lang=zh-cn，由组件内部自行识别。
           var App = mod.AppStateHOC ? mod.AppStateHOC(mod.default) : mod.default;
+          var absUrl = function (rel) {
+            return new URL(rel, window.location.href).href;
+          };
           // basePath 默认是 "./"，资源会被解析到站点根目录 /static/...；
           // 编辑器产物实际托管在 /scratch/ 下，这里显式指向相对当前页的 ./scratch/。
+          // assetHost 默认是 assets.scratch.mit.edu，国内不可达；改为本地 /scratch-assets
+          // 路由（由 scripts/install-scratch.mjs 下载到 public/scratch/asset-store）。
           ReactDOM.render(
-            React.createElement(App, { canSave: false, basePath: "./scratch/" }),
+            React.createElement(App, {
+              canSave: false,
+              basePath: absUrl("./scratch/"),
+              assetHost: absUrl("./scratch-assets").replace(/\/$/, ""),
+            }),
             root
           );
           notify({ type: "scratch-ready" });
