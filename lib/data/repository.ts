@@ -1,4 +1,4 @@
-import type { AnswerRecord, AttemptRecord, Paper, PaperMeta } from "@/lib/domain/types";
+import type { AnswerRecord, AttemptRecord, Paper, PaperMeta, StudyItem } from "@/lib/domain/types";
 
 export interface PaperFilter {
   boardCode?: string;
@@ -24,4 +24,14 @@ export interface AttemptRepository {
   submit(attemptId: string): Promise<AttemptRecord>;
   get(attemptId: string): Promise<AttemptRecord | null>;
   answersOf(attemptId: string): Promise<AnswerRecord[]>;
+}
+
+/** 复盘数据：错题本与收藏 */
+export interface StudyRepository {
+  /** 只统计「已作答且答错」的客观题，题干重复出现时合并 */
+  listWrong(userId: string): Promise<StudyItem[]>;
+  listFavorites(userId: string): Promise<StudyItem[]>;
+  favoriteIds(userId: string): Promise<string[]>;
+  /** 返回切换后的状态：true 表示已收藏 */
+  toggleFavorite(userId: string, questionId: string): Promise<boolean>;
 }

@@ -1,5 +1,10 @@
 import { prisma } from "./prisma-client";
-import type { AttemptRepository, PaperFilter, PaperRepository } from "./repository";
+import type {
+  AttemptRepository,
+  PaperFilter,
+  PaperRepository,
+  StudyRepository,
+} from "./repository";
 import { gradePaper } from "@/lib/domain/scoring";
 import type {
   AttemptRecord,
@@ -9,6 +14,7 @@ import type {
   PaperMeta,
   Question,
   QuestionType,
+  StudyItem,
 } from "@/lib/domain/types";
 
 function parseImages(raw: string): string[] {
@@ -18,6 +24,45 @@ function parseImages(raw: string): string[] {
   } catch {
     return [];
   }
+}
+
+type OptionRow = { label: string; content: string; image: string; isCorrect: boolean };
+type QuestionRow = {
+  id: string;
+  type: string;
+  difficulty: string;
+  stem: string;
+  stemHtml: string;
+  images: string;
+  analysis: string;
+  analysisHtml: string;
+  kpCode: string;
+  options: OptionRow[];
+};
+
+/** Prisma 行 → 领域对象，复盘类查询与答题共用 */
+function mapQuestionRow(q: QuestionRow, no: number, score: number): Question {
+  return {
+    id: q.id,
+    no,
+    type: q.type as QuestionType,
+    score,
+    difficulty: q.difficulty as Difficulty,
+    stem: q.stem,
+    stemHtml: q.stemHtml,
+    images: parseImages(q.images),
+    analysis: q.analysis,
+    analysisHtml: q.analysisHtml,
+    kpCode: q.kpCode,
+    options: [...q.options]
+      .sort((a, b) => a.label.localeCompare(b.label))
+      .map((o) => ({
+        label: o.label,
+        content: o.content,
+        image: o.image,
+        isCorrect: o.isCorrect,
+      })),
+  };
 }
 
 export const paperRepository: PaperRepository = {
@@ -250,5 +295,84 @@ export const attemptRepository: AttemptRepository = {
       }
       return { questionId: r.questionId, answer, isCorrect: r.isCorrect };
     });
+  },
+};
+
+export const studyRepository: StudyRepository = {
+  async listWrong(userId: string): Promise<StudyItem[]> {
+    const rows = await prisma.attemptAnswer.findMany({
+      where: {
+        isCorrect: false,
+        attempt: { userId, status: "submitted" },
+        question: { type: { in: ["single", "multiple", "judge"] } },
+      },
+      include: {
+        question: {
+          include: { options: true, papers: { include: { paper: true }, take: 1 } },
+        },
+      },
+      orderBy: { attempt: { submittedAt: "desc" } },
+    });
+
+    const grouped = new Map<string, StudyItem>();
+    for (const row of rows) {
+      const link = row.question.papers[0];
+      if (!link) continue;
+      const existing = grouped.get(row.questionId);
+      if (existing) {
+        existing.wrongCount += 1;
+        continue;
+      }
+      grouped.set(row.questionId, {
+        question: mapQuestionRow(row.question, link.no, link.score),
+        paperId: link.paper.id,
+        paperTitle: link.paper.title,
+        wrongCount: 1,
+      });
+    }
+    return [...grouped.values()];
+  },
+
+  async listFavorites(userId: string): Promise<StudyItem[]> {
+    const rows = await prisma.favorite.findMany({
+      where: { userId },
+      include: {
+        question: {
+          include: { options: true, papers: { include: { paper: true }, take: 1 } },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    const items: StudyItem[] = [];
+    for (const row of rows) {
+      const link = row.question.papers[0];
+      if (!link) continue;
+      items.push({
+        question: mapQuestionRow(row.question, link.no, link.score),
+        paperId: link.paper.id,
+        paperTitle: link.paper.title,
+        wrongCount: 0,
+      });
+    }
+    return items;
+  },
+
+  async favoriteIds(userId: string): Promise<string[]> {
+    const rows = await prisma.favorite.findMany({
+      where: { userId },
+      select: { questionId: true },
+    });
+    return rows.map((r) => r.questionId);
+  },
+
+  async toggleFavorite(userId: string, questionId: string): Promise<boolean> {
+    const key = { userId_questionId: { userId, questionId } };
+    const existing = await prisma.favorite.findUnique({ where: key });
+    if (existing) {
+      await prisma.favorite.delete({ where: key });
+      return false;
+    }
+    await prisma.favorite.create({ data: { userId, questionId } });
+    return true;
   },
 };

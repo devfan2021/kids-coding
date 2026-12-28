@@ -5,7 +5,7 @@ import {
   levelLabel,
 } from "@/lib/domain/format";
 import { isObjective } from "@/lib/domain/scoring";
-import type { Paper, PaperMeta, Question } from "@/lib/domain/types";
+import type { Paper, PaperMeta, Question, StudyItem } from "@/lib/domain/types";
 
 /* ---------------- 视图模型：组件只认识这一层 ---------------- */
 
@@ -190,4 +190,39 @@ export function toResultQuestions(
       analysisText: q.analysis,
     };
   });
+}
+
+export interface StudyCardView {
+  id: string;
+  paperId: string;
+  paperTitle: string;
+  meta: string;
+  blocks: Block[];
+  options: OptionView[];
+  correctAnswer: string[];
+  analysisBlocks: Block[];
+  wrongCount: number;
+}
+
+/** 错题本 / 收藏共用：带正确答案与解析的只读卡片 */
+export function toStudyCard(item: StudyItem): StudyCardView {
+  const q = item.question;
+  const mediaBase = `/media/${item.paperId}`;
+  return {
+    id: q.id,
+    paperId: item.paperId,
+    paperTitle: item.paperTitle,
+    meta: `第 ${q.no} 题 · ${TYPE_LABEL[q.type]} · ${q.score} 分`,
+    blocks: htmlToBlocks(q.stemHtml || q.stem, mediaBase),
+    options: q.options.map((o) => ({
+      label: o.label,
+      blocks: htmlToBlocks(
+        o.image ? `<p><img src="${o.image}" /></p>` : `<p>${o.content}</p>`,
+        mediaBase,
+      ),
+    })),
+    correctAnswer: q.options.filter((o) => o.isCorrect).map((o) => o.label),
+    analysisBlocks: htmlToBlocks(q.analysisHtml || q.analysis, mediaBase),
+    wrongCount: item.wrongCount,
+  };
 }

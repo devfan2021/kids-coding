@@ -64,3 +64,11 @@ export interface AnswerRecord {
   answer: string[];
   isCorrect: boolean;
 }
+
+/** 错题本 / 收藏里的条目：题目 + 出处 */
+export interface StudyItem {
+  question: Question;
+  paperId: string;
+  paperTitle: string;
+  wrongCount: number;
+}

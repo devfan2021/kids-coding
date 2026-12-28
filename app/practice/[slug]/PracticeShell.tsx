@@ -6,22 +6,31 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Blocks } from "@/components/Blocks";
 import { formatDuration } from "@/lib/domain/format";
 import type { PracticePaperView, QuestionView } from "@/lib/view/adapters";
+import { toggleFavoriteAction } from "@/app/actions";
 import { saveAnswerAction, submitAttemptAction } from "./actions";
 
 interface Props {
   paper: PracticePaperView;
   attemptId: string;
   initialAnswers: Record<string, string[]>;
+  initialFavorites: string[];
   remainingSec: number;
 }
 
-export function PracticeShell({ paper, attemptId, initialAnswers, remainingSec }: Props) {
+export function PracticeShell({
+  paper,
+  attemptId,
+  initialAnswers,
+  initialFavorites,
+  remainingSec,
+}: Props) {
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>(initialAnswers);
   const [remaining, setRemaining] = useState(remainingSec);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>(initialFavorites);
 
   const question = paper.questions[index];
   const answeredCount = useMemo(
@@ -67,6 +76,14 @@ export function PracticeShell({ paper, attemptId, initialAnswers, remainingSec }
     void saveAnswerAction(attemptId, paper.id, q.id, next).catch(() => {});
   }
 
+  function toggleFavorite(id: string) {
+    const saved = favorites.includes(id);
+    setFavorites((prev) => (saved ? prev.filter((x) => x !== id) : [...prev, id]));
+    void toggleFavoriteAction(id).catch(() => {
+      setFavorites((prev) => (saved ? [...prev, id] : prev.filter((x) => x !== id)));
+    });
+  }
+
   function jump(to: number) {
     setIndex(Math.min(Math.max(to, 0), paper.questions.length - 1));
     setSheetOpen(false);
@@ -92,6 +109,17 @@ export function PracticeShell({ paper, attemptId, initialAnswers, remainingSec }
               {index + 1} / {paper.questions.length} 题 · 已答 {answeredCount}
             </p>
           </div>
+          <button
+            onClick={() => toggleFavorite(question.id)}
+            aria-label={favorites.includes(question.id) ? "取消收藏" : "收藏本题"}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-base ${
+              favorites.includes(question.id)
+                ? "border-warn/40 bg-warn/5 text-warn"
+                : "border-line text-muted"
+            }`}
+          >
+            {favorites.includes(question.id) ? "★" : "☆"}
+          </button>
           <span
             className={`rounded-full px-2.5 py-1 text-xs tabular-nums ${
               timeLow ? "bg-warn/10 text-warn" : "bg-page text-muted"

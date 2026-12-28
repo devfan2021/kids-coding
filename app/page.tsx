@@ -72,6 +72,21 @@ export default async function HomePage({
         </span>
       </Link>
 
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <Link
+          href="/wrong"
+          className="flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px]"
+        >
+          错题本 <span className="text-muted">→</span>
+        </Link>
+        <Link
+          href="/favorites"
+          className="flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px]"
+        >
+          收藏夹 <span className="text-muted">→</span>
+        </Link>
+      </div>
+
       <p className="mt-6 text-xs leading-5 text-muted">
         一期只上线了电子学会 Scratch 一级部分考期；其余分类暂无真题，进入后为空列表。
       </p>

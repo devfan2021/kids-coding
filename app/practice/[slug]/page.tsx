@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { CURRENT_USER } from "@/lib/auth";
-import { attemptRepository, paperRepository } from "@/lib/data";
+import { attemptRepository, paperRepository, studyRepository } from "@/lib/data";
 import { toPracticePaper } from "@/lib/view/adapters";
 import { PracticeShell } from "./PracticeShell";
 
@@ -23,11 +23,16 @@ export default async function PracticePage({
   const usedSec = Math.floor((Date.now() - attempt.startedAt.getTime()) / 1000);
   const remainingSec = Math.max(paper.durationMin * 60 - usedSec, 0);
 
+  const favorites = (await studyRepository.favoriteIds(CURRENT_USER.id)).filter((id) =>
+    paper.questions.some((q) => q.id === id),
+  );
+
   return (
     <PracticeShell
       paper={view}
       attemptId={attempt.id}
       initialAnswers={draft}
+      initialFavorites={favorites}
       remainingSec={remainingSec}
     />
   );

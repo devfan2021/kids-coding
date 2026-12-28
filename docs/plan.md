@@ -454,9 +454,13 @@ app/
     PracticeShell.tsx          客户端交互：选项、计时、答题卡、交卷
     actions.ts                 server actions：单题落库、交卷判分
   result/[id]/page.tsx         成绩与逐题解析
+  wrong/page.tsx               错题本
+  favorites/page.tsx           收藏夹
+  actions.ts                   收藏切换（server action）
   media/[...path]/route.ts     题图直读 data/media
 components/
   Blocks.tsx                   结构化块渲染（文本块 / 图片块）
+  StudyCard.tsx                错题 / 收藏共用卡片
 lib/
   domain/                      纯逻辑：types、scoring、format
   data/                        repository 接口 + Prisma 实现
@@ -474,7 +478,8 @@ prisma/
   seed.ts                      JSON → SQLite（幂等）
 ```
 
-> 尚未实现：错题本、收藏、练习记录、导入校对页（对应 P3 与 P1 剩余项）。
+> 已实现：选考试、真题列表、答题、结果、错题本、收藏。
+> 尚未实现：练习记录（/me）、导入校对页。
 
 
 ### 7.2 数据与结构分离（硬约束）
