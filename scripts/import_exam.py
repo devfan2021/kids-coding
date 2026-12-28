@@ -567,6 +567,40 @@ def derive_meta(paper):
     return paper
 
 
+def assess_completeness(paper, questions):
+    """以卷面声明为基准，判定题目是否齐全（只标记，不阻断入库）。"""
+    sections = paper["sections"]
+    expected = sum(s["count"] for s in sections)
+    actual = len(questions)
+    issues = []
+    for s in sections:
+        gap = s["count"] - s["actualCount"]
+        if gap <= 0:
+            continue
+        first = s["actualCount"] + 1
+        last = s["count"]
+        issues.append(
+            {
+                "section": s["name"],
+                "declared": s["count"],
+                "actual": s["actualCount"],
+                "missing": gap,
+                "position": f"第 {first} 题" if gap == 1 else f"第 {first}–{last} 题",
+                "suspectedCause": "该位置内容与其它题重复或导出错位，原文已无有效题目",
+            }
+        )
+    return {
+        "status": "complete" if expected == actual else "incomplete",
+        "expectedQuestionCount": expected,
+        "actualQuestionCount": actual,
+        "missingQuestionCount": max(expected - actual, 0),
+        "expectedTotalScore": sum(s["count"] * s["scorePer"] for s in sections),
+        "actualTotalScore": sum(q["score"] for q in questions),
+        "issues": issues,
+        "checkedAt": datetime.now().isoformat(timespec="seconds"),
+    }
+
+
 def write_preview(doc, path, media_prefix):
     """生成人工校对用的静态页面（P1 校对页的轻量替代）。"""
     paper = doc["paper"]
@@ -597,6 +631,25 @@ def write_preview(doc, path, media_prefix):
             f'<div class="analysis">{q["analysisHtml"] or escape_html(q["analysis"])}</div>'
             f"</details></section>"
         )
+
+    comp = paper.get("completeness") or {}
+    warn_html = ""
+    if comp.get("status") == "incomplete":
+        items = "".join(
+            f"<li>{i['section']}：声明 {i['declared']} 题，实际 {i['actual']} 题，"
+            f"缺 {i['missing']} 题（{i['position']}）</li>"
+            for i in comp.get("issues", [])
+        )
+        dup = "".join(
+            f"<li>已剔除重复块：{escape_html(d['stem'][:30])}…</li>"
+            for d in paper.get("dropped", [])
+        )
+        warn_html = (
+            f'<div class="warn"><b>题目不完整</b>：实际 {comp["actualQuestionCount"]} / '
+            f'声明 {comp["expectedQuestionCount"]} 题，分值 {comp["actualTotalScore"]} / '
+            f"{comp['expectedTotalScore']}。<ul>{items}{dup}</ul></div>"
+        )
+
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -625,10 +678,15 @@ def write_preview(doc, path, media_prefix):
   details {{ margin-top: 10px; font-size: 13px; }}
   summary {{ cursor: pointer; color: #52525b; }}
   .analysis {{ color: #3f3f46; }}
+  .warn {{ border: 1px solid #efaa17; background: #fffbeb; color: #422006;
+           border-radius: 8px; padding: 10px 12px 10px 28px; font-size: 13px; margin-bottom: 16px; }}
+  .warn b {{ color: #b45309; }}
+  .warn ul {{ margin: 6px 0 0; padding-left: 16px; }}
 </style></head><body>
 <h1>{escape_html(paper['title'])}</h1>
 <div class="meta">{paper['questionCount']} 题 · {paper['totalScore']} 分 · {paper.get('durationMin', '?')} 分钟
  · 来源 {escape_html(paper['sourceFile'])}</div>
+{warn_html}
 {"".join(cards)}
 </body></html>"""
     with open(path, "w", encoding="utf-8") as f:
@@ -658,6 +716,7 @@ def main():
     paper["sourceFile"] = os.path.basename(args.source)
     paper["parsedAt"] = datetime.now().isoformat(timespec="seconds")
     paper["dropped"] = dropped
+    paper["completeness"] = assess_completeness(paper, questions)
     for q in questions:
         q.pop("_order", None)
 
@@ -692,6 +751,13 @@ def main():
     print(f"题量  {paper['questionCount']} 题  "
           + " / ".join(f"{s['name']}{s['actualCount']}" for s in paper["sections"]))
     print(f"分值  {paper['totalScore']} 分，限时 {paper.get('durationMin', '?')} 分钟")
+    comp = paper["completeness"]
+    gap = ""
+    if comp["status"] != "complete":
+        gap = "（缺 {} 题，分值 {}/{}）· 需人工确认".format(
+            comp["missingQuestionCount"], comp["actualTotalScore"], comp["expectedTotalScore"]
+        )
+    print(f"完整  {comp['status']}：{comp['actualQuestionCount']}/{comp['expectedQuestionCount']} 题{gap}")
     print(f"图片  {exported} 张 -> {media_dir}")
     print(f"JSON  {out_json}")
     print(f"校对  {preview_path}")

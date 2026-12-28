@@ -41,7 +41,7 @@
     "month": 9,
     "title": "电子学会 Scratch 1级 2026年09月真题",
     "sourceFile": "aa0890db-a679-45c1-838f-9e25800de00b_202609 青少年软件编程等级考试Scratch一级真题.doc",
-    "parsedAt": "2026-12-28T10:23:30",
+    "parsedAt": "2026-12-28T10:43:37",
     "dropped": [
       {
         "order": 33,
@@ -57,7 +57,26 @@
         "stem": "神奇魔法 准备工作 保留默认小猫角色，添加两个角色：Party Hats和Wiz",
         "reason": "与第 37 题内容重复，保留编程题版本"
       }
-    ]
+    ],
+    "completeness": {
+      "status": "incomplete",
+      "expectedQuestionCount": 37,
+      "actualQuestionCount": 35,
+      "missingQuestionCount": 2,
+      "expectedTotalScore": 100,
+      "actualTotalScore": 96,
+      "issues": [
+        {
+          "section": "判断题",
+          "declared": 10,
+          "actual": 8,
+          "missing": 2,
+          "position": "第 9–10 题",
+          "suspectedCause": "该位置内容与其它题重复或导出错位，原文已无有效题目"
+        }
+      ],
+      "checkedAt": "2026-12-28T10:43:37"
+    }
   },
   "questions": [
     {

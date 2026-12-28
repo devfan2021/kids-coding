@@ -147,6 +147,8 @@ model Paper {
   totalScore  Int      @default(0)
   source      String   @default("official") // official | adapted | original
   status      String   @default("draft")    // draft | published
+  expectedCount Int    @default(0)          // 卷面声明题量
+  completeness  String @default("unknown")  // complete | incomplete | unknown
   createdAt   DateTime @default(now())
   questions   PaperQuestion[]
   attempts    Attempt[]
@@ -265,6 +267,22 @@ export const BOARDS = [
 ```
 
 等级数值需按官方最新公告校准，改这一处即可。
+
+### 4.4 试卷完整性标记
+
+真题来源不可控（导出错位、缺页、重复），因此每套卷都带一个完整性结论，只标记不阻断：
+
+| 字段 | 说明 |
+|---|---|
+| `expectedCount` | 卷面声明的总题量（各小节「共 N 题」之和） |
+| `completeness` | `complete` / `incomplete` / `unknown` |
+| 解析产物 `completeness` | 含 `issues[]`，逐小节记录声明题量、实际题量、缺失题号区间、疑似原因 |
+
+配套行为：
+
+- 列表页与答题页对 `incomplete` 的卷显示「缺 N 题」标签，不隐藏、不阻断练习
+- 后台能看到缺失位置，便于后续用其它版本补题；补题后重跑导入，状态自动转 `complete`
+- 模考统计只采信 `complete` 的卷，避免用时/得分横向对比失真
 
 ---
 
@@ -398,6 +416,7 @@ Postgres / SQLite
 | 选项形态 | 大量选项本身是图片（`A. <img>`），文字与图片需分开存 |
 | 文档缺陷 | 两道编程题被重复导出：一份套着判断题外壳（正确/错误选项）并吞掉下一节标题，一份是正常问答题小节 |
 | 解析结果 | 有效 35 题（25 单选 + 8 判断 + 2 编程），80 张图，分值合计 96，与卷面 100 差 4 分（缺 2 道判断题） |
+| 完整性结论 | `incomplete`：判断题第 9–10 题缺失，缺失位置被重复导出的编程题占用 |
 
 对应处理：
 
@@ -405,7 +424,7 @@ Postgres / SQLite
 - 题号按小节重新计数 → 用累加序号生成全局 `no`
 - 编程题重复 → 用题干指纹去重，保留「编程题 + 无选项」那一份，剔除项写入 `paper.dropped`
 - 章节标题被吞进上一题解析 → 检测并截断，记 warning
-- 声明题量与实际不符 → 记 warning，不阻断入库，由人工确认是文档缺失还是解析遗漏
+- 声明题量与实际不符 → 记 warning + 写入 `paper.completeness`（`incomplete` + 缺失区间），不阻断入库
 - 图片命名 `<slug>/qNN-k.png`，`option.image` 指向选项图，`stemHtml` 保留题干图文混排顺序
 
 ---
@@ -574,4 +593,5 @@ Pad 不是「后续适配」，而是一期的并列终端：答题页第一版�
 - [ ] Pad 横竖屏旋转后当前题号、已选答案、剩余时间均不丢
 - [ ] 题干图片可点开灯箱并双指缩放，选项命中区不小于 44px
 - [ ] PWA 添加到主屏后可全屏进入答题页
+- [ ] 缺题的卷在列表与答题页显示「缺 N 题」标记，补题重跑后状态转为 `complete`
 - [ ] 题库 JSON 改动后可重跑导入，不产生重复卷/重复题
