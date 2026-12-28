@@ -26,6 +26,7 @@
 | 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7 | plan 偏产品规划，部分设想未实现 |
 | 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | — |
 | 发布到云主机 | [deploy/README.md](deploy/README.md) | — |
+| 评估后续优化项 | [docs/optimization-backlog.md](docs/optimization-backlog.md) | — |
 | 只想确认现状 | 本文 §6 | — |
 
 `docs/exam-import-spec.md` 是题库工作的**唯一执行契约**，包含输入边界、JSON 契约、双跑对比、人工校对清单和交付报告模板。改动该文档必须同步校验器与 fixture。

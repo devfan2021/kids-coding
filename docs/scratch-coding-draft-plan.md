@@ -147,7 +147,7 @@ export function toLabQuestion(paper: Paper, question: Question): LabQuestionView
 - 内容：`第 N 题 · 编程题 · X 分` + `<Blocks blocks={question.blocks} />`（复用现有题图点击放大与图集左右切换）。
 - 支持 `Esc` 关闭；打开时锁 body 滚动，关闭后恢复。
 - 绘图层级：iframe 正常层 < 抽屉/遮罩（z-30/40）< `Blocks` 图片全屏层（现有 z-50，确认盖住抽屉即可）。
-- 本卷其他编程题的切换列为 P2 增强项，本期只展示当前题。
+- 本卷其他编程题的切换已移入 [优化清单](optimization-backlog.md)（OPT-001），本期只展示当前题。
 
 ### 3.4 题目入口
 
