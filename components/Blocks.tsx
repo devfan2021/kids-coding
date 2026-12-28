@@ -51,7 +51,10 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
               <button
                 key={j}
                 type="button"
-                onClick={() => setIndex(inline.index)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIndex(inline.index);
+                }}
                 aria-label="查看大图"
                 className="my-2 block w-fit max-w-full cursor-zoom-in"
               >

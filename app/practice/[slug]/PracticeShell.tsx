@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Blocks } from "@/components/Blocks";
+import { BASE_PATH } from "@/lib/base-path";
 import { formatDuration } from "@/lib/domain/format";
 import type { PracticePaperView, QuestionView } from "@/lib/view/adapters";
 import { toggleFavoriteAction } from "@/app/actions";
@@ -45,7 +46,16 @@ export function PracticeShell({
     Math.min(Math.max(initialIndex, 0), Math.max(paper.questions.length - 1, 0)),
   );
   const [answers, setAnswers] = useState<Record<string, string[]>>(initialAnswers);
+  const durationSec = paper.durationMin * 60;
+  const initialElapsed = Math.min(
+    Math.max(durationSec - remainingSec, 0),
+    durationSec,
+  );
   const [remaining, setRemaining] = useState(remainingSec);
+  const remainingRef = useRef(remainingSec);
+  const deadlineRef = useRef<number | null>(null);
+  const lastFlushedRef = useRef(initialElapsed);
+  const submittingRef = useRef(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [favorites, setFavorites] = useState<string[]>(initialFavorites);
@@ -56,26 +66,111 @@ export function PracticeShell({
     [answers, paper.questions],
   );
 
+  const flushElapsed = useCallback(
+    (useBeacon = false) => {
+      if (submittingRef.current) return;
+      const elapsedSec = Math.min(
+        Math.max(durationSec - remainingRef.current, 0),
+        durationSec,
+      );
+      if (elapsedSec === lastFlushedRef.current) return;
+      lastFlushedRef.current = elapsedSec;
+      const url = `${BASE_PATH}/api/practice/attempts/${attemptId}/elapsed`;
+      const payload = JSON.stringify({ elapsedSec });
+      if (useBeacon && typeof navigator !== "undefined" && navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "application/json" });
+        if (navigator.sendBeacon(url, blob)) return;
+      }
+      void fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true,
+        cache: "no-store",
+      }).catch(() => {});
+    },
+    [attemptId, durationSec],
+  );
+
+  // 只在页面可见且停留时计时；隐藏/离开/切到编辑器时暂停并保存已用时长
   useEffect(() => {
-    const timer = setInterval(() => setRemaining((s) => Math.max(0, s - 1)), 1000);
-    return () => clearInterval(timer);
-  }, []);
+    let interval: number | null = null;
+
+    const sync = () => {
+      if (deadlineRef.current === null) return remainingRef.current;
+      const rem = Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000));
+      if (rem !== remainingRef.current) {
+        remainingRef.current = rem;
+        setRemaining(rem);
+      }
+      return rem;
+    };
+
+    const start = () => {
+      if (interval !== null || remainingRef.current <= 0) return;
+      deadlineRef.current = Date.now() + remainingRef.current * 1000;
+      interval = window.setInterval(sync, 250);
+    };
+
+    const stop = () => {
+      if (interval !== null) {
+        window.clearInterval(interval);
+        interval = null;
+      }
+      if (deadlineRef.current !== null) {
+        const rem = Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000));
+        deadlineRef.current = null;
+        remainingRef.current = rem;
+        setRemaining(rem);
+      }
+    };
+
+    const pauseAndFlush = () => {
+      stop();
+      flushElapsed(true);
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") pauseAndFlush();
+      else start();
+    };
+
+    if (document.visibilityState !== "hidden") start();
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", pauseAndFlush);
+    const flushTimer = window.setInterval(() => {
+      sync();
+      flushElapsed(false);
+    }, 5000);
+    return () => {
+      window.clearInterval(flushTimer);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", pauseAndFlush);
+      pauseAndFlush();
+    };
+  }, [flushElapsed]);
 
   const handleSubmit = useCallback(
     async (auto = false) => {
-      if (submitting) return;
+      if (submitting || submittingRef.current) return;
       const blank = paper.questions.filter((q) => (answers[q.id]?.length ?? 0) === 0).length;
       if (!auto && blank > 0 && !window.confirm(`还有 ${blank} 题未作答，确定交卷吗？`)) return;
+      submittingRef.current = true;
       setSubmitting(true);
+      const elapsedSec = Math.min(
+        Math.max(durationSec - remainingRef.current, 0),
+        durationSec,
+      );
       try {
-        const id = await submitAttemptAction(attemptId);
+        const id = await submitAttemptAction(attemptId, elapsedSec);
         router.push(`/result/${id}`);
       } catch {
+        submittingRef.current = false;
         setSubmitting(false);
         window.alert("交卷失败，请重试");
       }
     },
-    [answers, attemptId, paper.questions, router, submitting],
+    [answers, attemptId, durationSec, paper.questions, router, submitting],
   );
 
   useEffect(() => {
@@ -174,10 +269,20 @@ export function PracticeShell({
                 {question.options.map((o) => {
                   const selected = (answers[question.id] ?? []).includes(o.label);
                   return (
-                    <button
+                    <div
                       key={o.label}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={selected}
                       onClick={() => pick(question, o.label)}
-                      className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors ${
+                      onKeyDown={(e) => {
+                        if (e.target !== e.currentTarget) return;
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          pick(question, o.label);
+                        }
+                      }}
+                      className={`flex w-full cursor-pointer items-start gap-3 rounded-xl border p-3 text-left transition-colors ${
                         selected
                           ? "border-brand bg-brand-soft"
                           : "border-line bg-white hover:border-brand/40"
@@ -193,7 +298,7 @@ export function PracticeShell({
                       <span className="min-w-0 flex-1">
                         <Blocks blocks={o.blocks} />
                       </span>
-                    </button>
+                    </div>
                   );
                 })}
                 {question.type === "multiple" && (

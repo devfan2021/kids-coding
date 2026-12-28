@@ -21,8 +21,10 @@ export interface AttemptRepository {
     answer: string[],
     isCorrect: boolean,
   ): Promise<void>;
+  /** 保存进行中作答已用时长（秒），用于暂停/恢复计时 */
+  saveElapsed(userId: string, attemptId: string, elapsedSec: number): Promise<number>;
   getDraft(attemptId: string): Promise<Record<string, string[]>>;
-  submit(attemptId: string): Promise<AttemptRecord>;
+  submit(attemptId: string, elapsedSec?: number): Promise<AttemptRecord>;
   get(attemptId: string): Promise<AttemptRecord | null>;
   answersOf(attemptId: string): Promise<AnswerRecord[]>;
   /** 记录编程题人工评分，并重算该次作答总分；分数超出 0..该题分值则报错 */

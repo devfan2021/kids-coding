@@ -25,8 +25,8 @@ export async function saveAnswerAction(
   return { ok: true };
 }
 
-export async function submitAttemptAction(attemptId: string) {
-  const record = await attemptRepository.submit(attemptId);
+export async function submitAttemptAction(attemptId: string, elapsedSec?: number) {
+  const record = await attemptRepository.submit(attemptId, elapsedSec);
   revalidatePath(withBasePath("/papers"));
   return record.id;
 }

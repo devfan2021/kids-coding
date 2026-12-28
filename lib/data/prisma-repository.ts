@@ -254,6 +254,22 @@ export const attemptRepository: AttemptRepository = {
     });
   },
 
+  async saveElapsed(userId, attemptId, elapsedSec) {
+    const attempt = await prisma.attempt.findFirst({
+      where: { id: attemptId, userId, status: "in_progress" },
+      include: { paper: { select: { durationMin: true } } },
+    });
+    if (!attempt) throw new Error("作答记录不存在或已交卷");
+    const durationSec = attempt.paper.durationMin * 60;
+    const clamped = Math.min(Math.max(Math.floor(elapsedSec), 0), durationSec);
+    const updated = await prisma.attempt.update({
+      where: { id: attemptId },
+      data: { elapsedSec: clamped },
+      select: { elapsedSec: true },
+    });
+    return updated.elapsedSec;
+  },
+
   async getDraft(attemptId) {
     const rows = await prisma.attemptAnswer.findMany({ where: { attemptId } });
     const map: Record<string, string[]> = {};
@@ -267,15 +283,17 @@ export const attemptRepository: AttemptRepository = {
     return map;
   },
 
-  async submit(attemptId) {
+  async submit(attemptId, elapsedSec) {
     const loaded = await loadGradable(attemptId);
     if (!loaded) throw new Error("作答记录不存在");
 
     const graded = gradePaper(loaded.questions, loaded.answers);
-    const elapsedSec = Math.max(
-      0,
-      Math.round((Date.now() - loaded.attempt.startedAt.getTime()) / 1000),
-    );
+    const durationSec = loaded.attempt.paper.durationMin * 60;
+    const savedElapsed = Math.min(Math.max(loaded.attempt.elapsedSec, 0), durationSec);
+    const finalElapsed =
+      typeof elapsedSec === "number" && Number.isFinite(elapsedSec)
+        ? Math.min(Math.max(Math.floor(elapsedSec), 0), durationSec)
+        : savedElapsed;
 
     const updated = await prisma.attempt.update({
       where: { id: attemptId },
@@ -284,7 +302,7 @@ export const attemptRepository: AttemptRepository = {
         submittedAt: new Date(),
         score: graded.score + manualScoreTotal(loaded.questions, loaded.manual),
         correctCount: graded.correctCount,
-        elapsedSec,
+        elapsedSec: finalElapsed,
       },
     });
     return mapAttempt(updated);

@@ -26,8 +26,10 @@ export default async function PracticePage({
   // 续答：同一张卷子未交卷的作答会被复用，刷新不丢进度
   const attempt = await attemptRepository.start(CURRENT_USER.id, paper.id, "exam");
   const draft = await attemptRepository.getDraft(attempt.id);
-  const usedSec = Math.floor((Date.now() - attempt.startedAt.getTime()) / 1000);
-  const remainingSec = Math.max(paper.durationMin * 60 - usedSec, 0);
+  // 计时只统计页面实际打开的时间，离线/关闭期间不计时
+  const durationSec = paper.durationMin * 60;
+  const usedSec = Math.min(Math.max(attempt.elapsedSec, 0), durationSec);
+  const remainingSec = Math.max(durationSec - usedSec, 0);
 
   const favorites = (await studyRepository.favoriteIds(CURRENT_USER.id)).filter((id) =>
     paper.questions.some((q) => q.id === id),
