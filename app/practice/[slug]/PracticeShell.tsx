@@ -18,6 +18,20 @@ interface Props {
   initialIndex: number;
 }
 
+/** 根据选项的图片/文字尺寸与屏幕宽度，决定单列或两列布局 */
+function optionGridClass(question: QuestionView): string {
+  const densities = question.options.map((o) => o.density);
+  if (densities.length < 2) return "space-y-2.5";
+  if (densities.every((d) => d === "inline")) return "grid grid-cols-2 gap-2.5";
+  if (densities.every((d) => d === "inline" || d === "responsive")) {
+    return "grid grid-cols-1 gap-2.5 sm:grid-cols-2";
+  }
+  if (densities.every((d) => d !== "full")) {
+    return "grid grid-cols-1 gap-2.5 md:grid-cols-2";
+  }
+  return "space-y-2.5";
+}
+
 export function PracticeShell({
   paper,
   attemptId,
@@ -156,13 +170,7 @@ export function PracticeShell({
             <Blocks blocks={question.blocks} className="mt-3" />
 
             {question.objective ? (
-              <div
-                className={`mt-5 ${
-                  question.options.every((o) => o.compact)
-                    ? "grid grid-cols-2 gap-2.5"
-                    : "space-y-2.5"
-                }`}
-              >
+              <div className={`mt-5 ${optionGridClass(question)}`}>
                 {question.options.map((o) => {
                   const selected = (answers[question.id] ?? []).includes(o.label);
                   return (

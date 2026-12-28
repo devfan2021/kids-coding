@@ -16,11 +16,13 @@ import type { Paper, PaperMeta, Question, StudyItem } from "@/lib/domain/types";
 export type Inline = { kind: "text"; text: string } | { kind: "image"; src: string };
 export type Block = { inlines: Inline[] };
 
+export type OptionDensity = "inline" | "responsive" | "responsive-wide" | "full";
+
 export interface OptionView {
   label: string;
   blocks: Block[];
-  /** 纯短文字或小图标选项，可两列紧凑展示 */
-  compact: boolean;
+  /** 选项布局密度：inline 全屏两列；responsive 平板起两列；responsive-wide 更宽屏起两列；full 单列 */
+  density: OptionDensity;
 }
 
 export interface QuestionView {
@@ -182,12 +184,20 @@ function readImageDimension(paperId: string, file: string): { width: number; hei
   return size;
 }
 
-function isCompactOption(o: { content: string; image: string }, paperId: string): boolean {
+function optionDensity(
+  o: { content: string; image: string },
+  paperId: string,
+): OptionDensity {
   const text = (o.content ?? "").trim();
-  if (o.image && text) return false;
-  if (!o.image) return text.length > 0 && text.length <= 8;
+  if (o.image && text) return "full";
+  if (!o.image) return text.length > 0 && text.length <= 8 ? "inline" : "full";
   const dim = readImageDimension(paperId, o.image);
-  return Boolean(dim && Math.max(dim.width, dim.height) <= 80);
+  if (!dim) return "full";
+  const maxSide = Math.max(dim.width, dim.height);
+  if (maxSide <= 120) return "inline";
+  if (maxSide <= 240) return "responsive";
+  if (maxSide <= 320) return "responsive-wide";
+  return "full";
 }
 
 function questionView(q: Question, mediaBase: string, paperId: string): QuestionView {
@@ -202,7 +212,7 @@ function questionView(q: Question, mediaBase: string, paperId: string): Question
     options: q.options.map((o) => ({
       label: o.label,
       blocks: htmlToBlocks(o.image ? `<p><img src="${o.image}" /></p>` : `<p>${o.content}</p>`, mediaBase),
-      compact: isCompactOption({ content: o.content, image: o.image }, paperId),
+      density: optionDensity({ content: o.content, image: o.image }, paperId),
     })),
     objective: isObjective(q.type),
   };
@@ -330,7 +340,7 @@ export function toStudyCard(item: StudyItem): StudyCardView {
         o.image ? `<p><img src="${o.image}" /></p>` : `<p>${o.content}</p>`,
         mediaBase,
       ),
-      compact: isCompactOption({ content: o.content, image: o.image }, item.paperId),
+      density: optionDensity({ content: o.content, image: o.image }, item.paperId),
     })),
     correctAnswer: q.options.filter((o) => o.isCorrect).map((o) => o.label),
     analysisBlocks: htmlToBlocks(q.analysisHtml || q.analysis, mediaBase),
