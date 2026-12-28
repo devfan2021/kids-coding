@@ -3,9 +3,10 @@
 # 少儿编程真题练习站 · 一键发布脚本
 #
 # 用法（在云主机上，仓库根目录执行）：
-#   bash deploy/deploy.sh                # 拉代码 → 装依赖 → 同步题库 → 构建 → 重启 → 健康检查
+#   bash deploy/deploy.sh                # 拉代码 → 装依赖 → 同步题库 → 编辑器产物 → 构建 → 重启 → 健康检查
 #   bash deploy/deploy.sh --nginx        # 额外校验并 reload nginx
 #   bash deploy/deploy.sh --no-pull      # 已经在服务器上手动 git pull 过
+#   bash deploy/deploy.sh --no-scratch   # 跳过 Scratch 编辑器静态产物（运维端不用在线编程时）
 #   bash deploy/deploy.sh --dirty        # 允许工作区有未提交改动（仅调试用）
 #
 # 模型：nginx 只做反向代理，Node 进程常驻，代码目录不放进 nginx root。
@@ -28,6 +29,7 @@ LOCK_FILE="${TMPDIR:-/tmp}/${APP_NAME}-deploy.lock"
 DO_PULL=1
 DO_INSTALL=1
 DO_SEED=1
+DO_SCRATCH=1
 DO_BUILD=1
 DO_NGINX=0
 ALLOW_DIRTY=0
@@ -37,10 +39,11 @@ while [[ $# -gt 0 ]]; do
     --no-pull)    DO_PULL=0 ;;
     --no-install) DO_INSTALL=0 ;;
     --no-seed)    DO_SEED=0 ;;
+    --no-scratch) DO_SCRATCH=0 ;;
     --no-build)   DO_BUILD=0 ;;
     --nginx)      DO_NGINX=1 ;;
     --dirty)      ALLOW_DIRTY=1 ;;
-    -h|--help)    sed -n '2,16p' "$0"; exit 0 ;;
+    -h|--help)    sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "未知参数: $1"; exit 2 ;;
   esac
   shift
@@ -155,7 +158,20 @@ if [[ $DO_SEED -eq 1 ]]; then
   ok "题库校验与同步完成"
 fi
 
-# ------------------------------------------------------------------ 5 构建
+# ------------------------------------------------------------------ 5 编辑器静态产物
+if [[ $DO_SCRATCH -eq 1 ]]; then
+  say "准备 Scratch 编辑器静态产物（public/scratch，约 86 MB，不纳入版本库）"
+  # 脚本幂等：目录已存在则直接跳过；重装需手动 npm run scratch:install -- --force。
+  # 必须放在构建之前：Next 在 build 时收集 public/ 清单，构建后新增的静态文件不会生效。
+  npm run scratch:install
+  [[ -f public/scratch/scratch-gui.js ]] ||
+    die "编辑器产物缺失：public/scratch/scratch-gui.js，可手动执行 npm run scratch:install 排查"
+  ok "编辑器静态产物就绪"
+else
+  warn "跳过 Scratch 编辑器静态产物（--no-scratch），在线编程页 /lab 将不可用"
+fi
+
+# ------------------------------------------------------------------ 6 构建
 if [[ $DO_BUILD -eq 1 ]]; then
   say "构建生产包（BASE_PATH=$BASE_PATH）"
   NODE_ENV=production BASE_PATH="$BASE_PATH" npm run build
@@ -164,7 +180,7 @@ else
   warn "跳过构建（--no-build）"
 fi
 
-# ------------------------------------------------------------------ 6 重启进程
+# ------------------------------------------------------------------ 7 重启进程
 say "重启应用进程（$SERVICE_MANAGER）"
 case "$SERVICE_MANAGER" in
   pm2)
@@ -187,7 +203,7 @@ if [[ "$SERVICE_MANAGER" != "none" ]]; then
   ok "进程已重启"
 fi
 
-# ------------------------------------------------------------------ 7 健康检查
+# ------------------------------------------------------------------ 8 健康检查
 say "健康检查 $HEALTH_URL"
 for i in $(seq 1 30); do
   if curl -fsSL --max-time 2 "$HEALTH_URL" >/dev/null 2>&1; then
@@ -198,7 +214,7 @@ for i in $(seq 1 30); do
   sleep 1
 done
 
-# ------------------------------------------------------------------ 8 nginx
+# ------------------------------------------------------------------ 9 nginx
 if [[ $DO_NGINX -eq 1 ]]; then
   say "校验并 reload nginx"
   sudo nginx -t

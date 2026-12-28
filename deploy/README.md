@@ -38,7 +38,9 @@ sudo /usr/sbin/nginx -t && sudo systemctl reload nginx
 bash deploy/deploy.sh --nginx
 ```
 
-首次运行会自动：装依赖 → 建库 → **独立校验正式题库 JSON 与图片** → 导入 `data/papers/*.json` → 构建 → pm2 启动 → 健康检查。题库校验失败会阻断 seed 和后续发布。
+首次运行会自动：装依赖 → 建库 → **独立校验正式题库 JSON 与图片** → 导入 `data/papers/*.json` → 拉取 Scratch 编辑器静态产物 → 构建 → pm2 启动 → 健康检查。题库校验失败会阻断 seed 和后续发布。
+
+编辑器产物（`public/scratch`，约 86 MB）不进版本库，由 `npm run scratch:install` 从 npm 拉取 `scratch-gui` 预构建包生成；脚本幂等，已存在则跳过，这一步必须在 `npm run build` 之前完成。
 
 首次部署后设置开机自启：
 
@@ -62,6 +64,7 @@ bash deploy/deploy.sh --nginx    # 改了 nginx 配置时加上
 | `--no-pull` | 已手动 pull 过，跳过拉取 |
 | `--no-install` | 依赖没变时跳过 `npm ci` |
 | `--no-seed` | 题库 JSON 没变时跳过入库 |
+| `--no-scratch` | 跳过 Scratch 编辑器静态产物（此时在线编程页 `/lab` 不可用） |
 | `--no-build` | 只重启进程 |
 | `--nginx` | 校验并 reload nginx |
 | `--dirty` | 允许工作区有改动（调试用） |
