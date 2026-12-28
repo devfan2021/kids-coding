@@ -86,12 +86,13 @@ npx prisma db push
 
 ## 6. 当前状态
 
-- **题库六卷**（Scratch 1 级 3 卷、3 级 3 卷）：
+- **题库七卷**（Scratch 1 级 3 卷、3 级 3 卷、4 级 1 卷）：
   - `cie-scratch-l1-202603`：37 题 / 100 分 / `complete`
   - `cie-scratch-l1-202606`：37 题 / 100 分 / `complete`
   - `cie-scratch-l1-202609`：35 题 / 96 分 / `incomplete`（原始导出缺 2 道判断题，属已知缺陷，不补写）
   - `cie-scratch-l3-202603` / `cie-scratch-l3-202609`：各 31 题 / 有效 101 分 / `complete`（原卷小节分值合计 101，卷面写 100，属原卷矛盾，保留原文）
   - `cie-scratch-l3-202606`：31 题 / 有效 101 分 / `complete`，但原卷小节分值全为 0（按同系列补 2/2/15）且 3 道问答无参考程序，两项均需人工确认
+  - `cie-scratch-l4-202609`：24 题 / 100 分 / `complete`（10 单选 + 10 判断 + 4 问答，题量结构与 1/3 级不同）
 - **解析器版本** 1.3，支持 MHTML 模板、答案区/解析区图片、选项标号「A、」与「A：」两种写法
 - **未实现**：练习记录 `/me`、PWA、做题后台 `/admin/import`
 - **已知风险**（详见 review.md）：server actions 未校验资源归属（二期前必修）、SQLite 热备份未用 `.backup`、`BASE_PATH` 多处配置

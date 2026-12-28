@@ -1,0 +1,964 @@
+{
+  "paper": {
+    "slug": "cie-scratch-l4-202609",
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 4,
+    "source": "official",
+    "status": "draft",
+    "originalTitle": "202609 青少年软件编程等级考试Scratch四级真题",
+    "durationMin": 60,
+    "totalScore": 100,
+    "passScore": 60,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 10,
+        "scorePer": 2,
+        "startNo": 1,
+        "actualCount": 10
+      },
+      {
+        "name": "判断题",
+        "type": "judge",
+        "count": 10,
+        "scorePer": 2,
+        "startNo": 11,
+        "actualCount": 10
+      },
+      {
+        "name": "问答题",
+        "type": "coding",
+        "count": 4,
+        "scorePer": 15,
+        "startNo": 21,
+        "actualCount": 4
+      }
+    ],
+    "questionCount": 24,
+    "year": 2026,
+    "month": 9,
+    "title": "电子学会 Scratch 4级 2026年09月真题",
+    "sourceFile": "d5ecd662-f9be-4824-a826-6532c0d8d0af_202609 青少年软件编程等级考试Scratch四级真题.doc",
+    "parsedAt": "2026-12-28T18:38:36",
+    "dropped": [],
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 24,
+      "actualQuestionCount": 24,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 100,
+      "actualTotalScore": 100,
+      "issues": [],
+      "checkedAt": "2026-12-28T18:38:36"
+    },
+    "extraction": {
+      "format": "mhtml",
+      "parser": "scripts/import_exam.py",
+      "parserVersion": "1.3",
+      "sourceSha256": "a89fe1fdb9d9be6b948e7782c3b8d4ce56d65656097c62493d2d22529e1d12fd",
+      "attachmentCount": 45,
+      "referencedImageCount": 45,
+      "exportedImageCount": 45,
+      "missingAttachments": [],
+      "warnings": []
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序，变量“sum”的值是？（ ）",
+      "stemHtml": "<p>运行下列程序，变量“sum”的值是？（ ）</p><p><img src=\"q01-1.png\" /></p>",
+      "images": [
+        "q01-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "20",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "36",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "210",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "55",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "1-20以内，能被2整除也能被3整除的数的和，6+12+18=36。",
+      "analysisHtml": "<p>1-20以内，能被2整除也能被3整除的数的和，6+12+18=36。</p>",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色初始方向为90，初始坐标为(0,0)，运行下列程序后，舞台上会看到？（ ）",
+      "stemHtml": "<p>默认小猫角色初始方向为90，初始坐标为(0,0)，运行下列程序后，舞台上会看到？（ ）</p><p><img src=\"q02-1.png\" /></p>",
+      "images": [
+        "q02-1.png",
+        "q02-2.png",
+        "q02-3.png",
+        "q02-4.png",
+        "q02-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q02-2.png",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q02-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q02-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q02-5.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "五角星的每个顶角为36度，绘制时外转角为144度（180-36）。重复5次移动80步右转144度，恰好绘制出一个五角星。注意区分A和B，根据程序可以判断出，五角星的线段是连续的。",
+      "analysisHtml": "<p>五角星的每个顶角为36度，绘制时外转角为144度（180-36）。重复5次移动80步右转144度，恰好绘制出一个五角星。注意区分A和B，根据程序可以判断出，五角星的线段是连续的。</p>",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，列表的第4项是？（ ）",
+      "stemHtml": "<p>运行下列程序后，列表的第4项是？（ ）</p><p><img src=\"q03-1.png\" /></p>",
+      "images": [
+        "q03-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "虎",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "羊",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "鸡",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "马",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "初始化之后列表为“龙、羊、兔、鸡、虎、猴”，将列表第1项替换为“鼠”后变成“鼠、羊、兔、鸡、虎、猴”，删除第3项之后变成“鼠、羊、鸡、虎、猴”，在第5项前插入马后变成“鼠、羊、鸡、虎、马、猴”，因此第4项为“虎”，选项A符合。",
+      "analysisHtml": "<p>初始化之后列表为“龙、羊、兔、鸡、虎、猴”，将列表第1项替换为“鼠”后变成“鼠、羊、兔、鸡、虎、猴”，删除第3项之后变成“鼠、羊、鸡、虎、猴”，在第5项前插入马后变成“鼠、羊、鸡、虎、马、猴”，因此第4项为“虎”，选项A符合。</p>",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "列表“分数”如下图所示，运行下列程序后，变量“及格人数”的值是？（ ）",
+      "stemHtml": "<p>列表“分数”如下图所示，运行下列程序后，变量“及格人数”的值是？（ ）</p><p><img src=\"q04-1.png\" /></p><p><img src=\"q04-2.png\" /></p>",
+      "images": [
+        "q04-1.png",
+        "q04-2.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "3",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "4",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "5",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "2",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "这段代码的功能是统计列表“分数”中及格（大于或等于60分）的人数。程序初始化计数变量为0，通过循环遍历列表中的每一项，每遇到一个分数≥60就将及格人数加1，遍历结束后说出统计结果。",
+      "analysisHtml": "<p>这段代码的功能是统计列表“分数”中及格（大于或等于60分）的人数。程序初始化计数变量为0，通过循环遍历列表中的每一项，每遇到一个分数≥60就将及格人数加1，遍历结束后说出统计结果。</p>",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序，输入“2026”，角色会说什么？（ ）",
+      "stemHtml": "<p>运行下列程序，输入“2026”，角色会说什么？（ ）</p><p><img src=\"q05-1.png\" /></p>",
+      "images": [
+        "q05-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "奇数",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "偶数",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "2026",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "什么也不说",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "2026除以2的余数等于0，说偶数。",
+      "analysisHtml": "<p>2026除以2的余数等于0，说偶数。</p>",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在智能电网负载监控系统中，为了防止电流过大造成危险，系统需要找出功率最大的那个电器，并在总功率超标时优先切断它。下图程序可以在点击绿旗后说出功率最大的电器名称，程序中“①”处的条件表达式是下列哪个选项？（ ）",
+      "stemHtml": "<p>在智能电网负载监控系统中，为了防止电流过大造成危险，系统需要找出功率最大的那个电器，并在总功率超标时优先切断它。下图程序可以在点击绿旗后说出功率最大的电器名称，程序中“①”处的条件表达式是下列哪个选项？（ ）</p><p><img src=\"q06-1.png\" /></p><p><img src=\"q06-2.png\" /></p>",
+      "images": [
+        "q06-1.png",
+        "q06-2.png",
+        "q06-3.png",
+        "q06-4.png",
+        "q06-5.png",
+        "q06-6.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q06-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q06-4.png",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q06-5.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q06-6.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "该程序的作用是找出功率最高的电器的名称，所以需要先找出最大的功率，再输出这个功率对应的电器的名称。B选项可以比较当前编号的电器功率和变量“最大_功率”的值，若比后者大，则将最大功率记为当前功率。",
+      "analysisHtml": "<p>该程序的作用是找出功率最高的电器的名称，所以需要先找出最大的功率，再输出这个功率对应的电器的名称。B选项可以比较当前编号的电器功率和变量“最大_功率”的值，若比后者大，则将最大功率记为当前功率。</p>",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小猫特工获悉了敌人通信的加密规则，敌人是将信息按照以下顺序进行加密的：①大写字母转为小写字母②小写字母转为大写字母③数字加1④将字符串倒序排列小猫特工截获到的最新加密信息是“NUf5HCTARCs”，根据加密规则进行解密后的信息内容是什么？（ ）",
+      "stemHtml": "<p>小猫特工获悉了敌人通信的加密规则，敌人是将信息按照以下顺序进行加密的：①大写字母转为小写字母②小写字母转为大写字母③数字加1④将字符串倒序排列小猫特工截获到的最新加密信息是“NUf5HCTARCs”，根据加密规则进行解密后的信息内容是什么？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "Scratch6Fun",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "scratch6fun",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "scratch4fun",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "Scratch4Fun",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "解密时只需要将加密规则倒过来就行，即大小写互换、数字减1、左右颠倒重新排列，D选项符合要求。",
+      "analysisHtml": "<p>解密时只需要将加密规则倒过来就行，即大小写互换、数字减1、左右颠倒重新排列，D选项符合要求。</p>",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，角色会说？（ ）",
+      "stemHtml": "<p>运行下列程序后，角色会说？（ ）</p><p><img src=\"q08-1.png\" /></p>",
+      "images": [
+        "q08-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "0",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "6",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "15",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "10",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "图中程序的作用是用递归实现从n到1的累加，n初值为4，4+3+2+1得到10，D选项正确。",
+      "analysisHtml": "<p>图中程序的作用是用递归实现从n到1的累加，n初值为4，4+3+2+1得到10，D选项正确。</p>",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序后，小猫会说什么？（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序后，小猫会说什么？（ ）</p><p><img src=\"q09-1.png\" /></p>",
+      "images": [
+        "q09-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "34",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "5",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "25",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "9",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "阅读程序可知1和2的平方和为5，5和3的平方和为34，A选项正确。",
+      "analysisHtml": "<p>阅读程序可知1和2的平方和为5，5和3的平方和为34，A选项正确。</p>",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序后，小猫说“三角形面积为6”，程序中“①”和“②”处的参数不可能是？（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序后，小猫说“三角形面积为6”，程序中“①”和“②”处的参数不可能是？（ ）</p><p><img src=\"q10-1.png\" /></p>",
+      "images": [
+        "q10-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "3,4",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "6,2",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "3,6",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "1,12",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "将各个选项的参数代入程序推算可知，A、B、D选项对应的面积S都是6，C选项底为3，高为6，三角形面积为9，因此只有C选项不符合要求，选C。",
+      "analysisHtml": "<p>将各个选项的参数代入程序推算可知，A、B、D选项对应的面积S都是6，C选项底为3，高为6，三角形面积为9，因此只有C选项不符合要求，选C。</p>",
+      "status": "draft",
+      "sourceOrder": 9
+    },
+    {
+      "no": 11,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序后，小猫会说“false”。（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序后，小猫会说“false”。（ ）</p><p><img src=\"q11-1.png\" /></p>",
+      "images": [
+        "q11-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "连接成的字符串为“红苹果香桃青香蕉”，是包含“果香”的，所以角色应该说：true.",
+      "analysisHtml": "<p>连接成的字符串为“红苹果香桃青香蕉”，是包含“果香”的，所以角色应该说：true.</p>",
+      "status": "draft",
+      "sourceOrder": 10
+    },
+    {
+      "no": 12,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "给小猫角色创建的自制积木，只能在小猫角色的程序中使用。（ ）",
+      "stemHtml": "<p>给小猫角色创建的自制积木，只能在小猫角色的程序中使用。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "自制积木只能被当前角色调用，但可以多次调，实现代码的复用。",
+      "analysisHtml": "<p>自制积木只能被当前角色调用，但可以多次调，实现代码的复用。</p>",
+      "status": "draft",
+      "sourceOrder": 11
+    },
+    {
+      "no": 13,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "为列表添加数据时，只能在列表尾部添加，不能将它添加到顶部。（ ）",
+      "stemHtml": "<p>为列表添加数据时，只能在列表尾部添加，不能将它添加到顶部。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "为列表添加数据时，可以追加到底部，也可以在顶部或中间。如：在原来第1项前插入新的数据项，即成为新的第1项。",
+      "analysisHtml": "<p>为列表添加数据时，可以追加到底部，也可以在顶部或中间。如：在原来第1项前插入新的数据项，即成为新的第1项。</p>",
+      "status": "draft",
+      "sourceOrder": 12
+    },
+    {
+      "no": 14,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序，输入“我爱编程”，小猫说“程编爱我”。（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序，输入“我爱编程”，小猫说“程编爱我”。（ ）</p><p><img src=\"q14-1.png\" /></p>",
+      "images": [
+        "q14-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "“我爱编程”4个字符，逆序后为“程编爱我”。",
+      "analysisHtml": "<p>“我爱编程”4个字符，逆序后为“程编爱我”。</p>",
+      "status": "draft",
+      "sourceOrder": 13
+    },
+    {
+      "no": 15,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序，角色会说出“5”。（ ）",
+      "stemHtml": "<p>运行下列程序，角色会说出“5”。（ ）</p><p><img src=\"q15-1.png\" /></p>",
+      "images": [
+        "q15-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "这段代码的执行结果是：角色最终说出数字 6。循环条件为“重复执行直到 i > 5”，初始 i 为 1，每次循环 i 增加 1。当 i 为 5 时，条件 5 > 5 不成立，继续执行循环使 i 变为 6；此时 6 > 5 成立，循环终止，因此说出最终的 i 值 6。",
+      "analysisHtml": "<p>这段代码的执行结果是：角色最终说出数字 6。循环条件为“重复执行直到 i &gt; 5”，初始 i 为 1，每次循环 i 增加 1。当 i 为 5 时，条件 5 &gt; 5 不成立，继续执行循环使 i 变为 6；此时 6 &gt; 5 成立，循环终止，因此说出最终的 i 值 6。</p>",
+      "status": "draft",
+      "sourceOrder": 14
+    },
+    {
+      "no": 16,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "列表内容如下图所示，是一个从小到大排序的列表。使用二分查找法查找数字33，需要比较3次就能找到。（ ）",
+      "stemHtml": "<p>列表内容如下图所示，是一个从小到大排序的列表。使用二分查找法查找数字33，需要比较3次就能找到。（ ）</p><p><img src=\"q16-1.png\" /></p>",
+      "images": [
+        "q16-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "第 1 次比较：中间位置 = (1+10)/2 = 5.5 → 取整为 5（或 6，取决于取整方式）通常二分查找取 floor，中间索引 = 5，值为 2533 > 25 → 在后半部分查找，范围缩小为索引 6~10第 2 次比较：新范围 [6, 10]，中间索引 = (6+10)/2 = 8，值为 5633 < 56 → 在前半部分查找，范围缩小为索引 6~7第 3 次比较：新范围 [6, 7]，中间索引 = (6+7)/2 = 6.5 → 取 6，值为 3333 == 33 → 找到！",
+      "analysisHtml": "<p>第 1 次比较：中间位置 = (1+10)/2 = 5.5 → 取整为 5（或 6，取决于取整方式）通常二分查找取 floor，中间索引 = 5，值为 2533 &gt; 25 → 在后半部分查找，范围缩小为索引 6~10第 2 次比较：新范围 [6, 10]，中间索引 = (6+10)/2 = 8，值为 5633&lt;56 → 在前半部分查找，范围缩小为索引 6~7第 3 次比较：新范围 [6, 7]，中间索引 = (6+7)/2 = 6.5 → 取 6，值为 3333 == 33 → 找到！</p>",
+      "status": "draft",
+      "sourceOrder": 15
+    },
+    {
+      "no": 17,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "按下空格键运行下列程序，角色会说“新成员已添加”。（ ）",
+      "stemHtml": "<p>按下空格键运行下列程序，角色会说“新成员已添加”。（ ）</p><p><img src=\"q17-1.png\" /></p><p><img src=\"q17-2.png\" /></p>",
+      "images": [
+        "q17-1.png",
+        "q17-2.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "条件表达式“（列表）包含（）”可以判断列表中是否包含指定的元素，若包含则提示已存在，否则将该成员加入列表。",
+      "analysisHtml": "<p>条件表达式“（列表）包含（）”可以判断列表中是否包含指定的元素，若包含则提示已存在，否则将该成员加入列表。</p>",
+      "status": "draft",
+      "sourceOrder": 16
+    },
+    {
+      "no": 18,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "默认小猫角色，运行下列程序后，如果参数a和b的值正好相等，小猫会说“否”。（ ）",
+      "stemHtml": "<p>默认小猫角色，运行下列程序后，如果参数a和b的值正好相等，小猫会说“否”。（ ）</p><p><img src=\"q18-1.png\" /></p>",
+      "images": [
+        "q18-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "阅读程序可知，自制积木“计算a??b”的作用是先比较a和b的大小，用大的减去小的。如果a和b随机到的数字相等，那么返回值为0，执行第二个分支，角色会说“否”，因此题目说法正确。",
+      "analysisHtml": "<p>阅读程序可知，自制积木“计算a??b”的作用是先比较a和b的大小，用大的减去小的。如果a和b随机到的数字相等，那么返回值为0，执行第二个分支，角色会说“否”，因此题目说法正确。</p>",
+      "status": "draft",
+      "sourceOrder": 17
+    },
+    {
+      "no": 19,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序，变量b的值最终为4。（ ）",
+      "stemHtml": "<p>运行下列程序，变量b的值最终为4。（ ）</p><p><img src=\"q19-1.png\" /></p>",
+      "images": [
+        "q19-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "变量“b”的作用是统计循环次数，a从0开始一直增加到大于10，步长为3，变化过程为3，6，9，12，对应b的数值变化过程为1，2，3，4，因此执行完毕后b的数值为4。",
+      "analysisHtml": "<p>变量“b”的作用是统计循环次数，a从0开始一直增加到大于10，步长为3，变化过程为3，6，9，12，对应b的数值变化过程为1，2，3，4，因此执行完毕后b的数值为4。</p>",
+      "status": "draft",
+      "sourceOrder": 18
+    },
+    {
+      "no": 20,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "五名同学各自拥有一部和其他人完全相同的电话手表，早上他们把电量充满开始使用，到了晚上，B同学的用电量等于A同学和C同学用电量的总和，D同学完全没使用手表，B同学的电话手表完全没电了。下图中4号是E同学的电话手表电量。（ ）",
+      "stemHtml": "<p>五名同学各自拥有一部和其他人完全相同的电话手表，早上他们把电量充满开始使用，到了晚上，B同学的用电量等于A同学和C同学用电量的总和，D同学完全没使用手表，B同学的电话手表完全没电了。下图中4号是E同学的电话手表电量。（ ）</p><p><img src=\"q20-1.png\" /></p>",
+      "images": [
+        "q20-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "B=3，D=1，A=4或5，C=5或4，剩下E只能为2，因此题目说法错误。",
+      "analysisHtml": "<p>B=3，D=1，A=4或5，C=5或4，剩下E只能为2，因此题目说法错误。</p>",
+      "status": "draft",
+      "sourceOrder": 19
+    },
+    {
+      "no": 21,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "绘制彩色正方形螺旋 利用画笔绘制一个由正方形组成的彩色螺旋图案，边长逐渐增大，颜色逐渐变化。 准备工作 默认小猫角色； 默认白色背景。 功能实现 点击绿旗，清空舞台，画笔粗细设为3； 小猫角色隐藏，初始位置为(0,0)，面向90度； 重复执行20次：绘制一个正方形（边长从10开始，每次增加5），然后右转15度，将画笔颜色增加10； 最终图案呈现彩色螺旋状。",
+      "stemHtml": "<p>绘制彩色正方形螺旋</p><p>利用画笔绘制一个由正方形组成的彩色螺旋图案，边长逐渐增大，颜色逐渐变化。</p><p><img src=\"q21-1.png\" /></p><p>准备工作</p><p>默认小猫角色；</p><p>默认白色背景。</p><p>功能实现</p><p>点击绿旗，清空舞台，画笔粗细设为3；</p><p>小猫角色隐藏，初始位置为(0,0)，面向90度；</p><p>重复执行20次：绘制一个正方形（边长从10开始，每次增加5），然后右转15度，将画笔颜色增加10；</p><p>最终图案呈现彩色螺旋状。</p>",
+      "images": [
+        "q21-1.png",
+        "q21-2.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "评分标准正确设置初始位置和画笔属性；（2分） 能绘制一个正方形；（3分） 实现边长递增，画出20个正方形；（4分） 能实现角度旋转；（3分） 能实现颜色逐渐变化。（3分）",
+      "analysisHtml": "<p><img src=\"q21-2.png\" /></p><p>评分标准正确设置初始位置和画笔属性；（2分）</p><p>能绘制一个正方形；（3分）</p><p>实现边长递增，画出20个正方形；（4分）</p><p>能实现角度旋转；（3分）</p><p>能实现颜色逐渐变化。（3分）</p>",
+      "status": "draft",
+      "sourceOrder": 20
+    },
+    {
+      "no": 22,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "商品价格统计 准备工作 删除默认小猫角色，添加角色：Wizard； 添加背景：Urban； 创建列表：商品价格。 功能实现 点击绿旗，巫师询问：“请输入商品数量：”； 根据输入的数量N（N在3-30之间），巫师依次询问“请输入第1个商品的价格：”、“请输入第2个商品的价格：”等，并将回答加入列表； 输入完成后，巫师统计并依次说出：“价格在100元以下的商品有：XX个。”2秒、“价格在100元以上（含100）的商品有：XX个。”2秒； 最后Wizard说出：“最贵的商品价格是：XX元。”。",
+      "stemHtml": "<p>商品价格统计</p><p>准备工作</p><p>删除默认小猫角色，添加角色：Wizard；</p><p>添加背景：Urban；</p><p>创建列表：商品价格。</p><p><img src=\"q22-1.png\" /></p><p>功能实现</p><p>点击绿旗，巫师询问：“请输入商品数量：”；</p><p><img src=\"q22-2.png\" /></p><p>根据输入的数量N（N在3-30之间），巫师依次询问“请输入第1个商品的价格：”、“请输入第2个商品的价格：”等，并将回答加入列表；</p><p><img src=\"q22-3.png\" /></p><p>输入完成后，巫师统计并依次说出：“价格在100元以下的商品有：XX个。”2秒、“价格在100元以上（含100）的商品有：XX个。”2秒；</p><p><img src=\"q22-4.png\" /></p><p><img src=\"q22-5.png\" /></p><p>最后Wizard说出：“最贵的商品价格是：XX元。”。</p><p><img src=\"q22-6.png\" /></p>",
+      "images": [
+        "q22-1.png",
+        "q22-2.png",
+        "q22-3.png",
+        "q22-4.png",
+        "q22-5.png",
+        "q22-6.png",
+        "q22-7.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "<p><img src=\"q22-7.png\" /></p>",
+      "status": "draft",
+      "sourceOrder": 21
+    },
+    {
+      "no": 23,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "判断回文数 准备工作删除默认小猫角色，添加角色：Wizard Girl； 添加背景：Space City 1。 功能实现 点击绿旗，巫师询问：“请输入一个正整数：”； 判断这个数从左往右读和从右往左读是否相同（例如：4、121、12321是回文数）； 如果相同，巫师说：“XX是回文数。”； 如果不相同，巫师说：“XX不是回文数。”。",
+      "stemHtml": "<p>判断回文数</p><p>准备工作删除默认小猫角色，添加角色：Wizard Girl；</p><p>添加背景：Space City 1。</p><p>功能实现</p><p>点击绿旗，巫师询问：“请输入一个正整数：”；</p><p><img src=\"q23-1.png\" /></p><p>判断这个数从左往右读和从右往左读是否相同（例如：4、121、12321是回文数）；</p><p>如果相同，巫师说：“XX是回文数。”；</p><p><img src=\"q23-2.png\" /></p><p>如果不相同，巫师说：“XX不是回文数。”。</p><p><img src=\"q23-3.png\" /></p>",
+      "images": [
+        "q23-1.png",
+        "q23-2.png",
+        "q23-3.png",
+        "q23-4.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "<p><img src=\"q23-4.png\" /></p>",
+      "status": "draft",
+      "sourceOrder": 22
+    },
+    {
+      "no": 24,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "打字机效果 打字机效果是指人物对话时文字一个字一个字慢慢弹出来的文本显示方式，在角色扮演类游戏中十分常见，可以起到控制阅读节奏、营造沉浸感的效果。 请你编写程序，可以将用户输入的任意内容以打字机效果呈现。 准备工作 默认小猫角色； 定义自制积木“打字机效果”，添加数字或文本输入项“文本”。 功能实现 通过询问回答的方式获取用户输入的内容； 调用自制积木“打字机效果”，输入的内容作为参数传给自制积木； 将用户输入的内容以打字机效果呈现，如用户输入“你好！”，则小猫会依次说“你”、“你好”、“你好！”，间隔为0.3秒； 在文字逐个出现的过程中，需要在末尾加上“...”，让用户知道文本正在生成，如“你...”、“你好...”，若文字显示完毕，则末尾不显示“...”，如“你好！”。",
+      "stemHtml": "<p>打字机效果</p><p>打字机效果是指人物对话时文字一个字一个字慢慢弹出来的文本显示方式，在角色扮演类游戏中十分常见，可以起到控制阅读节奏、营造沉浸感的效果。</p><p><img src=\"q24-1.png\" /></p><p><img src=\"q24-2.png\" /></p><p><img src=\"q24-3.png\" /></p><p>请你编写程序，可以将用户输入的任意内容以打字机效果呈现。</p><p>准备工作</p><p>默认小猫角色；</p><p>定义自制积木“打字机效果”，添加数字或文本输入项“文本”。</p><p>功能实现</p><p>通过询问回答的方式获取用户输入的内容；</p><p>调用自制积木“打字机效果”，输入的内容作为参数传给自制积木；</p><p>将用户输入的内容以打字机效果呈现，如用户输入“你好！”，则小猫会依次说“你”、“你好”、“你好！”，间隔为0.3秒；</p><p>在文字逐个出现的过程中，需要在末尾加上“...”，让用户知道文本正在生成，如“你...”、“你好...”，若文字显示完毕，则末尾不显示“...”，如“你好！”。</p>",
+      "images": [
+        "q24-1.png",
+        "q24-2.png",
+        "q24-3.png",
+        "q24-4.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "<p><img src=\"q24-4.png\" /></p>",
+      "status": "draft",
+      "sourceOrder": 23
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "cie-scratch-l4-202609",
+  "sourceSha256": "a89fe1fdb9d9be6b948e7782c3b8d4ce56d65656097c62493d2d22529e1d12fd",
+  "questionCount": 24,
+  "sectionCounts": {
+    "单选题": 10,
+    "判断题": 10,
+    "问答题": 4
+  },
+  "actualTotalScore": 100,
+  "expectedTotalScore": 100,
+  "completeness": "complete",
+  "droppedCount": 0,
+  "mediaFileCount": 45,
+  "questionChecks": [
+    {
+      "no": 1,
+      "type": "single",
+      "answer": [
+        "B"
+      ],
+      "optionCount": 4,
+      "imageCount": 1,
+      "score": 2,
+      "optionContents": [
+        "20",
+        "36",
+        "210",
+        "55"
+      ]
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 4,
+      "imageCount": 5,
+      "score": 2
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 4,
+      "imageCount": 1,
+      "score": 2,
+      "optionContents": [
+        "虎",
+        "羊",
+        "鸡",
+        "马"
+      ]
+    },
+    {
+      "no": 20,
+      "type": "judge",
+      "answer": [
+        "B"
+      ],
+      "optionCount": 2,
+      "imageCount": 1,
+      "score": 2,
+      "optionContents": [
+        "正确",
+        "错误"
+      ]
+    },
+    {
+      "no": 21,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 2,
+      "score": 15
+    },
+    {
+      "no": 22,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 7,
+      "score": 15
+    },
+    {
+      "no": 23,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 4,
+      "score": 15
+    },
+    {
+      "no": 24,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 4,
+      "score": 15
+    }
+  ]
+}
