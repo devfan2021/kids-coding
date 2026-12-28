@@ -76,13 +76,9 @@ export default async function PapersPage({
                 <span className="rounded border border-line px-1.5 py-0.5 text-muted">
                   {board.short}
                 </span>
-                {c.completeness === "incomplete" ? (
+                {c.completeness === "incomplete" && (
                   <span className="rounded border border-warn/40 bg-warn/5 px-1.5 py-0.5 text-warn">
                     缺 {c.missingCount} 题
-                  </span>
-                ) : (
-                  <span className="rounded border border-good/30 bg-good/5 px-1.5 py-0.5 text-good">
-                    题目齐全
                   </span>
                 )}
               </div>
