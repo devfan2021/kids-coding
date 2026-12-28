@@ -116,12 +116,20 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                 </p>
               </div>
             ) : (
-              <CodingScoreForm
-                attemptId={attempt.id}
-                questionId={q.id}
-                maxScore={q.score}
-                current={q.manualScore}
-              />
+              <>
+                <Link
+                  href={`/lab?paper=${paper.id}&no=${q.no}`}
+                  className="mt-3 flex h-11 items-center justify-center rounded-lg border border-brand/40 bg-brand/5 text-sm font-medium text-brand"
+                >
+                  在 Scratch 编辑器里试做
+                </Link>
+                <CodingScoreForm
+                  attemptId={attempt.id}
+                  questionId={q.id}
+                  maxScore={q.score}
+                  current={q.manualScore}
+                />
+              </>
             )}
 
             {q.analysisBlocks.length > 0 && (

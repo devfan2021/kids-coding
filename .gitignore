@@ -23,3 +23,6 @@ logs/
 
 # IDE 生成的分享包
 .trae-html-share-packages/
+
+# scratch-gui 预构建产物（约 80MB，由 npm run scratch:install 生成）
+public/scratch/

@@ -10,6 +10,7 @@
     "validate:data": "python3 scripts/validate_exam.py --data data",
     "predb:seed": "npm run validate:data",
     "db:seed": "tsx prisma/seed.ts",
+    "scratch:install": "node scripts/install-scratch.mjs",
     "import": "python3 scripts/import_exam.py"
   },
   "dependencies": {
