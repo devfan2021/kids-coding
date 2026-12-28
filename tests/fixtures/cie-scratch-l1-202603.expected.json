@@ -1,0 +1,117 @@
+{
+  "slug": "cie-scratch-l1-202603",
+  "sourceSha256": "ac79aafb18a0ab682fb597a425aa9d53ba10c124df5b8f8a8431c1424045a042",
+  "questionCount": 37,
+  "sectionCounts": {
+    "单选题": 25,
+    "判断题": 10,
+    "问答题": 2
+  },
+  "actualTotalScore": 100,
+  "expectedTotalScore": 100,
+  "completeness": "complete",
+  "droppedCount": 0,
+  "mediaFileCount": 95,
+  "questionChecks": [
+    {
+      "no": 1,
+      "type": "single",
+      "answer": [
+        "C"
+      ],
+      "optionCount": 4,
+      "imageCount": 4,
+      "score": 2,
+      "stemContains": "撤销刚才的操作"
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "answer": [
+        "B"
+      ],
+      "optionCount": 4,
+      "imageCount": 5,
+      "score": 2,
+      "stemContains": "卧室"
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "answer": [
+        "D"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "optionContents": [
+        "舞台只能有一个背景",
+        "背景不能编写程序",
+        "背景可以使用“运动”模块的积木（如移动10步）",
+        "一个程序可以有很多个背景，可以通过编程进行切换"
+      ]
+    },
+    {
+      "no": 25,
+      "type": "single",
+      "answer": [
+        "B"
+      ],
+      "optionCount": 4,
+      "imageCount": 1,
+      "score": 2,
+      "optionContents": [
+        "角色被背景挡住了",
+        "角色设置了“隐藏”",
+        "角色的造型全部被删除了",
+        "背景太暗了，看不清楚"
+      ]
+    },
+    {
+      "no": 26,
+      "type": "judge",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 2,
+      "imageCount": 0,
+      "score": 2,
+      "optionContents": [
+        "正确",
+        "错误"
+      ]
+    },
+    {
+      "no": 33,
+      "type": "judge",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 2,
+      "imageCount": 2,
+      "score": 2,
+      "optionContents": [
+        "正确",
+        "错误"
+      ]
+    },
+    {
+      "no": 36,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 5,
+      "score": 15,
+      "stemContains": "礼物"
+    },
+    {
+      "no": 37,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 5,
+      "score": 15,
+      "stemContains": "小鸟展翅"
+    }
+  ]
+}

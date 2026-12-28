@@ -48,7 +48,8 @@ SECTION_LEAK = re.compile(
 SECTION_HEAD = re.compile(
     r"^\s*[" + CN_NUM + r"]+\s*[、.．]\s*(.+?)\s*[（(]共\s*(\d+)\s*题[，,]\s*每题\s*(\d+)\s*分[）)]"
 )
-OPTION_HEAD = re.compile(r"^\s*([A-H])\s*[.、．]\s*(.*)$")
+# 选项标号：202606/202609 用「A.」「A、」，202603 起改用「A：」全角冒号
+OPTION_HEAD = re.compile(r"^\s*([A-H])\s*[.、．：:]\s*(.*)$")
 ANSWER_ONLY = re.compile(r"[A-H](?:,[A-H])*")
 
 
@@ -787,7 +788,7 @@ def main():
     paper["extraction"] = {
         "format": "mhtml",
         "parser": "scripts/import_exam.py",
-        "parserVersion": "1.2",
+        "parserVersion": "1.3",
         "sourceSha256": src.sha256,
         "attachmentCount": len(src.images),
         "referencedImageCount": len(parser.media_plan),

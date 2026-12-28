@@ -86,11 +86,12 @@ npx prisma db push
 
 ## 6. 当前状态
 
-- **题库两卷**：
+- **题库三卷**：
+  - `cie-scratch-l1-202603`：37 题 / 100 分 / `complete`
   - `cie-scratch-l1-202606`：37 题 / 100 分 / `complete`
   - `cie-scratch-l1-202609`：35 题 / 96 分 / `incomplete`（原始导出缺 2 道判断题，属已知缺陷，不补写）
-- **解析器版本** 1.2，支持 MHTML 模板、答案区/解析区图片
-- **未实现**：练习记录 `/me`、PWA、编程题自评打分、做题后台 `/admin/import`
+- **解析器版本** 1.3，支持 MHTML 模板、答案区/解析区图片、选项标号「A、」与「A：」两种写法
+- **未实现**：练习记录 `/me`、PWA、做题后台 `/admin/import`
 - **已知风险**（详见 review.md）：server actions 未校验资源归属（二期前必修）、SQLite 热备份未用 `.backup`、`BASE_PATH` 多处配置
 
 ---
