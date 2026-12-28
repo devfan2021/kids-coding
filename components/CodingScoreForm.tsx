@@ -10,12 +10,22 @@ interface Props {
   maxScore: number;
   /** 已评分数，null 表示尚未评分 */
   current: number | null;
+  /** 自动检查建议分，未人工确认时预填 */
+  suggestedScore?: number | null;
 }
 
 /** 编程题自评：按评分标准给自己打分，记录后总分随之更新 */
-export function CodingScoreForm({ attemptId, questionId, maxScore, current }: Props) {
+export function CodingScoreForm({
+  attemptId,
+  questionId,
+  maxScore,
+  current,
+  suggestedScore = null,
+}: Props) {
   const router = useRouter();
-  const [value, setValue] = useState(current ?? 0);
+  const [value, setValue] = useState(
+    Math.min(Math.max(current ?? suggestedScore ?? 0, 0), maxScore),
+  );
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
 
@@ -53,7 +63,11 @@ export function CodingScoreForm({ attemptId, questionId, maxScore, current }: Pr
 
       <div className="flex items-center justify-between gap-3">
         <span className="text-[11px] text-muted">
-          {current == null ? "尚未评分" : `已记录 ${current} 分，可修改`}
+          {current == null
+            ? suggestedScore != null
+              ? `自动建议 ${suggestedScore} 分，已预填，请确认或调整`
+              : "尚未评分"
+            : `已确认 ${current} 分，可修改`}
         </span>
         <button
           type="button"
@@ -61,7 +75,7 @@ export function CodingScoreForm({ attemptId, questionId, maxScore, current }: Pr
           disabled={pending}
           className="h-11 rounded-lg bg-brand px-4 text-sm font-medium text-white disabled:opacity-60"
         >
-          {pending ? "保存中…" : current == null ? "记录分数" : "更新分数"}
+          {pending ? "保存中…" : current == null ? "确认分数" : "更新分数"}
         </button>
       </div>
 

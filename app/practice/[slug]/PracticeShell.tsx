@@ -192,7 +192,7 @@ export function PracticeShell({
                   本题为编程创作题，可在 Scratch 编辑器中完成并保存草稿；交卷后按评分标准自评。
                 </p>
                 <Link
-                  href={`/lab?paper=${paper.id}&no=${question.no}&from=practice`}
+                  href={`/lab?paper=${paper.id}&no=${question.no}&attempt=${attemptId}&from=practice`}
                   className="mt-3 flex h-11 items-center justify-center rounded-lg border border-brand/40 bg-brand/5 text-sm font-medium text-brand"
                 >
                   在 Scratch 编辑器中完成

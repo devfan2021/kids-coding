@@ -1,3 +1,4 @@
+import type { ScratchSubmissionCheck } from "@/lib/domain/scratch-grading";
 import type { AnswerRecord, AttemptRecord, Paper, PaperMeta, StudyItem } from "@/lib/domain/types";
 
 export interface PaperFilter {
@@ -60,4 +61,39 @@ export interface ScratchDraftRepository {
   getMeta(userId: string, questionId: string): Promise<ScratchDraftMeta | null>;
   read(userId: string, questionId: string): Promise<ScratchDraftRecord | null>;
   save(userId: string, questionId: string, data: Uint8Array): Promise<ScratchDraftMeta>;
+}
+
+export interface ScratchSubmissionMeta {
+  id: string;
+  attemptId: string;
+  questionId: string;
+  sizeBytes: number;
+  sha256: string;
+  autoScore: number;
+  suggestedScore: number;
+  maxScore: number;
+  checks: ScratchSubmissionCheck[];
+  createdAt: Date;
+}
+
+export interface ScratchSubmissionRecord {
+  meta: ScratchSubmissionMeta;
+  data: Uint8Array;
+}
+
+/** Scratch 编程题提交快照与自动检查建议分 */
+export interface ScratchSubmissionRepository {
+  submit(
+    userId: string,
+    attemptId: string,
+    questionId: string,
+    data: Uint8Array,
+  ): Promise<ScratchSubmissionMeta>;
+  getLatest(
+    userId: string,
+    attemptId: string,
+    questionId: string,
+  ): Promise<ScratchSubmissionMeta | null>;
+  listForAttempt(userId: string, attemptId: string): Promise<ScratchSubmissionMeta[]>;
+  readFile(userId: string, submissionId: string): Promise<ScratchSubmissionRecord | null>;
 }

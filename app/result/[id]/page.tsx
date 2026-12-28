@@ -2,9 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
 import { CodingScoreForm } from "@/components/CodingScoreForm";
-import { attemptRepository, paperRepository } from "@/lib/data";
+import { getCurrentUserId } from "@/lib/auth";
+import { attemptRepository, paperRepository, scratchSubmissionRepository } from "@/lib/data";
 import { formatDuration } from "@/lib/domain/format";
-import { toResultQuestions } from "@/lib/view/adapters";
+import { toResultQuestions, type ResultSubmissionInput } from "@/lib/view/adapters";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,20 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
 
   const rows = await attemptRepository.answersOf(id);
   const map = Object.fromEntries(rows.map((r) => [r.questionId, r]));
-  const questions = toResultQuestions(paper, map);
+  const submissions = await scratchSubmissionRepository.listForAttempt(getCurrentUserId(), id);
+  const submissionMap: Record<string, ResultSubmissionInput> = {};
+  for (const s of submissions) {
+    if (submissionMap[s.questionId]) continue;
+    submissionMap[s.questionId] = {
+      id: s.id,
+      autoScore: s.autoScore,
+      suggestedScore: s.suggestedScore,
+      maxScore: s.maxScore,
+      checks: s.checks,
+      createdAt: s.createdAt,
+    };
+  }
+  const questions = toResultQuestions(paper, map, submissionMap);
 
   const objective = questions.filter((q) => q.objective);
   const pendingCoding = questions.filter((q) => q.status === "pending");
@@ -102,7 +116,9 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                     ? "错误"
                     : q.status === "scored"
                       ? `已评 ${q.manualScore}/${q.score} 分`
-                      : "待自评"}
+                      : q.submission
+                        ? "待确认"
+                        : "待自评"}
               </span>
             </div>
 
@@ -127,11 +143,45 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                 >
                   在 Scratch 编辑器里试做
                 </Link>
+                {q.submission && (
+                  <div className="mt-3 rounded-lg border border-brand/20 bg-brand-soft/40 px-3 py-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-brand">
+                        自动检查建议 {q.submission.suggestedScore}/{q.submission.maxScore} 分
+                      </span>
+                      <span className="text-[11px] text-muted">
+                        提交于 {q.submission.submittedAtLabel}
+                        {q.submission.autoScore !== q.submission.suggestedScore
+                          ? ` · 自动分 ${q.submission.autoScore}`
+                          : ""}
+                      </span>
+                    </div>
+                    <ul className="mt-2 space-y-1 text-[11px] leading-5">
+                      {q.submission.checks.map((c) => (
+                        <li key={c.id} className="flex gap-2">
+                          <span className={c.passed ? "text-good" : "text-muted"}>
+                            {c.passed ? "✓" : "✗"}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className={c.passed ? "text-ink" : "text-muted"}>
+                              {c.label}（{c.points} 分）
+                            </span>
+                            <span className="ml-1 text-muted">· {c.detail}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-2 text-[11px] leading-5 text-muted">
+                      自动检查仅依据积木结构给出建议，请在下方确认分数或按评分标准调整。
+                    </p>
+                  </div>
+                )}
                 <CodingScoreForm
                   attemptId={attempt.id}
                   questionId={q.id}
                   maxScore={q.score}
                   current={q.manualScore}
+                  suggestedScore={q.submission?.suggestedScore ?? null}
                 />
               </>
             )}

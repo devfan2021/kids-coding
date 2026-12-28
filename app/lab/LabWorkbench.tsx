@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { saveCodingScoreAction } from "@/app/actions";
 import { MAX_SB3_BYTES } from "@/lib/domain/scratch";
 import type { LabQuestionView } from "@/lib/view/adapters";
+import { EvaluationPanel, type EvaluationView } from "./EvaluationPanel";
 import { QuestionDrawer } from "./QuestionDrawer";
 import { ScratchFrame } from "./ScratchFrame";
 
@@ -23,6 +25,7 @@ interface Props {
   question: LabQuestionView | null;
   closeHref: string;
   hasDraft: boolean;
+  attemptId: string | null;
   basePath: string;
 }
 
@@ -30,7 +33,14 @@ function formatClock(date: Date): string {
   return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
 }
 
-export function LabWorkbench({ paperTitle, question, closeHref, hasDraft, basePath }: Props) {
+export function LabWorkbench({
+  paperTitle,
+  question,
+  closeHref,
+  hasDraft,
+  attemptId,
+  basePath,
+}: Props) {
   const router = useRouter();
   const questionId = question?.id ?? null;
   const draftUrl =
@@ -61,6 +71,12 @@ export function LabWorkbench({ paperTitle, question, closeHref, hasDraft, basePa
   const [restoredAt, setRestoredAt] = useState<Date | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [evaluating, setEvaluating] = useState(false);
+  const [evalError, setEvalError] = useState("");
+  const [evaluation, setEvaluation] = useState<EvaluationView | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [confirmedScore, setConfirmedScore] = useState<number | null>(null);
+  const [confirmError, setConfirmError] = useState("");
 
   const settlePending = useCallback(
     (data: { requestId?: unknown; ok?: unknown; error?: unknown }) => {
@@ -352,7 +368,76 @@ export function LabWorkbench({ paperTitle, question, closeHref, hasDraft, basePa
     void performSave("manual");
   }, [performSave]);
 
+  const handleEvaluate = useCallback(async () => {
+    if (!questionId || !attemptId || evaluating || !readyRef.current) return;
+    setEvaluating(true);
+    setEvalError("");
+    try {
+      clearDebounce();
+      if (activeSaveRef.current) await activeSaveRef.current;
+      const result = await requestFromFrame("scratch-export", {}, 40000);
+      const buffer = result.buffer;
+      if (!(buffer instanceof ArrayBuffer)) throw new Error("作品导出格式错误");
+      if (buffer.byteLength > MAX_SB3_BYTES) throw new Error("作品超过 20MB 上限");
+      const res = await fetch(
+        `${basePath}/api/scratch/submissions/${questionId}?attemptId=${encodeURIComponent(attemptId)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/octet-stream" },
+          body: buffer,
+          cache: "no-store",
+        },
+      );
+      let body: { error?: string } & Partial<EvaluationView> = {};
+      try {
+        body = (await res.json()) as { error?: string } & Partial<EvaluationView>;
+      } catch {
+        // 忽略非 JSON 错误体
+      }
+      if (!res.ok) {
+        throw new Error(body.error || `提交评分失败（${res.status}）`);
+      }
+      if (
+        typeof body.id !== "string" ||
+        typeof body.autoScore !== "number" ||
+        typeof body.suggestedScore !== "number" ||
+        typeof body.maxScore !== "number" ||
+        !Array.isArray(body.checks)
+      ) {
+        throw new Error("评分接口返回格式错误");
+      }
+      setEvaluation(body as EvaluationView);
+      setConfirmedScore(null);
+      setConfirmError("");
+    } catch (err) {
+      setEvalError(err instanceof Error ? err.message : "提交评分失败");
+    } finally {
+      setEvaluating(false);
+    }
+  }, [questionId, attemptId, evaluating, clearDebounce, requestFromFrame, basePath]);
+
+  const handleConfirmScore = useCallback(
+    async (score: number) => {
+      if (!questionId || !attemptId || confirming) return;
+      setConfirming(true);
+      setConfirmError("");
+      try {
+        await saveCodingScoreAction(attemptId, questionId, score);
+        setConfirmedScore(score);
+      } catch (err) {
+        setConfirmError(err instanceof Error ? err.message : "分数确认失败，请重试");
+      } finally {
+        setConfirming(false);
+      }
+    },
+    [questionId, attemptId, confirming],
+  );
+
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+  const closeEvaluation = useCallback(() => {
+    setEvaluation(null);
+    setConfirmError("");
+  }, []);
 
   let statusText = "";
   if (question) {
@@ -434,6 +519,15 @@ export function LabWorkbench({ paperTitle, question, closeHref, hasDraft, basePa
         </p>
       )}
 
+      {evalError && (
+        <p
+          role="alert"
+          className="shrink-0 rounded-lg border border-warn/40 bg-warn/5 px-3 py-2 text-[11px] leading-5 text-warn"
+        >
+          提交评分失败：{evalError}
+        </p>
+      )}
+
       {!question && (
         <p className="shrink-0 rounded-lg bg-page px-3 py-2 text-[11px] leading-5 text-muted">
           未找到对应编程题，当前不会保存草稿。可直接体验 Scratch 编辑器，关闭后返回列表。
@@ -451,13 +545,38 @@ export function LabWorkbench({ paperTitle, question, closeHref, hasDraft, basePa
         error={engineError}
       />
 
-      <p className="shrink-0 text-[11px] leading-5 text-muted">
-        {question
-          ? "草稿自动保存到本机；每题保留一份最新草稿。"
-          : "当前未关联题目，编辑内容不会被保存。"}
-      </p>
+      <div className="flex shrink-0 items-center justify-between gap-3">
+        <p className="text-[11px] leading-5 text-muted">
+          {question
+            ? "草稿自动保存到本机；提交评分会生成一份作品快照。"
+            : "当前未关联题目，编辑内容不会被保存。"}
+        </p>
+        {question && (
+          <button
+            type="button"
+            onClick={() => void handleEvaluate()}
+            disabled={!attemptId || engine !== "ready" || evaluating || restoring || saving}
+            title={!attemptId ? "请从答题页或结果页进入后提交评分" : undefined}
+            className="min-h-10 shrink-0 rounded-lg border border-brand/40 bg-brand/5 px-3 text-xs font-medium text-brand disabled:opacity-50"
+          >
+            {evaluating ? "检查中…" : "提交评分"}
+          </button>
+        )}
+      </div>
 
       <QuestionDrawer open={drawerOpen} question={question} onClose={closeDrawer} />
+
+      {evaluation && question && (
+        <EvaluationPanel
+          evaluation={evaluation}
+          questionNo={question.no}
+          confirming={confirming}
+          confirmedScore={confirmedScore}
+          confirmError={confirmError}
+          onClose={closeEvaluation}
+          onConfirm={(score) => void handleConfirmScore(score)}
+        />
+      )}
     </div>
   );
 }

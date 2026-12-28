@@ -30,13 +30,17 @@ export default async function LabPage({
   const codingQuestion = rawQuestion?.type === "coding" ? rawQuestion : null;
 
   let closeHref = "/papers";
+  let validAttemptId: string | null = null;
   if (paper && codingQuestion) {
     let fromResult = false;
-    if (from !== "practice" && (from === "result" || attemptId)) {
-      const attempt = attemptId ? await attemptRepository.get(attemptId) : null;
+    if (attemptId) {
+      const attempt = await attemptRepository.get(attemptId);
       if (attempt && attempt.paperId === paper.id) {
-        closeHref = `/result/${attempt.id}?q=${codingQuestion.no}#q-${codingQuestion.no}`;
-        fromResult = true;
+        validAttemptId = attempt.id;
+        if (from !== "practice" && (from === "result" || attemptId)) {
+          closeHref = `/result/${attempt.id}?q=${codingQuestion.no}#q-${codingQuestion.no}`;
+          fromResult = true;
+        }
       }
     }
     if (!fromResult) closeHref = `/practice/${paper.id}?q=${codingQuestion.no}`;
@@ -53,6 +57,7 @@ export default async function LabPage({
       question={question}
       closeHref={closeHref}
       hasDraft={Boolean(draft)}
+      attemptId={validAttemptId}
       basePath={BASE_PATH}
     />
   );

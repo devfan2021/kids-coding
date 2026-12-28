@@ -1,6 +1,10 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { prisma } from "./prisma-client";
 import { scratchFileStore } from "./scratch-file-store";
+import { scratchSubmissionStore } from "./scratch-submission-store";
+import { getScratchGradingRules } from "@/config/scratch-grading";
+import { evaluateScratchProject } from "@/lib/domain/scratch-grading";
+import { parseSb3Project } from "@/lib/domain/sb3";
 import type {
   AttemptRepository,
   PaperFilter,
@@ -8,6 +12,9 @@ import type {
   ScratchDraftMeta,
   ScratchDraftRepository,
   ScratchDraftRecord,
+  ScratchSubmissionMeta,
+  ScratchSubmissionRecord,
+  ScratchSubmissionRepository,
   StudyRepository,
 } from "./repository";
 import { gradePaper, manualScoreTotal } from "@/lib/domain/scoring";
@@ -17,6 +24,7 @@ import {
   MAX_SB3_BYTES,
   ScratchDraftError,
 } from "@/lib/domain/scratch";
+import type { ScratchSubmissionCheck } from "@/lib/domain/scratch-grading";
 import type {
   AttemptRecord,
   CompletenessStatus,
@@ -404,6 +412,211 @@ export const scratchDraftRepository: ScratchDraftRepository = {
       select: { questionId: true, sizeBytes: true, sha256: true, updatedAt: true },
     });
     return mapScratchDraftMeta(row);
+  },
+};
+
+function parseChecks(raw: string): ScratchSubmissionCheck[] {
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as ScratchSubmissionCheck[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+type SubmissionRow = {
+  id: string;
+  attemptId: string;
+  questionId: string;
+  storageKey: string;
+  sizeBytes: number;
+  sha256: string;
+  autoScore: number;
+  suggestedScore: number;
+  maxScore: number;
+  checksJson: string;
+  createdAt: Date;
+};
+
+function mapSubmissionMeta(row: SubmissionRow): ScratchSubmissionMeta {
+  return {
+    id: row.id,
+    attemptId: row.attemptId,
+    questionId: row.questionId,
+    sizeBytes: row.sizeBytes,
+    sha256: row.sha256,
+    autoScore: row.autoScore,
+    suggestedScore: row.suggestedScore,
+    maxScore: row.maxScore,
+    checks: parseChecks(row.checksJson),
+    createdAt: row.createdAt,
+  };
+}
+
+export const scratchSubmissionRepository: ScratchSubmissionRepository = {
+  async submit(userId, attemptId, questionId, data) {
+    if (
+      !isSafeScratchId(userId) ||
+      !isSafeScratchId(attemptId) ||
+      !isSafeScratchId(questionId)
+    ) {
+      throw new ScratchDraftError("INVALID_INPUT", "非法的提交标识");
+    }
+    if (data.byteLength === 0) {
+      throw new ScratchDraftError("INVALID_FORMAT", "提交内容为空");
+    }
+    if (data.byteLength > MAX_SB3_BYTES) {
+      throw new ScratchDraftError("TOO_LARGE", "作品超过 20MB 上限");
+    }
+    if (!isSb3Buffer(data)) {
+      throw new ScratchDraftError("INVALID_FORMAT", "提交文件不是有效的 .sb3");
+    }
+
+    const attempt = await prisma.attempt.findFirst({
+      where: { id: attemptId, userId },
+      include: {
+        paper: {
+          include: {
+            questions: {
+              where: { questionId },
+              include: { question: { select: { type: true } } },
+            },
+          },
+        },
+      },
+    });
+    const link = attempt?.paper.questions[0];
+    if (!attempt || !link) {
+      throw new ScratchDraftError("NOT_FOUND", "作答记录或题目不存在");
+    }
+    if (link.question.type !== "coding") {
+      throw new ScratchDraftError("NOT_CODING", "仅编程题支持提交评分");
+    }
+
+    let project: unknown;
+    try {
+      project = parseSb3Project(data);
+    } catch (err) {
+      throw new ScratchDraftError(
+        "INVALID_FORMAT",
+        err instanceof Error ? err.message : "无法解析 .sb3 文件",
+      );
+    }
+
+    const rules = getScratchGradingRules(questionId, link.score);
+    const evaluation = evaluateScratchProject(project, rules, link.score);
+    const id = randomUUID();
+    const storageKey = await scratchSubmissionStore.write(
+      userId,
+      attemptId,
+      questionId,
+      id,
+      data,
+    );
+    const sha256 = createHash("sha256").update(data).digest("hex");
+    const row = await prisma.scratchSubmission.create({
+      data: {
+        id,
+        userId,
+        attemptId,
+        questionId,
+        storageKey,
+        sizeBytes: data.byteLength,
+        sha256,
+        autoScore: evaluation.autoScore,
+        suggestedScore: evaluation.suggestedScore,
+        maxScore: evaluation.maxScore,
+        checksJson: JSON.stringify(evaluation.checks),
+      },
+      select: {
+        id: true,
+        attemptId: true,
+        questionId: true,
+        storageKey: true,
+        sizeBytes: true,
+        sha256: true,
+        autoScore: true,
+        suggestedScore: true,
+        maxScore: true,
+        checksJson: true,
+        createdAt: true,
+      },
+    });
+    return mapSubmissionMeta(row);
+  },
+
+  async getLatest(userId, attemptId, questionId) {
+    if (
+      !isSafeScratchId(userId) ||
+      !isSafeScratchId(attemptId) ||
+      !isSafeScratchId(questionId)
+    ) {
+      return null;
+    }
+    const row = await prisma.scratchSubmission.findFirst({
+      where: { userId, attemptId, questionId },
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        attemptId: true,
+        questionId: true,
+        storageKey: true,
+        sizeBytes: true,
+        sha256: true,
+        autoScore: true,
+        suggestedScore: true,
+        maxScore: true,
+        checksJson: true,
+        createdAt: true,
+      },
+    });
+    return row ? mapSubmissionMeta(row) : null;
+  },
+
+  async listForAttempt(userId, attemptId) {
+    if (!isSafeScratchId(userId) || !isSafeScratchId(attemptId)) return [];
+    const rows = await prisma.scratchSubmission.findMany({
+      where: { userId, attemptId },
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        attemptId: true,
+        questionId: true,
+        storageKey: true,
+        sizeBytes: true,
+        sha256: true,
+        autoScore: true,
+        suggestedScore: true,
+        maxScore: true,
+        checksJson: true,
+        createdAt: true,
+      },
+    });
+    return rows.map(mapSubmissionMeta);
+  },
+
+  async readFile(userId, submissionId): Promise<ScratchSubmissionRecord | null> {
+    if (!isSafeScratchId(userId) || !isSafeScratchId(submissionId)) return null;
+    const row = await prisma.scratchSubmission.findFirst({
+      where: { id: submissionId, userId },
+      select: {
+        id: true,
+        attemptId: true,
+        questionId: true,
+        storageKey: true,
+        sizeBytes: true,
+        sha256: true,
+        autoScore: true,
+        suggestedScore: true,
+        maxScore: true,
+        checksJson: true,
+        createdAt: true,
+      },
+    });
+    if (!row) return null;
+    const data = await scratchSubmissionStore.read(userId, row.storageKey);
+    if (!data) return null;
+    return { meta: mapSubmissionMeta(row), data };
   },
 };
 

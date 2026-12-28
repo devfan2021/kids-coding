@@ -5,6 +5,7 @@ import {
   levelLabel,
 } from "@/lib/domain/format";
 import { isObjective } from "@/lib/domain/scoring";
+import type { ScratchSubmissionCheck } from "@/lib/domain/scratch-grading";
 import { BASE_PATH } from "@/lib/base-path";
 import type { Paper, PaperMeta, Question, StudyItem } from "@/lib/domain/types";
 
@@ -70,12 +71,31 @@ export interface PaperCardView {
   completenessNote: string;
 }
 
+export interface SubmissionView {
+  id: string;
+  autoScore: number;
+  suggestedScore: number;
+  maxScore: number;
+  checks: ScratchSubmissionCheck[];
+  submittedAtLabel: string;
+}
+
+export interface ResultSubmissionInput {
+  id: string;
+  autoScore: number;
+  suggestedScore: number;
+  maxScore: number;
+  checks: ScratchSubmissionCheck[];
+  createdAt: Date;
+}
+
 export interface ResultAnswerView extends QuestionView {
   userAnswer: string[];
   correctAnswer: string[];
   /** scored 仅用于编程题：已人工评分 */
   status: "correct" | "wrong" | "pending" | "scored";
   manualScore: number | null;
+  submission: SubmissionView | null;
   analysisBlocks: Block[];
   analysisText: string;
 }
@@ -191,9 +211,27 @@ export function toPaperCard(meta: PaperMeta): PaperCardView {
   };
 }
 
+function submissionView(submission: ResultSubmissionInput | undefined): SubmissionView | null {
+  if (!submission) return null;
+  const time = submission.createdAt.toLocaleTimeString("zh-CN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  return {
+    id: submission.id,
+    autoScore: submission.autoScore,
+    suggestedScore: submission.suggestedScore,
+    maxScore: submission.maxScore,
+    checks: submission.checks,
+    submittedAtLabel: time,
+  };
+}
+
 export function toResultQuestions(
   paper: Paper,
   answers: Record<string, { answer: string[]; isCorrect: boolean; manualScore?: number | null }>,
+  submissions: Record<string, ResultSubmissionInput> = {},
 ): ResultAnswerView[] {
   const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return paper.questions.map((q) => {
@@ -213,6 +251,7 @@ export function toResultQuestions(
       correctAnswer: q.options.filter((o) => o.isCorrect).map((o) => o.label),
       status,
       manualScore,
+      submission: submissionView(submissions[q.id]),
       analysisBlocks: htmlToBlocks(q.analysisHtml || q.analysis, mediaBase),
       analysisText: q.analysis,
     };

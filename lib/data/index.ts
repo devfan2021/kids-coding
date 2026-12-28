@@ -7,6 +7,7 @@ export {
   attemptRepository,
   studyRepository,
   scratchDraftRepository,
+  scratchSubmissionRepository,
 } from "./prisma-repository";
 export type {
   PaperFilter,
@@ -16,4 +17,7 @@ export type {
   ScratchDraftMeta,
   ScratchDraftRecord,
   ScratchDraftRepository,
+  ScratchSubmissionMeta,
+  ScratchSubmissionRecord,
+  ScratchSubmissionRepository,
 } from "./repository";
