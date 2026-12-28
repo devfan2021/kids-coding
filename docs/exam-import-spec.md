@@ -5,7 +5,7 @@
 > 参考实现：[import_exam.py](../scripts/import_exam.py)
 > 独立校验器：[validate_exam.py](../scripts/validate_exam.py)
 
-本文自包含：只读这一份文档、加上原始真题文件和校验器，就能独立完成解析与验收，不依赖任何对话历史或隐含上下文。仓库总入口与全局硬约束见 [AGENT.md](../AGENT.md)。
+本文自包含：只读这一份文档、加上原始真题文件和校验器，就能独立完成解析与验收，不依赖任何对话历史或隐含上下文。仓库总入口与全局硬约束见 [AGENTS.md](../AGENTS.md)。
 
 **已固化的回归样本**
 
