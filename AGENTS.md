@@ -28,6 +28,7 @@
 | 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | — |
 | 发布/迁移到云主机、修改部署或环境定制 | [deploy/README.md](deploy/README.md) 的「定制项清单」「首次部署」「迁移已有数据」 | 只看 deploy.sh 会漏掉线上环境与仓库外配置 |
 | 评估后续优化项 | [docs/optimization-backlog.md](docs/optimization-backlog.md) | — |
+| 审核一期待完善功能 | [docs/feature-backlog.md](docs/feature-backlog.md) | 多用户/二期能力不在本清单 |
 | 只想确认现状 | 本文 §6 | — |
 
 `docs/exam-import-spec.md` 是题库工作的**唯一执行契约**，包含输入边界、JSON 契约、双跑对比、人工校对清单和交付报告模板。改动该文档必须同步校验器与 fixture。
