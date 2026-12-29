@@ -6,8 +6,9 @@ import type { Block } from "@/lib/view/adapters";
 type ImageInline = { kind: "image"; src: string; index: number };
 type TextInline = { kind: "text"; text: string };
 
-/** 渲染序列：连续的纯图片块合并成一行，文字块保持段落 */
+/** 渲染序列：代码块独立成行，连续的纯图片块合并成一行，文字块保持段落 */
 type Row =
+  | { kind: "code"; text: string }
   | { kind: "images"; items: ImageInline[] }
   | { kind: "paragraph"; inlines: (TextInline | ImageInline)[] };
 
@@ -32,6 +33,13 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
     };
 
     for (const block of blocks) {
+      const onlyCode = block.inlines.length === 1 && block.inlines[0].kind === "code";
+      if (onlyCode) {
+        flush();
+        const inline = block.inlines[0];
+        rows.push({ kind: "code", text: inline.kind === "code" ? inline.text : "" });
+        continue;
+      }
       const onlyImages = block.inlines.length > 0 && block.inlines.every((i) => i.kind === "image");
       if (onlyImages) {
         for (const inline of block.inlines) {
@@ -43,11 +51,12 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
       flush();
       rows.push({
         kind: "paragraph",
-        inlines: block.inlines.map((inline) =>
-          inline.kind === "text"
-            ? inline
-            : { kind: "image" as const, src: inline.src, index: srcs.push(inline.src) - 1 },
-        ),
+        inlines: block.inlines.map((inline): TextInline | ImageInline => {
+          if (inline.kind === "text") return inline;
+          // 混排段落里出现代码时退化成普通文本，避免破坏段落结构
+          if (inline.kind === "code") return { kind: "text", text: inline.text };
+          return { kind: "image", src: inline.src, index: srcs.push(inline.src) - 1 };
+        }),
       });
     }
     flush();
@@ -77,7 +86,14 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
   return (
     <div className={`space-y-3 ${className}`}>
       {rows.map((row, i) =>
-        row.kind === "images" ? (
+        row.kind === "code" ? (
+          <pre
+            key={i}
+            className="overflow-x-auto rounded-lg border border-line bg-slate-900 px-3 py-2 font-mono text-[13px] leading-6 text-slate-100"
+          >
+            {row.text}
+          </pre>
+        ) : row.kind === "images" ? (
           <div key={i} className="flex flex-wrap items-start gap-x-8 gap-y-4">
             {row.items.map((img) => (
               <button
@@ -97,7 +113,7 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
             ))}
           </div>
         ) : (
-          <p key={i} className="text-[15px] leading-7">
+          <p key={i} className="whitespace-pre-wrap text-[15px] leading-7">
             {row.inlines.map((inline, j) =>
               inline.kind === "text" ? (
                 <span key={j}>{inline.text}</span>

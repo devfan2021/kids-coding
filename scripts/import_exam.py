@@ -123,6 +123,25 @@ def escape_html(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def pre_text(node) -> str:
+    """代码块原文：保留换行。clean_text 会把换行压成空格，Python 代码一旦压平就不可读。"""
+    raw = node.text().replace("\u00a0", " ").replace("\r\n", "\n").replace("\r", "\n")
+    lines = [ln.rstrip() for ln in raw.split("\n")]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return "\n".join(lines)
+
+
+def is_image_seg(seg) -> bool:
+    return isinstance(seg, tuple) and seg[0] == "img"
+
+
+def is_code_seg(seg) -> bool:
+    return isinstance(seg, tuple) and seg[0] == "code"
+
+
 # --------------------------------------------------------------------------
 # 内容编排：段落 / 图片按文档顺序保留
 # --------------------------------------------------------------------------
@@ -145,6 +164,11 @@ def collect_blocks(node, out):
             t = clean_text(child)
             if t:
                 out.append([t])
+            continue
+        if child.tag == "pre":
+            code = pre_text(child)
+            if code:
+                out.append([("code", code)])
             continue
         if child.tag in BLOCK_TAGS:
             segs = []
@@ -242,8 +266,9 @@ class Source:
 # 试卷解析
 # --------------------------------------------------------------------------
 class PaperParser:
-    def __init__(self, html, slug, skip_orders=()):
+    def __init__(self, html, slug, skip_orders=(), subject="scratch"):
         self.slug = slug
+        self.subject = subject
         self.skip_orders = set(skip_orders)
         self.warnings = []
         self.dropped = []
@@ -269,7 +294,7 @@ class PaperParser:
         paper = {
             "slug": self.slug,
             "boardCode": "cie",
-            "subjectCode": "scratch",
+            "subjectCode": self.subject,
             "level": 1,
             "source": "official",
             "status": "draft",
@@ -335,7 +360,13 @@ class PaperParser:
         for seg in blocks:
             buf = []
             for s in seg:
-                if isinstance(s, tuple):
+                if is_code_seg(s):
+                    if buf:
+                        html_parts.append("<p>" + "".join(buf) + "</p>")
+                        buf = []
+                    text_parts.append(s[1])
+                    html_parts.append("<pre>" + escape_html(s[1]) + "</pre>")
+                elif is_image_seg(s):
                     name = self.register_image(s[1], no)
                     if not name:
                         continue
@@ -387,7 +418,14 @@ class PaperParser:
         for seg in stem_blocks:
             buf = []
             for s in seg:
-                if isinstance(s, tuple):
+                if is_code_seg(s):
+                    # 代码块独立成 <pre>，不能塞进 <p>，否则换行在渲染端会被丢掉
+                    if buf:
+                        stem_html_parts.append("<p>" + "".join(buf) + "</p>")
+                        buf = []
+                    stem_text_parts.append(s[1])
+                    stem_html_parts.append("<pre>" + escape_html(s[1]) + "</pre>")
+                elif is_image_seg(s):
                     name = self.register_image(s[1], no)
                     if not name:
                         continue
@@ -396,7 +434,8 @@ class PaperParser:
                 else:
                     buf.append(escape_html(s))
                     stem_text_parts.append(s)
-            stem_html_parts.append("<p>" + "".join(buf) + "</p>")
+            if buf:
+                stem_html_parts.append("<p>" + "".join(buf) + "</p>")
 
         stem_text = clean_text(" ".join(stem_text_parts))
         stem_text = re.sub(r"试题类型[：:]\s*\S+$", "", stem_text).strip()
@@ -432,12 +471,12 @@ class PaperParser:
             if answer_text == analysis_text:
                 # 旧模板在两区重复保存评分标准；保留 analysis，仅补 answer 独有图片。
                 known_images = {
-                    s[1] for seg in analysis_blocks for s in seg if isinstance(s, tuple)
+                    s[1] for seg in analysis_blocks for s in seg if is_image_seg(s)
                 }
                 for seg in answer_blocks:
                     extra = [
                         s for s in seg
-                        if isinstance(s, tuple) and s[1] not in known_images
+                        if is_image_seg(s) and s[1] not in known_images
                     ]
                     if extra:
                         analysis_blocks.append(extra)
@@ -503,7 +542,10 @@ class PaperParser:
                 continue
 
             for s in seg:
-                if isinstance(s, tuple):
+                if is_code_seg(s):
+                    cur = options[-1]["content"]
+                    options[-1]["content"] = f"{cur}\n{s[1]}".strip() if cur else s[1]
+                elif is_image_seg(s):
                     if options[-1]["image"]:
                         self.warnings.append(
                             f"第 {no} 题选项 {options[-1]['label']} 含多张图片，已取第一张"
@@ -588,13 +630,31 @@ def validate(paper, questions):
 # --------------------------------------------------------------------------
 # 元信息与输出
 # --------------------------------------------------------------------------
-def slug_from(title):
+SUBJECT_NAMES = {"scratch": "Scratch", "python": "Python", "cpp": "C/C++", "robot": "机器人"}
+
+# 标题里出现的关键词决定科目；都不命中时按 Scratch 处理
+SUBJECT_RULES = (
+    ("python", ("python",)),
+    ("cpp", ("c++", "cpp", "c语言")),
+    ("robot", ("机器人",)),
+)
+
+
+def detect_subject(title):
+    low = (title or "").lower()
+    for code, keys in SUBJECT_RULES:
+        if any(k in low for k in keys):
+            return code
+    return "scratch"
+
+
+def slug_from(title, subject="scratch"):
     m = re.search(r"(\d{4})\s*年?\s*(\d{2})", title or "")
     ym = f"{m.group(1)}{m.group(2)}" if m else "000000"
     lv = re.search(r"([一二三四五六七八九十]|\d+)\s*级", title or "")
     v = lv.group(1) if lv else "1"
     v = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5}.get(v, v)
-    return f"cie-scratch-l{v}-{ym}"
+    return f"cie-{subject}-l{v}-{ym}"
 
 
 def derive_meta(paper):
@@ -606,9 +666,8 @@ def derive_meta(paper):
     if lv:
         v = lv.group(1)
         paper["level"] = int({"一": 1, "二": 2, "三": 3, "四": 4, "五": 5}.get(v, v))
-    paper["title"] = (
-        f"电子学会 Scratch {paper['level']}级 {paper['year']}年{paper['month']:02d}月真题"
-    )
+    subject = SUBJECT_NAMES.get(paper.get("subjectCode"), paper.get("subjectCode", "Scratch"))
+    paper["title"] = f"电子学会 {subject} {paper['level']}级 {paper['year']}年{paper['month']:02d}月真题"
     return paper
 
 
@@ -714,6 +773,9 @@ def write_preview(doc, path, media_prefix):
   .tag {{ border: 1px solid rgba(23,23,23,.12); border-radius: 999px; padding: 1px 8px; }}
   .ans {{ margin-left: auto; color: #4b3fe3; font-weight: 600; }}
   .stem p, .analysis p {{ margin: 6px 0; }}
+  .stem pre, .analysis pre {{ margin: 8px 0; padding: 10px 12px; border-radius: 8px;
+        background: #0f172a; color: #e2e8f0; overflow-x: auto;
+        font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }}
   .stem img, .opt img, .analysis img {{ max-width: 100%; height: auto; display: block;
         border: 1px solid rgba(23,23,23,.08); border-radius: 8px; margin: 6px 0; }}
   .opts {{ list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }}
@@ -751,13 +813,14 @@ def main():
     src = Source(args.source).load()
     probe = PaperParser(src.html, "probe")
     title = next((clean_text(n.text()) for n in walk(probe.body) if n.tag == "h2"), "")
-    slug = slug_from(title)
+    subject = detect_subject(title)
+    slug = slug_from(title, subject)
 
-    parser = PaperParser(src.html, slug)
+    parser = PaperParser(src.html, slug, subject=subject)
     paper, questions = parser.parse()
     skip, dropped = find_duplicate_orders(questions)
     if skip:
-        parser = PaperParser(src.html, slug, skip_orders=skip)
+        parser = PaperParser(src.html, slug, skip_orders=skip, subject=subject)
         paper, questions = parser.parse()
 
     paper = derive_meta(paper)
@@ -788,7 +851,7 @@ def main():
     paper["extraction"] = {
         "format": "mhtml",
         "parser": "scripts/import_exam.py",
-        "parserVersion": "1.3",
+        "parserVersion": "1.4",
         "sourceSha256": src.sha256,
         "attachmentCount": len(src.images),
         "referencedImageCount": len(parser.media_plan),

@@ -13,7 +13,10 @@ import type { Paper, PaperMeta, Question, StudyItem } from "@/lib/domain/types";
 
 /* ---------------- 视图模型：组件只认识这一层 ---------------- */
 
-export type Inline = { kind: "text"; text: string } | { kind: "image"; src: string };
+export type Inline =
+  | { kind: "text"; text: string }
+  | { kind: "image"; src: string }
+  | { kind: "code"; text: string };
 export type Block = { inlines: Inline[] };
 
 export type OptionDensity = "inline" | "responsive" | "responsive-wide" | "full";
@@ -121,10 +124,21 @@ function unescapeHtml(s: string): string {
   return s.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (m) => ENTITIES[m] ?? m).trim();
 }
 
-function paragraphFragments(html: string): string[] {
-  const parts = html.match(/<p[^>]*>[\s\S]*?<\/p>/g);
-  if (!parts?.length) return html.trim() ? [html] : [];
-  return parts.map((p) => p.replace(/^<p[^>]*>/, "").replace(/<\/p>$/, ""));
+/** 按 <p> 与 <pre> 切分：代码块必须单独成块，不能和正文混在一起丢换行 */
+function splitFragments(html: string): { code: boolean; html: string }[] {
+  const re = /<pre[^>]*>([\s\S]*?)<\/pre>|<p[^>]*>([\s\S]*?)<\/p>/g;
+  const out: { code: boolean; html: string }[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html))) {
+    out.push(m[1] !== undefined ? { code: true, html: m[1] } : { code: false, html: m[2] });
+  }
+  if (!out.length && html.trim()) out.push({ code: false, html });
+  return out;
+}
+
+/** 代码块内只保留文本，标签一律去掉（防止 <code> 之类残留） */
+function stripTags(html: string): string {
+  return html.replace(/<[^>]+>/g, "").replace(/<br\s*\/?>/gi, "\n");
 }
 
 function toBlock(fragment: string, mediaBase: string): Block | null {
@@ -144,10 +158,18 @@ function toBlock(fragment: string, mediaBase: string): Block | null {
   return inlines.length ? { inlines } : null;
 }
 
+/** 代码块：保留原始换行与缩进，只做实体反转义 */
+function toCodeBlock(inner: string): Block | null {
+  const text = stripTags(inner)
+    .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (m) => ENTITIES[m] ?? m)
+    .trimEnd();
+  return text.trim() ? { inlines: [{ kind: "code", text }] } : null;
+}
+
 export function htmlToBlocks(html: string, mediaBase: string): Block[] {
   if (!html) return [];
-  return paragraphFragments(html)
-    .map((f) => toBlock(f, mediaBase))
+  return splitFragments(html)
+    .map((f) => (f.code ? toCodeBlock(f.html) : toBlock(f.html, mediaBase)))
     .filter((b): b is Block => Boolean(b));
 }
 
