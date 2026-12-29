@@ -98,6 +98,26 @@ export interface ResultSubmissionInput {
   createdAt: Date;
 }
 
+export interface ResultPythonSubmissionInput {
+  id: string;
+  sizeBytes: number;
+  stdin: string;
+  stdout: string;
+  stderr: string;
+  maxScore: number;
+  createdAt: Date;
+}
+
+export interface PythonSubmissionView {
+  id: string;
+  sizeBytes: number;
+  stdin: string;
+  stdout: string;
+  stderr: string;
+  maxScore: number;
+  submittedAtLabel: string;
+}
+
 export interface ResultAnswerView extends QuestionView {
   userAnswer: string[];
   correctAnswer: string[];
@@ -105,6 +125,7 @@ export interface ResultAnswerView extends QuestionView {
   status: "correct" | "wrong" | "pending" | "scored";
   manualScore: number | null;
   submission: SubmissionView | null;
+  pythonSubmission: PythonSubmissionView | null;
   analysisBlocks: Block[];
   analysisText: string;
 }
@@ -318,10 +339,32 @@ function submissionView(submission: ResultSubmissionInput | undefined): Submissi
   };
 }
 
+function pythonSubmissionView(
+  submission: ResultPythonSubmissionInput | undefined,
+): PythonSubmissionView | null {
+  if (!submission) return null;
+  const date = submission.createdAt;
+  const time = `${String(date.getMonth() + 1).padStart(2, "0")}-${String(
+    date.getDate(),
+  ).padStart(2, "0")} ${String(date.getHours()).padStart(2, "0")}:${String(
+    date.getMinutes(),
+  ).padStart(2, "0")}`;
+  return {
+    id: submission.id,
+    sizeBytes: submission.sizeBytes,
+    stdin: submission.stdin,
+    stdout: submission.stdout,
+    stderr: submission.stderr,
+    maxScore: submission.maxScore,
+    submittedAtLabel: time,
+  };
+}
+
 export function toResultQuestions(
   paper: Paper,
   answers: Record<string, { answer: string[]; isCorrect: boolean; manualScore?: number | null }>,
   submissions: Record<string, ResultSubmissionInput> = {},
+  pythonSubmissions: Record<string, ResultPythonSubmissionInput> = {},
 ): ResultAnswerView[] {
   const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return paper.questions.map((q) => {
@@ -342,6 +385,7 @@ export function toResultQuestions(
       status,
       manualScore,
       submission: submissionView(submissions[q.id]),
+      pythonSubmission: pythonSubmissionView(pythonSubmissions[q.id]),
       analysisBlocks: htmlToBlocks(q.analysisHtml || q.analysis, mediaBase),
       analysisText: q.analysis,
     };

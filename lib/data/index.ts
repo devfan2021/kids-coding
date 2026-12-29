@@ -8,6 +8,8 @@ export {
   studyRepository,
   scratchDraftRepository,
   scratchSubmissionRepository,
+  pythonDraftRepository,
+  pythonSubmissionRepository,
 } from "./prisma-repository";
 export type {
   PaperFilter,
@@ -20,4 +22,10 @@ export type {
   ScratchSubmissionMeta,
   ScratchSubmissionRecord,
   ScratchSubmissionRepository,
+  PythonDraftMeta,
+  PythonDraftRecord,
+  PythonDraftRepository,
+  PythonSubmissionMeta,
+  PythonSubmissionRecord,
+  PythonSubmissionRepository,
 } from "./repository";

@@ -6,7 +6,8 @@
 #   bash deploy/deploy.sh                # 拉代码 → 装依赖 → 同步题库 → 编辑器产物 → 构建 → 重启 → 健康检查
 #   bash deploy/deploy.sh --nginx        # 额外校验并 reload nginx
 #   bash deploy/deploy.sh --no-pull      # 已经在服务器上手动 git pull 过
-#   bash deploy/deploy.sh --no-scratch   # 跳过 Scratch 编辑器静态产物（运维端不用在线编程时）
+#   bash deploy/deploy.sh --no-scratch   # 跳过 Scratch 编辑器静态产物（运维端不用 Scratch 在线编程时）
+#   bash deploy/deploy.sh --no-python    # 跳过 Python 运行时静态产物（运维端不用 Python 在线编程时）
 #   bash deploy/deploy.sh --dirty        # 允许工作区有未提交改动（仅调试用）
 #
 # 模型：nginx 只做反向代理，Node 进程常驻，代码目录不放进 nginx root。
@@ -30,6 +31,7 @@ DO_PULL=1
 DO_INSTALL=1
 DO_SEED=1
 DO_SCRATCH=1
+DO_PYTHON=1
 DO_BUILD=1
 DO_NGINX=0
 ALLOW_DIRTY=0
@@ -40,6 +42,7 @@ while [[ $# -gt 0 ]]; do
     --no-install) DO_INSTALL=0 ;;
     --no-seed)    DO_SEED=0 ;;
     --no-scratch) DO_SCRATCH=0 ;;
+    --no-python)  DO_PYTHON=0 ;;
     --no-build)   DO_BUILD=0 ;;
     --nginx)      DO_NGINX=1 ;;
     --dirty)      ALLOW_DIRTY=1 ;;
@@ -147,7 +150,7 @@ else
 fi
 
 UPLOAD_DIRS=()
-for d in scratch scratch-submissions; do
+for d in scratch scratch-submissions python python-submissions; do
   if [[ -d "$APP_DIR/.uploads/$d" ]] && [[ -n "$(find "$APP_DIR/.uploads/$d" -type f -print -quit)" ]]; then
     UPLOAD_DIRS+=("$d")
   fi
@@ -155,10 +158,10 @@ done
 if [[ ${#UPLOAD_DIRS[@]} -gt 0 ]]; then
   UPLOADS_BACKUP="$BACKUP_DIR/uploads-data-$(date +%Y%m%d-%H%M%S).tar.gz"
   tar -czf "$UPLOADS_BACKUP" -C "$APP_DIR/.uploads" "${UPLOAD_DIRS[@]}"
-  ok "Scratch 草稿/提交快照已备份到 $UPLOADS_BACKUP"
+  ok "Scratch/Python 草稿/提交快照已备份到 $UPLOADS_BACKUP"
   ls -1t "$BACKUP_DIR"/uploads-*.tar.gz 2>/dev/null | tail -n +$((KEEP_BACKUPS + 1)) | xargs -r rm -f
 else
-  warn "还没有 Scratch 草稿或提交快照，跳过备份"
+  warn "还没有 Scratch/Python 草稿或提交快照，跳过备份"
 fi
 
 say "同步表结构"
@@ -183,7 +186,18 @@ if [[ $DO_SCRATCH -eq 1 ]]; then
     die "编辑器产物缺失：public/scratch/scratch-gui.js，可手动执行 npm run scratch:install 排查"
   ok "编辑器静态产物就绪"
 else
-  warn "跳过 Scratch 编辑器静态产物（--no-scratch），在线编程页 /lab 将不可用"
+  warn "跳过 Scratch 编辑器静态产物（--no-scratch），Scratch 在线编程页 /lab 将不可用"
+fi
+
+if [[ $DO_PYTHON -eq 1 ]]; then
+  say "准备 Python 运行时静态产物（public/python/pyodide，约 12 MB，不纳入版本库）"
+  # 脚本幂等：文件已存在则跳过；重装需手动 npm run python:install -- --force。
+  npm run python:install
+  [[ -f public/python/pyodide/pyodide.js ]] ||
+    die "Python 运行时缺失：public/python/pyodide/pyodide.js，可手动执行 npm run python:install 排查"
+  ok "Python 运行时静态产物就绪"
+else
+  warn "跳过 Python 运行时静态产物（--no-python），Python 在线编程页 /lab 将不可用"
 fi
 
 # ------------------------------------------------------------------ 6 构建

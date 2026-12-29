@@ -99,3 +99,66 @@ export interface ScratchSubmissionRepository {
   listForAttempt(userId: string, attemptId: string): Promise<ScratchSubmissionMeta[]>;
   readFile(userId: string, submissionId: string): Promise<ScratchSubmissionRecord | null>;
 }
+
+export interface PythonDraftMeta {
+  questionId: string;
+  sizeBytes: number;
+  sha256: string;
+  updatedAt: Date;
+}
+
+export interface PythonDraftRecord {
+  meta: PythonDraftMeta;
+  code: string;
+  stdin: string;
+}
+
+/** Python 编程题草稿：按「用户 + 题目」只保留一份最新源码 */
+export interface PythonDraftRepository {
+  getMeta(userId: string, questionId: string): Promise<PythonDraftMeta | null>;
+  read(userId: string, questionId: string): Promise<PythonDraftRecord | null>;
+  save(
+    userId: string,
+    questionId: string,
+    code: string,
+    stdin: string,
+  ): Promise<PythonDraftMeta>;
+}
+
+export interface PythonSubmissionMeta {
+  id: string;
+  attemptId: string;
+  questionId: string;
+  sizeBytes: number;
+  sha256: string;
+  stdin: string;
+  stdout: string;
+  stderr: string;
+  maxScore: number;
+  createdAt: Date;
+}
+
+export interface PythonSubmissionRecord {
+  meta: PythonSubmissionMeta;
+  code: string;
+}
+
+/** Python 编程题提交快照：每次提交保留一份不可变源码与运行输出 */
+export interface PythonSubmissionRepository {
+  submit(
+    userId: string,
+    attemptId: string,
+    questionId: string,
+    input: { code: string; stdin: string; stdout: string; stderr: string },
+  ): Promise<PythonSubmissionMeta>;
+  getLatest(
+    userId: string,
+    attemptId: string,
+    questionId: string,
+  ): Promise<PythonSubmissionMeta | null>;
+  listForAttempt(userId: string, attemptId: string): Promise<PythonSubmissionMeta[]>;
+  readFile(
+    userId: string,
+    submissionId: string,
+  ): Promise<PythonSubmissionRecord | null>;
+}

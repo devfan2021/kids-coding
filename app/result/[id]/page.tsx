@@ -3,8 +3,15 @@ import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
 import { CodingScoreForm } from "@/components/CodingScoreForm";
 import { getCurrentUserId } from "@/lib/auth";
-import { attemptRepository, paperRepository, scratchSubmissionRepository } from "@/lib/data";
+import { BASE_PATH } from "@/lib/base-path";
+import {
+  attemptRepository,
+  paperRepository,
+  pythonSubmissionRepository,
+  scratchSubmissionRepository,
+} from "@/lib/data";
 import { formatDuration } from "@/lib/domain/format";
+import { codingEditorName } from "@/lib/domain/python";
 import { toResultQuestions, type ResultSubmissionInput } from "@/lib/view/adapters";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +26,8 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
 
   const rows = await attemptRepository.answersOf(id);
   const map = Object.fromEntries(rows.map((r) => [r.questionId, r]));
-  const submissions = await scratchSubmissionRepository.listForAttempt(getCurrentUserId(), id);
+  const userId = getCurrentUserId();
+  const submissions = await scratchSubmissionRepository.listForAttempt(userId, id);
   const submissionMap: Record<string, ResultSubmissionInput> = {};
   for (const s of submissions) {
     if (submissionMap[s.questionId]) continue;
@@ -32,7 +40,29 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
       createdAt: s.createdAt,
     };
   }
-  const questions = toResultQuestions(paper, map, submissionMap);
+  const pythonSubmissions = await pythonSubmissionRepository.listForAttempt(userId, id);
+  const pythonSubmissionMap: Record<string, {
+    id: string;
+    sizeBytes: number;
+    stdin: string;
+    stdout: string;
+    stderr: string;
+    maxScore: number;
+    createdAt: Date;
+  }> = {};
+  for (const s of pythonSubmissions) {
+    if (pythonSubmissionMap[s.questionId]) continue;
+    pythonSubmissionMap[s.questionId] = {
+      id: s.id,
+      sizeBytes: s.sizeBytes,
+      stdin: s.stdin,
+      stdout: s.stdout,
+      stderr: s.stderr,
+      maxScore: s.maxScore,
+      createdAt: s.createdAt,
+    };
+  }
+  const questions = toResultQuestions(paper, map, submissionMap, pythonSubmissionMap);
 
   const objective = questions.filter((q) => q.objective);
   const pendingCoding = questions.filter((q) => q.status === "pending");
@@ -116,7 +146,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                     ? "错误"
                     : q.status === "scored"
                       ? `已评 ${q.manualScore}/${q.score} 分`
-                      : q.submission
+                      : q.submission || q.pythonSubmission
                         ? "待确认"
                         : "待自评"}
               </span>
@@ -141,8 +171,47 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                   href={`/lab?paper=${paper.id}&no=${q.no}&attempt=${attempt.id}&from=result`}
                   className="mt-3 flex h-11 items-center justify-center rounded-lg border border-brand/40 bg-brand/5 text-sm font-medium text-brand"
                 >
-                  在 Scratch 编辑器里试做
+                  在 {codingEditorName(paper.subjectCode)}里试做
                 </Link>
+                {paper.subjectCode === "python" && q.pythonSubmission && (
+                  <div className="mt-3 rounded-lg border border-brand/20 bg-brand-soft/40 px-3 py-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-brand">
+                        最近一条代码提交快照
+                      </span>
+                      <span className="text-[11px] text-muted">
+                        提交于 {q.pythonSubmission.submittedAtLabel}
+                      </span>
+                    </div>
+                    {q.pythonSubmission.stdout && (
+                      <pre className="mt-2 max-h-32 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-white p-2 text-[11px] leading-5 text-ink">
+                        {q.pythonSubmission.stdout}
+                      </pre>
+                    )}
+                    {q.pythonSubmission.stderr && (
+                      <pre className="mt-2 max-h-32 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-white p-2 text-[11px] leading-5 text-red-600">
+                        {q.pythonSubmission.stderr}
+                      </pre>
+                    )}
+                    {!q.pythonSubmission.stdout && !q.pythonSubmission.stderr && (
+                      <p className="mt-1 text-[11px] text-muted">
+                        提交时没有保存运行输出。
+                      </p>
+                    )}
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                      <a
+                        href={`${BASE_PATH}/api/python/submission-files/${q.pythonSubmission.id}`}
+                        download
+                        className="text-xs font-medium text-brand underline-offset-2 hover:underline"
+                      >
+                        下载提交的 .py
+                      </a>
+                      <span className="text-[11px] text-muted">
+                        {(q.pythonSubmission.sizeBytes / 1024).toFixed(1)} KB
+                      </span>
+                    </div>
+                  </div>
+                )}
                 {q.submission && (
                   <div className="mt-3 rounded-lg border border-brand/20 bg-brand-soft/40 px-3 py-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -181,7 +250,11 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                   questionId={q.id}
                   maxScore={q.score}
                   current={q.manualScore}
-                  suggestedScore={q.submission?.suggestedScore ?? null}
+                  suggestedScore={
+                    paper.subjectCode === "python"
+                      ? null
+                      : (q.submission?.suggestedScore ?? null)
+                  }
                 />
               </>
             )}

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Blocks } from "@/components/Blocks";
 import { BASE_PATH } from "@/lib/base-path";
 import { formatDuration } from "@/lib/domain/format";
+import { codingEditorName } from "@/lib/domain/python";
 import type { PracticePaperView, QuestionView } from "@/lib/view/adapters";
 import { toggleFavoriteAction } from "@/app/actions";
 import { saveAnswerAction, submitAttemptAction } from "./actions";
@@ -206,6 +207,7 @@ export function PracticeShell({
   }
 
   const timeLow = remaining <= 300;
+  const editorName = codingEditorName(paper.subjectCode);
   const backHref = `/papers?board=${paper.boardCode}&subject=${paper.subjectCode}&level=${paper.level}`;
 
   return (
@@ -311,13 +313,13 @@ export function PracticeShell({
             ) : (
               <div className="mt-5 rounded-xl border border-dashed border-line bg-page p-3">
                 <p className="text-xs leading-5 text-muted">
-                  本题为编程创作题，可在 Scratch 编辑器中完成并保存草稿；交卷后按评分标准自评。
+                  本题为编程创作题，可在 {editorName} 中完成并保存草稿；交卷后按评分标准自评。
                 </p>
                 <Link
                   href={`/lab?paper=${paper.id}&no=${question.no}&attempt=${attemptId}&from=practice`}
                   className="mt-3 flex h-11 items-center justify-center rounded-lg border border-brand/40 bg-brand/5 text-sm font-medium text-brand"
                 >
-                  在 Scratch 编辑器中完成
+                  在 {editorName} 中完成
                 </Link>
               </div>
             )}

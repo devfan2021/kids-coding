@@ -9,15 +9,17 @@ datasource db {
 }
 
 model User {
-  id            String         @id @default(cuid())
-  email         String?        @unique
-  nickname      String
-  role          String         @default("learner") // learner | admin
-  createdAt     DateTime       @default(now())
-  attempts      Attempt[]
-  favorites     Favorite[]
-  scratchDrafts ScratchDraft[]
+  id                 String              @id @default(cuid())
+  email              String?             @unique
+  nickname           String
+  role               String              @default("learner") // learner | admin
+  createdAt          DateTime            @default(now())
+  attempts           Attempt[]
+  favorites          Favorite[]
+  scratchDrafts      ScratchDraft[]
   scratchSubmissions ScratchSubmission[]
+  pythonDrafts       PythonDraft[]
+  pythonSubmissions  PythonSubmission[]
 }
 
 model Paper {
@@ -44,22 +46,24 @@ model Paper {
 }
 
 model Question {
-  id           String           @id @default(cuid())
-  type         String           @default("single") // single | multiple | judge | coding
-  difficulty   String           @default("medium") // easy | medium | hard
-  stem         String
-  stemHtml     String           @default("")
-  images       String           @default("[]")
-  analysis     String           @default("")
-  analysisHtml String           @default("")
-  kpCode       String           @default("")
-  status       String           @default("draft") // draft | verified
-  options      QuestionOption[]
-  papers       PaperQuestion[]
-  answers      AttemptAnswer[]
-  favorites    Favorite[]
-  scratchDrafts ScratchDraft[]
+  id                 String              @id @default(cuid())
+  type               String              @default("single") // single | multiple | judge | coding
+  difficulty         String              @default("medium") // easy | medium | hard
+  stem               String
+  stemHtml           String              @default("")
+  images             String              @default("[]")
+  analysis           String              @default("")
+  analysisHtml       String              @default("")
+  kpCode             String              @default("")
+  status             String              @default("draft") // draft | verified
+  options            QuestionOption[]
+  papers             PaperQuestion[]
+  answers            AttemptAnswer[]
+  favorites          Favorite[]
+  scratchDrafts      ScratchDraft[]
   scratchSubmissions ScratchSubmission[]
+  pythonDrafts       PythonDraft[]
+  pythonSubmissions  PythonSubmission[]
 }
 
 model QuestionOption {
@@ -87,20 +91,21 @@ model PaperQuestion {
 }
 
 model Attempt {
-  id          String          @id @default(cuid())
-  userId      String
-  paperId     String
-  mode        String          @default("exam") // exam | practice
-  status      String          @default("in_progress") // in_progress | submitted
-  startedAt   DateTime        @default(now())
-  submittedAt DateTime?
-  elapsedSec  Int             @default(0)
-  score       Int             @default(0)
-  correctCount Int            @default(0)
-  user        User            @relation(fields: [userId], references: [id])
-  paper       Paper           @relation(fields: [paperId], references: [id])
-  answers     AttemptAnswer[]
+  id                 String              @id @default(cuid())
+  userId             String
+  paperId            String
+  mode               String              @default("exam") // exam | practice
+  status             String              @default("in_progress") // in_progress | submitted
+  startedAt          DateTime            @default(now())
+  submittedAt        DateTime?
+  elapsedSec         Int                 @default(0)
+  score              Int                 @default(0)
+  correctCount       Int                 @default(0)
+  user               User                @relation(fields: [userId], references: [id])
+  paper              Paper               @relation(fields: [paperId], references: [id])
+  answers            AttemptAnswer[]
   scratchSubmissions ScratchSubmission[]
+  pythonSubmissions  PythonSubmission[]
 
   @@index([userId, paperId])
 }
@@ -113,8 +118,8 @@ model AttemptAnswer {
   isCorrect   Boolean  @default(false)
   manualScore Int? // 编程题人工评分；null 表示未评
   spentMs     Int      @default(0)
-  attempt    Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
-  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  attempt     Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 
   @@unique([attemptId, questionId])
 }
@@ -161,6 +166,44 @@ model ScratchSubmission {
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   attempt        Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
   question       Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, attemptId, questionId, createdAt])
+  @@index([userId, questionId])
+}
+
+model PythonDraft {
+  id         String   @id @default(cuid())
+  userId     String
+  questionId String
+  storageKey String
+  sizeBytes  Int
+  sha256     String
+  stdin      String   @default("")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId, updatedAt])
+}
+
+model PythonSubmission {
+  id         String   @id @default(cuid())
+  userId     String
+  attemptId  String
+  questionId String
+  storageKey String
+  sizeBytes  Int
+  sha256     String
+  stdin      String   @default("")
+  stdout     String   @default("")
+  stderr     String   @default("")
+  maxScore   Int
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attempt    Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 
   @@index([userId, attemptId, questionId, createdAt])
   @@index([userId, questionId])
