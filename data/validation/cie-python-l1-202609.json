@@ -1,0 +1,254 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-29T10:48:56",
+  "dataDir": "data",
+  "papers": [
+    {
+      "slug": "cie-python-l1-202606",
+      "questionCount": 37,
+      "sectionCounts": {
+        "单选题": 25,
+        "判断题": 10,
+        "问答题": 2
+      },
+      "actualTotalScore": 100,
+      "expectedTotalScore": 100,
+      "referencedImageCount": 1,
+      "mediaFileCount": 1,
+      "completeness": "complete",
+      "droppedCount": 0,
+      "sourceSha256": "c8eede6519449aeb221bb709928cdfd8b28d0fde86ed19bab17023dd0d7214ce"
+    },
+    {
+      "slug": "cie-python-l1-202609",
+      "questionCount": 37,
+      "sectionCounts": {
+        "单选题": 25,
+        "判断题": 10,
+        "问答题": 2
+      },
+      "actualTotalScore": 100,
+      "expectedTotalScore": 100,
+      "referencedImageCount": 3,
+      "mediaFileCount": 3,
+      "completeness": "complete",
+      "droppedCount": 0,
+      "sourceSha256": "f566837441c5944578eaed322df1586beb4c010921d62c9becac938b1325039e"
+    },
+    {
+      "slug": "cie-scratch-l1-202603",
+      "questionCount": 37,
+      "sectionCounts": {
+        "单选题": 25,
+        "判断题": 10,
+        "问答题": 2
+      },
+      "actualTotalScore": 100,
+      "expectedTotalScore": 100,
+      "referencedImageCount": 95,
+      "mediaFileCount": 95,
+      "completeness": "complete",
+      "droppedCount": 0,
+      "sourceSha256": "ac79aafb18a0ab682fb597a425aa9d53ba10c124df5b8f8a8431c1424045a042"
+    },
+    {
+      "slug": "cie-scratch-l1-202606",
+      "questionCount": 37,
+      "sectionCounts": {
+        "单选题": 25,
+        "判断题": 10,
+        "问答题": 2
+      },
+      "actualTotalScore": 100,
+      "expectedTotalScore": 100,
+      "referencedImageCount": 104,
+      "mediaFileCount": 104,
+      "completeness": "complete",
+      "droppedCount": 0,
+      "sourceSha256": "15fb442be4c5b14be149f2a4375128b02ec909e69824da0d0bd02904964eda69"
+    },
+    {
+      "slug": "cie-scratch-l1-202609",
+      "questionCount": 35,
+      "sectionCounts": {
+        "单选题": 25,
+        "判断题": 8,
+        "问答题": 2
+      },
+      "actualTotalScore": 96,
+      "expectedTotalScore": 100,
+      "referencedImageCount": 80,
+      "mediaFileCount": 80,
+      "completeness": "incomplete",
+      "droppedCount": 2,
+      "sourceSha256": "f617a88e83fd72ca0b037677c6b696a69ddac14ad54956f879462704f1b873f6"
+    },
+    {
+      "slug": "cie-scratch-l3-202603",
+      "questionCount": 31,
+      "sectionCounts": {
+        "单选题": 18,
+        "判断题": 10,
+        "问答题": 3
+      },
+      "actualTotalScore": 101,
+      "expectedTotalScore": 101,
+      "referencedImageCount": 63,
+      "mediaFileCount": 63,
+      "completeness": "complete",
+      "droppedCount": 0,
+      "sourceSha256": "1e91b781e1f173a3d34f3ca5a43090a38212f1a6c61ed0f0225b41d30ff08bf2"
+    },
+    {
+      "slug": "cie-scratch-l3-202606",
+      "questionCount": 31,
+      "sectionCounts": {
+        "单选题": 18,
+        "判断题": 10,
+        "问答题": 3
+      },
+      "actualTotalScore": 101,
+      "expectedTotalScore": 101,
+      "referencedImageCount": 58,
+      "mediaFileCount": 58,
+      "completeness": "complete",
+      "droppedCount": 0,
+      "sourceSha256": "b0585033700ca6ff54e703715a0ce5b7c27981767a9d7045f40739067ea9343a"
+    },
+    {
+      "slug": "cie-scratch-l3-202609",
+      "questionCount": 31,
+      "sectionCounts": {
+        "单选题": 18,
+        "判断题": 10,
+        "问答题": 3
+      },
+      "actualTotalScore": 101,
+      "expectedTotalScore": 101,
+      "referencedImageCount": 55,
+      "mediaFileCount": 55,
+      "completeness": "complete",
+      "droppedCount": 0,
+      "sourceSha256": "f1bf8f463f8a674233405d588e908b2c7fbd9d4b5d9b858b2c9d32834d316598"
+    },
+    {
+      "slug": "cie-scratch-l4-202609",
+      "questionCount": 24,
+      "sectionCounts": {
+        "单选题": 10,
+        "判断题": 10,
+        "问答题": 4
+      },
+      "actualTotalScore": 100,
+      "expectedTotalScore": 100,
+      "referencedImageCount": 45,
+      "mediaFileCount": 45,
+      "completeness": "complete",
+      "droppedCount": 0,
+      "sourceSha256": "a89fe1fdb9d9be6b948e7782c3b8d4ce56d65656097c62493d2d22529e1d12fd"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "第 33 题解析末尾混入题型标题，已截断"
+    },
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "小节「判断题」声明 10 题，实际 8 题"
+    },
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "题目分值合计 96，与卷面总分 100 不一致"
+    },
+    {
+      "code": "paper.incomplete",
+      "path": "$.paper.completeness",
+      "message": "试卷缺题，必须人工确认后使用"
+    },
+    {
+      "code": "paper.scoreMismatch",
+      "path": "$.paper.totalScore",
+      "message": "卷面总分 100，有效题分值合计 96"
+    },
+    {
+      "code": "paper.dropped",
+      "path": "$.paper.dropped",
+      "message": "存在去重剔除块，必须人工核对"
+    },
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "题目分值合计 101，与卷面总分 100 不一致"
+    },
+    {
+      "code": "paper.scoreMismatch",
+      "path": "$.paper.totalScore",
+      "message": "卷面总分 100，有效题分值合计 101"
+    },
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "第 29 题缺少解析"
+    },
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "第 30 题缺少解析"
+    },
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "第 31 题缺少解析"
+    },
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "题目分值合计 0，与卷面总分 100 不一致"
+    },
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "原卷各小节每题分值导出为 0（单选/判断/问答均写“每题0分”），已按同系列 202603、202609 卷补为 2/2/15，需人工确认"
+    },
+    {
+      "code": "coding.rubric",
+      "path": "$.questions[28].analysis",
+      "message": "编程题缺少评分标准或参考程序（文字/图片），需人工确认原卷是否确实没有"
+    },
+    {
+      "code": "coding.rubric",
+      "path": "$.questions[29].analysis",
+      "message": "编程题缺少评分标准或参考程序（文字/图片），需人工确认原卷是否确实没有"
+    },
+    {
+      "code": "coding.rubric",
+      "path": "$.questions[30].analysis",
+      "message": "编程题缺少评分标准或参考程序（文字/图片），需人工确认原卷是否确实没有"
+    },
+    {
+      "code": "paper.scoreMismatch",
+      "path": "$.paper.totalScore",
+      "message": "卷面总分 100，有效题分值合计 101"
+    },
+    {
+      "code": "extraction.warning",
+      "path": "$.paper.extraction.warnings",
+      "message": "题目分值合计 101，与卷面总分 100 不一致"
+    },
+    {
+      "code": "paper.scoreMismatch",
+      "path": "$.paper.totalScore",
+      "message": "卷面总分 100，有效题分值合计 101"
+    }
+  ],
+  "releaseGate": {
+    "machineValidationPassed": true,
+    "manualReviewRequired": true,
+    "note": "机器通过不等于内容正确；缺题、去重和分值警告必须人工核对原文。"
+  }
+}

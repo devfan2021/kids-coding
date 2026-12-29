@@ -1,0 +1,1526 @@
+{
+  "paper": {
+    "slug": "cie-python-l1-202606",
+    "boardCode": "cie",
+    "subjectCode": "python",
+    "level": 1,
+    "source": "official",
+    "status": "draft",
+    "originalTitle": "202606 青少年软件编程等级考试Python一级真题",
+    "durationMin": 60,
+    "totalScore": 100,
+    "passScore": 60,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 25,
+        "scorePer": 2,
+        "startNo": 1,
+        "actualCount": 25
+      },
+      {
+        "name": "判断题",
+        "type": "judge",
+        "count": 10,
+        "scorePer": 2,
+        "startNo": 26,
+        "actualCount": 10
+      },
+      {
+        "name": "问答题",
+        "type": "coding",
+        "count": 2,
+        "scorePer": 15,
+        "startNo": 36,
+        "actualCount": 2
+      }
+    ],
+    "questionCount": 37,
+    "year": 2026,
+    "month": 6,
+    "title": "电子学会 Python 1级 2026年06月真题",
+    "sourceFile": "dcf74511-1ee5-47f9-806b-ac98aecb04fb_202606 青少年软件编程等级考试Python一级真题.doc",
+    "parsedAt": "2026-12-29T10:48:53",
+    "dropped": [],
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 37,
+      "actualQuestionCount": 37,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 100,
+      "actualTotalScore": 100,
+      "issues": [],
+      "checkedAt": "2026-12-29T10:48:53"
+    },
+    "extraction": {
+      "format": "mhtml",
+      "parser": "scripts/import_exam.py",
+      "parserVersion": "1.4",
+      "sourceSha256": "c8eede6519449aeb221bb709928cdfd8b28d0fde86ed19bab17023dd0d7214ce",
+      "attachmentCount": 1,
+      "referencedImageCount": 1,
+      "exportedImageCount": 1,
+      "missingAttachments": [],
+      "warnings": []
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在 IDLE 中编写完 Python 代码后，保存文件时使用以下哪个后缀名，才能让文件被 IDLE 正常识别为可直接运行的 Python 脚本？（ ）",
+      "stemHtml": "<p>在 IDLE 中编写完 Python 代码后，保存文件时使用以下哪个后缀名，才能让文件被 IDLE 正常识别为可直接运行的 Python 脚本？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": ".doc",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": ".txt",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": ".py",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": ".python",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "Python 解释器通过文件扩展名识别脚本类型。IDLE 作为 Python 的集成开发环境，依据操作系统和关联配置判断可执行脚本的格式。特定扩展名与 Python 解释器的映射关系由系统环境决定。文件保存时采用的后缀名影响双击或命令行调用时是否触发 Python 解释器。扩展名不参与代码解析过程，仅用于外部程序识别文件类型。不同扩展名在文件系统中可能被关联至不同应用程序。操作系统的文件类型关联机制决定了打开文件时调用的程序。",
+      "analysisHtml": "<p>Python 解释器通过文件扩展名识别脚本类型。IDLE 作为 Python 的集成开发环境，依据操作系统和关联配置判断可执行脚本的格式。特定扩展名与 Python 解释器的映射关系由系统环境决定。文件保存时采用的后缀名影响双击或命令行调用时是否触发 Python 解释器。扩展名不参与代码解析过程，仅用于外部程序识别文件类型。不同扩展名在文件系统中可能被关联至不同应用程序。操作系统的文件类型关联机制决定了打开文件时调用的程序。</p>",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下列 Python 变量名中，完全合法且符合命名习惯的是？（ ）",
+      "stemHtml": "<p>下列 Python 变量名中，完全合法且符合命名习惯的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "print",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "2book",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "uesr_name",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "if",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "Python变量名必须以字母或下划线开头，后续字符可为字母、数字或下划线；不能使用关键字作为变量名；大小写敏感。变量命名机制区分合法性与命名习惯：合法性由语法规则决定，包含是否使用保留字、首字符是否合规、是否含非法符号；命名习惯基于社区规范，如避免使用内置函数名或关键字相似名，采用snake_case风格表示变量。需逐项检查选项是否符合语法规则及常见命名风格。",
+      "analysisHtml": "<p>Python变量名必须以字母或下划线开头，后续字符可为字母、数字或下划线；不能使用关键字作为变量名；大小写敏感。变量命名机制区分合法性与命名习惯：合法性由语法规则决定，包含是否使用保留字、首字符是否合规、是否含非法符号；命名习惯基于社区规范，如避免使用内置函数名或关键字相似名，采用snake_case风格表示变量。需逐项检查选项是否符合语法规则及常见命名风格。</p>",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在校园编程活动中，老师要求同学们绘制一幅醒目的图案，为了让画出的线条更粗、更清晰，需要将海龟画笔的粗细设置为 10 像素。下列代码正确的是？（ ）",
+      "stemHtml": "<p>在校园编程活动中，老师要求同学们绘制一幅醒目的图案，为了让画出的线条更粗、更清晰，需要将海龟画笔的粗细设置为 10 像素。下列代码正确的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "turtle.pensize(10)",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "turtle.pencolor(10)",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "turtle.size(10)",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "turtle.pensize(\"10\")",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "设置海龟画笔粗细需调用 pensize 方法并传入表示像素宽度的数值参数。pensize 方法接受整数或浮点数，用于定义线条粗细，10 表示 10 像素宽。pencolor 方法用于设置颜色，不控制粗细。size 并非海龟库的有效方法，无法执行画笔配置。pensize 方法要求参数为数值类型，字符串形式的数字不符合类型要求，将导致类型错误。",
+      "analysisHtml": "<p>设置海龟画笔粗细需调用 pensize 方法并传入表示像素宽度的数值参数。pensize 方法接受整数或浮点数，用于定义线条粗细，10 表示 10 像素宽。pencolor 方法用于设置颜色，不控制粗细。size 并非海龟库的有效方法，无法执行画笔配置。pensize 方法要求参数为数值类型，字符串形式的数字不符合类型要求，将导致类型错误。</p>",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "游乐园规定：身高超过 140cm 或者年龄大于 10 岁就可以玩过山车。若某同学身高身高为 135cm，年龄为 11 岁，运行print(135 > 140 or 11 > 10)语句，输出结果为？（ ）",
+      "stemHtml": "<p>游乐园规定：身高超过 140cm 或者年龄大于 10 岁就可以玩过山车。若某同学身高身高为 135cm，年龄为 11 岁，运行print(135 &gt; 140 or 11 &gt; 10)语句，输出结果为？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "True",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "False",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "135",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "11",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "分析表达式中的两个比较运算：首先判断135 > 140，该关系不成立；接着判断11 > 10，该关系成立。两个布尔结果通过逻辑或（or）连接，逻辑或的规则是只要有一个操作数为真，则整个表达式结果为真。根据Python中布尔运算的求值机制，表达式从左到右进行短路求值，当前一个条件为假时，继续求解后一个条件。最终结果由两个比较运算的结果和逻辑或的运算规则共同决定。",
+      "analysisHtml": "<p>分析表达式中的两个比较运算：首先判断135 &gt; 140，该关系不成立；接着判断11 &gt; 10，该关系成立。两个布尔结果通过逻辑或（or）连接，逻辑或的规则是只要有一个操作数为真，则整个表达式结果为真。根据Python中布尔运算的求值机制，表达式从左到右进行短路求值，当前一个条件为假时，继续求解后一个条件。最终结果由两个比较运算的结果和逻辑或的运算规则共同决定。</p>",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下方代码输出结果为？（ ）print(12 + 8 == 5 * 4)",
+      "stemHtml": "<p>运行下方代码输出结果为？（ ）print(12 + 8 == 5 * 4)</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "True",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "False",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "20",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "报错",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "首先计算等号左侧的表达式12 + 8，得到一个数值结果。接着计算等号右侧的表达式5 * 4，同样得到一个数值结果。然后将左右两侧的计算结果进行相等性比较，判断两者是否相同。该比较操作会生成一个布尔类型的值。最后将这个布尔值作为print函数的参数输出。整个过程中所有操作均符合基本算术和比较运算规则，不存在类型不匹配或语法错误的情况。",
+      "analysisHtml": "<p>首先计算等号左侧的表达式12 + 8，得到一个数值结果。接着计算等号右侧的表达式5 * 4，同样得到一个数值结果。然后将左右两侧的计算结果进行相等性比较，判断两者是否相同。该比较操作会生成一个布尔类型的值。最后将这个布尔值作为print函数的参数输出。整个过程中所有操作均符合基本算术和比较运算规则，不存在类型不匹配或语法错误的情况。</p>",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "快递站用传送带分拣包裹，每 9 个包裹为一组进行扫码。现有 53 个包裹，运行 print(53 % 9) 可以得到剩余包裹数量，其结果是？（ ）",
+      "stemHtml": "<p>快递站用传送带分拣包裹，每 9 个包裹为一组进行扫码。现有 53 个包裹，运行 print(53 % 9) 可以得到剩余包裹数量，其结果是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "5",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "6",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "7",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "8",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "计算两个整数相除后的余数，使用取模运算符。被除数为包裹总数，除数为每组包裹数量。运算过程仅涉及整数除法的余数部分，不涉及商的计算。结果由被除数和除数的数值决定，符合整数取模运算的数学定义。",
+      "analysisHtml": "<p>计算两个整数相除后的余数，使用取模运算符。被除数为包裹总数，除数为每组包裹数量。运算过程仅涉及整数除法的余数部分，不涉及商的计算。结果由被除数和除数的数值决定，符合整数取模运算的数学定义。</p>",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下列变量名不合法的是？（ ）",
+      "stemHtml": "<p>下列变量名不合法的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "chinese",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "MATH",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "Art_Music",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "1IT",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "变量名必须以字母或下划线开头，不能以数字开头。变量名可由字母、数字和下划线组成，不能包含其他特殊字符或运算符。大小写字母和下划线均被允许，且区分大小写。变量名中不能出现空格或标点符号。所有字符必须属于合法标识符字符集，且首字符必须满足标识符起始字符规则。",
+      "analysisHtml": "<p>变量名必须以字母或下划线开头，不能以数字开头。变量名可由字母、数字和下划线组成，不能包含其他特殊字符或运算符。大小写字母和下划线均被允许，且区分大小写。变量名中不能出现空格或标点符号。所有字符必须属于合法标识符字符集，且首字符必须满足标识符起始字符规则。</p>",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下面哪个函数能让小海龟回到初始位置和朝向，但是不清除画布绘制的图案？（ ）",
+      "stemHtml": "<p>下面哪个函数能让小海龟回到初始位置和朝向，但是不清除画布绘制的图案？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "home()",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "setup()",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "reset()",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "clear()",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "分析函数功能时，需明确其对海龟位置、朝向及画布内容的影响。home()将海龟移动至原点并恢复初始朝向，不修改已绘制图案。setup()用于初始化绘图环境，可能包含窗口设置等非定位操作。reset()会重置海龟状态并清除所有绘制内容。clear()仅清除图形但保留海龟当前位置与朝向。各函数行为由其定义决定，不依赖外部条件或上下文。",
+      "analysisHtml": "<p>分析函数功能时，需明确其对海龟位置、朝向及画布内容的影响。home()将海龟移动至原点并恢复初始朝向，不修改已绘制图案。setup()用于初始化绘图环境，可能包含窗口设置等非定位操作。reset()会重置海龟状态并清除所有绘制内容。clear()仅清除图形但保留海龟当前位置与朝向。各函数行为由其定义决定，不依赖外部条件或上下文。</p>",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下列哪个算式结果为整数7？（ ）",
+      "stemHtml": "<p>下列哪个算式结果为整数7？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "22 // 3",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "15 % 4",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "12 - 2 * 3",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "(4 + 10) / 2",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "分析每个算式的计算过程。整数运算是指运算过程中不产生小数部分的结果。// 表示整除运算，结果为商的整数部分；% 表示取余运算，结果为除法后的余数；乘法与减法按运算优先级依次执行；括号内表达式优先计算，除法可能产生浮点数。根据各运算规则逐项推导表达式的值，判断是否等于整数7。",
+      "analysisHtml": "<p>分析每个算式的计算过程。整数运算是指运算过程中不产生小数部分的结果。// 表示整除运算，结果为商的整数部分；% 表示取余运算，结果为除法后的余数；乘法与减法按运算优先级依次执行；括号内表达式优先计算，除法可能产生浮点数。根据各运算规则逐项推导表达式的值，判断是否等于整数7。</p>",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在IDLE集成开发环境中编辑源代码文件,下列选项描述错误的是？（ ）",
+      "stemHtml": "<p>在IDLE集成开发环境中编辑源代码文件,下列选项描述错误的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "可以支持多种编程语言运行，比如图形化、Python、C++",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "IDLE无需单独下载",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "交互模式更加适合测试单行代码，无需保存，直接运行",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "脚本模式可以保存代码，进行多次修改测试",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "IDLE是Python的集成开发环境，随Python标准发行版一同提供，无需额外安装。其交互模式允许用户输入单行代码并立即执行，适用于快速测试表达式或语句，不强制保存。脚本模式支持编写、保存和多次修改多行代码文件，通过运行脚本执行完整程序。IDLE原生仅支持Python语言的编辑与运行，不具备直接运行其他编程语言如C++或图形化语言的功能。环境的设计目标是为Python提供基础开发支持，所有操作基于Python解释器实现，无法解析非Python语法结构。",
+      "analysisHtml": "<p>IDLE是Python的集成开发环境，随Python标准发行版一同提供，无需额外安装。其交互模式允许用户输入单行代码并立即执行，适用于快速测试表达式或语句，不强制保存。脚本模式支持编写、保存和多次修改多行代码文件，通过运行脚本执行完整程序。IDLE原生仅支持Python语言的编辑与运行，不具备直接运行其他编程语言如C++或图形化语言的功能。环境的设计目标是为Python提供基础开发支持，所有操作基于Python解释器实现，无法解析非Python语法结构。</p>",
+      "status": "draft",
+      "sourceOrder": 9
+    },
+    {
+      "no": 11,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "以下哪个程序可以直接单行输出\"hello world\"这个结果的是？（ ）",
+      "stemHtml": "<p>以下哪个程序可以直接单行输出\"hello world\"这个结果的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "print(hello world)",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "print(\"helloworld\")",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "print(\"hello\")print(\"world\")",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "print(\"hello\",end=\" \") print(\"world\")",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "分析程序输出行为需考察函数调用语法与参数作用机制。print函数接收表达式或字符串作为参数，字符串需用引号包围以形成字面量。参数缺失引号将导致标识符解析错误。多个print语句连续执行时，各自独立生成输出，其间无自动连接机制。end参数指定输出末尾附加字符，默认换行；修改end值可改变后续输出位置。函数调用必须符合语言定义的语法规则，否则无法执行。",
+      "analysisHtml": "<p>分析程序输出行为需考察函数调用语法与参数作用机制。print函数接收表达式或字符串作为参数，字符串需用引号包围以形成字面量。参数缺失引号将导致标识符解析错误。多个print语句连续执行时，各自独立生成输出，其间无自动连接机制。end参数指定输出末尾附加字符，默认换行；修改end值可改变后续输出位置。函数调用必须符合语言定义的语法规则，否则无法执行。</p>",
+      "status": "draft",
+      "sourceOrder": 10
+    },
+    {
+      "no": 12,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下列选项中，与a=a+1具有相同意义的是？（ ）",
+      "stemHtml": "<p>下列选项中，与a=a+1具有相同意义的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "a++",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "a+1=a",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "a==1",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "a+=1",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "分析表达式 a = a + 1 的行为：该表达式将变量 a 的当前值加 1 后，重新赋值给 a。此操作包含两个步骤：计算 a + 1 的结果，然后将该结果存储回 a 的内存位置。任何等价形式必须满足相同的计算与赋值过程。自增操作中，存在前置与后置形式，其副作用和返回值在复合表达式中可能不同，但单独使用时均会修改原变量。复合赋值运算符将加法与赋值结合，语义上等价于展开形式。赋值操作的左值与右值必须符合语法规范，左值需为可修改的存储位置。相等性比较不产生赋值效果，仅返回布尔结果。",
+      "analysisHtml": "<p>分析表达式 a = a + 1 的行为：该表达式将变量 a 的当前值加 1 后，重新赋值给 a。此操作包含两个步骤：计算 a + 1 的结果，然后将该结果存储回 a 的内存位置。任何等价形式必须满足相同的计算与赋值过程。自增操作中，存在前置与后置形式，其副作用和返回值在复合表达式中可能不同，但单独使用时均会修改原变量。复合赋值运算符将加法与赋值结合，语义上等价于展开形式。赋值操作的左值与右值必须符合语法规范，左值需为可修改的存储位置。相等性比较不产生赋值效果，仅返回布尔结果。</p>",
+      "status": "draft",
+      "sourceOrder": 11
+    },
+    {
+      "no": 13,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在turtle画图中，小明想使用circle()指令绘制一个等边三角形，以下指令可以实现的是？（ ）",
+      "stemHtml": "<p>在turtle画图中，小明想使用circle()指令绘制一个等边三角形，以下指令可以实现的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "turtle.circle(3)",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "turtle.circle(50,3)",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "turtle.circle(50,steps=3)",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "turtle.circle(steps=3,50)",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "circle()函数用于绘制圆弧或正多边形。当不指定steps参数时，绘制圆形路径；steps参数定义绘制的边数，用于生成正多边形。steps必须作为关键字参数传递，且其值决定图形的边数。半径参数为第一个位置参数，若steps存在则必须通过关键字形式设置。参数顺序和传递方式影响函数调用是否合法，语法错误将导致指令无效。",
+      "analysisHtml": "<p>circle()函数用于绘制圆弧或正多边形。当不指定steps参数时，绘制圆形路径；steps参数定义绘制的边数，用于生成正多边形。steps必须作为关键字参数传递，且其值决定图形的边数。半径参数为第一个位置参数，若steps存在则必须通过关键字形式设置。参数顺序和传递方式影响函数调用是否合法，语法错误将导致指令无效。</p>",
+      "status": "draft",
+      "sourceOrder": 12
+    },
+    {
+      "no": 14,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "为了宣传在中国·海口举办的乒乓球亚洲杯的比赛，想使用Python输出本次比赛的宣传口号：欢聚海口城，共享亚洲杯。下面哪个程序是正确的？（ ）",
+      "stemHtml": "<p>为了宣传在中国·海口举办的乒乓球亚洲杯的比赛，想使用Python输出本次比赛的宣传口号：欢聚海口城，共享亚洲杯。下面哪个程序是正确的？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "print(欢聚海口城，共享亚洲杯。)",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "print[欢聚海口城，共享亚洲杯。]",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "print{欢聚海口城，共享亚洲杯。}",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "print(\"欢聚海口城，共享亚洲杯。\")",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "分析字符串输出语句的语法结构。Python中调用print函数输出文本时，必须使用圆括号包围参数，且字符串需由引号包裹。方括号用于列表，花括号用于字典或集合，均不能作为函数调用的语法。未加引号的中文字符会被解析为标识符，但中文不是合法标识符命名方式，导致语法错误。只有同时满足函数调用使用圆括号、字符串内容被引号包围这两个条件的语句，才能正确执行并输出指定文本。",
+      "analysisHtml": "<p>分析字符串输出语句的语法结构。Python中调用print函数输出文本时，必须使用圆括号包围参数，且字符串需由引号包裹。方括号用于列表，花括号用于字典或集合，均不能作为函数调用的语法。未加引号的中文字符会被解析为标识符，但中文不是合法标识符命名方式，导致语法错误。只有同时满足函数调用使用圆括号、字符串内容被引号包围这两个条件的语句，才能正确执行并输出指定文本。</p>",
+      "status": "draft",
+      "sourceOrder": 13
+    },
+    {
+      "no": 15,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "Python语言以语法简洁、易读易学著称，广泛应用于人工智能、Web开发及数据分析等领域，以下关于Python软件开发环境描述错误的是？（ ）",
+      "stemHtml": "<p>Python语言以语法简洁、易读易学著称，广泛应用于人工智能、Web开发及数据分析等领域，以下关于Python软件开发环境描述错误的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "PyCharm是常见的Python软件开发环境",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "Jupyter Notebook是常见的Python软件开发环境",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "Visual Studio Code是常见的Python软件开发环境",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "WPS Office是常见的Python软件开发环境",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "分析各选项所列软件的核心功能与设计目的。PyCharm专为Python等语言开发设计，具备代码编辑、调试、版本控制集成等功能。Jupyter Notebook支持交互式编程，适用于数据分析与教学场景，可执行代码并展示结果。Visual Studio Code通过扩展支持Python开发，提供语法高亮、智能感知及调试能力。WPS Office主要提供文字处理、表格编辑和演示文稿功能，不具备Python代码编写与执行的核心机制。",
+      "analysisHtml": "<p>分析各选项所列软件的核心功能与设计目的。PyCharm专为Python等语言开发设计，具备代码编辑、调试、版本控制集成等功能。Jupyter Notebook支持交互式编程，适用于数据分析与教学场景，可执行代码并展示结果。Visual Studio Code通过扩展支持Python开发，提供语法高亮、智能感知及调试能力。WPS Office主要提供文字处理、表格编辑和演示文稿功能，不具备Python代码编写与执行的核心机制。</p>",
+      "status": "draft",
+      "sourceOrder": 14
+    },
+    {
+      "no": 16,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "祖冲之是我国著名的数学家、天文学家，他将圆周率（π）精确到小数第7位，简化成3.1415926，是世界第一位将圆周率值计算到小数第7位的科学家。已知有如下代码，请问执行以下代码后，变量a中保存的值为？（ ） a = int(3.1415926)",
+      "stemHtml": "<p>祖冲之是我国著名的数学家、天文学家，他将圆周率（π）精确到小数第7位，简化成3.1415926，是世界第一位将圆周率值计算到小数第7位的科学家。已知有如下代码，请问执行以下代码后，变量a中保存的值为？（ ）</p><pre>a = int(3.1415926)</pre>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "3.1415926",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "3",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "'3'",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "3.0",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "分析代码执行过程：变量a通过int()函数对浮点数3.1415926进行类型转换。int()函数作用是将数值或可转换为数值的字符串截取至整数部分，不进行四舍五入，仅去除小数部分。该函数返回整型数据，因此结果为整数类型，值为原数的整数部分。",
+      "analysisHtml": "<p>分析代码执行过程：变量a通过int()函数对浮点数3.1415926进行类型转换。int()函数作用是将数值或可转换为数值的字符串截取至整数部分，不进行四舍五入，仅去除小数部分。该函数返回整型数据，因此结果为整数类型，值为原数的整数部分。</p>",
+      "status": "draft",
+      "sourceOrder": 15
+    },
+    {
+      "no": 17,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在导入turtle库之后，直接运行turtle.forward(100)命令，画笔会向哪个方向绘制？（ ）",
+      "stemHtml": "<p>在导入turtle库之后，直接运行turtle.forward(100)命令，画笔会向哪个方向绘制？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "向左绘制",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "向上绘制",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "向右绘制",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "向下绘制",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "导入turtle库后，画笔的初始朝向默认为x轴正方向。forward函数使画笔沿当前朝向移动指定距离。执行turtle.forward(100)时，画笔沿其当前朝向前进100单位。朝向由turtle的内部状态决定，该状态在未发生旋转操作时保持初始值。旋转操作通过left或right函数改变朝向角度。初始状态下未调用任何旋转函数，因此朝向维持创建时的方向。每次移动基于当前坐标和角度计算新位置。方向的具体含义由坐标系中角度定义决定，0度对应x轴正方向。",
+      "analysisHtml": "<p>导入turtle库后，画笔的初始朝向默认为x轴正方向。forward函数使画笔沿当前朝向移动指定距离。执行turtle.forward(100)时，画笔沿其当前朝向前进100单位。朝向由turtle的内部状态决定，该状态在未发生旋转操作时保持初始值。旋转操作通过left或right函数改变朝向角度。初始状态下未调用任何旋转函数，因此朝向维持创建时的方向。每次移动基于当前坐标和角度计算新位置。方向的具体含义由坐标系中角度定义决定，0度对应x轴正方向。</p>",
+      "status": "draft",
+      "sourceOrder": 16
+    },
+    {
+      "no": 18,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在Python中，执行下列代码后，可以绘制出什么图形？（ ） import turtle turtle.dot(100)",
+      "stemHtml": "<p>在Python中，执行下列代码后，可以绘制出什么图形？（ ）</p><pre>import turtle\nturtle.dot(100)</pre>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "直径为100的实心圆",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "半径为100的实心圆",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "什么都画不出",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "直径为100的空心圆",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "导入turtle模块后，调用dot方法并传入参数。该方法在画笔当前位置绘制一个点状图形，参数值决定其大小。图形为填充状态，不呈现轮廓线。绘制行为立即执行，无需额外刷新或提交操作。参数数值与图形尺寸存在映射关系，具体取决于方法定义中的单位解释。实心效果由默认填充属性决定。空心图形需要显式设置轮廓属性并禁用填充。未进行方向移动或路径绘制，仅生成独立图形元素。",
+      "analysisHtml": "<p>导入turtle模块后，调用dot方法并传入参数。该方法在画笔当前位置绘制一个点状图形，参数值决定其大小。图形为填充状态，不呈现轮廓线。绘制行为立即执行，无需额外刷新或提交操作。参数数值与图形尺寸存在映射关系，具体取决于方法定义中的单位解释。实心效果由默认填充属性决定。空心图形需要显式设置轮廓属性并禁用填充。未进行方向移动或路径绘制，仅生成独立图形元素。</p>",
+      "status": "draft",
+      "sourceOrder": 17
+    },
+    {
+      "no": 19,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在Python中，运行print(5+25/5)，输出的结果为？（ ）",
+      "stemHtml": "<p>在Python中，运行print(5+25/5)，输出的结果为？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "10",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "6",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "6.0",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "10.0",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "首先计算表达式中的除法运算，25除以5得到结果；接着将整数5与上述除法结果进行加法运算。Python中整数与浮点数相加的结果为浮点数，最终结果由算术运算规则和操作数类型共同决定。",
+      "analysisHtml": "<p>首先计算表达式中的除法运算，25除以5得到结果；接着将整数5与上述除法结果进行加法运算。Python中整数与浮点数相加的结果为浮点数，最终结果由算术运算规则和操作数类型共同决定。</p>",
+      "status": "draft",
+      "sourceOrder": 18
+    },
+    {
+      "no": 20,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行print(not(9-5 or 3 < 5))，输出结果为？（ ）",
+      "stemHtml": "<p>运行print(not(9-5 or 3 &lt; 5))，输出结果为？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "True",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "False",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "4",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "0",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "首先计算括号内的算术表达式9-5，得到结果；然后判断逻辑或运算or的左右操作数，左侧为算术结果，右侧为关系表达式3 < 5的比较结果；Python中非零数值视为True，零视为False，逻辑或运算遵循短路规则，若左侧为True则不计算右侧；not运算符对or运算的结果进行逻辑取反；最终结果由布尔运算链决定。",
+      "analysisHtml": "<p>首先计算括号内的算术表达式9-5，得到结果；然后判断逻辑或运算or的左右操作数，左侧为算术结果，右侧为关系表达式3&lt;5的比较结果；Python中非零数值视为True，零视为False，逻辑或运算遵循短路规则，若左侧为True则不计算右侧；not运算符对or运算的结果进行逻辑取反；最终结果由布尔运算链决定。</p>",
+      "status": "draft",
+      "sourceOrder": 19
+    },
+    {
+      "no": 21,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在模拟绘制国产大飞机C919的飞行航线图时，想让小海龟向前移动100像素，画一段飞机飞行的直线航线，应该使用下列哪个命令？（ ）",
+      "stemHtml": "<p>在模拟绘制国产大飞机C919的飞行航线图时，想让小海龟向前移动100像素，画一段飞机飞行的直线航线，应该使用下列哪个命令？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "turtle.backward(100)",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "turtle.forward(100)",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "turtle.left(100)",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "turtle.right(100)",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "确定小海龟绘图方向与移动命令的对应关系。forward命令使小海龟沿当前朝向前进指定像素距离，实现直线绘制。backward命令使小海龟沿当前朝向后退指定像素距离。left和right命令分别控制小海龟向左或向右旋转指定角度，不产生位移。绘制直线航线需产生沿航向的位移，命令应包含前进动作且参数为距离值。旋转类命令参数虽为数值，但单位是角度，无法实现像素级线段绘制。后退命令虽产生位移，但方向与飞行航线相反。",
+      "analysisHtml": "<p>确定小海龟绘图方向与移动命令的对应关系。forward命令使小海龟沿当前朝向前进指定像素距离，实现直线绘制。backward命令使小海龟沿当前朝向后退指定像素距离。left和right命令分别控制小海龟向左或向右旋转指定角度，不产生位移。绘制直线航线需产生沿航向的位移，命令应包含前进动作且参数为距离值。旋转类命令参数虽为数值，但单位是角度，无法实现像素级线段绘制。后退命令虽产生位移，但方向与飞行航线相反。</p>",
+      "status": "draft",
+      "sourceOrder": 20
+    },
+    {
+      "no": 22,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "中国电子学会组织学生参加国庆节庆祝活动，某同学想用红色的画笔绘制五星红旗中的一颗五角星，下列哪个指令可以将画笔设置为红色？（ ）",
+      "stemHtml": "<p>中国电子学会组织学生参加国庆节庆祝活动，某同学想用红色的画笔绘制五星红旗中的一颗五角星，下列哪个指令可以将画笔设置为红色？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "turtle.pensize('red')",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "turtle.speed('red')",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "turtle.pencolor('red')",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "turtle.fillcolor('red')",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "分析题目需求：需将画笔颜色设置为红色。pensize控制线条粗细，参数应为数值，颜色值不适用。speed控制绘图速度，参数为速度等级，颜色值无效。pencolor用于设置画笔颜色，接受颜色字符串作为参数，符合设定画笔颜色的要求。fillcolor用于设置填充颜色，影响图形内部填充，不影响画笔轮廓颜色。各指令功能由其参数机制和作用目标决定，参数类型与指令功能必须匹配。",
+      "analysisHtml": "<p>分析题目需求：需将画笔颜色设置为红色。pensize控制线条粗细，参数应为数值，颜色值不适用。speed控制绘图速度，参数为速度等级，颜色值无效。pencolor用于设置画笔颜色，接受颜色字符串作为参数，符合设定画笔颜色的要求。fillcolor用于设置填充颜色，影响图形内部填充，不影响画笔轮廓颜色。各指令功能由其参数机制和作用目标决定，参数类型与指令功能必须匹配。</p>",
+      "status": "draft",
+      "sourceOrder": 21
+    },
+    {
+      "no": 23,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "中国天宫空间站绕地球飞行一圈大概需要90分钟，某同学观测空间站飞行了2圈，若使用Python计算空间站2圈的飞行时间，下列计算表达式正确的是？（ ）",
+      "stemHtml": "<p>中国天宫空间站绕地球飞行一圈大概需要90分钟，某同学观测空间站飞行了2圈，若使用Python计算空间站2圈的飞行时间，下列计算表达式正确的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "90 - 2",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "90 + 2",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "90 * 2",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "90 / 2",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "确定单圈飞行时间与总圈数之间的数学关系。飞行时间总量由单圈耗时乘以圈数得到。加法表示累计增加相同数值，减法表示减少数值，除法表示均分或求比率，乘法表示重复累加。根据题意，需将每圈时间重复累加指定次数。各选项分别对应不同运算逻辑：A为从单圈时间中扣除圈数值；B为单圈时间加上圈数；C为单圈时间乘以圈数；D为单圈时间被圈数均分。",
+      "analysisHtml": "<p>确定单圈飞行时间与总圈数之间的数学关系。飞行时间总量由单圈耗时乘以圈数得到。加法表示累计增加相同数值，减法表示减少数值，除法表示均分或求比率，乘法表示重复累加。根据题意，需将每圈时间重复累加指定次数。各选项分别对应不同运算逻辑：A为从单圈时间中扣除圈数值；B为单圈时间加上圈数；C为单圈时间乘以圈数；D为单圈时间被圈数均分。</p>",
+      "status": "draft",
+      "sourceOrder": 22
+    },
+    {
+      "no": 24,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "“风云”气象卫星是我国自主研发的气象卫星，它可以实时回传地表温度数据，在下一次获取数据时，需要对上一次数据进行数据清洗，在执行下列清洗程序中，变量temp中存储的值是？（ ） temp = 22 temp = 25",
+      "stemHtml": "<p>“风云”气象卫星是我国自主研发的气象卫星，它可以实时回传地表温度数据，在下一次获取数据时，需要对上一次数据进行数据清洗，在执行下列清洗程序中，变量temp中存储的值是？（ ）</p><p>temp = 22</p><p>temp = 25</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "25",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "22",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "47",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "程序报错",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "程序按顺序执行赋值语句。首先将变量temp赋值为22，随后在同一作用域内将temp重新赋值为25。每次赋值操作会覆盖变量的前一个值。程序未涉及条件分支、循环或异常处理结构。变量最终存储的值由最后一次成功执行的赋值语句决定。",
+      "analysisHtml": "<p>程序按顺序执行赋值语句。首先将变量temp赋值为22，随后在同一作用域内将temp重新赋值为25。每次赋值操作会覆盖变量的前一个值。程序未涉及条件分支、循环或异常处理结构。变量最终存储的值由最后一次成功执行的赋值语句决定。</p>",
+      "status": "draft",
+      "sourceOrder": 23
+    },
+    {
+      "no": 25,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "人工智能机器人按“红、黄、蓝、绿”的顺序循环摆放彩色积木，摆到第38块积木时，机器人摆放的是哪种颜色？（ ）",
+      "stemHtml": "<p>人工智能机器人按“红、黄、蓝、绿”的顺序循环摆放彩色积木，摆到第38块积木时，机器人摆放的是哪种颜色？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "红",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "黄",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "蓝",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "绿",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "确定彩色积木的摆放顺序为周期性循环，周期长度为4，对应颜色依次为红、黄、蓝、绿。将积木的总数量减1后对周期长度取模，得到余数。根据余数确定其在周期中的位置：余数为0对应第一个颜色，余数为1对应第二个颜色，依此类推。通过该方法可定位第38块积木在循环序列中对应的颜色。",
+      "analysisHtml": "<p>确定彩色积木的摆放顺序为周期性循环，周期长度为4，对应颜色依次为红、黄、蓝、绿。将积木的总数量减1后对周期长度取模，得到余数。根据余数确定其在周期中的位置：余数为0对应第一个颜色，余数为1对应第二个颜色，依此类推。通过该方法可定位第38块积木在循环序列中对应的颜色。</p>",
+      "status": "draft",
+      "sourceOrder": 24
+    },
+    {
+      "no": 26,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "给 print 函数设置end=\" \"，可以让下一行 print 的输出内容和当前内容紧挨着，中间没有任何间隔。（ ）（提醒注意：end=\" \",引号里面是有好几个空格）",
+      "stemHtml": "<p>给 print 函数设置end=\" \"，可以让下一行 print 的输出内容和当前内容紧挨着，中间没有任何间隔。（ ）（提醒注意：end=\" \",引号里面是有好几个空格）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "print函数的end参数指定输出末尾追加的字符串。默认情况下end为'n'，输出后换行。当设置end=' '时，输出末尾添加空格字符而非换行符。后续print调用的内容将从同一行继续输出，两者之间以end指定的字符串分隔。若end包含多个空格，则后续内容前插入相应数量空格。输出行为由end值决定，与下一行print的内容无直接关联。连续输出的连接效果是end参数作用的自然结果。",
+      "analysisHtml": "<p>print函数的end参数指定输出末尾追加的字符串。默认情况下end为'n'，输出后换行。当设置end=' '时，输出末尾添加空格字符而非换行符。后续print调用的内容将从同一行继续输出，两者之间以end指定的字符串分隔。若end包含多个空格，则后续内容前插入相应数量空格。输出行为由end值决定，与下一行print的内容无直接关联。连续输出的连接效果是end参数作用的自然结果。</p>",
+      "status": "draft",
+      "sourceOrder": 25
+    },
+    {
+      "no": 27,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "想绘制一个红色边框、蓝色填充的小爱心，他使用代码turtle.color(\"blue\", \"red\")一次性设置画笔色和填充色，就能得到想要的颜色效果。（ ）",
+      "stemHtml": "<p>想绘制一个红色边框、蓝色填充的小爱心，他使用代码turtle.color(\"blue\", \"red\")一次性设置画笔色和填充色，就能得到想要的颜色效果。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "turtle.color()函数的参数顺序为（画笔颜色, 填充颜色）。第一个参数设置轮廓绘制时的颜色，第二个参数设置填充区域的颜色。若要实现红色边框与蓝色填充，则画笔颜色应为红色，填充颜色应为蓝色。传入参数的顺序决定实际颜色分配，调用该函数后需执行绘制动作并启用填充才能体现效果。",
+      "analysisHtml": "<p>turtle.color()函数的参数顺序为（画笔颜色, 填充颜色）。第一个参数设置轮廓绘制时的颜色，第二个参数设置填充区域的颜色。若要实现红色边框与蓝色填充，则画笔颜色应为红色，填充颜色应为蓝色。传入参数的顺序决定实际颜色分配，调用该函数后需执行绘制动作并启用填充才能体现效果。</p>",
+      "status": "draft",
+      "sourceOrder": 26
+    },
+    {
+      "no": 28,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "Python 区分大小写，DeepSeek 和 deepseek 是两个不同的变量。（ ）",
+      "stemHtml": "<p>Python 区分大小写，DeepSeek 和 deepseek 是两个不同的变量。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "Python 语言的标识符命名区分大小写，即相同字符序列在不同大小写形式下被视为独立的名称实体。变量名 DeepSeek 由大写 D 和小写 eepSeek 组成，而 deepseek 全部为小写字母，两者字符序列的大小写模式不同。在符号表中，此类名称将被解析为不同的标识符引用，彼此不共享同一绑定槽位。名称解析阶段依据 Unicode 码点逐位比对，大小写字母对应的码点值不等价，导致名称字符串不匹配。因此，两个变量名在绑定、查找、重绑定时互不影响，视为不同的变量。",
+      "analysisHtml": "<p>Python 语言的标识符命名区分大小写，即相同字符序列在不同大小写形式下被视为独立的名称实体。变量名 DeepSeek 由大写 D 和小写 eepSeek 组成，而 deepseek 全部为小写字母，两者字符序列的大小写模式不同。在符号表中，此类名称将被解析为不同的标识符引用，彼此不共享同一绑定槽位。名称解析阶段依据 Unicode 码点逐位比对，大小写字母对应的码点值不等价，导致名称字符串不匹配。因此，两个变量名在绑定、查找、重绑定时互不影响，视为不同的变量。</p>",
+      "status": "draft",
+      "sourceOrder": 27
+    },
+    {
+      "no": 29,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行代码 print(\"2026 马年\", end=\"大吉\") 输出结果是：2026 马年大吉。（ ）",
+      "stemHtml": "<p>执行代码</p><pre>print(\"2026 马年\", end=\"大吉\")\n输出结果是：2026 马年大吉。（ ）</pre>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "分析print函数的参数机制，重点考察end参数的作用方式；默认情况下end值为换行符，当指定end为字符串时，该字符串将替代默认结束符附加在输出内容末尾；原字符串按顺序拼接输出，不插入空格或其他字符；需确认输入字符串与end参数值的连接逻辑是否直接连续。",
+      "analysisHtml": "<p>分析print函数的参数机制，重点考察end参数的作用方式；默认情况下end值为换行符，当指定end为字符串时，该字符串将替代默认结束符附加在输出内容末尾；原字符串按顺序拼接输出，不插入空格或其他字符；需确认输入字符串与end参数值的连接逻辑是否直接连续。</p>",
+      "status": "draft",
+      "sourceOrder": 28
+    },
+    {
+      "no": 30,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在数学运算式8/2的值与2*2的值数据类型完全相同。（ ）",
+      "stemHtml": "<p>在数学运算式8/2的值与2*2的值数据类型完全相同。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "分析表达式8/2和2*2的计算过程。8/2执行除法运算，参与运算的操作数均为整型，但除法运算在多数编程语言中默认返回浮点类型结果。2*2执行乘法运算，操作数为整型，乘法运算在相同类型操作数下保持整型输出。需确认两种运算在特定语言中的类型处理规则，特别是除法是否触发类型提升。比较两个表达式结果的类型是否一致，需依据具体语言对数值运算的类型定义机制判断。",
+      "analysisHtml": "<p>分析表达式8/2和2*2的计算过程。8/2执行除法运算，参与运算的操作数均为整型，但除法运算在多数编程语言中默认返回浮点类型结果。2*2执行乘法运算，操作数为整型，乘法运算在相同类型操作数下保持整型输出。需确认两种运算在特定语言中的类型处理规则，特别是除法是否触发类型提升。比较两个表达式结果的类型是否一致，需依据具体语言对数值运算的类型定义机制判断。</p>",
+      "status": "draft",
+      "sourceOrder": 29
+    },
+    {
+      "no": 31,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在Turtle库中，可以实现创建多支画笔同时绘制。（ ）",
+      "stemHtml": "<p>在Turtle库中，可以实现创建多支画笔同时绘制。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "Turtle库中通过实例化多个Turtle对象可实现多支画笔的创建；每个Turtle对象独立维护位置、方向和绘图状态；调用不同实例的方法可使多个画笔同时执行绘制操作；多个Turtle对象能响应各自事件或定时器，实现并发绘制行为；Screen对象统一管理绘图窗口与刷新机制，支持多画笔协同显示。",
+      "analysisHtml": "<p>Turtle库中通过实例化多个Turtle对象可实现多支画笔的创建；每个Turtle对象独立维护位置、方向和绘图状态；调用不同实例的方法可使多个画笔同时执行绘制操作；多个Turtle对象能响应各自事件或定时器，实现并发绘制行为；Screen对象统一管理绘图窗口与刷新机制，支持多画笔协同显示。</p>",
+      "status": "draft",
+      "sourceOrder": 30
+    },
+    {
+      "no": 32,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "假如小明写了一个Python版本2的程序，那么这个程序一定可以在Python版本3中运行。（ ）",
+      "stemHtml": "<p>假如小明写了一个Python版本2的程序，那么这个程序一定可以在Python版本3中运行。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "Python 2与Python 3在语言设计上存在不兼容的语法和内置行为差异。例如，print语句在Python 2中为语句形式，在Python 3中改为函数调用；整数除法在Python 2中默认执行截断除法，而Python 3中/操作符返回浮点结果；Unicode字符串处理在两个版本间存在默认编码和类型定义的不同。此外，部分标准库模块被重命名或拆分。因此，依赖这些特性的Python 2程序在未修改的情况下直接运行于Python 3解释器时，可能触发语法错误、名称错误或逻辑偏差。程序能否运行取决于其具体使用了哪些版本特定的语言特性及库接口。",
+      "analysisHtml": "<p>Python 2与Python 3在语言设计上存在不兼容的语法和内置行为差异。例如，print语句在Python 2中为语句形式，在Python 3中改为函数调用；整数除法在Python 2中默认执行截断除法，而Python 3中/操作符返回浮点结果；Unicode字符串处理在两个版本间存在默认编码和类型定义的不同。此外，部分标准库模块被重命名或拆分。因此，依赖这些特性的Python 2程序在未修改的情况下直接运行于Python 3解释器时，可能触发语法错误、名称错误或逻辑偏差。程序能否运行取决于其具体使用了哪些版本特定的语言特性及库接口。</p>",
+      "status": "draft",
+      "sourceOrder": 31
+    },
+    {
+      "no": 33,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在Python中，执行print(int('五二零'))的输出结果为整数520。（ ）",
+      "stemHtml": "<p>在Python中，执行print(int('五二零'))的输出结果为整数520。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "分析字符串内容是否符合int()函数的解析规则；考察int()函数对非ASCII字符数字字符串的处理机制；确认输入字符串'五二零'为中文汉字字符，不属于int()可识别的数值格式；根据Python内置函数int()的定义，其仅接受包含0-9、正负号及指定进制合法字符的字符串；判断该调用将触发ValueError异常。",
+      "analysisHtml": "<p>分析字符串内容是否符合int()函数的解析规则；考察int()函数对非ASCII字符数字字符串的处理机制；确认输入字符串'五二零'为中文汉字字符，不属于int()可识别的数值格式；根据Python内置函数int()的定义，其仅接受包含0-9、正负号及指定进制合法字符的字符串；判断该调用将触发ValueError异常。</p>",
+      "status": "draft",
+      "sourceOrder": 32
+    },
+    {
+      "no": 34,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "某同学在编写“学雷锋爱心义卖”班级收入统计程序时，觉得代码的缩进只是为了让代码好看，随便写也不会影响程序的正常运行。（ ）",
+      "stemHtml": "<p>某同学在编写“学雷锋爱心义卖”班级收入统计程序时，觉得代码的缩进只是为了让代码好看，随便写也不会影响程序的正常运行。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "在编程语言中，缩进是否影响程序运行取决于语言的语法规则。某些语言使用缩进作为语法结构的一部分，用以界定代码块；若缩进改变，代码的逻辑结构随之改变。另一些语言不将缩进视为语法要素，代码块由显式符号如花括号界定，此时缩进变化不影响执行逻辑。因此，缩进的作用由具体语言的语法设计决定，其是否影响程序行为是语法机制的直接结果。",
+      "analysisHtml": "<p>在编程语言中，缩进是否影响程序运行取决于语言的语法规则。某些语言使用缩进作为语法结构的一部分，用以界定代码块；若缩进改变，代码的逻辑结构随之改变。另一些语言不将缩进视为语法要素，代码块由显式符号如花括号界定，此时缩进变化不影响执行逻辑。因此，缩进的作用由具体语言的语法设计决定，其是否影响程序行为是语法机制的直接结果。</p>",
+      "status": "draft",
+      "sourceOrder": 33
+    },
+    {
+      "no": 35,
+      "section": "判断题",
+      "type": "judge",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在“全民阅读”图书借阅系统的程序里，程序员定义了bookName = \"三体\"和bookname = \"流浪地球\" 两行代码，由于这两个变量名的字母完全一样，会把它们当作同一个变量来处理。（ ）",
+      "stemHtml": "<p>在“全民阅读”图书借阅系统的程序里，程序员定义了bookName = \"三体\"和bookname = \"流浪地球\" 两行代码，由于这两个变量名的字母完全一样，会把它们当作同一个变量来处理。（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "变量名的识别依赖于编程语言对标识符的比较规则。多数编程语言区分大小写，将字母大小写不同的标识符视为不同变量。若两个变量名仅在大小写上存在差异，则语言是否将其视为同一变量取决于其命名解析机制。变量赋值操作分别绑定数据到对应标识符，不因名称相似性自动合并或覆盖。名称字符串完全相同但编码形式可能存在差异时，解析器按字符序列逐位比对。声明语句的执行顺序不影响标识符的唯一性判定，作用域规则独立于名称拼写。",
+      "analysisHtml": "<p>变量名的识别依赖于编程语言对标识符的比较规则。多数编程语言区分大小写，将字母大小写不同的标识符视为不同变量。若两个变量名仅在大小写上存在差异，则语言是否将其视为同一变量取决于其命名解析机制。变量赋值操作分别绑定数据到对应标识符，不因名称相似性自动合并或覆盖。名称字符串完全相同但编码形式可能存在差异时，解析器按字符序列逐位比对。声明语句的执行顺序不影响标识符的唯一性判定，作用域规则独立于名称拼写。</p>",
+      "status": "draft",
+      "sourceOrder": 34
+    },
+    {
+      "no": 36,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "无人车障碍赛分组计算 编程社团组织同学进行无人车障碍赛，一共有 7 台无人车设备循环使用，每组只能使用 1 台无人车，因而需要将同学们分成7组进行比赛，且每个小组参加的人数必须相等；分组结束后，如果有未分组的同学则为候补选手。请制作一个分组程序。 程序开始运行时，询问：请输入社团总人数： 输入一个数字后，程序自动计算分组； 最后输出结果，格式为：每组有x个同学，剩余候补有x人。 注意：请通过键盘输入社团总人数，计算出每个小组的人数和剩余候补选手的人数，并按指定格式输出。 输入样例： 36 输出样例： 每组有5个同学，剩余候补有1人。 友情提示： 由于考试平台暂不支持eval()命令，同学们可以选用其他命令；当然如果您使用了，只要程序是正确的，我们阅卷时依然按照正常处理。",
+      "stemHtml": "<p>无人车障碍赛分组计算</p><p>编程社团组织同学进行无人车障碍赛，一共有 7 台无人车设备循环使用，每组只能使用 1 台无人车，因而需要将同学们分成7组进行比赛，且每个小组参加的人数必须相等；分组结束后，如果有未分组的同学则为候补选手。请制作一个分组程序。</p><p>程序开始运行时，询问：请输入社团总人数：</p><p>输入一个数字后，程序自动计算分组；</p><p>最后输出结果，格式为：每组有x个同学，剩余候补有x人。</p><p>注意：请通过键盘输入社团总人数，计算出每个小组的人数和剩余候补选手的人数，并按指定格式输出。</p><p>输入样例：</p><p>36</p><p>输出样例：</p><p>每组有5个同学，剩余候补有1人。</p><p>友情提示：</p><p>由于考试平台暂不支持eval()命令，同学们可以选用其他命令；当然如果您使用了，只要程序是正确的，我们阅卷时依然按照正常处理。</p>",
+      "images": [],
+      "options": [],
+      "answer": [],
+      "analysis": "# 1. 输入社团总人数 total = int(input(\"请输入社团总人数：\")) # 2. 计算分组：7台无人车 = 7个小组，每组人数相等 group_size = total // 7 # 每组人数 = 总人数 // 7（整除） reserve = total % 7 # 候补人数 = 总人数 % 7（取余） # 3. 按指定格式输出结果 print(f\"每组有{group_size}个同学，剩余候补有{reserve}人。\") a = int(input(\"请输入社团总人数：\")) print(\"每组有\",a//7,\"个同学,剩余候补有\",a%7,\"人\") a = int(input(\"请输入社团总人数：\")) b = a//7 c = a%7 print(\"每组有\",b,\"个同学,剩余候补有\",c,\"人\") 1. 获取用户输入的社团总人数，使用标准输入函数接收整数； 2. 设定分组数量为7，表示固定有7台无人车设备； 3. 使用整除运算计算每组的人数，即总人数除以7的商； 4. 使用取余运算计算剩余候补人数，即总人数除以7的余数； 5. 按照指定格式组织输出字符串，将计算得到的每组人数和候补人数填入对应位置； 6. 输出结果字符串。",
+      "analysisHtml": "<pre># 1. 输入社团总人数\ntotal = int(input(\"请输入社团总人数：\"))\n# 2. 计算分组：7台无人车 = 7个小组，每组人数相等\ngroup_size = total // 7  # 每组人数 = 总人数 // 7（整除）\nreserve = total % 7      # 候补人数 = 总人数 % 7（取余）\n# 3. 按指定格式输出结果\nprint(f\"每组有{group_size}个同学，剩余候补有{reserve}人。\")\na = int(input(\"请输入社团总人数：\"))\nprint(\"每组有\",a//7,\"个同学,剩余候补有\",a%7,\"人\")\na = int(input(\"请输入社团总人数：\"))\nb = a//7\nc = a%7\nprint(\"每组有\",b,\"个同学,剩余候补有\",c,\"人\")</pre><p>1. 获取用户输入的社团总人数，使用标准输入函数接收整数；2. 设定分组数量为7，表示固定有7台无人车设备；3. 使用整除运算计算每组的人数，即总人数除以7的商；4. 使用取余运算计算剩余候补人数，即总人数除以7的余数；5. 按照指定格式组织输出字符串，将计算得到的每组人数和候补人数填入对应位置；6. 输出结果字符串。</p>",
+      "status": "draft",
+      "sourceOrder": 35
+    },
+    {
+      "no": 37,
+      "section": "问答题",
+      "type": "coding",
+      "score": 15,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "为了迎接六一儿童节班级创意画展，请你使用Python的神奇画笔，画一朵迎着阳光绽放的小花朵，作为班级展示的作品。请你跟着下面的步骤，画出这朵粉嫩的小花，让它在画布上静静盛开，如图所示： 画笔的粗细设置为3； 花朵的边缘为粉色（pink），由一个半径为60的圆构成；（提示：绘制圆的起始位置坐标为（0,0）） 花朵的花心为黄色（yellow），由一个直径为60的实心点构成；（提示：可以使用绘制实心点dot()函数，或者使用绘制圆函数，但是要注意起始位置的不同；实心点的圆心坐标为(0,60)） 花径的颜色为绿色（green），起点坐标为(0,60)，长度为120像素； 绘图结束后，隐藏画笔。 友情提示： 考试平台暂不支持画笔命名：Pen()命令，同学们可以选用其他命令；当然如果使用了Pen()命令，只要程序是正确的，阅卷时依然按照正确处理。",
+      "stemHtml": "<p>为了迎接六一儿童节班级创意画展，请你使用Python的神奇画笔，画一朵迎着阳光绽放的小花朵，作为班级展示的作品。请你跟着下面的步骤，画出这朵粉嫩的小花，让它在画布上静静盛开，如图所示：</p><p>画笔的粗细设置为3；</p><p>花朵的边缘为粉色（pink），由一个半径为60的圆构成；（提示：绘制圆的起始位置坐标为（0,0））</p><p>花朵的花心为黄色（yellow），由一个直径为60的实心点构成；（提示：可以使用绘制实心点dot()函数，或者使用绘制圆函数，但是要注意起始位置的不同；实心点的圆心坐标为(0,60)）</p><p>花径的颜色为绿色（green），起点坐标为(0,60)，长度为120像素；</p><p>绘图结束后，隐藏画笔。</p><p>友情提示：</p><p>考试平台暂不支持画笔命名：Pen()命令，同学们可以选用其他命令；当然如果使用了Pen()命令，只要程序是正确的，阅卷时依然按照正确处理。</p><p><img src=\"q37-1.png\" /></p>",
+      "images": [
+        "q37-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "import turtle turtle.pensize(3) turtle.pencolor(\"pink\") turtle.circle(60) turtle.penup() turtle.pencolor(\"yellow\") turtle.goto(0,60) turtle.pendown() turtle.dot(60) turtle.pencolor(\"green\") turtle.right(90) turtle.forward(120) turtle.hideturtle()",
+      "analysisHtml": "<pre>import turtle\nturtle.pensize(3)\nturtle.pencolor(\"pink\")\nturtle.circle(60)\nturtle.penup()\nturtle.pencolor(\"yellow\")\nturtle.goto(0,60)\nturtle.pendown()\nturtle.dot(60)\nturtle.pencolor(\"green\")\nturtle.right(90)\nturtle.forward(120)\nturtle.hideturtle()</pre>",
+      "status": "draft",
+      "sourceOrder": 36
+    }
+  ]
+}

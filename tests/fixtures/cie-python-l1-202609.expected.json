@@ -1,0 +1,135 @@
+{
+  "slug": "cie-python-l1-202609",
+  "sourceSha256": "f566837441c5944578eaed322df1586beb4c010921d62c9becac938b1325039e",
+  "questionCount": 37,
+  "sectionCounts": {
+    "单选题": 25,
+    "判断题": 10,
+    "问答题": 2
+  },
+  "actualTotalScore": 100,
+  "expectedTotalScore": 100,
+  "completeness": "complete",
+  "droppedCount": 0,
+  "mediaFileCount": 3,
+  "questionChecks": [
+    {
+      "no": 1,
+      "type": "single",
+      "answer": [
+        "B"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "Python有两个版本Python2和Python3，它们之间的代码完全兼容",
+        "Python文件的后缀通常是.py",
+        "Python程序只能在自带的IDLE上面运行，其他环境无法运行",
+        "Python是一种面向过程的高级语言，和图形化编程可以完全兼容，可以打开图形化编程的程序。"
+      ]
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "answer": [
+        "D"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "# 变量存储年龄age = 10print(age)",
+        "name = \"元元\" # 变量存储姓名print(\"Hello,\", name)",
+        "\"\"\"计算两个整数的和\"\"\"def num_add(a, b): return a + b",
+        "\"\"\"计算长方形的面积'''length = 8width = 4area = length * widthprint(area)"
+      ]
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "answer": [
+        "C"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "上方70",
+        "下方30",
+        "右方70",
+        "左方30"
+      ]
+    },
+    {
+      "no": 18,
+      "type": "single",
+      "answer": [
+        "D"
+      ],
+      "optionCount": 4,
+      "imageCount": 1,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "5",
+        "6",
+        "11",
+        "无输出结果"
+      ]
+    },
+    {
+      "no": 19,
+      "type": "single",
+      "answer": [
+        "C"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "number1",
+        "numBer_2",
+        "3number",
+        "num4_Ber"
+      ]
+    },
+    {
+      "no": 35,
+      "type": "judge",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 2,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "正确",
+        "错误"
+      ]
+    },
+    {
+      "no": 36,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 0,
+      "score": 15,
+      "hasCodeBlock": false
+    },
+    {
+      "no": 37,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 1,
+      "score": 15,
+      "hasCodeBlock": false
+    }
+  ]
+}

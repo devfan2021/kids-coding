@@ -1,0 +1,135 @@
+{
+  "slug": "cie-python-l1-202606",
+  "sourceSha256": "c8eede6519449aeb221bb709928cdfd8b28d0fde86ed19bab17023dd0d7214ce",
+  "questionCount": 37,
+  "sectionCounts": {
+    "单选题": 25,
+    "判断题": 10,
+    "问答题": 2
+  },
+  "actualTotalScore": 100,
+  "expectedTotalScore": 100,
+  "completeness": "complete",
+  "droppedCount": 0,
+  "mediaFileCount": 1,
+  "questionChecks": [
+    {
+      "no": 1,
+      "type": "single",
+      "answer": [
+        "C"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        ".doc",
+        ".txt",
+        ".py",
+        ".python"
+      ]
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "answer": [
+        "C"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "print",
+        "2book",
+        "uesr_name",
+        "if"
+      ]
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "turtle.pensize(10)",
+        "turtle.pencolor(10)",
+        "turtle.size(10)",
+        "turtle.pensize(\"10\")"
+      ]
+    },
+    {
+      "no": 18,
+      "type": "single",
+      "answer": [
+        "A"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": true,
+      "optionContents": [
+        "直径为100的实心圆",
+        "半径为100的实心圆",
+        "什么都画不出",
+        "直径为100的空心圆"
+      ]
+    },
+    {
+      "no": 19,
+      "type": "single",
+      "answer": [
+        "D"
+      ],
+      "optionCount": 4,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "10",
+        "6",
+        "6.0",
+        "10.0"
+      ]
+    },
+    {
+      "no": 35,
+      "type": "judge",
+      "answer": [
+        "B"
+      ],
+      "optionCount": 2,
+      "imageCount": 0,
+      "score": 2,
+      "hasCodeBlock": false,
+      "optionContents": [
+        "正确",
+        "错误"
+      ]
+    },
+    {
+      "no": 36,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 0,
+      "score": 15,
+      "hasCodeBlock": false
+    },
+    {
+      "no": 37,
+      "type": "coding",
+      "answer": [],
+      "optionCount": 0,
+      "imageCount": 1,
+      "score": 15,
+      "hasCodeBlock": false
+    }
+  ]
+}

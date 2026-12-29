@@ -81,7 +81,7 @@ class SafeHtml(HTMLParser):
         self.images = []
 
     def handle_starttag(self, tag, attrs):
-        if tag not in {"p", "img", "br"}:
+        if tag not in {"p", "img", "br", "pre"}:
             self.report.error("html.tag", self.path, f"不允许的标签 <{tag}>")
             return
         attrs = dict(attrs)
@@ -101,7 +101,7 @@ class SafeHtml(HTMLParser):
         self.handle_starttag(tag, attrs)
 
     def handle_endtag(self, tag):
-        if tag not in {"p", "img", "br"}:
+        if tag not in {"p", "img", "br", "pre"}:
             self.report.error("html.tag", self.path, f"不允许的闭合标签 </{tag}>")
 
 

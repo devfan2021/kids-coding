@@ -18,8 +18,14 @@
 | `cie-scratch-l3-202606` | 31 题 / 101 分 | `complete`（3 道问答原卷无参考程序） | `b0585033700c` | [fixture](../tests/fixtures/cie-scratch-l3-202606.expected.json) |
 | `cie-scratch-l3-202609` | 31 题 / 101 分 | `complete` | `f1bf8f463f8a` | [fixture](../tests/fixtures/cie-scratch-l3-202609.expected.json) |
 | `cie-scratch-l4-202609` | 24 题 / 100 分 | `complete` | `a89fe1fdb9d9` | [fixture](../tests/fixtures/cie-scratch-l4-202609.expected.json) |
+| `cie-python-l1-202606` | 37 题 / 100 分 | `complete` | `c8eede651944` | [fixture](../tests/fixtures/cie-python-l1-202606.expected.json) |
+| `cie-python-l1-202609` | 37 题 / 100 分 | `complete` | `f566837441c5` | [fixture](../tests/fixtures/cie-python-l1-202609.expected.json) |
 
 同系列 MHTML 模板，细节差异：202606 一级的编程题把参考程序截图放在答案区；**202603 起选项标号从「A、」改为「A：」全角冒号**。**三级三卷的小节分值声明 18×2 + 10×2 + 3×15 = 101，与卷面「总分 100」自相矛盾，按原卷保留并记 `scoreMismatch` 提示**；三级 202606 的小节分值在原文档里导出为 0，已按 202603/202609 补为 2/2/15 并在 `extraction.warnings` 留痕，且三道问答题原卷无参考答案。**四级题量与低级别不同（10 单选 + 10 判断 + 4 问答 = 100 分），不能套用低级别的章节结构。****新样本必须另建 fixture，不能套用其他卷的题数或答案。**
+
+**科目由解析器从卷面标题识别**（含 `Python` → `python`，含 `C++`/`C语言` → `cpp`，含「机器人」→ `robot`，否则按 `scratch`），slug 相应变成 `cie-<科目>-l<等级>-<年月>`，不再固定为 `cie-scratch-*`。
+
+**代码块必须保留换行**：Python 卷大量使用 `<pre>` 承载代码，解析器将其输出为独立 `<pre>` 片段（不塞进 `<p>`，否则 `clean_text` 会把代码压成一行），前端由 `htmlToBlocks` 识别 `<pre>` 后用等宽块渲染。校验器的允许标签集合相应包含 `pre`。
 
 ---
 
