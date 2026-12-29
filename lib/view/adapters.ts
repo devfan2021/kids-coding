@@ -17,7 +17,15 @@ export type Inline =
   | { kind: "text"; text: string }
   | { kind: "image"; src: string }
   | { kind: "code"; text: string };
-export type Block = { inlines: Inline[] };
+/** 编程题题干分块的语义角色；仅用于展示样式，不改变题库数据 */
+export type BlockRole =
+  | "title"
+  | "section"
+  | "sampleLabel"
+  | "sample"
+  | "tip"
+  | "tipBody";
+export type Block = { inlines: Inline[]; role?: BlockRole };
 
 export type OptionDensity = "inline" | "responsive" | "responsive-wide" | "full";
 
@@ -194,6 +202,96 @@ export function htmlToBlocks(html: string, mediaBase: string): Block[] {
     .filter((b): b is Block => Boolean(b));
 }
 
+/* ---------------- 编程题题干分块：视图层语义标注 ---------------- */
+
+const SECTION_HEADING = "(?:准备工作|功能实现|题目要求|任务要求|操作步骤|实现步骤)";
+const SECTION_RE = new RegExp(`^(?:[0-9一二三四五六七八九十]+[、.．]\\s*)?${SECTION_HEADING}[：:]?$`);
+const MERGED_SECTION_RE = new RegExp(
+  `^(?:[0-9一二三四五六七八九十]+[、.．]\\s*)?(${SECTION_HEADING})[：:]?\\s*(\\S[\\s\\S]*)$`,
+);
+const SAMPLE_LABEL_RE = /^(?:输入样例|输出样例|样例输入|样例输出|输入示例|输出示例|样例)[：:]?$/;
+const TIP_LABEL_RE = /^(友情提示|温馨提示|提示|注意|说明)[：:]?$/;
+const TIP_INLINE_RE = /^(友情提示|温馨提示|提示|注意|说明)[：:]\s*\S/;
+
+/** 纯文本块返回拼接后的文本；含图片或代码的块返回 null */
+function plainText(block: Block): string | null {
+  if (!block.inlines.length || !block.inlines.every((i) => i.kind === "text")) return null;
+  return block.inlines
+    .map((i) => (i.kind === "text" ? i.text : ""))
+    .join("")
+    .trim();
+}
+
+/** 源文档偶发把「准备工作/功能实现」和小节正文压在同一段，拆成标题 + 正文两个视图块 */
+function splitMergedSection(block: Block): Block[] {
+  const text = plainText(block);
+  if (!text) return [block];
+  const m = text.match(MERGED_SECTION_RE);
+  if (!m) return [block];
+  const heading = text.slice(0, text.length - m[2].length).trim();
+  return [
+    { inlines: [{ kind: "text", text: heading }] },
+    { inlines: [{ kind: "text", text: m[2].trim() }] },
+  ];
+}
+
+/**
+ * 给编程题题干块标注展示角色：标题 / 小节 / 样例 / 提示。
+ * 只做视图层标注，不改题库 JSON，也不影响客观题题干。
+ */
+export function annotateCodingBlocks(blocks: Block[]): Block[] {
+  const expanded = blocks.flatMap(splitMergedSection);
+  const out: Block[] = [];
+  let expectTipBody = false;
+
+  expanded.forEach((block, index) => {
+    const text = plainText(block);
+    if (text === null) {
+      expectTipBody = false;
+      out.push(block);
+      return;
+    }
+
+    if (expectTipBody) {
+      expectTipBody = false;
+      if (!SECTION_RE.test(text) && !SAMPLE_LABEL_RE.test(text) && !TIP_LABEL_RE.test(text)) {
+        out.push({ ...block, role: "tipBody" });
+        return;
+      }
+    }
+
+    const prev = out[out.length - 1];
+    if (TIP_LABEL_RE.test(text)) {
+      out.push({ ...block, role: "tip" });
+      expectTipBody = true;
+      return;
+    }
+    if (TIP_INLINE_RE.test(text)) {
+      out.push({ ...block, role: "tip" });
+      return;
+    }
+    if (SECTION_RE.test(text)) {
+      out.push({ ...block, role: "section" });
+      return;
+    }
+    if (SAMPLE_LABEL_RE.test(text)) {
+      out.push({ ...block, role: "sampleLabel" });
+      return;
+    }
+    if (prev && (prev.role === "sampleLabel" || prev.role === "sample")) {
+      out.push({ ...block, role: "sample" });
+      return;
+    }
+    if (index === 0 && text.length <= 24 && !/[。！？；：.!?;:]$/.test(text)) {
+      out.push({ ...block, role: "title" });
+      return;
+    }
+    out.push(block);
+  });
+
+  return out;
+}
+
 /* ---------------- 适配函数 ---------------- */
 
 const imageDimensionCache = new Map<string, { width: number; height: number } | null>();
@@ -257,6 +355,11 @@ function optionDensity(
   return "full";
 }
 
+function stemBlocks(q: Question, mediaBase: string): Block[] {
+  const blocks = htmlToBlocks(q.stemHtml || q.stem, mediaBase);
+  return q.type === "coding" ? annotateCodingBlocks(blocks) : blocks;
+}
+
 function questionView(q: Question, mediaBase: string, paperId: string): QuestionView {
   return {
     id: q.id,
@@ -265,7 +368,7 @@ function questionView(q: Question, mediaBase: string, paperId: string): Question
     typeLabel: TYPE_LABEL[q.type],
     difficultyLabel: DIFFICULTY_LABEL[q.difficulty],
     score: q.score,
-    blocks: htmlToBlocks(q.stemHtml || q.stem, mediaBase),
+    blocks: stemBlocks(q, mediaBase),
     options: q.options.map((o) => ({
       label: o.label,
       blocks: htmlToBlocks(o.image ? `<p><img src="${o.image}" /></p>` : `<p>${o.content}</p>`, mediaBase),
@@ -282,7 +385,7 @@ export function toLabQuestion(paper: Paper, question: Question): LabQuestionView
     no: question.no,
     typeLabel: TYPE_LABEL[question.type],
     score: question.score,
-    blocks: htmlToBlocks(question.stemHtml || question.stem, mediaBase),
+    blocks: annotateCodingBlocks(htmlToBlocks(question.stemHtml || question.stem, mediaBase)),
   };
 }
 
@@ -413,7 +516,7 @@ export function toStudyCard(item: StudyItem): StudyCardView {
     paperId: item.paperId,
     paperTitle: item.paperTitle,
     meta: `第 ${q.no} 题 · ${TYPE_LABEL[q.type]} · ${q.score} 分`,
-    blocks: htmlToBlocks(q.stemHtml || q.stem, mediaBase),
+    blocks: stemBlocks(q, mediaBase),
     options: q.options.map((o) => ({
       label: o.label,
       blocks: htmlToBlocks(

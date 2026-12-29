@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import type { Block } from "@/lib/view/adapters";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import type { Block, BlockRole } from "@/lib/view/adapters";
 
 type ImageInline = { kind: "image"; src: string; index: number };
 type TextInline = { kind: "text"; text: string };
+type ParagraphRow = { kind: "paragraph"; inlines: (TextInline | ImageInline)[]; role?: BlockRole };
 
 /** 渲染序列：代码块独立成行，连续的纯图片块合并成一行，文字块保持段落 */
 type Row =
-  | { kind: "code"; text: string }
+  | { kind: "code"; text: string; role?: BlockRole }
   | { kind: "images"; items: ImageInline[] }
-  | { kind: "paragraph"; inlines: (TextInline | ImageInline)[] };
+  | ParagraphRow;
 
 /**
  * 只负责把结构化块渲染出来：换展示方式时改这里即可。
@@ -37,7 +38,7 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
       if (onlyCode) {
         flush();
         const inline = block.inlines[0];
-        rows.push({ kind: "code", text: inline.kind === "code" ? inline.text : "" });
+        rows.push({ kind: "code", text: inline.kind === "code" ? inline.text : "", role: block.role });
         continue;
       }
       const onlyImages = block.inlines.length > 0 && block.inlines.every((i) => i.kind === "image");
@@ -57,6 +58,7 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
           if (inline.kind === "code") return { kind: "text", text: inline.text };
           return { kind: "image", src: inline.src, index: srcs.push(inline.src) - 1 };
         }),
+        role: block.role,
       });
     }
     flush();
@@ -83,60 +85,165 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
     };
   }, [index, total]);
 
-  return (
-    <div className={`space-y-3 ${className}`}>
-      {rows.map((row, i) =>
-        row.kind === "code" ? (
-          <pre
-            key={i}
-            className="overflow-x-auto rounded-lg border border-line bg-slate-900 px-3 py-2 font-mono text-[13px] leading-6 text-slate-100"
-          >
-            {row.text}
-          </pre>
-        ) : row.kind === "images" ? (
-          <div key={i} className="flex flex-wrap items-start gap-x-8 gap-y-4">
-            {row.items.map((img) => (
-              <button
-                key={img.index}
-                type="button"
-                onClick={() => setIndex(img.index)}
-                aria-label="查看大图"
-                className="block min-w-0 max-w-full cursor-zoom-in"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={img.src}
-                  alt=""
-                  className="block max-w-full rounded-lg border border-line bg-white"
-                />
-              </button>
-            ))}
-          </div>
+  const paragraphText = (row: ParagraphRow) =>
+    row.inlines.map((inline) => (inline.kind === "text" ? inline.text : "")).join("");
+
+  const renderParagraph = (row: ParagraphRow, key: number) => (
+    <p key={key} className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[15px] leading-7">
+      {row.inlines.map((inline, j) =>
+        inline.kind === "text" ? (
+          <span key={j}>{inline.text}</span>
         ) : (
-          <p key={i} className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[15px] leading-7">
-            {row.inlines.map((inline, j) =>
-              inline.kind === "text" ? (
-                <span key={j}>{inline.text}</span>
-              ) : (
-                <button
-                  key={j}
-                  type="button"
-                  onClick={() => setIndex(inline.index)}
-                  aria-label="查看大图"
-                  className="mx-1 my-1 inline-block max-w-full cursor-zoom-in align-middle"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={inline.src}
-                    alt=""
-                    className="block max-w-full rounded-lg border border-line bg-white"
-                  />
-                </button>
-              ),
-            )}
-          </p>
+          <button
+            key={j}
+            type="button"
+            onClick={() => setIndex(inline.index)}
+            aria-label="查看大图"
+            className="mx-1 my-1 inline-block max-w-full cursor-zoom-in align-middle"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={inline.src}
+              alt=""
+              className="block max-w-full rounded-lg border border-line bg-white"
+            />
+          </button>
         ),
       )}
+    </p>
+  );
+
+  const elements: ReactNode[] = [];
+  for (let i = 0; i < rows.length; ) {
+    const row = rows[i];
+
+    if (row.kind === "paragraph" && row.role === "sampleLabel") {
+      let j = i + 1;
+      const values: string[] = [];
+      while (j < rows.length) {
+        const next = rows[j];
+        if (next.kind === "paragraph" && next.role === "sample") {
+          values.push(paragraphText(next));
+          j += 1;
+        } else {
+          break;
+        }
+      }
+      elements.push(
+        <div key={i} className="rounded-xl border border-line bg-slate-50 px-4 py-3">
+          <p className="text-xs font-medium text-muted">{paragraphText(row).replace(/[：:]$/, "")}</p>
+          {values.length > 0 && (
+            <div className="mt-1.5 space-y-1 font-mono text-[14px] leading-6 text-ink">
+              {values.map((value, k) => (
+                <p key={k} className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+                  {value}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>,
+      );
+      i = j;
+      continue;
+    }
+
+    if (row.kind === "paragraph" && row.role === "tip") {
+      let j = i + 1;
+      const body: string[] = [];
+      while (j < rows.length) {
+        const next = rows[j];
+        if (next.kind === "paragraph" && next.role === "tipBody") {
+          body.push(paragraphText(next));
+          j += 1;
+        } else {
+          break;
+        }
+      }
+      const text = paragraphText(row);
+      const match = text.match(/^(友情提示|温馨提示|提示|注意|说明)[：:]\s*([\s\S]*)$/);
+      const label = match ? `${match[1]}：` : text;
+      const inlineBody = match ? match[2].trim() : "";
+      elements.push(
+        <div key={i} className="rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3">
+          <p className="text-sm font-semibold text-amber-800">{label}</p>
+          {(inlineBody || body.length > 0) && (
+            <div className="mt-1 space-y-1.5 text-[15px] leading-7 text-amber-950">
+              {inlineBody && (
+                <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{inlineBody}</p>
+              )}
+              {body.map((value, k) => (
+                <p key={k} className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+                  {value}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>,
+      );
+      i = j;
+      continue;
+    }
+
+    if (row.kind === "paragraph" && row.role === "title") {
+      elements.push(
+        <h3 key={i} className="text-lg font-semibold leading-8 text-ink">
+          {paragraphText(row)}
+        </h3>,
+      );
+      i += 1;
+      continue;
+    }
+
+    if (row.kind === "paragraph" && row.role === "section") {
+      elements.push(
+        <h4 key={i} className="flex items-center gap-2 pt-1 text-[15px] font-semibold text-ink">
+          <span className="h-4 w-1 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+          {paragraphText(row)}
+        </h4>,
+      );
+      i += 1;
+      continue;
+    }
+
+    if (row.kind === "code") {
+      elements.push(
+        <pre
+          key={i}
+          className="overflow-x-auto rounded-lg border border-line bg-slate-900 px-3 py-2 font-mono text-[13px] leading-6 text-slate-100"
+        >
+          {row.text}
+        </pre>,
+      );
+    } else if (row.kind === "images") {
+      elements.push(
+        <div key={i} className="flex flex-wrap items-start gap-x-8 gap-y-4">
+          {row.items.map((img) => (
+            <button
+              key={img.index}
+              type="button"
+              onClick={() => setIndex(img.index)}
+              aria-label="查看大图"
+              className="block min-w-0 max-w-full cursor-zoom-in"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={img.src}
+                alt=""
+                className="block max-w-full rounded-lg border border-line bg-white"
+              />
+            </button>
+          ))}
+        </div>,
+      );
+    } else {
+      elements.push(renderParagraph(row, i));
+    }
+    i += 1;
+  }
+
+  return (
+    <div className={`space-y-3 ${className}`}>
+      {elements}
 
       {index !== null && images[index] && (
         <div
