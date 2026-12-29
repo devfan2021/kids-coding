@@ -23,7 +23,10 @@ interface Props {
 function optionGridClass(question: QuestionView): string {
   const densities = question.options.map((o) => o.density);
   if (densities.length < 2) return "space-y-2.5";
-  if (densities.every((d) => d === "inline")) return "grid grid-cols-2 gap-2.5";
+  // 短选项（纯代码或短词组）在窄屏仍单列，屏宽足够时两列并排
+  if (densities.every((d) => d === "inline")) {
+    return "grid grid-cols-1 gap-2.5 sm:grid-cols-2";
+  }
   if (densities.every((d) => d === "inline" || d === "responsive")) {
     return "grid grid-cols-1 gap-2.5 sm:grid-cols-2";
   }
@@ -295,7 +298,7 @@ export function PracticeShell({
                       >
                         {o.label}
                       </span>
-                      <span className="min-w-0 flex-1">
+                      <span className="min-w-0 flex-1 break-words">
                         <Blocks blocks={o.blocks} />
                       </span>
                     </div>
