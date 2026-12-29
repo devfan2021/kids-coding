@@ -69,11 +69,17 @@ export function PracticeShell({
   const submittingRef = useRef(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitDialogOpen, setSubmitDialogOpen] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>(initialFavorites);
 
   const question = paper.questions[index];
   const answeredCount = useMemo(
     () => paper.questions.filter((q) => (answers[q.id]?.length ?? 0) > 0).length,
+    [answers, paper.questions],
+  );
+  const blankQuestions = useMemo(
+    () => paper.questions.filter((q) => (answers[q.id]?.length ?? 0) === 0),
     [answers, paper.questions],
   );
 
@@ -238,28 +244,49 @@ export function PracticeShell({
     };
   }, [attemptId, durationSec, flushElapsed, fetchServerTiming, router]);
 
-  const handleSubmit = useCallback(
-    async () => {
-      if (submitting || submittingRef.current) return;
-      const blank = paper.questions.filter((q) => (answers[q.id]?.length ?? 0) === 0).length;
-      if (blank > 0 && !window.confirm(`还有 ${blank} 题未作答，确定交卷吗？`)) return;
-      submittingRef.current = true;
-      setSubmitting(true);
-      const elapsedSec = Math.min(
-        Math.max(durationSec - remainingRef.current, 0),
-        durationSec,
-      );
-      try {
-        const id = await submitAttemptAction(attemptId, elapsedSec);
-        router.push(`/result/${id}`);
-      } catch {
-        submittingRef.current = false;
-        setSubmitting(false);
-        window.alert("交卷失败，请重试");
+  const performSubmit = useCallback(async () => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setSubmitting(true);
+    setSubmitError(null);
+    const elapsedSec = Math.min(
+      Math.max(durationSec - remainingRef.current, 0),
+      durationSec,
+    );
+    try {
+      const id = await submitAttemptAction(attemptId, elapsedSec);
+      router.push(`/result/${id}`);
+    } catch {
+      submittingRef.current = false;
+      setSubmitting(false);
+      setSubmitError("交卷失败，请检查网络后重试");
+    }
+  }, [attemptId, durationSec, router]);
+
+  function openSubmitDialog() {
+    if (submitting || submittingRef.current) return;
+    setSheetOpen(false);
+    setSubmitError(null);
+    setSubmitDialogOpen(true);
+  }
+
+  function closeSubmitDialog() {
+    if (submitting) return;
+    setSubmitDialogOpen(false);
+    setSubmitError(null);
+  }
+
+  useEffect(() => {
+    if (!submitDialogOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !submitting) {
+        setSubmitDialogOpen(false);
+        setSubmitError(null);
       }
-    },
-    [answers, attemptId, durationSec, paper.questions, router, submitting],
-  );
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [submitDialogOpen, submitting]);
 
   function pick(q: QuestionView, label: string) {
     if (remaining <= 0) return;
@@ -337,7 +364,7 @@ export function PracticeShell({
             {formatDuration(remaining)}
           </span>
           <button
-            onClick={() => void handleSubmit()}
+            onClick={openSubmitDialog}
             disabled={submitting}
             className="hidden min-h-9 items-center rounded-full bg-brand px-4 text-[13px] text-white disabled:opacity-60 sm:inline-flex"
           >
@@ -357,7 +384,7 @@ export function PracticeShell({
             </span>
             <button
               type="button"
-              onClick={() => void handleSubmit()}
+              onClick={openSubmitDialog}
               disabled={submitting}
               className="min-h-9 rounded-lg border border-warn/40 bg-white px-3 text-xs font-medium text-warn disabled:opacity-60"
             >
@@ -551,7 +578,7 @@ export function PracticeShell({
               />
             </div>
             <button
-              onClick={() => void handleSubmit()}
+              onClick={openSubmitDialog}
               disabled={submitting}
               className="mt-4 min-h-10 w-full rounded-xl bg-brand text-sm text-white disabled:opacity-60"
             >
@@ -610,12 +637,191 @@ export function PracticeShell({
               />
             </div>
             <button
-              onClick={() => void handleSubmit()}
+              onClick={openSubmitDialog}
               disabled={submitting}
               className="mt-4 min-h-11 w-full rounded-xl bg-brand text-sm text-white disabled:opacity-60"
             >
               {submitting ? "交卷中…" : mode === "practice" ? "完成练习" : "交卷"}
             </button>
+          </div>
+        </div>
+      )}
+
+      {submitDialogOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/45 backdrop-blur-sm sm:items-center sm:p-4"
+          role="presentation"
+          onClick={closeSubmitDialog}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="submit-dialog-title"
+            className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3.5">
+              <div
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
+                  blankQuestions.length > 0
+                    ? "bg-warn/10 text-warn"
+                    : "bg-brand/10 text-brand"
+                }`}
+              >
+                {blankQuestions.length > 0 ? (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-5 w-5"
+                    aria-hidden="true"
+                  >
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                    <path d="M12 9v4" />
+                    <path d="M12 17h.01" />
+                  </svg>
+                ) : (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-5 w-5"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                )}
+              </div>
+              <div className="min-w-0 flex-1">
+                <h2
+                  id="submit-dialog-title"
+                  className="text-base font-semibold text-ink"
+                >
+                  {mode === "practice" ? "完成本次练习？" : "确认交卷？"}
+                </h2>
+                <p className="mt-1 text-xs leading-5 text-muted">
+                  交卷后将立即判分并生成成绩，之后无法再修改答案。
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeSubmitDialog}
+                disabled={submitting}
+                aria-label="关闭"
+                className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg leading-none text-muted transition-colors hover:bg-page disabled:opacity-40"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-line bg-page/70 px-3.5 py-3">
+                <p className="text-[11px] text-muted">已作答</p>
+                <p className="mt-1 text-lg font-semibold tabular-nums text-ink">
+                  {answeredCount}
+                  <span className="ml-1 text-xs font-normal text-muted">
+                    / {paper.questions.length} 题
+                  </span>
+                </p>
+              </div>
+              <div
+                className={`rounded-xl border px-3.5 py-3 ${
+                  blankQuestions.length > 0
+                    ? "border-warn/25 bg-warn/5"
+                    : "border-good/25 bg-good/5"
+                }`}
+              >
+                <p className="text-[11px] text-muted">未作答</p>
+                <p
+                  className={`mt-1 text-lg font-semibold tabular-nums ${
+                    blankQuestions.length > 0 ? "text-warn" : "text-good"
+                  }`}
+                >
+                  {blankQuestions.length}
+                  <span className="ml-1 text-xs font-normal text-muted">题</span>
+                </p>
+              </div>
+            </div>
+
+            {blankQuestions.length > 0 ? (
+              <div className="mt-4 rounded-xl border border-warn/25 bg-warn/5 p-3.5">
+                <p className="text-xs font-medium text-warn">
+                  还有 {blankQuestions.length} 题未作答，未作答题目按错误计分
+                </p>
+                <p className="mt-1 text-[11px] leading-5 text-muted">
+                  建议返回检查以下题号：
+                </p>
+                <div className="mt-2 flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
+                  {blankQuestions.map((q) => (
+                    <span
+                      key={q.id}
+                      className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-warn/25 bg-white px-1.5 text-[11px] tabular-nums text-warn"
+                    >
+                      {q.no}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="mt-4 flex items-center gap-2 rounded-xl border border-good/25 bg-good/5 px-3.5 py-3 text-xs text-good">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                所有题目均已作答，可以放心交卷。
+              </div>
+            )}
+
+            {submitError && (
+              <div
+                role="alert"
+                className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-600"
+              >
+                {submitError}
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={closeSubmitDialog}
+                disabled={submitting}
+                className="min-h-11 rounded-xl border border-line bg-white px-4 text-sm font-medium text-ink transition-colors hover:bg-page disabled:opacity-50"
+              >
+                {blankQuestions.length > 0 ? "再检查一下" : "取消"}
+              </button>
+              <button
+                type="button"
+                onClick={() => void performSubmit()}
+                disabled={submitting}
+                className="min-h-11 rounded-xl bg-brand px-5 text-sm font-medium text-white transition-opacity hover:opacity-95 disabled:opacity-60"
+              >
+                {submitting
+                  ? mode === "practice"
+                    ? "正在完成…"
+                    : "交卷中…"
+                  : blankQuestions.length > 0
+                    ? "仍然交卷"
+                    : mode === "practice"
+                      ? "完成练习"
+                      : "确认交卷"}
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -697,7 +903,7 @@ function AnswerGrid({
                     onClick={() => onJump(index)}
                     className={`flex h-9 items-center justify-center rounded-lg border text-[13px] transition-colors ${
                       active ? "border-brand" : "border-line"
-                    } ${answered ? "bg-brand-soft text-brand" : "bg-white text-muted"}`}
+                    } ${answered ? "bg-brand/15 text-brand" : "bg-white text-muted"}`}
                   >
                     {question.no}
                   </button>
