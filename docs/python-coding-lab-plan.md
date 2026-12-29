@@ -360,7 +360,7 @@ Canvas 回放：逻辑坐标系 `480 × 400`，原点在画布中心，y 轴向�
 | 8 安装脚本 | `scripts/install-python-runtime.mjs`、`package.json` | 自托管 Pyodide 到 `public/python/pyodide`；新增 `python:install` |
 | 9 前端工作台 | `app/lab/PythonWorkbench.tsx`、`PythonEditor.tsx`、`RunPanel.tsx`、`TurtleCanvas.tsx`、`PythonScorePanel.tsx` | 编辑器、运行、画布、保存/提交/评分 |
 | 10 页面接入 | `app/lab/page.tsx`、`app/practice/[slug]/PracticeShell.tsx`、`app/result/[id]/page.tsx`、`lib/view/adapters.ts` | 按科目分流、入口文案、结果页 Python 提交展示 |
-| 11 部署 | `deploy/deploy.sh`、`.gitignore` | 构建前安装 Pyodide；备份 `.uploads/python` 与 `.uploads/python-submissions` |
+| 11 部署 | `deploy/deploy.sh`、`.gitignore`、`deploy/README.md` | 构建前安装 Pyodide；备份 `.uploads/python` 与 `.uploads/python-submissions`；部署/迁移定制项见 `deploy/README.md` |
 | 12 验收 | 本地构建 + 浏览器实测 | 见第 7 节 |
 
 依赖新增（仅 `app/lab` 使用）：`@codemirror/state`、`@codemirror/view`、`@codemirror/lang-python`、`@codemirror/commands`、`@codemirror/language`。Pyodide 通过安装脚本自托管，不放进 `package.json` 运行时依赖（或仅用 `npm pack` 临时下载，避免 14MB 进入 `node_modules`）。

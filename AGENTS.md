@@ -2,7 +2,7 @@
 
 给在本仓库工作的 AI agent 与协作者的入口文件。**先读完这一页，再按任务跳转到对应文档。**
 
-项目：少儿编程等级考试（电子学会 Scratch）真题练习站。一期定位是单用户自用，但数据层已按未来多用户隔离设计。
+项目：少儿编程等级考试（电子学会 Scratch / Python 等）真题练习站。一期定位是单用户自用，但数据层已按未来多用户隔离设计。
 
 ---
 
@@ -14,7 +14,8 @@
 | 辅助脚本 | Python 3.8+ 标准库，负责真题解析与题库校验 |
 | 数据链路 | 官方真题 `.doc`（实为 MHTML）→ 结构化 JSON + 独立图片 → 独立校验 → 幂等入库 |
 | 部署形态 | nginx 子路径反代 → Node 常驻进程（pm2）→ SQLite |
-| 已上线 | 选考试、真题列表、答题（答题卡/计时/续答）、成绩解析、错题本、收藏 |
+| 已上线 | 选考试、真题列表、答题（答题卡/计时/续答）、成绩解析、错题本、收藏、Scratch/Python 在线编程与代码存档 |
+| 部署与迁移 | [deploy/README.md](deploy/README.md)：定制项清单、首次部署、数据迁移、备份恢复 |
 
 ---
 
@@ -25,7 +26,7 @@
 | 新增/重做真题解析、题库校验 | [docs/exam-import-spec.md](docs/exam-import-spec.md) | 只读代码会漏掉验收流程 |
 | 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7 | plan 偏产品规划，部分设想未实现 |
 | 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | — |
-| 发布到云主机 | [deploy/README.md](deploy/README.md) | — |
+| 发布/迁移到云主机、修改部署或环境定制 | [deploy/README.md](deploy/README.md) 的「定制项清单」「首次部署」「迁移已有数据」 | 只看 deploy.sh 会漏掉线上环境与仓库外配置 |
 | 评估后续优化项 | [docs/optimization-backlog.md](docs/optimization-backlog.md) | — |
 | 只想确认现状 | 本文 §6 | — |
 
@@ -45,6 +46,7 @@
 6. **不得为让校验通过而修改 fixture 或原文哈希**。fixture 只在人工确认内容后更新。
 7. **配置收敛**：主办方、科目、等级的取值集中在 [config/exams.ts](config/exams.ts)，不要散落在页面里。
 8. **一期不做多用户**（登录、注册、权限后台、Postgres）。但 `Attempt`、`Favorite` 继续带 `userId`，不要为省事去掉。
+9. **部署定制必须入文档**：新增或修改部署相关的路径、端口、外网依赖、静态产物、环境变量、存档目录或运行时版本时，同步更新 [deploy/README.md](deploy/README.md) 的「定制项清单」与操作步骤，确保只拿源码在新服务器按文档就能运行。
 
 ---
 
@@ -96,6 +98,7 @@ npx prisma db push
   - `cie-scratch-l4-202609`：24 题 / 100 分 / `complete`（10 单选 + 10 判断 + 4 问答，题量结构与 1/3 级不同）
   - `cie-python-l1-202606` / `cie-python-l1-202609`：各 37 题 / 100 分 / `complete`（25 单选 + 10 判断 + 2 编程，代码以 `<pre>` 保留换行）
 - **解析器版本** 1.4，支持 MHTML 模板、答案区/解析区图片、选项标号「A、」与「A：」两种写法、按标题识别科目（Scratch/Python/C++/机器人）、`<pre>` 代码块保留换行
+- **在线编程**：Scratch（自托管 scratch-gui）与 Python（浏览器内 Pyodide 0.28.2 + Web Worker + Canvas turtle，服务端不执行用户代码）已接入 `/lab`；草稿自动保存、提交快照、结果页下载与人工确认评分均已上线
 - **未实现**：练习记录 `/me`、PWA、做题后台 `/admin/import`
 - **已知风险**（详见 review.md）：server actions 未校验资源归属（二期前必修）、SQLite 热备份未用 `.backup`、`BASE_PATH` 多处配置
 
