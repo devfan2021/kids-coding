@@ -113,7 +113,7 @@ export function Blocks({ blocks, className = "" }: { blocks: Block[]; className?
             ))}
           </div>
         ) : (
-          <p key={i} className="whitespace-pre-wrap text-[15px] leading-7">
+          <p key={i} className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[15px] leading-7">
             {row.inlines.map((inline, j) =>
               inline.kind === "text" ? (
                 <span key={j}>{inline.text}</span>
