@@ -6,11 +6,21 @@ import {
   attemptRepository,
   paperRepository,
   pythonDraftRepository,
+  pythonSubmissionRepository,
   scratchDraftRepository,
+  scratchSubmissionRepository,
 } from "@/lib/data";
 import { toLabQuestion } from "@/lib/view/adapters";
+import type { EvaluationView } from "./EvaluationPanel";
 import { LabWorkbench } from "./LabWorkbench";
 import { PythonWorkbench } from "./PythonWorkbench";
+import type { PythonEvaluationView } from "./PythonScorePanel";
+
+export interface LabCodingQuestionSwitch {
+  no: number;
+  label: string;
+  href: string;
+}
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +33,8 @@ export default async function LabPage({
     no?: string;
     attempt?: string;
     from?: string;
+    mode?: string;
+    returnNo?: string;
   }>;
 }) {
   const sp = await searchParams;
@@ -31,6 +43,10 @@ export default async function LabPage({
   const no = noRaw && /^\d+$/.test(noRaw) ? Number(noRaw) : NaN;
   const attemptId = typeof sp.attempt === "string" ? sp.attempt : undefined;
   const from = sp.from === "result" || sp.from === "practice" ? sp.from : undefined;
+  const mode = sp.mode === "practice" ? "practice" : "exam";
+  const returnNoRaw = typeof sp.returnNo === "string" ? sp.returnNo : undefined;
+  const returnNo =
+    returnNoRaw && /^\d+$/.test(returnNoRaw) ? Number(returnNoRaw) : no;
 
   const paper = paperId ? await paperRepository.get(paperId) : null;
   const rawQuestion =
@@ -46,22 +62,77 @@ export default async function LabPage({
       if (attempt && attempt.paperId === paper.id) {
         validAttemptId = attempt.id;
         if (from !== "practice" && (from === "result" || attemptId)) {
-          closeHref = `/result/${attempt.id}?q=${codingQuestion.no}#q-${codingQuestion.no}`;
+          closeHref = `/result/${attempt.id}?q=${returnNo}#q-${returnNo}`;
           fromResult = true;
         }
       }
     }
-    if (!fromResult) closeHref = `/practice/${paper.id}?q=${codingQuestion.no}`;
+    if (!fromResult) {
+      closeHref = `/practice/${paper.id}?q=${returnNo}${
+        mode === "practice" ? "&mode=practice" : ""
+      }`;
+    }
   }
 
+  const codingQuestions: LabCodingQuestionSwitch[] =
+    paper && codingQuestion
+      ? paper.questions
+          .filter((q) => q.type === "coding")
+          .map((q) => {
+            const params = new URLSearchParams();
+            params.set("paper", paper.id);
+            params.set("no", String(q.no));
+            if (attemptId) params.set("attempt", attemptId);
+            if (from) params.set("from", from);
+            if (mode === "practice") params.set("mode", "practice");
+            params.set("returnNo", String(returnNo));
+            return {
+              no: q.no,
+              label: `第 ${q.no} 题（${q.score} 分）`,
+              href: `/lab?${params.toString()}`,
+            };
+          })
+      : [];
+
   const question = paper && codingQuestion ? toLabQuestion(paper, codingQuestion) : null;
+
+  // 当前作答里该题已确认的人工评分，切换题目后同步展示
+  let initialConfirmedScore: number | null = null;
+  if (validAttemptId && question) {
+    const answers = await attemptRepository.answersOf(validAttemptId);
+    initialConfirmedScore =
+      answers.find((a) => a.questionId === question.id)?.manualScore ?? null;
+  }
 
   if (paper?.subjectCode === "python") {
     const draft = question
       ? await pythonDraftRepository.read(getCurrentUserId(), question.id)
       : null;
+    const latest =
+      question && validAttemptId
+        ? await pythonSubmissionRepository.getLatest(
+            getCurrentUserId(),
+            validAttemptId,
+            question.id,
+          )
+        : null;
+    const initialEvaluation: PythonEvaluationView | null = latest
+      ? {
+          id: latest.id,
+          attemptId: latest.attemptId,
+          questionId: latest.questionId,
+          sizeBytes: latest.sizeBytes,
+          sha256: latest.sha256,
+          stdin: latest.stdin,
+          stdout: latest.stdout,
+          stderr: latest.stderr,
+          maxScore: latest.maxScore,
+          createdAt: latest.createdAt.toISOString(),
+        }
+      : null;
     return (
       <PythonWorkbench
+        key={question?.id ?? "no-question"}
         paperTitle={paper.title}
         question={question}
         closeHref={closeHref}
@@ -70,6 +141,9 @@ export default async function LabPage({
         initialCode={draft?.code ?? ""}
         initialStdin={draft?.stdin ?? ""}
         initialUpdatedAt={draft ? draft.meta.updatedAt.toISOString() : null}
+        codingQuestions={codingQuestions}
+        initialEvaluation={initialEvaluation}
+        initialConfirmedScore={initialConfirmedScore}
       />
     );
   }
@@ -105,15 +179,41 @@ export default async function LabPage({
   const draft = question
     ? await scratchDraftRepository.getMeta(getCurrentUserId(), question.id)
     : null;
+  const latest =
+    question && validAttemptId
+      ? await scratchSubmissionRepository.getLatest(
+          getCurrentUserId(),
+          validAttemptId,
+          question.id,
+        )
+      : null;
+  const initialEvaluation: EvaluationView | null = latest
+    ? {
+        id: latest.id,
+        attemptId: latest.attemptId,
+        questionId: latest.questionId,
+        sizeBytes: latest.sizeBytes,
+        sha256: latest.sha256,
+        autoScore: latest.autoScore,
+        suggestedScore: latest.suggestedScore,
+        maxScore: latest.maxScore,
+        checks: latest.checks,
+        createdAt: latest.createdAt.toISOString(),
+      }
+    : null;
 
   return (
     <LabWorkbench
+      key={question?.id ?? "no-question"}
       paperTitle={paper?.title ?? null}
       question={question}
       closeHref={closeHref}
       hasDraft={Boolean(draft)}
       attemptId={validAttemptId}
       basePath={BASE_PATH}
+      codingQuestions={codingQuestions}
+      initialEvaluation={initialEvaluation}
+      initialConfirmedScore={initialConfirmedScore}
     />
   );
 }

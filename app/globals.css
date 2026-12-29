@@ -28,3 +28,59 @@ button,
 a {
   touch-action: manipulation;
 }
+
+/* 结果页打印 / 导出 PDF：隐藏交互控件，完整展开题目与解析，避免分页截断 */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  article,
+  section {
+    break-inside: auto;
+    page-break-inside: auto;
+    box-shadow: none !important;
+  }
+
+  .overflow-auto,
+  .overflow-y-auto,
+  .overflow-hidden,
+  .overflow-x-auto,
+  [class*="max-h-"] {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  pre,
+  img,
+  table,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  details > summary {
+    display: block;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}

@@ -6,6 +6,19 @@ export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
+/** 读取服务端保存的已用时长，用于刷新/切后台后的倒计时校准 */
+export async function GET(
+  _request: Request,
+  ctx: { params: Promise<{ id: string }> },
+) {
+  const { id } = await ctx.params;
+  const timing = await attemptRepository.getTiming(getCurrentUserId(), id);
+  if (!timing) {
+    return Response.json({ error: "作答记录不存在" }, { status: 404, headers: NO_STORE });
+  }
+  return Response.json(timing, { headers: NO_STORE });
+}
+
 /** 保存进行中作答的已用时长（秒），供离开/隐藏页面时暂停计时 */
 export async function POST(
   request: Request,
@@ -23,7 +36,11 @@ export async function POST(
       id,
       elapsedSec,
     );
-    return Response.json({ elapsedSec: saved }, { headers: NO_STORE });
+    const timing = await attemptRepository.getTiming(getCurrentUserId(), id);
+    return Response.json(
+      timing ?? { elapsedSec: saved },
+      { headers: NO_STORE },
+    );
   } catch {
     return Response.json({ error: "作答记录不存在或已交卷" }, { status: 404, headers: NO_STORE });
   }

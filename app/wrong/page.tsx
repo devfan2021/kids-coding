@@ -8,6 +8,25 @@ export const dynamic = "force-dynamic";
 
 export default async function WrongPage() {
   const cards = (await studyRepository.listWrong(CURRENT_USER.id)).map(toStudyCard);
+  // 按试卷聚合错题，供一键进入顺序练习重练（practice 模式不计入错题本，避免重复累加）
+  const retryGroups = new Map<
+    string,
+    { paperId: string; paperTitle: string; count: number; firstNo: number }
+  >();
+  for (const card of cards) {
+    const group = retryGroups.get(card.paperId);
+    if (group) {
+      group.count += 1;
+      group.firstNo = Math.min(group.firstNo, card.no);
+    } else {
+      retryGroups.set(card.paperId, {
+        paperId: card.paperId,
+        paperTitle: card.paperTitle,
+        count: 1,
+        firstNo: card.no,
+      });
+    }
+  }
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6">
@@ -42,11 +61,43 @@ export default async function WrongPage() {
           </Link>
         </div>
       ) : (
-        <section className="mt-4 space-y-3">
-          {cards.map((card) => (
-            <StudyCard key={card.id} card={card} />
-          ))}
-        </section>
+        <>
+          <section className="mt-4 rounded-xl border border-brand/25 bg-brand-soft/40 p-3.5">
+            <h2 className="text-sm font-medium">错题重练</h2>
+            <p className="mt-1 text-[11px] leading-5 text-muted">
+              以顺序练习重做错题：作答后即时看解析，重练不会重复累加错题次数。
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {[...retryGroups.values()].map((g) => (
+                <Link
+                  key={g.paperId}
+                  href={`/practice/${g.paperId}?mode=practice&q=${g.firstNo}`}
+                  prefetch={false}
+                  className="inline-flex min-h-9 items-center rounded-full bg-brand px-3 text-xs font-medium text-white"
+                >
+                  重练《{g.paperTitle}》{g.count} 题
+                </Link>
+              ))}
+            </div>
+          </section>
+          <section className="mt-4 space-y-3">
+            {cards.map((card) => (
+              <StudyCard
+                key={card.id}
+                card={card}
+                footer={
+                  <Link
+                    href={`/practice/${card.paperId}?mode=practice&q=${card.no}`}
+                    prefetch={false}
+                    className="min-h-8 rounded-full border border-brand/40 bg-brand/5 px-3 py-1.5 text-xs font-medium text-brand"
+                  >
+                    重练本题
+                  </Link>
+                }
+              />
+            ))}
+          </section>
+        </>
       )}
     </main>
   );

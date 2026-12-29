@@ -42,10 +42,13 @@ import {
 } from "@/lib/domain/python";
 import type {
   AttemptRecord,
+  AttemptSummary,
+  AttemptTiming,
   CompletenessStatus,
   Difficulty,
   Paper,
   PaperMeta,
+  PaperProgress,
   Question,
   QuestionType,
   StudyItem,
@@ -257,6 +260,12 @@ export const attemptRepository: AttemptRepository = {
   },
 
   async saveAnswer(attemptId, questionId, answer, isCorrect) {
+    const attempt = await prisma.attempt.findUnique({
+      where: { id: attemptId },
+      select: { status: true },
+    });
+    if (!attempt) throw new Error("作答记录不存在");
+    if (attempt.status !== "in_progress") throw new Error("作答已交卷，无法修改答案");
     await prisma.attemptAnswer.upsert({
       where: { attemptId_questionId: { attemptId, questionId } },
       update: { answer: JSON.stringify(answer), isCorrect },
@@ -277,12 +286,30 @@ export const attemptRepository: AttemptRepository = {
     if (!attempt) throw new Error("作答记录不存在或已交卷");
     const durationSec = attempt.paper.durationMin * 60;
     const clamped = Math.min(Math.max(Math.floor(elapsedSec), 0), durationSec);
+    // 已用时长只增不减：避免旧标签页/迟到请求覆盖更大的服务端事实值
+    const next = Math.max(clamped, attempt.elapsedSec);
     const updated = await prisma.attempt.update({
       where: { id: attemptId },
-      data: { elapsedSec: clamped },
+      data: { elapsedSec: next },
       select: { elapsedSec: true },
     });
     return updated.elapsedSec;
+  },
+
+  async getTiming(userId, attemptId): Promise<AttemptTiming | null> {
+    const attempt = await prisma.attempt.findFirst({
+      where: { id: attemptId, userId },
+      include: { paper: { select: { durationMin: true } } },
+    });
+    if (!attempt) return null;
+    const durationSec = Math.max(attempt.paper.durationMin, 0) * 60;
+    const elapsedSec = Math.min(Math.max(attempt.elapsedSec, 0), durationSec);
+    return {
+      status: attempt.status as "in_progress" | "submitted",
+      elapsedSec,
+      durationSec,
+      remainingSec: Math.max(durationSec - elapsedSec, 0),
+    };
   },
 
   async getDraft(attemptId) {
@@ -302,6 +329,9 @@ export const attemptRepository: AttemptRepository = {
     const loaded = await loadGradable(attemptId);
     if (!loaded) throw new Error("作答记录不存在");
 
+    // 幂等：已交卷直接返回原结果，不覆盖 submittedAt / score / elapsedSec / correctCount
+    if (loaded.attempt.status === "submitted") return mapAttempt(loaded.attempt);
+
     const graded = gradePaper(loaded.questions, loaded.answers);
     const durationSec = loaded.attempt.paper.durationMin * 60;
     const savedElapsed = Math.min(Math.max(loaded.attempt.elapsedSec, 0), durationSec);
@@ -309,16 +339,36 @@ export const attemptRepository: AttemptRepository = {
       typeof elapsedSec === "number" && Number.isFinite(elapsedSec)
         ? Math.min(Math.max(Math.floor(elapsedSec), 0), durationSec)
         : savedElapsed;
+    const finalScore =
+      graded.score + manualScoreTotal(loaded.questions, loaded.manual);
 
-    const updated = await prisma.attempt.update({
-      where: { id: attemptId },
-      data: {
-        status: "submitted",
-        submittedAt: new Date(),
-        score: graded.score + manualScoreTotal(loaded.questions, loaded.manual),
-        correctCount: graded.correctCount,
-        elapsedSec: finalElapsed,
-      },
+    const updated = await prisma.$transaction(async (tx) => {
+      // 条件更新抢占交卷权；并发第二次提交拿到 0 时读取第一次的最终记录
+      const claimed = await tx.attempt.updateMany({
+        where: { id: attemptId, status: "in_progress" },
+        data: {
+          status: "submitted",
+          submittedAt: new Date(),
+          score: finalScore,
+          correctCount: graded.correctCount,
+          elapsedSec: finalElapsed,
+        },
+      });
+      if (claimed.count === 0) {
+        return tx.attempt.findUniqueOrThrow({ where: { id: attemptId } });
+      }
+      // 判分快照统一：交卷时按当前题库重算并回写逐题 isCorrect，保证与总分口径一致
+      for (const row of graded.answers) {
+        const existing = loaded.attempt.answers.find(
+          (a) => a.questionId === row.questionId,
+        );
+        if (!existing) continue;
+        await tx.attemptAnswer.updateMany({
+          where: { attemptId, questionId: row.questionId },
+          data: { isCorrect: row.isCorrect },
+        });
+      }
+      return tx.attempt.findUniqueOrThrow({ where: { id: attemptId } });
     });
     return mapAttempt(updated);
   },
@@ -358,6 +408,110 @@ export const attemptRepository: AttemptRepository = {
   async get(attemptId) {
     const row = await prisma.attempt.findUnique({ where: { id: attemptId } });
     return row ? mapAttempt(row) : null;
+  },
+
+  async listForUser(userId): Promise<AttemptSummary[]> {
+    const rows = await prisma.attempt.findMany({
+      where: { userId },
+      include: {
+        paper: {
+          select: {
+            id: true,
+            title: true,
+            boardCode: true,
+            subjectCode: true,
+            level: true,
+            year: true,
+            month: true,
+            durationMin: true,
+            totalScore: true,
+            _count: { select: { questions: true } },
+          },
+        },
+        answers: { select: { answer: true } },
+      },
+      orderBy: { startedAt: "desc" },
+    });
+    const nonEmptyCount = (raw: string): boolean => {
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0;
+      } catch {
+        return false;
+      }
+    };
+    return rows.map((r) => ({
+      id: r.id,
+      paperId: r.paperId,
+      paperTitle: r.paper.title,
+      boardCode: r.paper.boardCode,
+      subjectCode: r.paper.subjectCode,
+      level: r.paper.level,
+      year: r.paper.year,
+      month: r.paper.month,
+      durationMin: r.paper.durationMin,
+      totalScore: r.paper.totalScore,
+      mode: r.mode as "exam" | "practice",
+      status: r.status as "in_progress" | "submitted",
+      startedAt: r.startedAt,
+      submittedAt: r.submittedAt,
+      elapsedSec: r.elapsedSec,
+      score: r.score,
+      correctCount: r.correctCount,
+      answeredCount: r.answers.filter((a) => nonEmptyCount(a.answer)).length,
+      questionCount: r.paper._count.questions,
+    }));
+  },
+
+  async paperProgress(userId, paperIds): Promise<Record<string, PaperProgress>> {
+    const out: Record<string, PaperProgress> = {};
+    for (const paperId of paperIds) {
+      out[paperId] = {
+        paperId,
+        inProgressAttemptId: null,
+        inProgressMode: null,
+        submittedCount: 0,
+        bestScore: null,
+        latestScore: null,
+        latestAttemptId: null,
+        latestMode: null,
+      };
+    }
+    if (paperIds.length === 0) return out;
+
+    const attempts = await prisma.attempt.findMany({
+      where: { userId, paperId: { in: paperIds } },
+      select: {
+        id: true,
+        paperId: true,
+        mode: true,
+        status: true,
+        startedAt: true,
+        submittedAt: true,
+        score: true,
+      },
+      orderBy: [{ startedAt: "desc" }],
+    });
+    for (const a of attempts) {
+      const cur = out[a.paperId];
+      if (!cur) continue;
+      const mode = a.mode as "exam" | "practice";
+      if (a.status === "in_progress") {
+        if (!cur.inProgressAttemptId) {
+          cur.inProgressAttemptId = a.id;
+          cur.inProgressMode = mode;
+        }
+        continue;
+      }
+      cur.submittedCount += 1;
+      if (cur.bestScore === null || a.score > cur.bestScore) cur.bestScore = a.score;
+      if (cur.latestAttemptId === null) {
+        cur.latestAttemptId = a.id;
+        cur.latestScore = a.score;
+        cur.latestMode = mode;
+      }
+    }
+    return out;
   },
 
   async answersOf(attemptId) {
@@ -658,7 +812,8 @@ export const studyRepository: StudyRepository = {
     const rows = await prisma.attemptAnswer.findMany({
       where: {
         isCorrect: false,
-        attempt: { userId, status: "submitted" },
+        // 错题本口径：只收已交卷的 exam 模式错题，练习/错题重练不重复累加错题计数
+        attempt: { userId, status: "submitted", mode: "exam" },
         question: { type: { in: ["single", "multiple", "judge"] } },
       },
       include: {
@@ -720,14 +875,31 @@ export const studyRepository: StudyRepository = {
     return rows.map((r) => r.questionId);
   },
 
+  async addFavorite(userId: string, questionId: string): Promise<void> {
+    const question = await prisma.question.findUnique({
+      where: { id: questionId },
+      select: { id: true },
+    });
+    if (!question) throw new Error("题目不存在");
+    await prisma.favorite.upsert({
+      where: { userId_questionId: { userId, questionId } },
+      update: {},
+      create: { userId, questionId },
+    });
+  },
+
+  async removeFavorite(userId: string, questionId: string): Promise<void> {
+    await prisma.favorite.deleteMany({ where: { userId, questionId } });
+  },
+
   async toggleFavorite(userId: string, questionId: string): Promise<boolean> {
     const key = { userId_questionId: { userId, questionId } };
     const existing = await prisma.favorite.findUnique({ where: key });
     if (existing) {
-      await prisma.favorite.delete({ where: key });
+      await this.removeFavorite(userId, questionId);
       return false;
     }
-    await prisma.favorite.create({ data: { userId, questionId } });
+    await this.addFavorite(userId, questionId);
     return true;
   },
 };

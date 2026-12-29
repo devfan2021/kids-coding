@@ -4,14 +4,29 @@ import { useEffect, useRef } from "react";
 import { Blocks } from "@/components/Blocks";
 import type { LabQuestionView } from "@/lib/view/adapters";
 
+interface QuestionSwitchItem {
+  no: number;
+  label: string;
+}
+
 interface Props {
   open: boolean;
   question: LabQuestionView | null;
   onClose: () => void;
+  codingQuestions?: QuestionSwitchItem[];
+  onSwitch?: (no: number) => void;
+  switching?: boolean;
 }
 
 /** 题目抽屉：只在 Next 外壳渲染，不挤压、不销毁 Scratch iframe */
-export function QuestionDrawer({ open, question, onClose }: Props) {
+export function QuestionDrawer({
+  open,
+  question,
+  onClose,
+  codingQuestions = [],
+  onSwitch,
+  switching = false,
+}: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -65,6 +80,29 @@ export function QuestionDrawer({ open, question, onClose }: Props) {
             ×
           </button>
         </div>
+        {codingQuestions.length > 1 && onSwitch && question && (
+          <div className="shrink-0 border-b border-line bg-page/60 px-4 py-2.5">
+            <label
+              htmlFor="lab-drawer-switch"
+              className="mb-1 block text-[11px] text-muted"
+            >
+              切换本卷编程题
+            </label>
+            <select
+              id="lab-drawer-switch"
+              value={question.no}
+              disabled={switching}
+              onChange={(e) => onSwitch(Number(e.target.value))}
+              className="min-h-10 w-full rounded-lg border border-line bg-white px-2.5 text-xs outline-none focus:border-brand disabled:opacity-50"
+            >
+              {codingQuestions.map((q) => (
+                <option key={q.no} value={q.no}>
+                  {q.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
           {question.blocks.length > 0 ? (
             <Blocks blocks={question.blocks} />

@@ -20,6 +20,12 @@ type Pending = {
   timer: number;
 };
 
+interface QuestionSwitchItem {
+  no: number;
+  label: string;
+  href: string;
+}
+
 interface Props {
   paperTitle: string | null;
   question: LabQuestionView | null;
@@ -27,6 +33,9 @@ interface Props {
   hasDraft: boolean;
   attemptId: string | null;
   basePath: string;
+  codingQuestions?: QuestionSwitchItem[];
+  initialEvaluation?: EvaluationView | null;
+  initialConfirmedScore?: number | null;
 }
 
 function formatClock(date: Date): string {
@@ -40,6 +49,9 @@ export function LabWorkbench({
   hasDraft,
   attemptId,
   basePath,
+  codingQuestions = [],
+  initialEvaluation = null,
+  initialConfirmedScore = null,
 }: Props) {
   const router = useRouter();
   const questionId = question?.id ?? null;
@@ -71,11 +83,17 @@ export function LabWorkbench({
   const [restoredAt, setRestoredAt] = useState<Date | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [switching, setSwitching] = useState(false);
+  const [evalPanelOpen, setEvalPanelOpen] = useState(false);
   const [evaluating, setEvaluating] = useState(false);
   const [evalError, setEvalError] = useState("");
-  const [evaluation, setEvaluation] = useState<EvaluationView | null>(null);
+  const [evaluation, setEvaluation] = useState<EvaluationView | null>(
+    initialEvaluation,
+  );
   const [confirming, setConfirming] = useState(false);
-  const [confirmedScore, setConfirmedScore] = useState<number | null>(null);
+  const [confirmedScore, setConfirmedScore] = useState<number | null>(
+    initialConfirmedScore,
+  );
   const [confirmError, setConfirmError] = useState("");
 
   const settlePending = useCallback(
@@ -368,6 +386,27 @@ export function LabWorkbench({
     void performSave("manual");
   }, [performSave]);
 
+  const handleSwitchQuestion = useCallback(
+    async (no: number) => {
+      if (!question || no === question.no || switching || closing) return;
+      const target = codingQuestions.find((q) => q.no === no);
+      if (!target) return;
+      setSwitching(true);
+      try {
+        if (readyRef.current && dirtyRef.current) {
+          const ok = await performSave("close");
+          if (!ok && !window.confirm("草稿尚未保存，仍要切换到其他编程题吗？")) {
+            return;
+          }
+        }
+        router.push(target.href);
+      } finally {
+        setSwitching(false);
+      }
+    },
+    [question, switching, closing, codingQuestions, performSave, router],
+  );
+
   const handleEvaluate = useCallback(async () => {
     if (!questionId || !attemptId || evaluating || !readyRef.current) return;
     setEvaluating(true);
@@ -407,7 +446,7 @@ export function LabWorkbench({
         throw new Error("评分接口返回格式错误");
       }
       setEvaluation(body as EvaluationView);
-      setConfirmedScore(null);
+      setEvalPanelOpen(true);
       setConfirmError("");
     } catch (err) {
       setEvalError(err instanceof Error ? err.message : "提交评分失败");
@@ -435,7 +474,7 @@ export function LabWorkbench({
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   const closeEvaluation = useCallback(() => {
-    setEvaluation(null);
+    setEvalPanelOpen(false);
     setConfirmError("");
   }, []);
 
@@ -475,6 +514,21 @@ export function LabWorkbench({
           </h1>
           <p className="truncate text-xs text-muted">{subtitle}</p>
         </div>
+        {question && codingQuestions.length > 1 && (
+          <select
+            aria-label="切换本卷编程题"
+            value={question.no}
+            disabled={switching || closing}
+            onChange={(e) => void handleSwitchQuestion(Number(e.target.value))}
+            className="hidden min-h-9 max-w-[110px] shrink-0 rounded-lg border border-line bg-white px-2 text-xs outline-none focus:border-brand disabled:opacity-50 sm:block"
+          >
+            {codingQuestions.map((q) => (
+              <option key={q.no} value={q.no}>
+                {q.label}
+              </option>
+            ))}
+          </select>
+        )}
         {question && (
           <>
             <button
@@ -552,21 +606,41 @@ export function LabWorkbench({
             : "当前未关联题目，编辑内容不会被保存。"}
         </p>
         {question && (
-          <button
-            type="button"
-            onClick={() => void handleEvaluate()}
-            disabled={!attemptId || engine !== "ready" || evaluating || restoring || saving}
-            title={!attemptId ? "请从答题页或结果页进入后提交评分" : undefined}
-            className="min-h-10 shrink-0 rounded-lg border border-brand/40 bg-brand/5 px-3 text-xs font-medium text-brand disabled:opacity-50"
-          >
-            {evaluating ? "检查中…" : "提交评分"}
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            {evaluation && (
+              <button
+                type="button"
+                onClick={() => setEvalPanelOpen(true)}
+                className="min-h-10 rounded-lg border border-line bg-white px-3 text-xs text-ink"
+              >
+                {confirmedScore != null
+                  ? `上次提交 · 已确认 ${confirmedScore} 分`
+                  : "查看最近提交"}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => void handleEvaluate()}
+              disabled={!attemptId || engine !== "ready" || evaluating || restoring || saving}
+              title={!attemptId ? "请从答题页或结果页进入后提交评分" : undefined}
+              className="min-h-10 shrink-0 rounded-lg border border-brand/40 bg-brand/5 px-3 text-xs font-medium text-brand disabled:opacity-50"
+            >
+              {evaluating ? "检查中…" : "提交评分"}
+            </button>
+          </div>
         )}
       </div>
 
-      <QuestionDrawer open={drawerOpen} question={question} onClose={closeDrawer} />
+      <QuestionDrawer
+        open={drawerOpen}
+        question={question}
+        onClose={closeDrawer}
+        codingQuestions={codingQuestions}
+        onSwitch={(no) => void handleSwitchQuestion(no)}
+        switching={switching}
+      />
 
-      {evaluation && question && (
+      {evaluation && evalPanelOpen && question && (
         <EvaluationPanel
           evaluation={evaluation}
           questionNo={question.no}

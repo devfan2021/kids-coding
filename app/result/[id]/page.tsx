@@ -12,7 +12,12 @@ import {
 } from "@/lib/data";
 import { formatDuration } from "@/lib/domain/format";
 import { codingEditorName } from "@/lib/domain/python";
-import { toResultQuestions, type ResultSubmissionInput } from "@/lib/view/adapters";
+import {
+  buildTypeStats,
+  toResultQuestions,
+  type ResultSubmissionInput,
+} from "@/lib/view/adapters";
+import { ResultToolbar } from "./ResultToolbar";
 
 export const dynamic = "force-dynamic";
 
@@ -63,8 +68,11 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
     };
   }
   const questions = toResultQuestions(paper, map, submissionMap, pythonSubmissionMap);
+  const typeStats = buildTypeStats(questions);
 
   const objective = questions.filter((q) => q.objective);
+  const codingQuestions = questions.filter((q) => !q.objective);
+  const codingScored = codingQuestions.filter((q) => q.status === "scored").length;
   const pendingCoding = questions.filter((q) => q.status === "pending");
   const maxScore = paper.questions.reduce((s, q) => s + q.score, 0);
   const accuracy = objective.length
@@ -79,14 +87,17 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
         <Link
           href={backHref}
           aria-label="返回列表"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
+          className="no-print flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
           ←
         </Link>
-        <div className="min-w-0">
-          <h1 className="truncate text-base font-medium">练习结果</h1>
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-base font-medium">
+            {attempt.mode === "practice" ? "练习结果" : "考试结果"}
+          </h1>
           <p className="truncate text-xs text-muted">{paper.title}</p>
         </div>
+        <ResultToolbar />
       </div>
 
       <section className="mt-4 rounded-2xl border border-line bg-white p-5">
@@ -106,6 +117,74 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
         )}
       </section>
 
+      {(typeStats.length > 0 || codingQuestions.length > 0) && (
+        <section className="mt-4 rounded-2xl border border-line bg-white p-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-medium">题型统计</h2>
+            <span className="text-[11px] text-muted">按逐题结果汇总</span>
+          </div>
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+            {typeStats.map((stat) => (
+              <div
+                key={stat.type}
+                className="rounded-xl border border-line bg-page/60 p-3"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-xs font-medium">{stat.typeLabel}</span>
+                  <span className="text-sm font-semibold tabular-nums text-brand">
+                    {stat.accuracy}%
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
+                  <div
+                    className="h-full rounded-full bg-brand"
+                    style={{ width: `${stat.accuracy}%` }}
+                  />
+                </div>
+                <p className="mt-2 text-[11px] leading-5 text-muted">
+                  正确 {stat.correct} / {stat.total} 题
+                  {stat.wrong > 0 ? ` · 错 ${stat.wrong} 题` : " · 全对"}
+                </p>
+                {stat.wrongNos.length > 0 && (
+                  <p className="text-[11px] leading-5 text-muted">
+                    错题：
+                    {stat.wrongNos.map((no, i) => (
+                      <span key={no}>
+                        {i > 0 ? "、" : ""}
+                        <a href={`#q-${no}`} className="text-red-600 underline-offset-2 hover:underline">
+                          第 {no} 题
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
+            ))}
+            {codingQuestions.length > 0 && (
+              <div className="rounded-xl border border-line bg-page/60 p-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-xs font-medium">编程题</span>
+                  <span className="text-sm font-semibold tabular-nums text-brand">
+                    {codingScored}/{codingQuestions.length}
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
+                  <div
+                    className="h-full rounded-full bg-brand"
+                    style={{
+                      width: `${codingQuestions.length ? Math.round((codingScored / codingQuestions.length) * 100) : 0}%`,
+                    }}
+                  />
+                </div>
+                <p className="mt-2 text-[11px] leading-5 text-muted">
+                  已自评 {codingScored} 题 · 待评分 {codingQuestions.length - codingScored} 题
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {paper.completeness === "incomplete" && (
         <p className="mt-3 rounded-lg border border-warn/40 bg-warn/5 px-3 py-2 text-xs text-warn">
           本卷缺 {missing} 题，得分仅代表已收录题目。
@@ -114,8 +193,14 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
 
       <div className="mt-5 flex items-center justify-between">
         <h2 className="text-sm font-medium">逐题解析</h2>
-        <Link href={`/practice/${paper.id}`} className="text-xs text-brand">
-          再练一次
+        <Link
+          href={`/practice/${paper.id}${
+            attempt.mode === "practice" ? "?mode=practice" : ""
+          }`}
+          prefetch={false}
+          className="no-print text-xs text-brand"
+        >
+          {attempt.mode === "practice" ? "再练一次" : "再考一次"}
         </Link>
       </div>
 
@@ -168,8 +253,10 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
             ) : (
               <>
                 <Link
-                  href={`/lab?paper=${paper.id}&no=${q.no}&attempt=${attempt.id}&from=result`}
-                  className="mt-3 flex h-11 items-center justify-center rounded-lg border border-brand/40 bg-brand/5 text-sm font-medium text-brand"
+                  href={`/lab?paper=${paper.id}&no=${q.no}&attempt=${attempt.id}&from=result${
+                    attempt.mode === "practice" ? "&mode=practice" : ""
+                  }`}
+                  className="no-print mt-3 flex h-11 items-center justify-center rounded-lg border border-brand/40 bg-brand/5 text-sm font-medium text-brand"
                 >
                   在 {codingEditorName(paper.subjectCode)}里试做
                 </Link>
@@ -245,17 +332,19 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                     </p>
                   </div>
                 )}
-                <CodingScoreForm
-                  attemptId={attempt.id}
-                  questionId={q.id}
-                  maxScore={q.score}
-                  current={q.manualScore}
-                  suggestedScore={
-                    paper.subjectCode === "python"
-                      ? null
-                      : (q.submission?.suggestedScore ?? null)
-                  }
-                />
+                <div className="no-print">
+                  <CodingScoreForm
+                    attemptId={attempt.id}
+                    questionId={q.id}
+                    maxScore={q.score}
+                    current={q.manualScore}
+                    suggestedScore={
+                      paper.subjectCode === "python"
+                        ? null
+                        : (q.submission?.suggestedScore ?? null)
+                    }
+                  />
+                </div>
               </>
             )}
 

@@ -91,9 +91,7 @@ say "检查运行环境"
 command -v node >/dev/null || die "未安装 node（建议 20 LTS 及以上）"
 command -v npm  >/dev/null || die "未安装 npm"
 command -v git  >/dev/null || die "未安装 git"
-if [[ $DO_SEED -eq 1 ]]; then
-  command -v python3 >/dev/null || die "题库入库前校验需要 Python 3"
-fi
+command -v python3 >/dev/null || die "数据库在线备份与题库入库前校验需要 Python 3"
 NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
 (( NODE_MAJOR >= 20 )) || die "Node 版本过低：$(node -v)，需要 >= 20"
 [[ -f package.json ]] || die "当前目录不是项目根目录：$APP_DIR"
@@ -104,7 +102,7 @@ NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
 if [[ -z "$BASE_PATH" ]]; then
   BASE_PATH="$(grep -E '^[[:space:]]*BASE_PATH=' .env | tail -n 1 | cut -d= -f2- | tr -d '\"' | tr -d "'" | tr -d '[:space:]' || true)"
 fi
-BASE_PATH="${BASE_PATH:-/kids-coding}"
+[[ -n "$BASE_PATH" ]] || die "缺少 BASE_PATH，请在 .env 中配置（例如 BASE_PATH=\"/kids-coding\"）"
 BASE_PATH="${BASE_PATH%/}"
 [[ "$BASE_PATH" == /* ]] || die "BASE_PATH 必须以 / 开头：$BASE_PATH"
 export BASE_PATH
@@ -141,8 +139,9 @@ fi
 say "备份数据库"
 if [[ -f prisma/dev.db ]]; then
   DB_BACKUP="$BACKUP_DIR/dev-$(date +%Y%m%d-%H%M%S).db"
-  cp prisma/dev.db "$DB_BACKUP"
-  ok "已备份到 $DB_BACKUP"
+  # 使用 SQLite 在线 Backup API 热备份，避免运行中 cp 到半写库
+  python3 scripts/backup_sqlite.py --source prisma/dev.db --dest "$DB_BACKUP"
+  ok "已在线备份到 $DB_BACKUP"
   # 只保留最近 N 份
   ls -1t "$BACKUP_DIR"/dev-*.db 2>/dev/null | tail -n +$((KEEP_BACKUPS + 1)) | xargs -r rm -f
 else

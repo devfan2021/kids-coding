@@ -3,13 +3,23 @@ import { join } from "node:path";
 import {
   DIFFICULTY_LABEL,
   TYPE_LABEL,
+  formatDateTime,
+  formatDuration,
   formatYearMonth,
   levelLabel,
 } from "@/lib/domain/format";
 import { isObjective } from "@/lib/domain/scoring";
 import type { ScratchSubmissionCheck } from "@/lib/domain/scratch-grading";
 import { BASE_PATH } from "@/lib/base-path";
-import type { Paper, PaperMeta, Question, StudyItem } from "@/lib/domain/types";
+import type {
+  AttemptSummary,
+  Paper,
+  PaperMeta,
+  PaperProgress,
+  Question,
+  StudyItem,
+  TypeStat,
+} from "@/lib/domain/types";
 
 /* ---------------- 视图模型：组件只认识这一层 ---------------- */
 
@@ -48,6 +58,16 @@ export interface QuestionView {
   objective: boolean;
 }
 
+/** 仅 practice 模式下发：客户端即时判分与展开解析；exam 模式绝不携带 */
+export interface QuestionFeedbackView {
+  correctAnswer: string[];
+  analysisBlocks: Block[];
+}
+
+export interface PracticeQuestionView extends QuestionView {
+  feedback?: QuestionFeedbackView;
+}
+
 /** /lab 题目抽屉使用的视图模型：只含题干与配图，不含选项、答案、解析 */
 export interface LabQuestionView {
   id: string;
@@ -71,7 +91,8 @@ export interface PracticePaperView {
   completeness: PaperMeta["completeness"];
   missingCount: number;
   completenessNote: string;
-  questions: QuestionView[];
+  mode: "exam" | "practice";
+  questions: PracticeQuestionView[];
 }
 
 export interface PaperCardView {
@@ -86,6 +107,27 @@ export interface PaperCardView {
   completeness: PaperMeta["completeness"];
   missingCount: number;
   completenessNote: string;
+  progress: PaperProgress;
+}
+
+export interface AttemptSummaryView {
+  id: string;
+  paperId: string;
+  paperTitle: string;
+  meta: string;
+  mode: AttemptSummary["mode"];
+  modeLabel: string;
+  status: AttemptSummary["status"];
+  statusLabel: string;
+  startedAtLabel: string;
+  submittedAtLabel: string | null;
+  elapsedLabel: string;
+  score: number;
+  maxScore: number;
+  scoreLabel: string;
+  progressLabel: string;
+  resultHref: string;
+  continueHref: string;
 }
 
 export interface SubmissionView {
@@ -389,7 +431,10 @@ export function toLabQuestion(paper: Paper, question: Question): LabQuestionView
   };
 }
 
-export function toPracticePaper(paper: Paper): PracticePaperView {
+export function toPracticePaper(
+  paper: Paper,
+  mode: "exam" | "practice" = "exam",
+): PracticePaperView {
   const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return {
     id: paper.id,
@@ -405,11 +450,28 @@ export function toPracticePaper(paper: Paper): PracticePaperView {
     completeness: paper.completeness,
     missingCount: Math.max(paper.expectedCount - paper.questionCount, 0),
     completenessNote: paper.completenessNote,
-    questions: paper.questions.map((q) => questionView(q, mediaBase, paper.id)),
+    mode,
+    questions: paper.questions.map((q) => {
+      const base = questionView(q, mediaBase, paper.id);
+      if (mode !== "practice") return base;
+      return {
+        ...base,
+        feedback: {
+          correctAnswer: q.options
+            .filter((o) => o.isCorrect)
+            .map((o) => o.label)
+            .sort(),
+          analysisBlocks: htmlToBlocks(q.analysisHtml || q.analysis, mediaBase),
+        },
+      };
+    }),
   };
 }
 
-export function toPaperCard(meta: PaperMeta): PaperCardView {
+export function toPaperCard(
+  meta: PaperMeta,
+  progress?: PaperProgress,
+): PaperCardView {
   return {
     id: meta.id,
     href: `/practice/${meta.id}`,
@@ -422,7 +484,76 @@ export function toPaperCard(meta: PaperMeta): PaperCardView {
     completeness: meta.completeness,
     missingCount: Math.max(meta.expectedCount - meta.questionCount, 0),
     completenessNote: meta.completenessNote,
+    progress: progress ?? {
+      paperId: meta.id,
+      inProgressAttemptId: null,
+      inProgressMode: null,
+      submittedCount: 0,
+      bestScore: null,
+      latestScore: null,
+      latestAttemptId: null,
+      latestMode: null,
+    },
   };
+}
+
+export function toAttemptSummaryView(a: AttemptSummary): AttemptSummaryView {
+  const started = formatDateTime(a.startedAt);
+  const submitted = a.submittedAt ? formatDateTime(a.submittedAt) : null;
+  return {
+    id: a.id,
+    paperId: a.paperId,
+    paperTitle: a.paperTitle,
+    meta: `${formatYearMonth(a.year, a.month)} · ${levelLabel(a.level)}`,
+    mode: a.mode,
+    modeLabel: a.mode === "practice" ? "顺序练习" : "真题模考",
+    status: a.status,
+    statusLabel: a.status === "submitted" ? "已交卷" : "进行中",
+    startedAtLabel: started,
+    submittedAtLabel: submitted,
+    elapsedLabel: formatDuration(a.elapsedSec),
+    score: a.score,
+    maxScore: a.totalScore,
+    scoreLabel: `${a.score}/${a.totalScore} 分`,
+    progressLabel: `已答 ${a.answeredCount}/${a.questionCount} 题`,
+    resultHref: `/result/${a.id}`,
+    continueHref:
+      a.mode === "practice"
+        ? `/practice/${a.paperId}?mode=practice`
+        : `/practice/${a.paperId}`,
+  };
+}
+
+/** 结果页题型统计：与逐题 status 保持同一口径 */
+export function buildTypeStats(questions: ResultAnswerView[]): TypeStat[] {
+  const order: QuestionView["type"][] = ["single", "multiple", "judge"];
+  const groups = new Map<QuestionView["type"], ResultAnswerView[]>();
+  for (const q of questions) {
+    if (!q.objective) continue;
+    const list = groups.get(q.type) ?? [];
+    list.push(q);
+    groups.set(q.type, list);
+  }
+  const stats: TypeStat[] = [];
+  for (const type of order) {
+    const list = groups.get(type);
+    if (!list || list.length === 0) continue;
+    const correct = list.filter((q) => q.status === "correct").length;
+    const wrongNos = list
+      .filter((q) => q.status === "wrong")
+      .map((q) => q.no)
+      .sort((a, b) => a - b);
+    stats.push({
+      type,
+      typeLabel: TYPE_LABEL[type],
+      total: list.length,
+      correct,
+      wrong: list.length - correct,
+      accuracy: Math.round((correct / list.length) * 100),
+      wrongNos,
+    });
+  }
+  return stats;
 }
 
 function submissionView(submission: ResultSubmissionInput | undefined): SubmissionView | null {
@@ -497,6 +628,7 @@ export function toResultQuestions(
 
 export interface StudyCardView {
   id: string;
+  no: number;
   paperId: string;
   paperTitle: string;
   meta: string;
@@ -513,6 +645,7 @@ export function toStudyCard(item: StudyItem): StudyCardView {
   const mediaBase = `${BASE_PATH}/media/${item.paperId}`;
   return {
     id: q.id,
+    no: q.no,
     paperId: item.paperId,
     paperTitle: item.paperTitle,
     meta: `第 ${q.no} 题 · ${TYPE_LABEL[q.type]} · ${q.score} 分`,

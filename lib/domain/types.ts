@@ -74,3 +74,57 @@ export interface StudyItem {
   paperTitle: string;
   wrongCount: number;
 }
+
+/** /papers 列表页展示的个人作答进度 */
+export interface PaperProgress {
+  paperId: string;
+  inProgressAttemptId: string | null;
+  inProgressMode: "exam" | "practice" | null;
+  submittedCount: number;
+  bestScore: number | null;
+  latestScore: number | null;
+  latestAttemptId: string | null;
+  latestMode: "exam" | "practice" | null;
+}
+
+/** /me 练习记录条目 */
+export interface AttemptSummary {
+  id: string;
+  paperId: string;
+  paperTitle: string;
+  boardCode: string;
+  subjectCode: string;
+  level: number;
+  year: number;
+  month: number;
+  durationMin: number;
+  totalScore: number;
+  mode: "exam" | "practice";
+  status: "in_progress" | "submitted";
+  startedAt: Date;
+  submittedAt: Date | null;
+  elapsedSec: number;
+  score: number;
+  correctCount: number;
+  answeredCount: number;
+  questionCount: number;
+}
+
+/** 服务端计时校准结果 */
+export interface AttemptTiming {
+  status: "in_progress" | "submitted";
+  elapsedSec: number;
+  durationSec: number;
+  remainingSec: number;
+}
+
+/** 题型统计（结果页） */
+export interface TypeStat {
+  type: QuestionType;
+  typeLabel: string;
+  total: number;
+  correct: number;
+  wrong: number;
+  accuracy: number;
+  wrongNos: number[];
+}

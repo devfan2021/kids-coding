@@ -11,20 +11,21 @@ export default async function PracticePage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; mode?: string }>;
 }) {
   const { slug } = await params;
-  const { q } = await searchParams;
+  const { q, mode: modeRaw } = await searchParams;
+  const mode = modeRaw === "practice" ? "practice" : "exam";
   const paper = await paperRepository.get(slug);
   if (!paper) notFound();
 
-  const view = toPracticePaper(paper);
+  const view = toPracticePaper(paper, mode);
   const requestedNo = q && /^\d+$/.test(q) ? Number(q) : NaN;
   const matchedIndex = view.questions.findIndex((item) => item.no === requestedNo);
   const initialIndex = matchedIndex >= 0 ? matchedIndex : 0;
 
   // 续答：同一张卷子未交卷的作答会被复用，刷新不丢进度
-  const attempt = await attemptRepository.start(CURRENT_USER.id, paper.id, "exam");
+  const attempt = await attemptRepository.start(CURRENT_USER.id, paper.id, mode);
   const draft = await attemptRepository.getDraft(attempt.id);
   // 计时只统计页面实际打开的时间，离线/关闭期间不计时
   const durationSec = paper.durationMin * 60;

@@ -23,7 +23,7 @@
 - **服务器不执行学生代码**：Python 在浏览器内用 Pyodide 运行，Scratch 在浏览器内用 scratch-gui 运行。服务器只在发布时用 `python3` 做题库校验与入库，不需要为在线编程安装 Python 沙箱或 Scratch 运行时。
 - 代码目录只用于运行 Node，**不会**配成 nginx 的 `root`。
 - 一期无登录：固定单用户 `local`（见 `lib/auth.ts`），所有作答/草稿/收藏都归属该用户。
-- `BASE_PATH` 在 `.env`、`next.config.mjs`、`lib/base-path.ts`、`deploy.sh` 与 nginx `location` 中保持一致；默认值都是 `/kids-coding`。
+- `BASE_PATH` 的唯一配置源是 `.env`：`next.config.mjs`、`lib/base-path.ts`、`deploy.sh` 都从环境变量读取并在构建期注入前端；nginx 无法读取 `.env`，其 `location` 需与 `.env` 保持一致（默认 `/kids-coding`）。
 
 ---
 
@@ -74,7 +74,7 @@
 
 | 定制项 | 当前值 | 生效位置 | 修改时要同步 |
 |---|---|---|---|
-| `BASE_PATH` 子路径 | `/kids-coding` | `.env`（`deploy.sh` 读取并 `export`）、`next.config.mjs`、`lib/base-path.ts`；nginx `location` 与 `X-Forwarded-Prefix` | 改 `.env` 和 nginx 配置；建议同时把 `next.config.mjs`、`lib/base-path.ts`、`deploy/ecosystem.config.cjs` 的兜底默认值改掉，然后重新构建 |
+| `BASE_PATH` 子路径 | `/kids-coding` | **唯一配置源 `.env`**：`next.config.mjs` 用 `@next/env` 读取后写入 next 配置并注入前端 `lib/base-path.ts`；`deploy.sh` 读取并 `export` 给构建/PM2；nginx 仅需同步 `location` 与 `X-Forwarded-Prefix` | 只改 `.env` 的 `BASE_PATH`（以及 nginx 对应的 `location`/`X-Forwarded-Prefix`，nginx 无法读取 `.env`），然后重新执行 `bash deploy/deploy.sh` 构建；代码与 ecosystem 中已无兜底默认值 |
 | `PORT` Node 端口 | `3000` | `deploy/ecosystem.config.cjs` 的 `args` 和 `env.PORT`；nginx `proxy_pass`；`deploy.sh` 健康检查 `HEALTH_URL` | 改 nginx 配置与 ecosystem；如端口非 3000，发布时用 `PORT=新端口 bash deploy/deploy.sh` 让健康检查对齐 |
 | 应用目录 | `/var/www/kids-coding-exam` | `deploy.sh` 默认取脚本所在项目根目录，可放任意目录 | 使用 systemd 时同步改 `deploy/kids-exam.service` 里的 `WorkingDirectory` 与日志路径 |
 | 进程管理 | pm2 | `deploy/ecosystem.config.cjs`（名称、内存上限、日志） | 改 systemd：`SERVICE_MANAGER=systemd bash deploy/deploy.sh`，按需改 `deploy/kids-exam.service` 的用户/路径，并确认该用户对 `prisma/dev.db`、`.uploads/`、`data/` 有读写权限 |
@@ -84,7 +84,7 @@
 
 ### 3.2 数据、存档与备份
 
-- **数据库**：SQLite 文件 `prisma/dev.db`。`deploy.sh` 每次发布先复制到 `backups/dev-<时间>.db`，再执行 `npx prisma generate`、`npx prisma db push --skip-generate`、`npm run db:seed`（seed 前自动跑 `validate:data`）。`db push` 非破坏性；seed 按 `data/papers/*.json` 幂等 upsert，不会清空作答历史。
+- **数据库**：SQLite 文件 `prisma/dev.db`。`deploy.sh` 每次发布先用 `scripts/backup_sqlite.py` 的 SQLite 在线 Backup API（分步拷贝 + `integrity_check` + 原子替换）备份到 `backups/dev-<时间>.db`，再执行 `npx prisma generate`、`npx prisma db push --skip-generate`、`npm run db:seed`（seed 前自动跑 `validate:data`）。`db push` 非破坏性；seed 按 `data/papers/*.json` 幂等 upsert，不会清空作答历史。
 - **用户在期存档**：文件落在项目根 `.uploads/`，不在 `public/`，只能通过带归属校验的 API 下载：
 
   | 数据 | 文件路径 | 元数据表 |
@@ -95,7 +95,17 @@
   | Python 提交快照（不可变追加） | `.uploads/python-submissions/<userId>/<attemptId>/<questionId>-<submissionId>.py` | `PythonSubmission`（含 stdin/stdout/stderr 快照） |
 
   发布脚本的 `uploads-data-*.tar.gz` 会打包上述 4 个目录；`.uploads/` 根目录下另外存放的原始上传文档（如导入用的真题 `.doc`/图片）**不在自动备份内**，需要时手动复制。
-- **备份一致性**：SQLite 与 `.uploads/` 是一一对应的，恢复或迁移时必须成对处理同一时间点的 DB 与 tar 包。`deploy.sh` 的 DB 备份是应用运行中的文件拷贝，单人低流量够用；正式迁移前建议先停 pm2 再备份（或 `sqlite3 ... ".backup ..."`）。
+- **备份一致性**：SQLite 与 `.uploads/` 是一一对应的，恢复或迁移时必须成对处理同一时间点的 DB 与 tar 包。DB 备份现在通过 `scripts/backup_sqlite.py` 在线热备份，不直接 `cp` 运行中的数据库文件；备份文件完整性校验通过后才落盘，可直接作为新库恢复。
+- **定时备份**：可随时手动执行 `bash deploy/backup-db.sh`（在线备份 SQLite 并按 `KEEP_BACKUPS` 清理旧备份）。需要定时执行时，仓库提供 systemd 模板：
+
+  ```bash
+  sudo cp deploy/kids-backup.service deploy/kids-backup.timer /etc/systemd/system/
+  # 如项目路径不是 /var/www/kids-coding-exam，先改 service 里的 WorkingDirectory
+  sudo systemctl daemon-reload && sudo systemctl enable --now kids-backup.timer
+  systemctl list-timers kids-backup.timer   # 默认每天 03:30 执行
+  ```
+
+  也可用 cron：`30 3 * * * cd /var/www/kids-coding-exam && bash deploy/backup-db.sh >> logs/backup.log 2>&1`。定时任务只备份 SQLite；`.uploads/` 的草稿/提交快照可随每次发布备份，重要数据请另存异地。
 - **备份存放**：`backups/` 在项目目录内、只保留最近 10 份，不会自动上传异地；重要数据请自行定期下载到本机或其他存储。
 - **不复用旧 DB 的干净安装**：不拷贝 `prisma/dev.db` 与 `.uploads/` 即可，首次发布会自动建库并导入 9 套题库。
 
@@ -152,7 +162,7 @@ Debian / Ubuntu 把第一行换成：
 sudo apt-get update && sudo apt-get install -y nginx git curl tar util-linux python3
 ```
 
-> Python 3 只用于发布前校验题库，不用于执行学生代码，无需安装第三方 pip 包。
+> Python 3 用于发布前校验题库与 SQLite 在线备份，不用于执行学生代码，无需安装第三方 pip 包。
 
 ### 4.2 配置网络镜像（国内服务器按需）
 
@@ -229,7 +239,7 @@ bash deploy/deploy.sh --nginx
 6. `npm run db:seed`：先独立校验 `data/papers/*.json` 与图片，再幂等导入题库
 7. `npm run scratch:install`：生成 `public/scratch`（需网络或已有产物）
 8. `npm run python:install`：生成 `public/python/pyodide`（需网络或已有产物）
-9. `BASE_PATH=/kids-coding` 执行 `npm run build`
+9. 读取 `.env` 的 `BASE_PATH` 执行 `npm run build`
 10. `pm2 startOrReload deploy/ecosystem.config.cjs --update-env` 启动
 11. 探活 `http://127.0.0.1:3000/kids-coding/`（最多 30 秒）
 12. `--nginx` 时校验并 reload nginx
@@ -262,6 +272,8 @@ curl -fsSL -o /dev/null -w '%{http_code}\n' http://<服务器IP>/kids-coding/
 
 - [ ] 首页与 `/papers` 可见 9 套题（Scratch 7 套 + Python 1 级 2 套）。
 - [ ] 打开 `/kids-coding/lab?paper=cie-python-l1-202606&no=36`：显示「Python 编辑器」，等待「Python 环境就绪」，输入代码与运行输入后点「运行代码」能输出；刷新后草稿恢复。
+- [ ] 在 `/lab` 顶部或题目抽屉切换本卷另一道编程题：题干、草稿与提交状态切换；关闭仍回到进入时的题目。
+- [ ] 浏览器可访问 `/kids-coding/manifest.webmanifest` 与 `/kids-coding/sw.js`；添加到主屏后独立窗口打开，断网刷新显示离线提示页。
 - [ ] 打开 `/kids-coding/lab?paper=cie-python-l1-202606&no=37`：turtle 代码运行后画布出现图形。
 - [ ] 打开 `/kids-coding/lab?paper=cie-scratch-l1-202603&no=31`：Scratch 编辑器正常加载（非空白 iframe）。
 - [ ] 在 Python 编程题点「提交评分」：生成快照、可下载 `.py`、确认分数后结果页显示最近提交快照与分数。
@@ -281,12 +293,8 @@ curl -fsSL -o /dev/null -w '%{http_code}\n' http://<服务器IP>/kids-coding/
 cd /var/www/kids-coding-exam
 pm2 stop kids-coding-exam
 
-# 若安装了 sqlite3，用 .backup 做一致性快照；没有则应用已停，可直接复制
-if command -v sqlite3 >/dev/null; then
-  sqlite3 prisma/dev.db ".backup /tmp/kids-dev.db"
-else
-  cp prisma/dev.db /tmp/kids-dev.db
-fi
+# 线上备份脚本（SQLite 在线一致性备份，停止应用后同样适用）
+python3 scripts/backup_sqlite.py --source prisma/dev.db --dest /tmp/kids-dev.db
 
 # 配置 + 数据库 + 全部用户存档（含草稿、提交快照与其他原始上传文件）
 # 把一致性 DB 以 prisma/dev.db 相对路径放进包
@@ -371,7 +379,7 @@ git fetch --prune origin main && git reset --hard origin/main && bash deploy/dep
 | `BRANCH` | `main` | 发布分支 |
 | `APP_NAME` | `kids-coding-exam` | 部署锁与日志文件名；pm2 应用名在 `deploy/ecosystem.config.cjs` 中 |
 | `PORT` | `3000` | 健康检查端口；改 Node 端口需同步改 `deploy/ecosystem.config.cjs` 与 nginx |
-| `BASE_PATH` | 读取 `.env`，兜底 `/kids-coding` | 构建与启动子路径 |
+| `BASE_PATH` | 从 `.env` 读取（必填，无硬编码兜底） | 构建与启动子路径；nginx 需手动保持一致 |
 | `SERVICE_MANAGER` | `pm2` | `pm2` / `systemd` / `none` |
 | `BACKUP_DIR` | `<项目>/backups` | 数据库与存档备份目录 |
 | `KEEP_BACKUPS` | `10` | 各备份保留份数 |
@@ -424,7 +432,7 @@ pm2 start kids-coding-exam && pm2 save
 
 ## 8. 注意事项
 
-- **数据库**：SQLite 单文件，当前面向单用户自用；备份在本地 `backups/`，重要数据请另存异地。正式给多人用之前建议按 `AGENTS.md` / `docs/review.md` 规划迁移 Postgres，并改用真正的 `.backup` 或停写快照。
+- **数据库**：SQLite 单文件，当前面向单用户自用；在线备份使用 SQLite Backup API（`scripts/backup_sqlite.py`），备份在本地 `backups/`，重要数据请另存异地。正式给多人用之前建议按 `AGENTS.md` / `docs/review.md` 规划迁移 Postgres，并改用数据库自身的在线备份/快照。
 - **安全边界**：一期无登录鉴权，所有数据归属固定 `local` 用户；不要将 Node 的 3000 端口直接暴露公网。接口层已对草稿/提交做归属校验与路径安全校验。
 - **题图**：`data/media/` 随仓库走；题库 JSON 是唯一事实来源，上线后不要手改 `prisma/dev.db`。
 - **磁盘空间**：`node_modules` 约 800MB、`public/scratch` 约 140MB、`public/python` 约 12MB、`.next` 约 130MB，加上每份 DB 备份和 uploads tar，建议新服务器磁盘至少预留 3–5GB。`.next`、`node_modules` 不入库，由部署自动生成。

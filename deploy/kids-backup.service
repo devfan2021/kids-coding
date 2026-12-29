@@ -1,0 +1,8 @@
+[Unit]
+Description=Backup kids-coding-exam SQLite database
+After=local-fs.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/var/www/kids-coding-exam
+ExecStart=/usr/bin/env bash deploy/backup-db.sh

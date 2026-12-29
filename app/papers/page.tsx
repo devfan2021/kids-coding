@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { findBoard, findSubject } from "@/config/exams";
-import { paperRepository } from "@/lib/data";
+import { CURRENT_USER } from "@/lib/auth";
+import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
 
 export const dynamic = "force-dynamic";
@@ -17,13 +18,16 @@ export default async function PapersPage({
   const subject = findSubject(board, sp.subject);
   const level = Number(sp.level) || subject.levels[0];
 
-  const cards = (
-    await paperRepository.list({
-      boardCode: board.code,
-      subjectCode: subject.code,
-      level,
-    })
-  ).map(toPaperCard);
+  const metas = await paperRepository.list({
+    boardCode: board.code,
+    subjectCode: subject.code,
+    level,
+  });
+  const progress = await attemptRepository.paperProgress(
+    CURRENT_USER.id,
+    metas.map((m) => m.id),
+  );
+  const cards = metas.map((m) => toPaperCard(m, progress[m.id]));
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 md:max-w-4xl md:px-6">
@@ -55,36 +59,82 @@ export default async function PapersPage({
           </div>
         )}
 
-        {cards.map((c) => (
-          <Link
-            key={c.id}
-            href={c.href}
-            className="flex gap-3 rounded-xl border border-line bg-white p-3.5 transition-colors hover:border-brand/40 md:p-4"
-          >
-            <div className="flex w-14 shrink-0 flex-col items-center justify-center rounded-lg bg-slate-700 py-2 text-white">
-              <span className="text-[13px] font-medium leading-tight">{c.year}</span>
-              <span className="text-[11px] leading-tight opacity-75">
-                {String(c.month).padStart(2, "0")}月
-              </span>
-              <span className="mt-1 rounded bg-white/15 px-1.5 text-[10px] leading-4">真题</span>
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <h2 className="text-[15px] font-medium leading-6">{c.title}</h2>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="text-muted">共 {c.questionCount} 题</span>
-                <span className="rounded border border-line px-1.5 py-0.5 text-muted">
-                  {board.short}
-                </span>
-                {c.completeness === "incomplete" && (
-                  <span className="rounded border border-warn/40 bg-warn/5 px-1.5 py-0.5 text-warn">
-                    缺 {c.missingCount} 题
+        {cards.map((c) => {
+          const p = c.progress;
+          const continueHref = p.inProgressAttemptId
+            ? p.inProgressMode === "practice"
+              ? `/practice/${c.id}?mode=practice`
+              : `/practice/${c.id}`
+            : null;
+          return (
+            <article
+              key={c.id}
+              className="rounded-xl border border-line bg-white transition-colors hover:border-brand/40"
+            >
+              <Link
+                href={p.inProgressAttemptId && p.inProgressMode === "practice" ? `/practice/${c.id}?mode=practice` : c.href}
+                prefetch={false}
+                className="flex gap-3 p-3.5 md:p-4"
+              >
+                <div className="flex w-14 shrink-0 flex-col items-center justify-center rounded-lg bg-slate-700 py-2 text-white">
+                  <span className="text-[13px] font-medium leading-tight">{c.year}</span>
+                  <span className="text-[11px] leading-tight opacity-75">
+                    {String(c.month).padStart(2, "0")}月
                   </span>
-                )}
+                  <span className="mt-1 rounded bg-white/15 px-1.5 text-[10px] leading-4">真题</span>
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-[15px] font-medium leading-6">{c.title}</h2>
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span className="text-muted">共 {c.questionCount} 题</span>
+                    <span className="rounded border border-line px-1.5 py-0.5 text-muted">
+                      {board.short}
+                    </span>
+                    {c.completeness === "incomplete" && (
+                      <span className="rounded border border-warn/40 bg-warn/5 px-1.5 py-0.5 text-warn">
+                        缺 {c.missingCount} 题
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Link>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3.5 py-2.5 text-[11px] md:px-4">
+                <div className="flex flex-wrap items-center gap-2 text-muted">
+                  {p.submittedCount === 0 && !p.inProgressAttemptId && <span>未开始</span>}
+                  {p.inProgressAttemptId && (
+                    <span className="rounded bg-brand-soft px-1.5 py-0.5 text-brand">
+                      进行中{p.inProgressMode === "practice" ? " · 顺序练习" : ""}
+                    </span>
+                  )}
+                  {p.submittedCount > 0 && (
+                    <>
+                      <span>最高分 {p.bestScore} 分</span>
+                      <span>最近得分 {p.latestScore} 分</span>
+                    </>
+                  )}
+                </div>
+                {continueHref ? (
+                  <Link
+                    href={continueHref}
+                    prefetch={false}
+                    className="inline-flex min-h-8 items-center rounded-full bg-brand px-3 text-[11px] font-medium text-white"
+                  >
+                    继续答题
+                  </Link>
+                ) : p.submittedCount > 0 && p.latestAttemptId ? (
+                  <Link
+                    href={`/result/${p.latestAttemptId}`}
+                    className="text-[11px] text-brand"
+                  >
+                    查看最近结果
+                  </Link>
+                ) : null}
               </div>
-            </div>
-          </Link>
-        ))}
+            </article>
+          );
+        })}
       </section>
 
       {cards.some((c) => c.completeness === "incomplete") && (

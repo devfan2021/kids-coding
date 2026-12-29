@@ -32,3 +32,19 @@ export function completenessLabel(status: CompletenessStatus, missing: number): 
   if (status === "incomplete") return `缺 ${missing} 题`;
   return "完整性未知";
 }
+
+/** 面向国内家庭使用，统一按北京时间显示练习记录时间 */
+export function formatDateTime(date: Date): string {
+  const parts = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}`;
+}

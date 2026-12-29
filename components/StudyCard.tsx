@@ -58,7 +58,7 @@ export function StudyCard({
       )}
 
       <div className="mt-3 flex items-center justify-between gap-3">
-        <Link href={`/practice/${card.paperId}`} className="text-xs text-brand">
+        <Link href={`/practice/${card.paperId}`} prefetch={false} className="text-xs text-brand">
           回到试卷
         </Link>
         {footer}

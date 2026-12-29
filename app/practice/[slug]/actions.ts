@@ -1,7 +1,6 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { withBasePath } from "@/lib/base-path";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { gradeAnswer } from "@/lib/domain/scoring";
 
@@ -16,17 +15,22 @@ export async function saveAnswerAction(
   const question = paper?.questions.find((q) => q.id === questionId);
   if (!paper || !question) return { ok: false };
 
-  await attemptRepository.saveAnswer(
-    attemptId,
-    questionId,
-    answer,
-    gradeAnswer(question, answer),
-  );
-  return { ok: true };
+  try {
+    await attemptRepository.saveAnswer(
+      attemptId,
+      questionId,
+      answer,
+      gradeAnswer(question, answer),
+    );
+    return { ok: true };
+  } catch {
+    return { ok: false };
+  }
 }
 
 export async function submitAttemptAction(attemptId: string, elapsedSec?: number) {
   const record = await attemptRepository.submit(attemptId, elapsedSec);
-  revalidatePath(withBasePath("/papers"));
+  revalidatePath("/papers");
+  revalidatePath("/me");
   return record.id;
 }

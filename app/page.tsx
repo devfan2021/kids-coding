@@ -74,6 +74,12 @@ export default async function HomePage({
 
       <div className="mt-3 grid grid-cols-2 gap-3">
         <Link
+          href="/me"
+          className="col-span-2 flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px]"
+        >
+          练习记录 <span className="text-muted">→</span>
+        </Link>
+        <Link
           href="/wrong"
           className="flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px]"
         >

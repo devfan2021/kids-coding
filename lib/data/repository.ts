@@ -1,5 +1,14 @@
 import type { ScratchSubmissionCheck } from "@/lib/domain/scratch-grading";
-import type { AnswerRecord, AttemptRecord, Paper, PaperMeta, StudyItem } from "@/lib/domain/types";
+import type {
+  AnswerRecord,
+  AttemptRecord,
+  AttemptSummary,
+  AttemptTiming,
+  Paper,
+  PaperMeta,
+  PaperProgress,
+  StudyItem,
+} from "@/lib/domain/types";
 
 export interface PaperFilter {
   boardCode?: string;
@@ -23,9 +32,16 @@ export interface AttemptRepository {
   ): Promise<void>;
   /** 保存进行中作答已用时长（秒），用于暂停/恢复计时 */
   saveElapsed(userId: string, attemptId: string, elapsedSec: number): Promise<number>;
+  /** 读取服务端计时事实源，用于刷新/切后台后的倒计时校准 */
+  getTiming(userId: string, attemptId: string): Promise<AttemptTiming | null>;
   getDraft(attemptId: string): Promise<Record<string, string[]>>;
+  /** 幂等交卷：已交卷直接返回原记录，并在首次交卷时统一回写逐题判分快照 */
   submit(attemptId: string, elapsedSec?: number): Promise<AttemptRecord>;
   get(attemptId: string): Promise<AttemptRecord | null>;
+  /** 练习记录（/me）按开始时间倒序 */
+  listForUser(userId: string): Promise<AttemptSummary[]>;
+  /** /papers 卡片个人进度：进行中、最高分、最近得分 */
+  paperProgress(userId: string, paperIds: string[]): Promise<Record<string, PaperProgress>>;
   answersOf(attemptId: string): Promise<AnswerRecord[]>;
   /** 记录编程题人工评分，并重算该次作答总分；分数超出 0..该题分值则报错 */
   scoreCoding(
@@ -42,6 +58,10 @@ export interface StudyRepository {
   listWrong(userId: string): Promise<StudyItem[]>;
   listFavorites(userId: string): Promise<StudyItem[]>;
   favoriteIds(userId: string): Promise<string[]>;
+  /** 幂等新增收藏 */
+  addFavorite(userId: string, questionId: string): Promise<void>;
+  /** 幂等移除收藏；即使原本不存在也不会反向新增 */
+  removeFavorite(userId: string, questionId: string): Promise<void>;
   /** 返回切换后的状态：true 表示已收藏 */
   toggleFavorite(userId: string, questionId: string): Promise<boolean>;
 }
