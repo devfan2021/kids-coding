@@ -206,13 +206,27 @@ function readImageDimension(paperId: string, file: string): { width: number; hei
   return size;
 }
 
+/** 估算文本视觉宽度：中文按 2 个字符宽算，用于判断选项能否两列并排 */
+function visualWidth(text: string): number {
+  let w = 0;
+  for (const ch of text) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 2 : 1;
+  return w;
+}
+
 function optionDensity(
   o: { content: string; image: string },
   paperId: string,
 ): OptionDensity {
   const text = (o.content ?? "").trim();
   if (o.image && text) return "full";
-  if (!o.image) return text.length > 0 && text.length <= 8 ? "inline" : "full";
+  if (!o.image) {
+    const w = visualWidth(text);
+    if (w === 0) return "full";
+    // 阈值按视觉宽度估：22 约等于 176px，两个并排仍有余量；34 以内等宽屏也能两列
+    if (w <= 22) return "inline";
+    if (w <= 34) return "responsive";
+    return "full";
+  }
   const dim = readImageDimension(paperId, o.image);
   if (!dim) return "full";
   const maxSide = Math.max(dim.width, dim.height);
