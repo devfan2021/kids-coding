@@ -40,8 +40,8 @@
     "year": 2026,
     "month": 9,
     "title": "电子学会 Python 1级 2026年09月真题",
-    "sourceFile": "f723f4f3-a6b1-4f3a-8e01-dd9054fc1d5b_202609 青少年软件编程等级考试Python一级真题.doc",
-    "parsedAt": "2026-12-29T10:48:53",
+    "sourceFile": "202609 青少年软件编程等级考试Python一级真题.doc",
+    "parsedAt": "2026-12-29T18:06:51",
     "dropped": [],
     "completeness": {
       "status": "complete",
@@ -51,12 +51,12 @@
       "expectedTotalScore": 100,
       "actualTotalScore": 100,
       "issues": [],
-      "checkedAt": "2026-12-29T10:48:53"
+      "checkedAt": "2026-12-29T18:06:51"
     },
     "extraction": {
       "format": "mhtml",
       "parser": "scripts/import_exam.py",
-      "parserVersion": "1.4",
+      "parserVersion": "1.5",
       "sourceSha256": "f566837441c5944578eaed322df1586beb4c010921d62c9becac938b1325039e",
       "attachmentCount": 3,
       "referencedImageCount": 3,
@@ -123,25 +123,25 @@
       "options": [
         {
           "label": "A",
-          "content": "# 变量存储年龄age = 10print(age)",
+          "content": "# 变量存储年龄\nage = 10\nprint(age)",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "name = \"元元\" # 变量存储姓名print(\"Hello,\", name)",
+          "content": "name = \"元元\" # 变量存储姓名\nprint(\"Hello,\", name)",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "C",
-          "content": "\"\"\"计算两个整数的和\"\"\"def num_add(a, b): return a + b",
+          "content": "\"\"\"计算两个整数的和\"\"\"\ndef num_add(a, b): return a + b",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "\"\"\"计算长方形的面积'''length = 8width = 4area = length * widthprint(area)",
+          "content": "\"\"\"计算长方形的面积'''\nlength = 8\nwidth = 4\narea = length * width\nprint(area)",
           "image": "",
           "isCorrect": true
         }
@@ -161,8 +161,8 @@
       "score": 2,
       "difficulty": "medium",
       "kpCode": "",
-      "stem": "运行下面代码，小海龟会向什么方向，移动多少像素？（ ）import turtleturtle.forward(50) turtle.backward(-20)",
-      "stemHtml": "<p>运行下面代码，小海龟会向什么方向，移动多少像素？（ ）import turtleturtle.forward(50) turtle.backward(-20)</p>",
+      "stem": "运行下面代码，小海龟会向什么方向，移动多少像素？（ ） import turtle turtle.forward(50) turtle.backward(-20)",
+      "stemHtml": "<p>运行下面代码，小海龟会向什么方向，移动多少像素？（ ）</p><pre>import turtle\nturtle.forward(50)\nturtle.backward(-20)</pre>",
       "images": [],
       "options": [
         {
@@ -443,13 +443,13 @@
         },
         {
           "label": "C",
-          "content": "turtle.fillcolor(\"white\")turtle.pencolor(\"pink\")",
+          "content": "turtle.fillcolor(\"white\")\nturtle.pencolor(\"pink\")",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "turtle.begin_fill(\"white\")turtle.end_fill(\"pink\")",
+          "content": "turtle.begin_fill(\"white\")\nturtle.end_fill(\"pink\")",
           "image": "",
           "isCorrect": false
         }
@@ -469,8 +469,8 @@
       "score": 2,
       "difficulty": "medium",
       "kpCode": "",
-      "stem": "运行下面代码，小海龟绘制出了几条线段？（ ）import turtle turtle.forward(30)turtle.penup()turtle.forward(20)turtle.pendown()turtle.forward(40)",
-      "stemHtml": "<p>运行下面代码，小海龟绘制出了几条线段？（ ）import turtle turtle.forward(30)turtle.penup()turtle.forward(20)turtle.pendown()turtle.forward(40)</p>",
+      "stem": "运行下面代码，小海龟绘制出了几条线段？（ ） import turtle turtle.forward(30) turtle.penup() turtle.forward(20) turtle.pendown() turtle.forward(40)",
+      "stemHtml": "<p>运行下面代码，小海龟绘制出了几条线段？（ ）</p><pre>import turtle\nturtle.forward(30)\nturtle.penup()\nturtle.forward(20)\nturtle.pendown()\nturtle.forward(40)</pre>",
       "images": [],
       "options": [
         {
@@ -651,25 +651,25 @@
       "options": [
         {
           "label": "A",
-          "content": "a=b-1这是赋值语句，不是判断，不会输出 True。",
+          "content": "a=b-1  # 这是赋值语句，不是判断，不会输出 True。",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "b==a+1 2 == 1+1 → 2 == 2 → 结果为 True",
+          "content": "b==a+1  # 2 == 1+1 → 2 == 2 → 结果为 True",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "C",
-          "content": "1==1 and 2==1 → 结果为False",
+          "content": "1==1 and 2==1  # → 结果为False",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "a==b1 == 2 → 结果为False",
+          "content": "a==b  # 1 == 2 → 结果为False",
           "image": "",
           "isCorrect": false
         }
@@ -733,31 +733,31 @@
       "score": 2,
       "difficulty": "medium",
       "kpCode": "",
-      "stem": "执行以下指令，海龟移动到坐标为(0,100)的位置，然后回到原点并隐藏，横线处应该填写什么指令？（ ）import turtleturtle.________turtle.home()turtle.________",
-      "stemHtml": "<p>执行以下指令，海龟移动到坐标为(0,100)的位置，然后回到原点并隐藏，横线处应该填写什么指令？（ ）import turtleturtle.________turtle.home()turtle.________</p>",
+      "stem": "执行以下指令，海龟移动到坐标为(0,100)的位置，然后回到原点并隐藏，横线处应该填写什么指令？（ ） import turtle turtle.________ turtle.home() turtle.________",
+      "stemHtml": "<p>执行以下指令，海龟移动到坐标为(0,100)的位置，然后回到原点并隐藏，横线处应该填写什么指令？（ ）</p><pre>import turtle\nturtle.________\nturtle.home()\nturtle.________</pre>",
       "images": [],
       "options": [
         {
           "label": "A",
-          "content": "forward(100)hideturtle()",
+          "content": "forward(100)\nhideturtle()",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "B",
-          "content": "goto(0,100)hideturtle()",
+          "content": "goto(0,100)\nhideturtle()",
           "image": "",
           "isCorrect": true
         },
         {
           "label": "C",
-          "content": "left(90)penup()",
+          "content": "left(90)\npenup()",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "backward(100)penup()",
+          "content": "backward(100)\npenup()",
           "image": "",
           "isCorrect": false
         }
@@ -1001,8 +1001,8 @@
       "score": 2,
       "difficulty": "medium",
       "kpCode": "",
-      "stem": "在Python中，执行下列代码后，输出的结果为？（ ）a = 9b = 2print(a//b)",
-      "stemHtml": "<p>在Python中，执行下列代码后，输出的结果为？（ ）a = 9b = 2print(a//b)</p>",
+      "stem": "在Python中，执行下列代码后，输出的结果为？（ ） a = 9 b = 2 print(a//b)",
+      "stemHtml": "<p>在Python中，执行下列代码后，输出的结果为？（ ）</p><pre>a = 9\nb = 2\nprint(a//b)</pre>",
       "images": [],
       "options": [
         {
@@ -1045,8 +1045,8 @@
       "score": 2,
       "difficulty": "medium",
       "kpCode": "",
-      "stem": "运行如下代码后，变量a中保存的值为？（ ）a = 3b = 5a *= b",
-      "stemHtml": "<p>运行如下代码后，变量a中保存的值为？（ ）a = 3b = 5a *= b</p>",
+      "stem": "运行如下代码后，变量a中保存的值为？（ ） a = 3 b = 5 a *= b",
+      "stemHtml": "<p>运行如下代码后，变量a中保存的值为？（ ）</p><pre>a = 3\nb = 5\na *= b</pre>",
       "images": [],
       "options": [
         {

@@ -470,6 +470,7 @@ def check_expectations(summary, expected, report):
             "stemImageCount": q.get("stemHtml", "").count("<img"),
             "analysisImageCount": q.get("analysisHtml", "").count("<img"),
             "score": q.get("score"),
+            "hasCodeBlock": "<pre" in q.get("stemHtml", ""),
         }
         for key, wanted in item.items():
             if key in {"no", "stemContains"}:

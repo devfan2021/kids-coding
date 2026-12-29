@@ -41,10 +41,10 @@
       "score": 2,
       "hasCodeBlock": false,
       "optionContents": [
-        "# 变量存储年龄age = 10print(age)",
-        "name = \"元元\" # 变量存储姓名print(\"Hello,\", name)",
-        "\"\"\"计算两个整数的和\"\"\"def num_add(a, b): return a + b",
-        "\"\"\"计算长方形的面积'''length = 8width = 4area = length * widthprint(area)"
+        "# 变量存储年龄\nage = 10\nprint(age)",
+        "name = \"元元\" # 变量存储姓名\nprint(\"Hello,\", name)",
+        "\"\"\"计算两个整数的和\"\"\"\ndef num_add(a, b): return a + b",
+        "\"\"\"计算长方形的面积'''\nlength = 8\nwidth = 4\narea = length * width\nprint(area)"
       ]
     },
     {
@@ -56,7 +56,7 @@
       "optionCount": 4,
       "imageCount": 0,
       "score": 2,
-      "hasCodeBlock": false,
+      "hasCodeBlock": true,
       "optionContents": [
         "上方70",
         "下方30",

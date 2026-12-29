@@ -143,6 +143,185 @@ def is_code_seg(seg) -> bool:
 
 
 # --------------------------------------------------------------------------
+# 代码行还原：源文档会把多行代码压成一段，需按语句重新分行
+# --------------------------------------------------------------------------
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+# 赋值语句：a = 1 / a *= b / a //= b（排除 == 比较）
+ASSIGN_STMT = re.compile(
+    r"[A-Za-z_]\w*\s*(?:(?:\*\*|//|[+\-*/%])?=(?!=))"
+)
+# 代码尾段可能的起始标记
+CODE_TAIL_START = re.compile(
+    r"(?<![A-Za-z0-9_])(import\s+[A-Za-z_]\w*|print\s*\(|turtle\.|"
+    + ASSIGN_STMT.pattern
+    + r")"
+)
+KNOWN_MODULES = ("turtle", "math", "random", "time", "sys", "os")
+
+
+def has_cjk_outside_literals(text: str) -> bool:
+    """判断字符串字面量与注释之外是否出现中文（用于区分代码与说明文字）。"""
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == "#":
+            j = text.find("\n", i)
+            if j < 0:
+                return False
+            i = j + 1
+            continue
+        if c in ("'", '"'):
+            triple = text[i:i + 3]
+            if triple in ('"""', "'''"):
+                j = text.find(triple, i + 3)
+                if j < 0:
+                    return False
+                i = j + 3
+                continue
+            j = i + 1
+            while j < n:
+                if text[j] == "\\":
+                    j += 2
+                    continue
+                if text[j] == c:
+                    break
+                j += 1
+            i = j + 1
+            continue
+        if CJK_RE.match(c):
+            return True
+        i += 1
+    return False
+
+
+def split_flat_code(text: str) -> list[str]:
+    """把被压平的多行 Python 代码按语句还原成逐行文本。
+
+    源文档丢失了换行与部分空格，这里只做格式还原，不改变任何字符内容：
+    - import 模块后紧跟下一条语句（如 import turtleturtle.forward(50)）
+    - 相邻语句：turtle.xxx()、print(...)、赋值语句、闭合括号后的函数调用
+    - 三引号字符串后紧跟 def
+    """
+    s = text.strip()
+    if not s:
+        return []
+    if "\n" in s:
+        return [ln.strip() for ln in s.split("\n") if ln.strip()]
+
+    s = re.sub(
+        r"\b(import\s+(?:" + "|".join(KNOWN_MODULES) + r"))(?=[A-Za-z_])",
+        r"\1\n",
+        s,
+    )
+    s = re.sub(r"(?<=[0-9A-Za-z_) \t])(?=turtle\.)", "\n", s)
+    s = re.sub(
+        r"(?<=[0-9A-Za-z_\u4e00-\u9fff)])[ \t]*(?=print\s*\()", "\n", s
+    )
+    # 赋值语句只允许出现在数字、中文、引号或右括号之后；
+    # 若允许字母/下划线，会把 name 里的每个字母都当成新语句切开
+    s = re.sub(
+        r"(?<=[0-9\u4e00-\u9fff\"')])(?=" + ASSIGN_STMT.pattern + r")",
+        "\n",
+        s,
+    )
+    s = re.sub(r"(?<=\))(?=[A-Za-z_]\w*\s*\()", "\n", s)
+    s = re.sub(r"(?<=[\"'])(?=def\s)", "\n", s)
+    return [ln.strip() for ln in s.split("\n") if ln.strip()]
+
+
+def find_code_comment_boundary(text: str):
+    """找选项里「代码 + 中文说明」的分界位置；括号/引号内不切。"""
+    depth = 0
+    i, n = 0, len(text)
+    quote = None
+    while i < n:
+        c = text[i]
+        if quote:
+            if c == "\\":
+                i += 2
+                continue
+            if text.startswith(quote, i):
+                i += len(quote)
+                quote = None
+                continue
+            i += 1
+            continue
+        if c in ("'", '"'):
+            quote = text[i:i + 3] if text[i:i + 3] in ('"""', "'''") else c
+            i += len(quote)
+            continue
+        if c in "([{":
+            depth += 1
+            i += 1
+            continue
+        if c in ")]}":
+            depth = max(0, depth - 1)
+            i += 1
+            continue
+        if depth == 0:
+            if CJK_RE.match(c):
+                return i
+            if c == "→":
+                return i
+            if c.isdigit() and i > 0 and re.match(r"\d+\s*==", text[i:]):
+                before = text[:i].rstrip()
+                if not re.search(r"\b(?:and|or|not|if|else|elif|in|is)\s*$", before):
+                    return i
+        i += 1
+    return None
+
+
+def attach_code_comment(text: str) -> str:
+    """把「代码 + 说明」改成 `代码  # 说明`，保持一行并像真实代码注释。"""
+    if "\n" in text:
+        return text
+    idx = find_code_comment_boundary(text)
+    if idx is None or idx <= 0:
+        return text
+    code, desc = text[:idx].strip(), text[idx:].strip()
+    if not code or not desc:
+        return text
+    if not re.search(r"[=()]|print|turtle|import|def|for|while|if", code):
+        return text
+    return f"{code}  # {desc}"
+
+
+def split_prose_code(text: str):
+    """把「说明文字 + 压平代码」拆成 (说明, 逐行代码)。
+
+    只接受代码尾段延伸到段落结尾、且代码中不含中文说明的情况，
+    避免把「运行 print(...) 得到结果」这类句子误拆。
+    """
+    for m in CODE_TAIL_START.finditer(text):
+        prefix = text[: m.start()].strip()
+        tail = text[m.start():].strip()
+        if not tail or has_cjk_outside_literals(tail):
+            continue
+        lines = split_flat_code(tail)
+        if not lines:
+            continue
+        # 多行代码，或整段本身就是纯代码（如 temp = 22），才转为代码块
+        if len(lines) >= 2 or not prefix:
+            return prefix, "\n".join(lines)
+    return text.strip(), None
+
+
+def split_pre_segments(raw: str):
+    """把 <pre> 里混入的说明文字拆出来；正常纯代码块原样返回。"""
+    lines = raw.split("\n")
+    parts = []  # [(is_code, [lines])]
+    for ln in lines:
+        is_prose = bool(CJK_RE.search(ln)) and not ln.lstrip().startswith("#") and has_cjk_outside_literals(ln)
+        if parts and parts[-1][0] == (not is_prose):
+            parts[-1][1].append(ln)
+        else:
+            parts.append((not is_prose, [ln]))
+    if len(parts) <= 1:
+        return [("code", raw)]
+    return [("code" if is_code else "text", "\n".join(ls).strip()) for is_code, ls in parts]
+
+
+# --------------------------------------------------------------------------
 # 内容编排：段落 / 图片按文档顺序保留
 # --------------------------------------------------------------------------
 def collect_inline(node, segs):
@@ -168,7 +347,10 @@ def collect_blocks(node, out):
         if child.tag == "pre":
             code = pre_text(child)
             if code:
-                out.append([("code", code)])
+                for kind, chunk in split_pre_segments(code):
+                    if not chunk:
+                        continue
+                    out.append([("code", chunk)] if kind == "code" else [chunk])
             continue
         if child.tag in BLOCK_TAGS:
             segs = []
@@ -382,6 +564,39 @@ class PaperParser:
                 html_parts.append("<p>" + "".join(buf) + "</p>")
         return clean_text(" ".join(text_parts)), "".join(html_parts), images
 
+    def expand_inline_code(self, blocks):
+        """题干里把「说明文字 + 压平代码」拆开，并合并相邻纯代码块。"""
+        expanded = []
+        for seg in blocks:
+            new_seg = []
+            for s in seg:
+                if isinstance(s, str):
+                    prefix, code = split_prose_code(s)
+                    if code is not None:
+                        if prefix:
+                            new_seg.append(prefix)
+                        new_seg.append(("code", code))
+                    else:
+                        new_seg.append(s)
+                else:
+                    new_seg.append(s)
+            if new_seg:
+                expanded.append(new_seg)
+
+        merged = []
+        for seg in expanded:
+            if (
+                len(seg) == 1
+                and is_code_seg(seg[0])
+                and merged
+                and len(merged[-1]) == 1
+                and is_code_seg(merged[-1][0])
+            ):
+                merged[-1] = [("code", merged[-1][0][1] + "\n" + seg[0][1])]
+            else:
+                merged.append(seg)
+        return merged
+
     def parse_question(self, container, section, no):
         self.seq = 0
         kids = [c for c in container.children if isinstance(c, Node) and c.tag == "div"]
@@ -413,6 +628,7 @@ class PaperParser:
             [s for s in b if not (isinstance(s, str) and not s.strip())] for b in stem_blocks
         ]
         stem_blocks = [b for b in stem_blocks if b]
+        stem_blocks = self.expand_inline_code(stem_blocks)
 
         stem_images, stem_text_parts, stem_html_parts = [], [], []
         for seg in stem_blocks:
@@ -559,6 +775,12 @@ class PaperParser:
                 elif s:
                     cur = options[-1]["content"]
                     options[-1]["content"] = f"{cur} {s}".strip()
+        for o in options:
+            lines = split_flat_code(o["content"])
+            if len(lines) > 1:
+                o["content"] = "\n".join(lines)
+            else:
+                o["content"] = attach_code_comment(o["content"])
         return options, images
 
 
@@ -851,7 +1073,7 @@ def main():
     paper["extraction"] = {
         "format": "mhtml",
         "parser": "scripts/import_exam.py",
-        "parserVersion": "1.4",
+        "parserVersion": "1.5",
         "sourceSha256": src.sha256,
         "attachmentCount": len(src.images),
         "referencedImageCount": len(parser.media_plan),

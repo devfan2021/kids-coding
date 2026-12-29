@@ -40,8 +40,8 @@
     "year": 2026,
     "month": 6,
     "title": "电子学会 Python 1级 2026年06月真题",
-    "sourceFile": "dcf74511-1ee5-47f9-806b-ac98aecb04fb_202606 青少年软件编程等级考试Python一级真题.doc",
-    "parsedAt": "2026-12-29T10:48:53",
+    "sourceFile": "202606 青少年软件编程等级考试Python一级真题.doc",
+    "parsedAt": "2026-12-29T18:06:51",
     "dropped": [],
     "completeness": {
       "status": "complete",
@@ -51,12 +51,12 @@
       "expectedTotalScore": 100,
       "actualTotalScore": 100,
       "issues": [],
-      "checkedAt": "2026-12-29T10:48:53"
+      "checkedAt": "2026-12-29T18:06:51"
     },
     "extraction": {
       "format": "mhtml",
       "parser": "scripts/import_exam.py",
-      "parserVersion": "1.4",
+      "parserVersion": "1.5",
       "sourceSha256": "c8eede6519449aeb221bb709928cdfd8b28d0fde86ed19bab17023dd0d7214ce",
       "attachmentCount": 1,
       "referencedImageCount": 1,
@@ -531,13 +531,13 @@
         },
         {
           "label": "C",
-          "content": "print(\"hello\")print(\"world\")",
+          "content": "print(\"hello\")\nprint(\"world\")",
           "image": "",
           "isCorrect": false
         },
         {
           "label": "D",
-          "content": "print(\"hello\",end=\" \") print(\"world\")",
+          "content": "print(\"hello\",end=\" \")\nprint(\"world\")",
           "image": "",
           "isCorrect": true
         }
@@ -1086,7 +1086,7 @@
       "difficulty": "medium",
       "kpCode": "",
       "stem": "“风云”气象卫星是我国自主研发的气象卫星，它可以实时回传地表温度数据，在下一次获取数据时，需要对上一次数据进行数据清洗，在执行下列清洗程序中，变量temp中存储的值是？（ ） temp = 22 temp = 25",
-      "stemHtml": "<p>“风云”气象卫星是我国自主研发的气象卫星，它可以实时回传地表温度数据，在下一次获取数据时，需要对上一次数据进行数据清洗，在执行下列清洗程序中，变量temp中存储的值是？（ ）</p><p>temp = 22</p><p>temp = 25</p>",
+      "stemHtml": "<p>“风云”气象卫星是我国自主研发的气象卫星，它可以实时回传地表温度数据，在下一次获取数据时，需要对上一次数据进行数据清洗，在执行下列清洗程序中，变量temp中存储的值是？（ ）</p><pre>temp = 22\ntemp = 25</pre>",
       "images": [],
       "options": [
         {
@@ -1270,7 +1270,7 @@
       "difficulty": "medium",
       "kpCode": "",
       "stem": "执行代码 print(\"2026 马年\", end=\"大吉\") 输出结果是：2026 马年大吉。（ ）",
-      "stemHtml": "<p>执行代码</p><pre>print(\"2026 马年\", end=\"大吉\")\n输出结果是：2026 马年大吉。（ ）</pre>",
+      "stemHtml": "<p>执行代码</p><pre>print(\"2026 马年\", end=\"大吉\")</pre><p>输出结果是：2026 马年大吉。（ ）</p>",
       "images": [],
       "options": [
         {

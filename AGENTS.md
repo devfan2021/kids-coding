@@ -97,7 +97,7 @@ npx prisma db push
   - `cie-scratch-l3-202606`：31 题 / 有效 101 分 / `complete`，但原卷小节分值全为 0（按同系列补 2/2/15）且 3 道问答无参考程序，两项均需人工确认
   - `cie-scratch-l4-202609`：24 题 / 100 分 / `complete`（10 单选 + 10 判断 + 4 问答，题量结构与 1/3 级不同）
   - `cie-python-l1-202606` / `cie-python-l1-202609`：各 37 题 / 100 分 / `complete`（25 单选 + 10 判断 + 2 编程，代码以 `<pre>` 保留换行）
-- **解析器版本** 1.4，支持 MHTML 模板、答案区/解析区图片、选项标号「A、」与「A：」两种写法、按标题识别科目（Scratch/Python/C++/机器人）、`<pre>` 代码块保留换行
+- **解析器版本** 1.5，支持 MHTML 模板、答案区/解析区图片、选项标号「A、」与「A：」两种写法、按标题识别科目（Scratch/Python/C++/机器人）、`<pre>` 代码块保留换行、被源文档压平的 Python 代码按语句还原为逐行 `<pre>`
 - **在线编程**：Scratch（自托管 scratch-gui）与 Python（浏览器内 Pyodide 0.28.2 + Web Worker + Canvas turtle，服务端不执行用户代码）已接入 `/lab`；草稿自动保存、提交快照、结果页下载与人工确认评分均已上线
 - **未实现**：练习记录 `/me`、PWA、做题后台 `/admin/import`
 - **已知风险**（详见 review.md）：server actions 未校验资源归属（二期前必修）、SQLite 热备份未用 `.backup`、`BASE_PATH` 多处配置
