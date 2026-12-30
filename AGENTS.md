@@ -31,6 +31,7 @@
 | 评估后续优化项 | [docs/optimization-backlog.md](docs/optimization-backlog.md) | — |
 | 审核一期待完善功能 | [docs/feature-backlog.md](docs/feature-backlog.md) | 多用户/二期能力不在本清单 |
 | 只想确认现状 | 本文 §6 | — |
+| 新增模块 / 改路由结构 / 改数据模型（结构级） | 先写设计文档放 `docs/`，如 [docs/contest-module-design.md](docs/contest-module-design.md) | 评审通过后再动代码 |
 
 `docs/exam-import-spec.md` 是题库工作的**唯一执行契约**，包含输入边界、JSON 契约、双跑对比、人工校对清单和交付报告模板。改动该文档必须同步校验器与 fixture。
 
@@ -49,6 +50,7 @@
 7. **配置收敛**：主办方、科目、等级的取值集中在 [config/exams.ts](config/exams.ts)，不要散落在页面里。
 8. **一期不做多用户**（登录、注册、权限后台、Postgres）。但 `Attempt`、`Favorite` 继续带 `userId`，不要为省事去掉。
 9. **部署定制必须入文档**：新增或修改部署相关的路径、端口、外网依赖、静态产物、环境变量、存档目录或运行时版本时，同步更新 [deploy/README.md](deploy/README.md) 的「定制项清单」与操作步骤，确保只拿源码在新服务器按文档就能运行。
+10. **结构级改动先设计后实现**：新增模块、新增分类维度、改路由结构、改数据模型这类「结构级」改动，必须先写设计文档（含背景、方案、数据模型、决策记录、验收标准）放到 `docs/` 目录，评审通过后再动代码。小改动（样式、文案、bug 修复）不受此限。
 
 ---
 
