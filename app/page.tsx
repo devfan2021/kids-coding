@@ -55,6 +55,16 @@ export default function HomePage() {
       <p className="mt-6 text-xs leading-5 text-muted">
         信息素养大赛资料与视频以最新年份为准，历史年份资料仅作参考。
       </p>
+
+      <section
+        aria-label="免责声明"
+        className="mt-5 rounded-xl border border-line bg-white p-4 text-[11px] leading-5 text-muted"
+      >
+        <h2 className="text-xs font-medium text-ink">免责声明</h2>
+        <p className="mt-1.5">
+          本站为个人自用学习工具，非官方站点，不用于任何商业用途或盈利。题目、图片、视频及相关资料均来源于公开渠道，仅供个人学习与复习参考；如相关权利方认为内容存在侵权或利益冲突，请联系网站维护者，我们将及时核实并下架相关内容。
+        </p>
+      </section>
     </main>
   );
 }

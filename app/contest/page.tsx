@@ -22,7 +22,7 @@ export default function ContestHomePage() {
         <p className="text-xs text-white/80">2026 · 算法应用主题赛</p>
         <h2 className="mt-1 text-xl font-semibold md:text-2xl">算法赋能文化，编程传承文明</h2>
         <p className="mt-2 text-sm leading-6 text-white/85">
-          了解赛制与赛程，查看官方资料和规则解读视频，再进入真题练习。
+          先看赛事说明和规则，再进入真题练习。
         </p>
         <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] text-white/90">
           {CONTEST_GROUPS.map((g) => (
@@ -57,7 +57,7 @@ export default function ContestHomePage() {
       </section>
 
       <p className="mt-5 text-xs leading-5 text-muted">
-        官方资料与视频以最新年份（2026）为准；历史年份资料会明确标注，仅作参考。
+        官方文件与规则解读视频以最新年份（2026）为准；历史年份资料会明确标注，仅作参考。
       </p>
     </main>
   );

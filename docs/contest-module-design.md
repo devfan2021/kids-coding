@@ -5,6 +5,11 @@
 > 范围：新增顶层「模块」维度，接入「信息素养大赛」，并把考级与信息素养两条导入链路彻底分离；为信息素养模块规划栏目菜单与配套资料。
 > 关联文档：[plan.md](plan.md)、[exam-import-spec.md](exam-import-spec.md)、[AGENTS.md](../AGENTS.md)
 
+> **2026-12-30 实现调整（栏目收敛）**：站点定位为自用刷题复习，信息素养首页只保留 4 个入口：真题练习 / 赛事说明 / 规则解读视频 / 官方文件。
+> - 赛事说明与考试大纲合并为「赛事说明」（`data/contest/content/intro.md`），原 `syllabus.md` 已删除；`/contest/syllabus` 保留路由并重定向到 `/contest/intro`。
+> - 「赛事视频」更名为「规则解读视频」，「官方资料」更名为「官方文件」。
+> - 「模拟题」入口下线，`/contest/mock` 保留路由并重定向到 `/contest/materials`；后续有在线模拟题再恢复独立入口。
+
 ---
 
 ## 1. 背景与目标

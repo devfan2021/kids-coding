@@ -43,7 +43,7 @@ export default async function ContestMaterialsPage() {
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muted">信息素养大赛</p>
-          <h1 className="mt-0.5 text-base font-medium">官方资料</h1>
+          <h1 className="mt-0.5 text-base font-medium">官方文件</h1>
           <p className="mt-0.5 text-xs text-muted">只提供 PDF 查看入口，不解析正文</p>
         </div>
       </header>

@@ -140,14 +140,14 @@ export default async function ContestPapersPage({
           <div className="rounded-xl border border-dashed border-line bg-white px-5 py-10 text-center">
             <p className="text-sm text-ink">信息素养真题正在整理中</p>
             <p className="mt-1 text-xs leading-5 text-muted">
-              题库接入前，可以先查看官方资料与 2026 规则解读视频。
+              题库接入前，可以先查看官方文件与 2026 规则解读视频。
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               <Link
                 href="/contest/materials"
                 className="inline-flex min-h-10 items-center rounded-full bg-brand px-4 text-[13px] text-white"
               >
-                查看官方资料
+                查看官方文件
               </Link>
               <Link
                 href="/contest/videos"

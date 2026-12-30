@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** 轻量 Markdown 渲染：只覆盖赛事介绍/大纲用到的标题、列表、表格、引用、加粗、链接与行内代码 */
+/** 轻量 Markdown 渲染：只覆盖赛事说明等用到的标题、列表、表格、引用、加粗、链接与行内代码 */
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const out: ReactNode[] = [];
   const re = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|`[^`]+`)/g;

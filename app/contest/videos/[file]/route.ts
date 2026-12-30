@@ -9,7 +9,7 @@ const MIME: Record<string, string> = {
   png: "image/png",
 };
 
-/** 赛事视频/封面流式读取，支持 Range 以便在浏览器内拖动进度 */
+/** 规则解读视频/封面流式读取，支持 Range 以便在浏览器内拖动进度 */
 export async function GET(
   request: Request,
   ctx: { params: Promise<{ file: string }> },

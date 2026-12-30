@@ -19,10 +19,10 @@ export default async function ContestIntroPage() {
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muted">信息素养大赛</p>
-          <h1 className="mt-0.5 text-base font-medium">赛事介绍</h1>
+          <h1 className="mt-0.5 text-base font-medium">赛事说明</h1>
         </div>
         <Link href="/contest/materials" className="text-xs text-brand">
-          官方资料
+          官方文件
         </Link>
       </header>
       <article className="mt-4 rounded-2xl border border-line bg-white p-5 md:p-6">

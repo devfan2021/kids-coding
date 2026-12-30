@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "编程与信息素养真题练习",
     short_name: "编程与信息素养",
-    description: "少儿编程等级考试与信息素养大赛真题练习、官方资料与规则解读视频",
+    description: "少儿编程等级考试与信息素养大赛真题练习、赛事说明、官方文件与规则解读视频",
     lang: "zh-CN",
     start_url: root,
     scope: root,

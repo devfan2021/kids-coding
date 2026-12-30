@@ -45,8 +45,8 @@ export default async function ContestVideosPage() {
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muted">信息素养大赛</p>
-          <h1 className="mt-0.5 text-base font-medium">赛事视频</h1>
-          <p className="mt-0.5 text-xs text-muted">规则解读视频，按年份归档</p>
+          <h1 className="mt-0.5 text-base font-medium">规则解读视频</h1>
+          <p className="mt-0.5 text-xs text-muted">按年份与场景归档的规则讲解视频</p>
         </div>
       </header>
 
@@ -56,7 +56,7 @@ export default async function ContestVideosPage() {
 
       {items.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-line bg-white px-5 py-12 text-center">
-          <p className="text-sm">还没有赛事视频</p>
+          <p className="text-sm">还没有规则解读视频</p>
         </div>
       ) : (
         <section className="mt-4 space-y-4">

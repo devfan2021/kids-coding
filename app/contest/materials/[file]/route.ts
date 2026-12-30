@@ -3,7 +3,7 @@ import { join, normalize, sep } from "node:path";
 
 const ROOT = join(process.cwd(), "data", "contest", "materials");
 
-/** 官方资料 PDF 只做原件查看，不做文本抽取或解析 */
+/** 官方文件 PDF 只做原件查看，不做文本抽取或解析 */
 export async function GET(
   _request: Request,
   ctx: { params: Promise<{ file: string }> },
