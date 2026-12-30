@@ -9,7 +9,7 @@
 
 ## 1. 背景与目标
 
-信息素养大赛目前只有 7 套真实真题，数量偏少。后续补充两类练习内容：
+信息素养大赛设计时只有 7 套真实真题，数量偏少（2026-12-31 状态：已入库 9 套真题 + 9 套刷题集，模拟卷暂为空）。后续补充两类练习内容：
 
 - **模拟卷**：会像真题一样上传原始文件，由解析器解析为结构化 JSON；整卷计时、交卷评分。
 - **专项训练题**：题目数量、题型和题量都不固定，初期很难给出稳定分类；先统一放进「刷题」入口，等练习集多了再细分。
@@ -108,7 +108,7 @@ tags      String @default("[]")   // 整套练习集的整体标签，JSON 字�
 
 ```
 data/contest/
-  papers/      # 真题 JSON（现有 7 套）
+  papers/      # 真题 JSON（2026-12-31 已有 9 套）
   drill/       # 刷题集 JSON（新增，题量不固定，平铺导入）
   mock/        # 模拟卷 JSON（新增，结构同真题）
   content/     # intro.md
@@ -133,7 +133,7 @@ data/media/<slug>/   # 题图共用
 3. 配置与首页：`config/modules.ts` 增加「刷题」「模拟题」入口；`/contest` 按刷题组/资料组分开展示。
 4. 页面：新增 `/contest/drill` 平铺列表；恢复 `/contest/mock` 为模拟题列表；`/contest/papers` 只查 `real`；卡片可展示整体标签但不做筛选。
 5. 导入与校验：`import_contest.py` / `validate_contest.py` 支持 `paperKind`、`tags` 校验与目录参数；刷题集缺标签时报错；补 fixture 校验。
-6. 验证：`npm run build`、`npm run db:seed`、`npm run validate:data`；确认现有 7 套真题、9 套考级卷、答题闭环不受影响。
+6. 验证：`npm run build`、`npm run db:seed`、`npm run validate:data`；确认现有信息素养真题、刷题集、9 套考级卷、答题闭环不受影响。
 
 ---
 
@@ -157,7 +157,7 @@ data/media/<slug>/   # 题图共用
 - [ ] 刷题集题量可不固定，进入 `/practice/[slug]?mode=practice` 即时判分并可继续练习。
 - [ ] 刷题集/模拟卷 JSON 写入非空 `paper.tags`，seed 入库后保留在 `Paper.tags`，后续可直接基于标签做分类，无需重新导入。
 - [ ] 模拟卷解析后写入 `data/contest/mock/`，`paperKind = mock`；进入整卷模式、计时与交卷正常。
-- [ ] 现有 7 套真题、9 套考级卷数据与答题/结果/错题/收藏/`/lab` 行为不变。
+- [ ] 现有信息素养真题、刷题集、9 套考级卷数据与答题/结果/错题/收藏/`/lab` 行为不变。
 - [ ] `validate:data`、`db:seed`、`npm run build` 通过。
 - [ ] `/contest/syllabus` 仍跳转 `/contest/intro`。
 
@@ -166,7 +166,7 @@ data/media/<slug>/   # 题图共用
 ## 8. 实现记录（2026-12-30）
 
 - 数据模型：`Paper` 新增 `paperKind`（默认 `real`）与 `tags`（JSON 字符串数组，默认 `[]`）；移除不适合刷题集的复合唯一约束，保留 `id` 主键与 `(moduleCode, paperKind)` 索引。
-- 入库：`prisma/seed.ts` 分别扫描 `data/contest/papers`、`data/contest/drill`、`data/contest/mock`，将 `paperKind/tags` 持久化；现有 7 套真题自动归为 `real`。
+- 入库：`prisma/seed.ts` 分别扫描 `data/contest/papers`、`data/contest/drill`、`data/contest/mock`，将 `paperKind/tags` 持久化；现有真题自动归为 `real`（当前 9 套）。
 - 入口：`config/modules.ts` 与 `/contest` 首页分为「刷题」（真题练习 / 刷题 / 模拟题）与「赛事资料」（赛事说明 / 规则解读视频 / 官方文件）两组。
 - 页面：新增 `/contest/drill` 平铺列表；恢复 `/contest/mock` 为模拟题列表（组别 × 年度筛选）；`/contest/papers` 仅查询 `paperKind = real`；三个入口统一复用 `/practice/[slug]`，刷题走 `?mode=practice`。
 - 校验：`scripts/validate_contest.py` 支持扫描 `papers/drill/mock` 三目录，校验 `paperKind`、`tags`（非空/类型/去重）、组别/赛程、题号与题图引用；`npm run validate:data` 同时校验考级与信息素养题库。

@@ -93,7 +93,7 @@ python3 scripts/validate_contest.py --data data/contest/papers
 2. 独立校验通过：`python3 scripts/validate_contest.py --data .import/contest`。
 3. 人工校对题目、答案、解析、题图与 `tags`。
 4. 提升到 `data/contest/<kind>/` 与 `data/media/<slug>/`，确认 `validate:data` 通过。
-5. 执行 `npm run db:seed`，确认现有 7 套真题、9 套考级卷数据不变。
+5. 执行 `npm run db:seed`，确认现有信息素养真题、刷题集与 9 套考级卷数据不变。
 6. 页面走查：`/contest` 入口分组、对应列表页、答题模式（刷题 practice / 模拟 exam）、结果页与错题本。
 7. `npm run build` 通过。
 

@@ -2,6 +2,7 @@
 
 > 目标读者：本人（开发者 + 使用者）。
 > 本期定位：**自用为主**，但数据层、权限层按「未来开放给其他孩子」设计，避免二期返工。
+> 文档状态：**2026-12-31 已按当前实现同步** §3 / §7.1 / §7.3 / §11 / §12；§10 保留为原分期规划，实际完成状态以 §12 与 `feature-backlog.md` 为准。
 
 ---
 
@@ -74,14 +75,19 @@
 ## 3. 信息架构与页面清单
 
 ```
-/                        选择考试（主办方 / 科目 / 等级）
-/papers                  真题卷列表（按考期倒序）
+/                        首页：考级 / 信息素养模块入口 + 家长入口
+/exam                    电子学会考级入口（主办方 / 科目 / 等级）
+/papers                  真题卷列表（按考期倒序，含个人进度）
+/contest                 信息素养入口（真题 / 刷题 / 模拟题 / 资料 / 赛事视频）
 /practice/[paperId]      答题页（?mode=exam|practice）
-/result/[attemptId]      成绩与逐题解析
-/wrong                   错题本
+/result/[attemptId]      成绩、题型统计与逐题解析
+/wrong                   错题本与错题重练
 /favorites               收藏
 /me                      练习记录
-/admin/import            题库导入与校对（仅 admin）
+/lab                     在线编程（Scratch / Python）
+/parent                  家长规划总览（首页右上角入口）
+/parent/plans/[slug]     家长规划详情
+/admin/import            题库导入与校对（仅 admin，暂未实现）
 ```
 
 ### 3.1 页面要素
@@ -101,10 +107,10 @@
 - Pad / PC（≥ 720px）：左侧常驻答题卡，题型分组与题号跳题；题目区与答题卡分离，答题卡内部超高时独立滚动
 
 **`/result/[attemptId]`**
-得分、用时、正确率、按知识点聚合的薄弱项；下方逐题可展开看「我的答案 / 正确答案 / 解析」。
+得分、用时、正确率、题型统计与错题分布；下方可展开看「我的答案 / 正确答案 / 解析」，支持打印 / 导出 PDF；按知识点聚合的薄弱项待题库 `kpCode` 标注后实现。
 
-**`/admin/import`**
-上传 Word → 展示解析结果（题干、图、选项、正确答案高亮）→ 人工修订 → 校验 → 入库发布。
+**`/admin/import`**（暂未实现）
+上传 Word → 展示解析结果（题干、图、选项、正确答案高亮）→ 人工修订 → 校验 → 入库发布。当前使用 `import_exam.py` / `import_contest.py` + 校验器 + 人工校对。
 
 ### 3.2 答题状态机
 
@@ -451,39 +457,43 @@ SQLite（一期单用户）
 ```
 app/
   layout.tsx / globals.css
-  page.tsx                     选择考试（主办方/科目/等级）
-  papers/page.tsx              真题列表（含「缺 N 题」标记）
+  page.tsx                     首页：考级 / 信息素养模块入口 + 家长入口
+  exam/  papers/               考级入口与真题列表
   practice/[slug]/
     page.tsx                   答题页：取数、建/续作答、下发视图模型
-    PracticeShell.tsx          客户端交互：选项、计时、答题卡、交卷
+    PracticeShell.tsx          客户端交互：选项、计时、左侧答题卡、交卷
     actions.ts                 server actions：单题落库、交卷判分
-  result/[id]/page.tsx         成绩与逐题解析
-  wrong/page.tsx               错题本
-  favorites/page.tsx           收藏夹
-  actions.ts                   收藏切换（server action）
+  result/[id]/                 成绩、题型统计、逐题解析与打印工具栏
+  wrong/  favorites/  me/      错题本与重练、收藏夹、练习记录
+  lab/                         在线编程：Scratch iframe + Python Pyodide
+  contest/                     信息素养：真题 / 刷题 / 模拟题 / 资料 / 视频
+  parent/                      家长规划总览与详情
+  actions.ts                   收藏 / 编程人工评分 server actions
+  api/                         elapsed、Scratch/Python 草稿与提交文件 Route Handler
   media/[...path]/route.ts     题图直读 data/media
-components/
-  Blocks.tsx                   结构化块渲染（文本块 / 图片块）
-  StudyCard.tsx                错题 / 收藏共用卡片
+  sw.js/route.ts               PWA Service Worker
+components/                    Blocks / StudyCard / ContestPaperCard / ParentPlanCard 等
 lib/
-  domain/                      纯逻辑：types、scoring、format
+  domain/                      纯逻辑：types、scoring、format、python
   data/                        repository 接口 + Prisma 实现
   view/adapters.ts             领域对象 → 视图模型（含 HTML 拆块）
   auth.ts                      当前用户（二期换 Auth.js）
 config/
-  exams.ts                     主办方/科目/等级
+  exams.ts / modules.ts        考级分类与模块配置
 data/
-  papers/*.json                题库源文件（含 completeness 结论）
-  media/<paper-slug>/*.png     题图
+  papers/*.json                考级题库唯一事实来源（含 completeness 结论）
+  contest/{papers,drill,mock}/ 信息素养题库（real / drill / mock）
+  parent/plans/*.json          家长规划内容
+  media/<slug>/*               题图（当前 PNG；webp 为后续压缩目标）
 scripts/
-  import_exam.py               真题解析：MHTML/docx → JSON + 图片
+  import_exam.py / import_contest.py / validate_*.py
 prisma/
   schema.prisma
   seed.ts                      JSON → SQLite（幂等）
 ```
 
-> 已实现：选考试、真题列表、答题、结果、错题本、收藏。
-> 尚未实现：练习记录（/me）、导入校对页。
+> 已实现：选考试、真题/信息素养列表、答题（exam / practice）、结果与题型统计、错题本与重练、收藏、练习记录 `/me`、在线编程 `/lab`、PWA、家长规划、信息素养资料与视频。
+> 尚未实现：可视化导入校对页 `/admin/import`、按知识点聚合的薄弱项（题库 `kpCode` 待标注）、信息素养模拟卷内容（`data/contest/mock` 暂无数据）。
 
 
 ### 7.2 数据与结构分离（硬约束）
@@ -508,17 +518,20 @@ data/*.json ──► repository（数据层）──► domain（领域模型�
 - 判分、完整性判定、题目排序等规则只写在 `lib/domain`，前后端共用同一份实现
 - 题目正文以「结构化块」传递（文本块 / 图片块），不把整段 HTML 字符串塞给组件，避免换渲染方式时被 HTML 绑死
 
-### 7.3 关键接口
+### 7.3 服务端交互与接口
 
-| 方法 | 路径 | 用途 |
+页面数据由 App Router 服务端组件直接取数（SSR），写操作走 server actions；仅计时同步、在线编程文件交换、题图与 Service Worker 使用 Route Handlers。初版设想的 `/api/papers`、`/api/attempts` 等 REST 接口未实现，也不再作为一期目标。
+
+| 类型 | 入口 | 用途 |
 |---|---|---|
-| GET | `/api/papers?board&subject&level` | 卷列表 |
-| GET | `/api/papers/:id` | 卷 + 题（答题页用，exam 模式不下发答案与解析） |
-| POST | `/api/attempts` | 开考（或续答已有 in_progress） |
-| PATCH | `/api/attempts/:id/answers` | 单题作答落库 |
-| POST | `/api/attempts/:id/submit` | 交卷判分 |
-| POST | `/api/favorites` | 收藏切换 |
-| POST | `/api/admin/import` | 解析/入库（admin） |
+| Server Action | `app/practice/[slug]/actions.ts` `saveAnswerAction` | 单题作答落库与服务端判分 |
+| Server Action | `submitAttemptAction` | 交卷（幂等）与判分快照 |
+| Server Action | `app/actions.ts` `toggleFavoriteAction` / `removeFavoriteAction` | 收藏切换 / 幂等取消 |
+| Server Action | `saveCodingScoreAction` | 编程题人工评分 |
+| Route Handler | `GET/POST /api/practice/attempts/[id]/elapsed` | 计时校准与已用时长落库 |
+| Route Handler | `/api/scratch/drafts/...`、`/api/scratch/submissions/...` | Scratch 草稿与提交文件存取 |
+| Route Handler | `/api/python/drafts/...`、`/api/python/submissions/...` | Python 草稿、运行输入输出与提交记录 |
+| Route Handler | `app/media/[...path]`、`app/sw.js` | 题图直读与 Service Worker |
 
 判分一律在服务端做：`exam` 模式下题目下发时剔除 `isCorrect` 与 `analysis`，避免前端可查答案。
 
@@ -611,23 +624,27 @@ Pad 不是「后续适配」，而是一期的并列终端：答题页第一版�
 | 题库录入成本 | 4 级 × 5 期 ≈ 740 题 | 只录 1 级；管道跑通后批量；不靠后台手点 |
 | 答案错误 | 孩子被误导 | `draft → verified` 双态，未校对不发布 |
 | 判分口径 | 多选半对怎么算 | 一期多选按「全对给分」，规则写在一处，可配 |
-| 编程题 | 无法自动判分 | 一期只预留 `type=coding` 字段与展示位 |
+| 编程题 | 自动评分口径不确定 | Scratch/Python 已接入在线编程，提交后做静态检查 + 人工确认评分；Scratch 运行态动态评分仍未做（OPT-002） |
 
 ---
 
 ## 12. 一期验收清单
 
-- [ ] 能从首页按「主办方 → 科目 → 等级」进入对应真题列表，刷新后筛选态保持
-- [ ] 1 套真实真题（37 题，含图片题）经 Word 解析 → 校对 → 入库，全流程无手工改库
-- [ ] 答题页可完成：选答案、看答题卡、跳题、收藏、倒计时、交卷
-- [ ] 中途刷新/关闭再打开，可续答且答案不丢
-- [ ] 交卷后得分、用时、正确率准确，逐题解析可查看
-- [ ] `exam` 模式下接口不返回正确答案与解析
-- [ ] 错题本收录错题，可按知识点看出薄弱项
-- [ ] 手机、Pad 竖屏、Pad 横屏（≥ 1024）三端布局均无横向滚动与元素重叠
-- [ ] Pad / PC 双栏：答题卡常驻左侧，可单手从左侧跳题；Pad 竖屏与横屏均不出现底部答题卡条
-- [ ] Pad 横竖屏旋转后当前题号、已选答案、剩余时间均不丢
-- [ ] 题干图片可点开灯箱并双指缩放，选项命中区不小于 44px
-- [ ] PWA 添加到主屏后可全屏进入答题页
-- [ ] 缺题的卷在列表与答题页显示「缺 N 题」标记，补题重跑后状态转为 `complete`
-- [ ] 题库 JSON 改动后可重跑导入，不产生重复卷/重复题
+- [x] 能从首页按「主办方 → 科目 → 等级」进入对应真题列表，刷新后筛选态保持
+- [x] 1 套真实真题（37 题，含图片题）经 Word 解析 → 校对 → 入库，全流程无手工改库
+- [x] 答题页可完成：选答案、看答题卡、跳题、收藏、倒计时、交卷
+- [x] 中途刷新/关闭再打开，可续答且答案不丢
+- [x] 交卷后得分、用时、正确率准确，逐题解析可查看
+- [x] `exam` 模式下接口不返回正确答案与解析
+- [x] 错题本收录错题，并支持一键进入 `practice` 模式重练
+- [ ] 按知识点聚合薄弱项（题库 `kpCode` 尚未标注，当前仅提供题型统计）
+- [x] 手机、Pad 竖屏、Pad 横屏（≥ 1024）三端布局均无横向滚动与元素重叠
+- [x] Pad / PC 双栏：答题卡常驻左侧，可单手从左侧跳题；Pad 竖屏与横屏均不出现底部答题卡条
+- [x] Pad 横竖屏旋转后当前题号、已选答案、剩余时间均不丢
+- [x] 题干图片可点开灯箱并双指缩放，选项命中区不小于 44px
+- [x] PWA 配置已实现（manifest / 图标 / Service Worker / 离线页 / 注册）
+- [ ] 真实 Pad 上手验收：主屏全屏启动、双指缩放、旋转与单手跳题
+- [x] 缺题的卷在列表与答题页显示「缺 N 题」标记，补题重跑后状态转为 `complete`
+- [x] 题库 JSON 改动后可重跑导入，不产生重复卷/重复题
+
+> 状态说明（2026-12-31）：以上勾选按当前实现与已完成的自动化/页面走查记录同步；真实 Pad 真机体验仍按 §8 单独走查。未完成项与后续评估见 `docs/feature-backlog.md`、`docs/optimization-backlog.md`。

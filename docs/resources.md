@@ -1,6 +1,7 @@
 # 资源目录与大小限制规范
 
 > 状态：规划中（未动代码）
+> 状态说明（2026-12-31）：`resources/` 目录尚未启用；当前赛事视频与资料实际存放在 `data/contest/videos/`、`data/contest/materials/`（见 contest-module-design.md §12），本规范继续保留，待资源量增大后再决定是否启用独立 `resources/` 目录。
 > 日期：2026-12-30
 > 目的：给「赛事视频、考纲、介绍资料」等**内容类资源**一个统一存放目录，明确大小上限与发布链路，避免大文件把 git 仓库撑爆、把 Node 进程拖慢。
 > 关联文档：[contest-module-design.md](contest-module-design.md)、[deploy/README.md](../deploy/README.md)、[AGENTS.md](../AGENTS.md)

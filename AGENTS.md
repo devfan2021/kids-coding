@@ -14,7 +14,7 @@
 | 辅助脚本 | Python 3.8+ 标准库，负责真题解析与题库校验 |
 | 数据链路 | 官方真题 `.doc`（实为 MHTML）→ 结构化 JSON + 独立图片 → 独立校验 → 幂等入库 |
 | 部署形态 | nginx 子路径反代 → Node 常驻进程（pm2）→ SQLite |
-| 已上线 | 选考试、真题列表、答题（答题卡/计时/续答）、成绩解析、错题本、收藏、Scratch/Python 在线编程与代码存档 |
+| 已上线 | 选考试、真题列表、答题（答题卡/计时/续答）、成绩解析、错题本与重练、收藏、练习记录、Scratch/Python 在线编程与代码存档、PWA、信息素养、家长规划 |
 | 部署与迁移 | [deploy/README.md](deploy/README.md)：定制项清单、首次部署、数据迁移、备份恢复 |
 
 ---
@@ -24,12 +24,13 @@
 | 你要做的事 | 必读 | 不要只读 |
 |---|---|---|
 | 新增/重做真题解析、题库校验 | [docs/exam-import-spec.md](docs/exam-import-spec.md) | 只读代码会漏掉验收流程 |
-| 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7 | plan 偏产品规划，部分设想未实现 |
-| 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | — |
+| 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7 | plan 偏产品规划，未实现项以 §12 与 backlog 为准 |
+| 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | 每项带状态列；修复后同步状态 |
 | 排查线上/测试环境性能或稳定性事故 | [docs/incidents.md](docs/incidents.md) | 先看事故防复发规则，避免重演 |
 | 发布/迁移到云主机、修改部署或环境定制 | [deploy/README.md](deploy/README.md) 的「定制项清单」「首次部署」「迁移已有数据」 | 只看 deploy.sh 会漏掉线上环境与仓库外配置 |
 | 评估后续优化项 | [docs/optimization-backlog.md](docs/optimization-backlog.md) | — |
 | 审核一期待完善功能 | [docs/feature-backlog.md](docs/feature-backlog.md) | 多用户/二期能力不在本清单 |
+| 上线/修复功能或调整状态后 | 同步更新对应设计文档、backlog、review、plan 与本文 §6 | 不允许只改代码不改文档 |
 | 只想确认现状 | 本文 §6 | — |
 | 新增模块 / 改路由结构 / 改数据模型（结构级） | 先写设计文档放 `docs/`，如 [docs/contest-module-design.md](docs/contest-module-design.md) | 评审通过后再动代码 |
 | 新增赛事视频 / 考纲等资源文件 | [docs/resources.md](docs/resources.md) | 单文件 >300MB 禁止入库，>100MB 需先定 Git LFS 或独立脚本 |
@@ -52,6 +53,7 @@
 8. **一期不做多用户**（登录、注册、权限后台、Postgres）。但 `Attempt`、`Favorite` 继续带 `userId`，不要为省事去掉。
 9. **部署定制必须入文档**：新增或修改部署相关的路径、端口、外网依赖、静态产物、环境变量、存档目录或运行时版本时，同步更新 [deploy/README.md](deploy/README.md) 的「定制项清单」与操作步骤，确保只拿源码在新服务器按文档就能运行。
 10. **结构级改动先设计后实现**：新增模块、新增分类维度、改路由结构、改数据模型这类「结构级」改动，必须先写设计文档（含背景、方案、数据模型、决策记录、验收标准）放到 `docs/` 目录，评审通过后再动代码。小改动（样式、文案、bug 修复）不受此限。
+11. **文档状态实时同步**：功能上线、缺陷修复、范围调整、数据变化或内容入库后，必须在同一次改动中同步相关文档与清单状态：`docs/feature-backlog.md`、`docs/optimization-backlog.md`、`docs/review.md`、`docs/plan.md`、本文件 §6，以及涉及模块的设计/导入规范。不得留下过期的「未实现」「待处理」或旧数量口径；已完成项保留记录并标 `已完成`，部分完成写清剩余项。
 
 ---
 
@@ -87,6 +89,7 @@ npx prisma db push
 | 页面 / 交互 | `npm run build` 通过 → 手机与 Pad 横竖屏各走一遍答题闭环（答案、题号、倒计时不丢） |
 | 部署脚本 | `bash -n deploy/deploy.sh` 通过，并在本机以跳过项演练一次 |
 | 数据结构 | `prisma db push` + `db:seed` 通过，旧卷答案与图片不变 |
+| 文档同步 | 涉及功能/缺陷/范围/数据状态变化时，同步更新 backlog、review、plan、AGENTS §6 与对应设计/导入规范，禁止过期状态 |
 
 只跑通构建，不算完成。
 
@@ -104,10 +107,11 @@ npx prisma db push
   - `cie-python-l1-202606` / `cie-python-l1-202609`：各 37 题 / 100 分 / `complete`（25 单选 + 10 判断 + 2 编程，代码以 `<pre>` 保留换行）
 - **解析器版本** 1.5，支持 MHTML 模板、答案区/解析区图片、选项标号「A、」与「A：」两种写法、按标题识别科目（Scratch/Python/C++/机器人）、`<pre>` 代码块保留换行、被源文档压平的 Python 代码按语句还原为逐行 `<pre>`
 - **在线编程**：Scratch（自托管 scratch-gui）与 Python（浏览器内 Pyodide 0.28.2 + Web Worker + Canvas turtle，服务端不执行用户代码）已接入 `/lab`；草稿自动保存、提交快照、结果页下载与人工确认评分均已上线
-- **信息素养练习入口**：分为「刷题」组（真题练习 / 刷题 / 模拟题）与「赛事资料」组（赛事说明 / 规则解读视频 / 官方文件）；`paperKind` 区分 real / drill / mock，`Paper.tags` 持久化整套标签；`data/contest/papers` 现有 7 套真题，`drill/`、`mock/` 待上传入库（契约见 `docs/contest-practice-design.md`、`docs/contest-import-spec.md`）
+- **信息素养练习入口**：分为「刷题」组（真题练习 / 刷题 / 模拟题）与「赛事资料」组（赛事说明 / 规则解读视频 / 官方文件）；`paperKind` 区分 real / drill / mock，`Paper.tags` 持久化整套标签；`data/contest/papers` 现有 9 套真题，`drill/` 现有 9 套 2024 复赛集训刷题集，`mock/` 暂为空；2025 小低组初赛真卷待补资料（`data/contest/pending.json`），导入契约见 `docs/contest-practice-design.md`、`docs/contest-import-spec.md`
 - **家长规划**：首页右上角「家长入口」进入 `/parent` 总览与 `/parent/plans/[slug]`；首期只读展示 2027 信息素养备赛规划（`contest-2027.json`）与 2027 年 3 月电子学会 Scratch 一级规划（`exam-cie-scratch-l1-2027-03.json`），含每周节奏与双线重叠安排，由 `scripts/validate_parent_plans.py` 校验；契约见 `docs/parent-module-design.md`
-- **未实现**：练习记录 `/me`、PWA、做题后台 `/admin/import`
-- **已知风险**（详见 review.md、incidents.md）：server actions 未校验资源归属（二期前必修）、SQLite 热备份未用 `.backup`、`BASE_PATH` 多处配置；本机 2 核 4GB，浏览器自动化测试必须关闭 Chrome、串行执行，禁止与构建/多实例并行（见 `docs/incidents.md` INC-2026-12-29）
+- **已完成补齐**：练习记录 `/me`、PWA（manifest / 图标 / Service Worker / 离线页 / 注册）、结果页题型统计与打印/导出 PDF、错题重练、`practice` 模式、同卷编程题切换、SQLite 在线热备份与定时备份模板、`BASE_PATH` 单一配置源均已上线
+- **未实现 / 待补**：可视化导入校对页 `/admin/import`；按知识点聚合的薄弱项（题库 `kpCode` 未标注，当前仅题型统计）；信息素养模拟卷（`mock/` 为空）与 2025 小低组初赛真卷（扫描件缺文本与答案）；C++ 等其他科目在线编程；真实 Pad 主屏/双指缩放人工验收
+- **已知风险**（详见 review.md、incidents.md）：`saveAnswerAction` / `submitAttemptAction` 未校验 `attempt.userId`（二期前必修，review S1）；数据库仍用 `prisma db push` 无版本化迁移（review O2）；HTML 渲染器对部分标签未处理与图片 `alt` 语义不足（R1 部分完成 / R2）；Scratch 仅静态检查 `project.json`，无运行态动态评分（OPT-002）；本机 2 核 4GB，浏览器自动化测试必须关闭 Chrome、串行执行，禁止与构建/多实例并行（见 `docs/incidents.md` INC-2026-12-29）
 
 ---
 
@@ -116,7 +120,10 @@ npx prisma db push
 ```text
 app/            页面与 server actions（只做取数编排与渲染）
   practice/     答题页与客户端交互
-  wrong/  favorites/  result/     复盘页面
+  result/  wrong/  favorites/  me/  复盘与记录
+  lab/          在线编程（Scratch / Python）
+  contest/      信息素养（真题 / 刷题 / 模拟题 / 资料 / 视频）
+  parent/       家长规划
 lib/
   data/         仓储层：唯一访问数据库的位置
   domain/       纯逻辑：判分、题型、格式化，无 IO、无 React
@@ -124,11 +131,13 @@ lib/
 components/     渲染组件，唯一 HTML 转块的出口
 config/         考试分类与等级配置
 data/
-  papers/       题库 JSON（唯一事实来源）+ 校对页
+  papers/       考级题库 JSON（唯一事实来源）
+  contest/      信息素养题库与内容（papers / drill / mock / videos / materials）
+  parent/       家长规划 JSON
   media/        题图，按 slug 分目录
   validation/   机器校验报告
-resources/      内容类资源（赛事视频、考纲、介绍），大小限制见 docs/resources.md
-scripts/        import_exam.py（解析）、validate_exam.py（独立校验）
+resources/      内容类资源目录（规划中，见 docs/resources.md；当前赛事视频/资料实际放 data/contest/videos、materials）
+scripts/        import_exam.py / import_contest.py（解析）、validate_*.py（独立校验）、backup_sqlite.py（热备份）
 tests/fixtures/ 回归基线
 deploy/         发布脚本、nginx、pm2、systemd 模板
 docs/           规划、评审、解析规范
