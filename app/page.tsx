@@ -63,10 +63,6 @@ export default function HomePage() {
         </Link>
       </div>
 
-      <p className="mt-6 text-xs leading-5 text-muted">
-        信息素养大赛资料与视频以最新年份为准，历史年份资料仅作参考。
-      </p>
-
       <section
         aria-label="免责声明"
         className="mt-5 rounded-xl border border-line bg-white p-4 text-[11px] leading-5 text-muted"
