@@ -27,7 +27,7 @@ export const MODULES: ModuleConfig[] = [
     name: "信息素养大赛",
     short: "信息素养",
     tagline: "算法应用主题赛",
-    description: "算法赋能文化，编程传承文明：赛事资料、规则解读视频、真题练习、刷题与模拟题。",
+    description: "真题、专项刷题与模拟题，附赛事说明、规则解读视频和官方文件。",
     entryPath: "/contest",
     filters: ["group", "year", "round"],
     menu: [
