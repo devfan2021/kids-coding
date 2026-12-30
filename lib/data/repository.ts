@@ -11,9 +11,13 @@ import type {
 } from "@/lib/domain/types";
 
 export interface PaperFilter {
+  moduleCode?: string;
   boardCode?: string;
   subjectCode?: string;
   level?: number;
+  year?: number;
+  groupCode?: string;
+  roundCode?: string;
 }
 
 /** 数据层契约：页面只依赖接口，不关心底层是 JSON、Prisma 还是远端 API */

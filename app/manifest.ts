@@ -5,9 +5,9 @@ export default function manifest(): MetadataRoute.Manifest {
   // Next 的 basePath 根页面实际地址是不带尾斜杠的 `/kids-coding`，与 SW scope 保持一致
   const root = BASE_PATH || "/";
   return {
-    name: "编程考级真题练习",
-    short_name: "编程考级",
-    description: "少儿编程等级考试真题练习：按主办方、科目、等级刷真题",
+    name: "编程与信息素养真题练习",
+    short_name: "编程与信息素养",
+    description: "少儿编程等级考试与信息素养大赛真题练习、官方资料与规则解读视频",
     lang: "zh-CN",
     start_url: root,
     scope: root,

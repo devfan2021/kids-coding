@@ -4,9 +4,9 @@ import { BASE_PATH } from "@/lib/base-path";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "编程考级真题练习",
-  description: "少儿编程等级考试真题练习：按主办方、科目、等级刷真题",
-  applicationName: "编程考级真题练习",
+  title: "编程与信息素养真题练习",
+  description: "少儿编程等级考试与信息素养大赛真题练习、官方资料与规则解读视频",
+  applicationName: "编程与信息素养真题练习",
   manifest: `${BASE_PATH}/manifest.webmanifest`,
   appleWebApp: {
     capable: true,

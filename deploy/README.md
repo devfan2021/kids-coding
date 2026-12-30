@@ -129,7 +129,10 @@
 | 定制项 | 位置 | 说明 |
 |---|---|---|
 | 主办方 / 科目 / 等级 | `config/exams.ts` | 只改这一处；页面不硬编码分类 |
+| 顶层模块 / 栏目 / 信息素养组别与赛程 | `config/modules.ts` | 考级与信息素养的顶层入口、栏目菜单、组别/赛程/年度取值 |
 | 真题 JSON 与题图 | `data/papers/*.json`、`data/media/<slug>/` | 唯一事实来源；修改后按 `docs/exam-import-spec.md` 校验入库，不要手改数据库 |
+| 信息素养题库 JSON 与题图 | `data/contest/papers/*.json`、`data/media/<slug>/` | 与考级物理分离；seed 同时扫描两个目录；校验用 `scripts/validate_contest.py`，契约见 `docs/contest-import-spec.md` |
+| 信息素养配套资料与视频 | `data/contest/content/*.md`、`materials.json`、`materials/`、`videos.json`、`videos/` | 运行时读取，不解析正文；资料与视频随仓库部署（约 33 MB），`data/` 需可读 |
 | 题库校验/解析脚本 | `scripts/validate_exam.py`、`scripts/import_exam.py` | 仅用 Python 3 标准库；`npm run db:seed` 前置执行校验 |
 | 站点标题/描述/文案 | `app/layout.tsx`、`app/page.tsx` | 站点名称与首页文案 |
 | 主题色/字体 | `app/globals.css` 的 `@theme` | Tailwind v4 CSS 变量 |
@@ -270,7 +273,8 @@ curl -fsSL -o /dev/null -w '%{http_code}\n' http://<服务器IP>/kids-coding/
 
 浏览器逐项确认：
 
-- [ ] 首页与 `/papers` 可见 9 套题（Scratch 7 套 + Python 1 级 2 套）。
+- [ ] 首页可见「等级考试 / 信息素养大赛」两个模块入口；`/exam` 与 `/papers` 可见 9 套考级题（Scratch 7 套 + Python 1 级 2 套）。
+- [ ] `/contest` 栏目导航可用；`/contest/materials` 可打开 2026 官方 PDF 与历史资料；`/contest/videos` 可播放两个 2026 规则解读视频并拖动进度。
 - [ ] 打开 `/kids-coding/lab?paper=cie-python-l1-202606&no=36`：显示「Python 编辑器」，等待「Python 环境就绪」，输入代码与运行输入后点「运行代码」能输出；刷新后草稿恢复。
 - [ ] 在 `/lab` 顶部或题目抽屉切换本卷另一道编程题：题干、草稿与提交状态切换；关闭仍回到进入时的题目。
 - [ ] 浏览器可访问 `/kids-coding/manifest.webmanifest` 与 `/kids-coding/sw.js`；添加到主屏后独立窗口打开，断网刷新显示离线提示页。

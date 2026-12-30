@@ -28,11 +28,14 @@ export interface Question {
 
 export interface PaperMeta {
   id: string;
+  moduleCode: string;
   boardCode: string;
   subjectCode: string;
   level: number;
   year: number;
   month: number;
+  groupCode: string;
+  roundCode: string;
   title: string;
   durationMin: number;
   totalScore: number;
@@ -92,11 +95,14 @@ export interface AttemptSummary {
   id: string;
   paperId: string;
   paperTitle: string;
+  moduleCode: string;
   boardCode: string;
   subjectCode: string;
   level: number;
   year: number;
   month: number;
+  groupCode: string;
+  roundCode: string;
   durationMin: number;
   totalScore: number;
   mode: "exam" | "practice";

@@ -11,6 +11,7 @@ import {
 import { isObjective } from "@/lib/domain/scoring";
 import type { ScratchSubmissionCheck } from "@/lib/domain/scratch-grading";
 import { BASE_PATH } from "@/lib/base-path";
+import { groupName, roundName } from "@/config/modules";
 import type {
   AttemptSummary,
   Paper,
@@ -99,8 +100,11 @@ export interface PaperCardView {
   id: string;
   href: string;
   title: string;
+  moduleCode: string;
   year: number;
   month: number;
+  groupCode: string;
+  roundCode: string;
   levelLabel: string;
   questionCount: number;
   expectedCount: number;
@@ -476,8 +480,11 @@ export function toPaperCard(
     id: meta.id,
     href: `/practice/${meta.id}`,
     title: meta.title,
+    moduleCode: meta.moduleCode,
     year: meta.year,
     month: meta.month,
+    groupCode: meta.groupCode,
+    roundCode: meta.roundCode,
     levelLabel: levelLabel(meta.level),
     questionCount: meta.questionCount,
     expectedCount: meta.expectedCount,
@@ -504,7 +511,10 @@ export function toAttemptSummaryView(a: AttemptSummary): AttemptSummaryView {
     id: a.id,
     paperId: a.paperId,
     paperTitle: a.paperTitle,
-    meta: `${formatYearMonth(a.year, a.month)} · ${levelLabel(a.level)}`,
+    meta:
+      a.moduleCode === "contest"
+        ? `${a.year}年 · ${groupName(a.groupCode)} · ${roundName(a.roundCode)}`
+        : `${formatYearMonth(a.year, a.month)} · ${levelLabel(a.level)}`,
     mode: a.mode,
     modeLabel: a.mode === "practice" ? "顺序练习" : "真题模考",
     status: a.status,

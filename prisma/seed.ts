@@ -3,12 +3,13 @@
  * 幂等：卷 id 用 slug，题目 id 用 `<slug>-q<no>`，重复执行不会产生新数据。
  * 运行：npm run db:seed
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 const PAPERS_DIR = join(process.cwd(), "data", "papers");
+const CONTEST_PAPERS_DIR = join(process.cwd(), "data", "contest", "papers");
 
 type JsonOption = { label: string; content?: string; image?: string; isCorrect?: boolean };
 type JsonQuestion = {
@@ -27,11 +28,14 @@ type JsonQuestion = {
 type JsonPaper = {
   paper: {
     slug: string;
+    moduleCode?: string;
     boardCode: string;
     subjectCode: string;
     level: number;
     year: number;
     month: number;
+    groupCode?: string;
+    roundCode?: string;
     title: string;
     durationMin?: number;
     totalScore?: number;
@@ -49,19 +53,25 @@ async function seedUser() {
   });
 }
 
-async function importPaper(json: JsonPaper) {
+async function importPaper(json: JsonPaper, defaultModuleCode: string) {
   const p = json.paper;
+  const moduleCode = p.moduleCode ?? defaultModuleCode;
+  const groupCode = p.groupCode ?? "";
+  const roundCode = p.roundCode ?? "";
   const issues = p.completeness?.issues ?? [];
   const note = issues.map((i) => `${i.section}${i.position}缺失`).join("；");
 
   await prisma.paper.upsert({
     where: { id: p.slug },
     update: {
+      moduleCode,
       boardCode: p.boardCode,
       subjectCode: p.subjectCode,
       level: p.level,
       year: p.year,
       month: p.month,
+      groupCode,
+      roundCode,
       title: p.title,
       durationMin: p.durationMin ?? 60,
       totalScore: p.totalScore ?? 0,
@@ -72,11 +82,14 @@ async function importPaper(json: JsonPaper) {
     },
     create: {
       id: p.slug,
+      moduleCode,
       boardCode: p.boardCode,
       subjectCode: p.subjectCode,
       level: p.level,
       year: p.year,
       month: p.month,
+      groupCode,
+      roundCode,
       title: p.title,
       durationMin: p.durationMin ?? 60,
       totalScore: p.totalScore ?? 0,
@@ -140,18 +153,26 @@ async function importPaper(json: JsonPaper) {
   }
 }
 
-async function main() {
-  await seedUser();
-  const files = readdirSync(PAPERS_DIR).filter((f) => f.endsWith(".json"));
+async function importDir(dir: string, defaultModuleCode: string) {
+  if (!existsSync(dir)) return;
+  const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
   if (!files.length) {
-    console.log("data/papers 下没有题库 JSON，先跑 npm run import");
+    console.log(`${dir} 下没有题库 JSON`);
     return;
   }
   for (const f of files) {
-    const json = JSON.parse(readFileSync(join(PAPERS_DIR, f), "utf-8")) as JsonPaper;
-    await importPaper(json);
-    console.log(`导入 ${json.paper.title} · ${json.questions.length} 题 · ${json.paper.completeness?.status ?? "unknown"}`);
+    const json = JSON.parse(readFileSync(join(dir, f), "utf-8")) as JsonPaper;
+    await importPaper(json, defaultModuleCode);
+    console.log(
+      `导入 [${defaultModuleCode}] ${json.paper.title} · ${json.questions.length} 题 · ${json.paper.completeness?.status ?? "unknown"}`,
+    );
   }
+}
+
+async function main() {
+  await seedUser();
+  await importDir(PAPERS_DIR, "exam");
+  await importDir(CONTEST_PAPERS_DIR, "contest");
 }
 
 main()

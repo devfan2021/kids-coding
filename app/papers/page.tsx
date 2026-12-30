@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { findBoard, findSubject } from "@/config/exams";
 import { CURRENT_USER } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
@@ -6,7 +7,7 @@ import { toPaperCard } from "@/lib/view/adapters";
 
 export const dynamic = "force-dynamic";
 
-type Search = { board?: string; subject?: string; level?: string };
+type Search = { module?: string; board?: string; subject?: string; level?: string };
 
 export default async function PapersPage({
   searchParams,
@@ -14,11 +15,21 @@ export default async function PapersPage({
   searchParams: Promise<Search>;
 }) {
   const sp = await searchParams;
+  if (sp.module === "contest") {
+    const params = new URLSearchParams();
+    for (const key of ["group", "year", "round"] as const) {
+      const value = (sp as Record<string, string | undefined>)[key];
+      if (value) params.set(key, value);
+    }
+    const q = params.toString();
+    redirect(q ? `/contest/papers?${q}` : "/contest/papers");
+  }
   const board = findBoard(sp.board);
   const subject = findSubject(board, sp.subject);
   const level = Number(sp.level) || subject.levels[0];
 
   const metas = await paperRepository.list({
+    moduleCode: "exam",
     boardCode: board.code,
     subjectCode: subject.code,
     level,
@@ -34,7 +45,7 @@ export default async function PapersPage({
       <header className="sticky top-0 z-10 -mx-4 border-b border-line bg-page/95 px-4 pb-3 pt-4 backdrop-blur md:-mx-6 md:px-6">
         <div className="flex items-center gap-3">
           <Link
-            href="/"
+            href="/exam"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
             aria-label="返回"
           >
@@ -43,7 +54,7 @@ export default async function PapersPage({
           <div className="min-w-0">
             <h1 className="truncate text-base font-medium">真题练习</h1>
             <p className="truncate text-xs text-muted">
-              {board.short} · {subject.name} · {level}级
+              考级 · {board.short} · {subject.name} · {level}级
             </p>
           </div>
         </div>

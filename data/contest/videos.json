@@ -1,0 +1,36 @@
+{
+  "latestYear": 2026,
+  "note": "赛事规则解读视频按年份归档，以最新年份为准；视频只提供在线播放入口，不解析内容。",
+  "items": [
+    {
+      "id": "2026-digital-craftsman-rules",
+      "title": "2026 算法应用主题赛 · 数字守艺人规则解读",
+      "year": 2026,
+      "scene": "数字守艺人（非遗文化算法应用）",
+      "category": "walkthrough",
+      "file": "2026-digital-craftsman-rules.mp4",
+      "cover": "2026-digital-craftsman-rules.jpg",
+      "durationSec": 569,
+      "width": 686,
+      "height": 394,
+      "sizeBytes": 14161981,
+      "latest": true,
+      "description": "2026 年算法应用主题赛「数字守艺人」场景规则解读视频。"
+    },
+    {
+      "id": "2026-silk-road-rules",
+      "title": "2026 算法应用主题赛 · 丝路新程规则解读",
+      "year": 2026,
+      "scene": "丝路新程（丝路文化算法应用）",
+      "category": "walkthrough",
+      "file": "2026-silk-road-rules.mp4",
+      "cover": "2026-silk-road-rules.jpg",
+      "durationSec": 739,
+      "width": 686,
+      "height": 394,
+      "sizeBytes": 17851762,
+      "latest": true,
+      "description": "2026 年算法应用主题赛「丝路新程」场景规则解读视频。"
+    }
+  ]
+}
