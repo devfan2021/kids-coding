@@ -5,10 +5,18 @@ export default function HomePage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 md:max-w-4xl md:px-6 md:pt-12">
       <header>
-        <p className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] tracking-wide text-muted">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />
-          个人备赛 · 少儿编程与信息素养
-        </p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] tracking-wide text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />
+            个人备赛 · 少儿编程与信息素养
+          </p>
+          <Link
+            href="/parent"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-brand/40 hover:text-brand"
+          >
+            家长入口 <span aria-hidden>→</span>
+          </Link>
+        </div>
         <h1 className="mt-3 text-2xl font-semibold md:text-3xl">选考试，开始刷题</h1>
         <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
           电子学会编程考级、信息素养大赛的真题、专项刷题与模拟题，按目标考试进入。

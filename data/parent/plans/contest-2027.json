@@ -1,0 +1,64 @@
+{
+  "slug": "contest-2027",
+  "moduleCode": "contest",
+  "title": "2027 信息素养大赛备赛规划",
+  "summary": "从现在到 7 月初复赛的阶段性备赛安排",
+  "target": {
+    "examName": "信息素养大赛",
+    "year": 2027,
+    "groupCode": ""
+  },
+  "tags": ["信息素养大赛", "2027", "备赛规划"],
+  "source": "user",
+  "updatedAt": "2026-12-30",
+  "stages": [
+    {
+      "id": "winter-gap",
+      "period": "现在—2027 年 2 月（寒假结束前）",
+      "startDate": "2026-12-30",
+      "endDate": "2027-02-28",
+      "focus": "补完缺口：坐标→比较运算→条件→循环→变量→画笔；同时练朗读程序、口头复述运行结果。这是最不能拖的一段，因为初赛可能提前"
+    },
+    {
+      "id": "march-register",
+      "period": "3 月",
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-31",
+      "focus": "报名；每天 5–8 道朗读程序题，限时作答"
+    },
+    {
+      "id": "april-mock",
+      "period": "4 月",
+      "startDate": "2027-04-01",
+      "endDate": "2027-04-30",
+      "focus": "每周一次 60 分钟整卷模拟；练“40 秒标记跳过”、多选题保守策略"
+    },
+    {
+      "id": "may-preliminary",
+      "period": "5 月初赛",
+      "startDate": "2027-05-01",
+      "endDate": "2027-05-31",
+      "focus": "考完不要等成绩，直接转复赛训练"
+    },
+    {
+      "id": "june-semifinal-work",
+      "period": "6 月",
+      "startDate": "2027-06-01",
+      "endDate": "2027-06-30",
+      "focus": "复赛确认；按“数字守艺人”场景练作品：搭场景 + 2 个交互 + 连贯动画 + 30 字说明；练拼拼音打字；熟悉自带网络和笔记本"
+    },
+    {
+      "id": "july-semifinal",
+      "period": "7 月初",
+      "startDate": "2027-07-01",
+      "endDate": "2027-07-31",
+      "focus": "复赛。目标是省赛一、二、三等奖，能拿一等奖再考虑总决赛"
+    }
+  ],
+  "practiceLinks": [
+    { "label": "真题练习", "href": "/contest/papers" },
+    { "label": "刷题", "href": "/contest/drill" },
+    { "label": "模拟题", "href": "/contest/mock" },
+    { "label": "赛事说明", "href": "/contest/intro" }
+  ]
+}

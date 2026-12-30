@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "db:push": "prisma db push",
-    "validate:data": "python3 scripts/validate_exam.py --data data && python3 scripts/validate_contest.py --data data/contest",
+    "validate:data": "python3 scripts/validate_exam.py --data data && python3 scripts/validate_contest.py --data data/contest && python3 scripts/validate_parent_plans.py --data data/parent",
     "predb:seed": "npm run validate:data",
     "db:seed": "tsx prisma/seed.ts",
     "scratch:install": "node scripts/install-scratch.mjs",

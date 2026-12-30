@@ -11,7 +11,9 @@ export {
   pythonDraftRepository,
   pythonSubmissionRepository,
 } from "./prisma-repository";
+export { planRepository } from "./plan-repository";
 export type {
+  PlanRepository,
   PaperFilter,
   PaperRepository,
   AttemptRepository,

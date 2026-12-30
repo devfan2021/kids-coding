@@ -1,0 +1,80 @@
+import Link from "next/link";
+import { MODULES } from "@/config/modules";
+import { planRepository } from "@/lib/data";
+import { toParentPlanCard } from "@/lib/view/parent-plan";
+import { ParentPlanCard } from "@/components/ParentPlanCard";
+
+export const dynamic = "force-dynamic";
+
+function emptyText(moduleCode: string): { title: string; detail: string } {
+  if (moduleCode === "exam") {
+    return {
+      title: "等级考试规划正在整理中",
+      detail: "后续可按主办方 / 科目 / 等级添加备赛规划。",
+    };
+  }
+  if (moduleCode === "contest") {
+    return {
+      title: "信息素养备赛规划正在整理中",
+      detail: "后续可在这里添加不同年份与组别的备赛规划。",
+    };
+  }
+  return {
+    title: "规划正在整理中",
+    detail: "后续可在这里添加对应考试的备赛规划。",
+  };
+}
+
+export default async function ParentHomePage() {
+  const plans = await planRepository.list();
+  const cards = plans.map((plan) => toParentPlanCard(plan));
+
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:max-w-4xl md:px-6">
+      <header className="flex items-center gap-3">
+        <Link
+          href="/"
+          aria-label="返回学生端"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
+        >
+          ←
+        </Link>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs tracking-wide text-muted">家长入口</p>
+          <h1 className="mt-0.5 text-base font-medium md:text-lg">家长规划</h1>
+        </div>
+      </header>
+
+      <p className="mt-4 rounded-xl border border-brand/20 bg-brand-soft/40 px-3.5 py-2.5 text-xs leading-5 text-muted">
+        按考试统筹备赛节奏、阶段重点与配套练习。规划内容为人工整理；赛程与报名时间以官方通知为准。
+      </p>
+
+      {MODULES.map((module) => {
+        const modulePlans = cards.filter((card) => card.moduleCode === module.code);
+        const empty = emptyText(module.code);
+        return (
+          <section key={module.code} className="mt-5">
+            <div className="flex items-baseline justify-between px-1">
+              <h2 className="text-sm font-medium">{module.name}</h2>
+              <span className="text-[11px] text-muted">
+                {modulePlans.length > 0 ? `${modulePlans.length} 份规划` : "暂无规划"}
+              </span>
+            </div>
+            <div className="mt-2 space-y-3">
+              {modulePlans.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-line bg-white px-5 py-8 text-center">
+                  <p className="text-sm text-ink">{empty.title}</p>
+                  <p className="mt-1 text-xs leading-5 text-muted">{empty.detail}</p>
+                </div>
+              ) : (
+                modulePlans.map((card) => (
+                  <ParentPlanCard key={card.slug} card={card} />
+                ))
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </main>
+  );
+}

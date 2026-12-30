@@ -1,3 +1,4 @@
+import type { ParentPlan } from "@/lib/domain/parent-plan";
 import type { ScratchSubmissionCheck } from "@/lib/domain/scratch-grading";
 import type {
   AnswerRecord,
@@ -19,6 +20,12 @@ export interface PaperFilter {
   year?: number;
   groupCode?: string;
   roundCode?: string;
+}
+
+/** 家长规划内容：首期读取 data/parent/plans/*.json，后续可替换为数据库实现 */
+export interface PlanRepository {
+  list(): Promise<ParentPlan[]>;
+  get(slug: string): Promise<ParentPlan | null>;
 }
 
 /** 数据层契约：页面只依赖接口，不关心底层是 JSON、Prisma 还是远端 API */

@@ -133,7 +133,8 @@
 | 真题 JSON 与题图 | `data/papers/*.json`、`data/media/<slug>/` | 唯一事实来源；修改后按 `docs/exam-import-spec.md` 校验入库，不要手改数据库 |
 | 信息素养题库 JSON 与题图 | `data/contest/papers/*.json`、`data/media/<slug>/` | 与考级物理分离；seed 同时扫描两个目录；校验用 `scripts/validate_contest.py`，契约见 `docs/contest-import-spec.md` |
 | 信息素养配套资料与视频 | `data/contest/content/*.md`、`materials.json`、`materials/`、`videos.json`、`videos/` | 运行时读取，不解析正文；资料与视频随仓库部署（约 33 MB），`data/` 需可读 |
-| 题库校验/解析脚本 | `scripts/validate_exam.py`、`scripts/import_exam.py` | 仅用 Python 3 标准库；`npm run db:seed` 前置执行校验 |
+| 家长规划内容 | `data/parent/plans/*.json` | 运行时读取、不入库；入口 `/parent`，修改后执行 `scripts/validate_parent_plans.py`（已纳入 `npm run validate:data`） |
+| 题库校验/解析脚本 | `scripts/validate_exam.py`、`scripts/validate_contest.py`、`scripts/validate_parent_plans.py`、`scripts/import_exam.py` | 仅用 Python 3 标准库；`npm run validate:data` 校验考级题库、信息素养题库与家长规划，`db:seed` 前置执行 |
 | 站点标题/描述/文案 | `app/layout.tsx`、`app/page.tsx` | 站点名称与首页文案 |
 | 主题色/字体 | `app/globals.css` 的 `@theme` | Tailwind v4 CSS 变量 |
 | 编辑器名称文案 | `lib/domain/python.ts` 的 `codingEditorName()` | 答题/结果页按科目显示 Scratch/Python 编辑器 |
