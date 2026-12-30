@@ -32,6 +32,7 @@
 | 审核一期待完善功能 | [docs/feature-backlog.md](docs/feature-backlog.md) | 多用户/二期能力不在本清单 |
 | 只想确认现状 | 本文 §6 | — |
 | 新增模块 / 改路由结构 / 改数据模型（结构级） | 先写设计文档放 `docs/`，如 [docs/contest-module-design.md](docs/contest-module-design.md) | 评审通过后再动代码 |
+| 新增赛事视频 / 考纲等资源文件 | [docs/resources.md](docs/resources.md) | 单文件 >300MB 禁止入库，>100MB 需先定 Git LFS 或独立脚本 |
 
 `docs/exam-import-spec.md` 是题库工作的**唯一执行契约**，包含输入边界、JSON 契约、双跑对比、人工校对清单和交付报告模板。改动该文档必须同步校验器与 fixture。
 
@@ -124,6 +125,7 @@ data/
   papers/       题库 JSON（唯一事实来源）+ 校对页
   media/        题图，按 slug 分目录
   validation/   机器校验报告
+resources/      内容类资源（赛事视频、考纲、介绍），大小限制见 docs/resources.md
 scripts/        import_exam.py（解析）、validate_exam.py（独立校验）
 tests/fixtures/ 回归基线
 deploy/         发布脚本、nginx、pm2、systemd 模板
