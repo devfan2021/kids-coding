@@ -374,3 +374,12 @@ slug 草案：`contest-algo-<group>-<round>-<year>`（如 `contest-algo-primary-
 | `contest-algo-primary-low-semifinal-2025` | 小学低年级 | 复赛 | 10（5 选择 + 5 编程） | incomplete | 同上 |
 
 **待处理**：`2025信息素养大赛小低组初赛真题.docx` 为 6 张整页扫描图片（无文本层、无答案），暂未入库；已在 `data/contest/pending.json` 中标记为「缺失 20/20 题」，真题列表页展示为待补全卡片且不可进入答题；待补充带文本层原卷或答案后再解析。
+
+### 13.3 2023 真题（两套）
+
+| slug | 组别 | 赛程 | 题量 | 状态 | 说明 |
+|---|---|---|---|---|---|
+| `contest-algo-primary-high-semifinal-2023` | 小学高年级 | 复赛 | 6 编程 | complete | 原卷含 4 题参考程序；按每题 20 分人工评分（合计 120）；已修正原文明显 OCR 错字 |
+| `contest-algo-primary-low-preliminary-2023` | 小学低年级 | 初赛 | 40 单选 | complete | 原卷为 18 张整页扫描图，已按题号裁切为 40 道整题图片；答案由原卷「答案：X」识别；每题 2 分，共 80 分 |
+
+> 说明：2023 小低初赛题面与选项均为 Scratch 积木截图，题库保留为整题图片，选项文本标注「见题图」；2023 已加入 `CONTEST_YEARS` 年度筛选。

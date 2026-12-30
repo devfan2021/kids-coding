@@ -1,0 +1,148 @@
+{
+  "paper": {
+    "slug": "contest-drill-2024-semifinal-06-ask-answer",
+    "moduleCode": "contest",
+    "paperKind": "drill",
+    "tags": [
+      "图形化",
+      "集训",
+      "复赛",
+      "专项",
+      "来源不详",
+      "询问与回答"
+    ],
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2024,
+    "month": 0,
+    "groupCode": "",
+    "roundCode": "semifinal",
+    "setCode": "",
+    "source": "adapted",
+    "status": "draft",
+    "originalTitle": "2024年全国青少年信息素养大赛复赛集训题目图形化Word版",
+    "title": "2024 信息素养复赛集训 · 询问与回答专项",
+    "durationMin": 60,
+    "totalScore": 40,
+    "passScore": 0,
+    "sections": [
+      {
+        "name": "编程题",
+        "type": "coding",
+        "count": 4,
+        "scorePer": 10,
+        "startNo": 1,
+        "actualCount": 4
+      }
+    ],
+    "sourceFile": "f718838c-429d-4f57-86eb-b90e7c925ca9_33774c44-55eb-4598-8420-6c66659103ad_24年全国青少年信息素养大赛复赛集训题目图形化Word版.docx",
+    "parsedAt": "2026-12-30T12:00:00",
+    "dropped": [],
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 4,
+      "missingQuestionCount": 0,
+      "actualQuestionCount": 4,
+      "expectedTotalScore": 40,
+      "actualTotalScore": 40,
+      "note": "来源不详的 2024 复赛集训题目，原卷未提供参考答案，仅作专项练习。",
+      "issues": [],
+      "checkedAt": "2026-12-30T12:00:00"
+    },
+    "extraction": {
+      "format": "docx",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.1",
+      "sourceSha256": "9dee1141ea4d95a7601b839e2f923df5a426b8b6423de0eed8da2fcd0dcffac5",
+      "attachmentCount": 81,
+      "referencedImageCount": 6,
+      "exportedImageCount": 6,
+      "missingAttachments": [],
+      "warnings": [
+        "来源不详，按集训题目归档；原卷无参考答案。",
+        "原文存在排版空格与少量 OCR 错字，已做空格清理，未改动题意。"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "数字之和：编写程序，要求用户输入一个正整数，程序将其每位数字相加后显示。 1.准备工作 (1)保留舞台上的小猫角色。 2.功能实现 (1) 小猫询问并等待“请输入一个正整数”； (2) 计算各位之和； (3) 小猫说“xxxx 的各位之和为 xxxx”； (4) 例如输入“ 3456”，说“3456 各位之和为 18",
+      "stemHtml": "<p>数字之和</p><p>编写程序，要求用户输入一个正整数，程序将其每位数字相加后显示。</p><p><img src=\"q01-1.png\" /></p><p>1.准备工作</p><p>(1)保留舞台上的小猫角色。 2.功能实现</p><p>(1) 小猫询问并等待“请输入一个正整数”；</p><p>(2) 计算各位之和；</p><p>(3) 小猫说“xxxx 的各位之和为 xxxx”；</p><p>(4) 例如输入“ 3456”，说“3456 各位之和为 18</p>",
+      "images": [
+        "q01-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "经典猜数字游戏：1.准备工作 （1）保留默认角色小猫； （2）新建变量“剩余次数”和“随机数”。 2.功能实现 （1）程序开始，小猫生成一个 1-100 内的随机数，隐藏变量“随机数”,小猫询问“请输入 1 到 100 之间的数”； （2）玩家输入数字后，如果玩家猜错了，小猫会给出“大了”或“小了”的提示，如果猜对了，小猫会说答“对了”，游戏结束； （3）玩家有 10 次机会，每输入 1 次数字，剩余次数减 1； （4）当剩余次数为 0 时游戏结束，小猫会说“机会用尽”并显示随机数变量。",
+      "stemHtml": "<p>经典猜数字游戏</p><p>1.准备工作</p><p>（1）保留默认角色小猫；</p><p>（2）新建变量“剩余次数”和“随机数”。</p><p><img src=\"q02-1.jpeg\" /></p><p>2.功能实现</p><p>（1）程序开始，小猫生成一个 1-100 内的随机数，隐藏变量“随机数”,小猫询问“请输入 1 到 100 之间的数”；</p><p>（2）玩家输入数字后，如果玩家猜错了，小猫会给出“大了”或“小了”的提示，如果猜对了，小猫会说答“对了”，游戏结束；</p><p>（3）玩家有 10 次机会，每输入 1 次数字，剩余次数减 1；</p><p>（4）当剩余次数为 0 时游戏结束，小猫会说“机会用尽”并显示随机数变量。</p>",
+      "images": [
+        "q02-1.jpeg"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "计算成绩总和：小猫帮助老师计算出班级成绩总和。 1. 准备工作 （1）保留白色背景及默认小猫角色。 2. 功能实现 （1）询问“班级的人数是？ ”，输入班级人数； （2）根据班级总人数依次询问“第 x 个学生的成绩是？ ”，依次输入每一位同学的成绩； （x 表示第几个，例如第 1 个学生的成绩是？第 2 个学生的成绩是？） （3）小猫计算出成绩总和，并说出“成绩总和是： xxx 分”",
+      "stemHtml": "<p>计算成绩总和</p><p>小猫帮助老师计算出班级成绩总和。</p><p><img src=\"q03-1.png\" /></p><p><img src=\"q03-2.png\" /></p><p><img src=\"q03-3.png\" /></p><p>1. 准备工作</p><p>（1）保留白色背景及默认小猫角色。</p><p>2. 功能实现</p><p>（1）询问“班级的人数是？ ”，输入班级人数；</p><p>（2）根据班级总人数依次询问“第 x 个学生的成绩是？ ”，依次输入每一位同学的成绩； （x 表示第几个，例如第 1 个学生的成绩是？第 2 个学生的成绩是？）</p><p>（3）小猫计算出成绩总和，并说出“成绩总和是： xxx 分”</p>",
+      "images": [
+        "q03-1.png",
+        "q03-2.png",
+        "q03-3.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "加法出题机：电脑随机出 100 以内的两位数加法题，用户答对一题加 10 分，满 100 分时停止。 准备工作 (1) 保留空白背景； (2) 保留原默认小猫角色，选择 buttom2，在造型选项卡里为其添加文字“开始”。各角色置于舞台合适位置； (3) 建立 4 个全局变量“A”（加数） 、“B”（另一个加数） 、“C”（和） 、“得分”。 (4) 除“得分”在舞台正常显示外，其余均隐藏。 2.功能实现 (1) 点击绿旗后，所有变量初始化值为 0； (2) 点击“开始”按钮，发送开始指令； (3) 当小猫接收到开始指令，向用户出示加数在 1-99 范围内的加法题； (4) 每答对一题，小猫说“正确”，加 10 分；得分 100 分程序结束。",
+      "stemHtml": "<p>加法出题机</p><p>电脑随机出 100 以内的两位数加法题，用户答对一题加 10 分，满 100 分时停止。</p><p><img src=\"q04-1.jpeg\" /></p><p>准备工作</p><p>(1) 保留空白背景；</p><p>(2) 保留原默认小猫角色，选择 buttom2，在造型选项卡里为其添加文字“开始”。各角色置于舞台合适位置；</p><p>(3) 建立 4 个全局变量“A”（加数） 、“B”（另一个加数） 、“C”（和） 、“得分”。</p><p>(4) 除“得分”在舞台正常显示外，其余均隐藏。 2.功能实现</p><p>(1) 点击绿旗后，所有变量初始化值为 0；</p><p>(2) 点击“开始”按钮，发送开始指令；</p><p>(3) 当小猫接收到开始指令，向用户出示加数在 1-99 范围内的加法题；</p><p>(4) 每答对一题，小猫说“正确”，加 10 分；得分 100 分程序结束。</p>",
+      "images": [
+        "q04-1.jpeg"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 3
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "paper": {
+    "slug": "contest-drill-2024-semifinal-02-loop-broadcast",
+    "moduleCode": "contest",
+    "paperKind": "drill",
+    "tags": [
+      "图形化",
+      "集训",
+      "复赛",
+      "专项",
+      "来源不详",
+      "循环与广播"
+    ],
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2024,
+    "month": 0,
+    "groupCode": "",
+    "roundCode": "semifinal",
+    "setCode": "",
+    "source": "adapted",
+    "status": "draft",
+    "originalTitle": "2024年全国青少年信息素养大赛复赛集训题目图形化Word版",
+    "title": "2024 信息素养复赛集训 · 循环结构与广播",
+    "durationMin": 60,
+    "totalScore": 50,
+    "passScore": 0,
+    "sections": [
+      {
+        "name": "编程题",
+        "type": "coding",
+        "count": 5,
+        "scorePer": 10,
+        "startNo": 1,
+        "actualCount": 5
+      }
+    ],
+    "sourceFile": "f718838c-429d-4f57-86eb-b90e7c925ca9_33774c44-55eb-4598-8420-6c66659103ad_24年全国青少年信息素养大赛复赛集训题目图形化Word版.docx",
+    "parsedAt": "2026-12-30T12:00:00",
+    "dropped": [],
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 5,
+      "missingQuestionCount": 0,
+      "actualQuestionCount": 5,
+      "expectedTotalScore": 50,
+      "actualTotalScore": 50,
+      "note": "来源不详的 2024 复赛集训题目，原卷未提供参考答案，仅作专项练习。",
+      "issues": [],
+      "checkedAt": "2026-12-30T12:00:00"
+    },
+    "extraction": {
+      "format": "docx",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.1",
+      "sourceSha256": "9dee1141ea4d95a7601b839e2f923df5a426b8b6423de0eed8da2fcd0dcffac5",
+      "attachmentCount": 81,
+      "referencedImageCount": 7,
+      "exportedImageCount": 7,
+      "missingAttachments": [],
+      "warnings": [
+        "来源不详，按集训题目归档；原卷无参考答案。",
+        "原文存在排版空格与少量 OCR 错字，已做空格清理，未改动题意。"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "接力比赛：【题目要求】 1、添加“ Dot\"角色，添加背景“ Beach Rio”，删除” Dot”角色的造型 4； 2、点击绿旗后，小猫移动到舞台(-180， -100)位置，小狗移动到舞台(180， 60)位置，面向左方向； 3、当按下空格键小猫发出广播，使小狗计时，小猫开始向舞台右侧移动,同时切换造型，速度随机在(1-5 之间)； 4、当小猫角色的 X 坐标值大于 180，停止移动，利用广播让小狗开始移动小狗不断向舞台左侧移动，同时切换造型，速度机在(1-5 之间) 5、当小狗的 X 坐标小于-180 时停止移动，说“用时” +“时间\" +”秒”2 秒；",
+      "stemHtml": "<p>接力比赛</p><p>【题目要求】</p><p>1、添加“ Dot&quot;角色，添加背景“ Beach Rio”，删除” Dot”角色的造型 4；</p><p>2、点击绿旗后，小猫移动到舞台(-180， -100)位置，小狗移动到舞台(180， 60)位置，面向左方向；</p><p><img src=\"q01-1.jpeg\" /></p><p>3、当按下空格键小猫发出广播，使小狗计时，小猫开始向舞台右侧移动,同时切换造型，速度随机在(1-5 之间)；</p><p>4、当小猫角色的 X 坐标值大于 180，停止移动，利用广播让小狗开始移动小狗不断向舞台左侧移动，同时切换造型，速度机在(1-5 之间)</p><p>5、当小狗的 X 坐标小于-180 时停止移动，说“用时” +“时间&quot; +”秒”2 秒；</p>",
+      "images": [
+        "q01-1.jpeg"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "躲避落石：【题目要求】 1、保留小猫角色，添加“Crystal\"角色，添加背景\"Galaxy 2、点击绿旗，小猫移动到舞台(0， -120)位置，不断跟鼠标改变 X 坐标 3、点击绿旗,“Crysta!角色隐藏在舞台区上方，换成随机造型，从随机 X 并移动坐标位置向舞台区下方移动，钻石的数量不限，当移动到舞台区下方时消 4、使用变量计算得分，游戏开始时分数为 10，如果“Crystar角色在舞台向失下移动时碰到小猫角色，分数减一，钻石消失 5、如果分数变成 0，钻石全部消失，小猫说“游戏结束”2 秒",
+      "stemHtml": "<p>躲避落石</p><p>【题目要求】</p><p>1、保留小猫角色，添加“Crystal&quot;角色，添加背景&quot;Galaxy</p><p>2、点击绿旗，小猫移动到舞台(0， -120)位置，不断跟鼠标改变 X 坐标</p><p>3、点击绿旗,“Crysta!角色隐藏在舞台区上方，换成随机造型，从随机 X 并移动坐标位置向舞台区下方移动，钻石的数量不限，当移动到舞台区下方时消</p><p>4、使用变量计算得分，游戏开始时分数为 10，如果“Crystar角色在舞台向失下移动时碰到小猫角色，分数减一，钻石消失</p><p>5、如果分数变成 0，钻石全部消失，小猫说“游戏结束”2 秒</p>",
+      "images": [],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "经典的大鱼吃小鱼：在浩瀚的大海中，有一条大鲨鱼，它正张着大嘴肆意地捕食着弱小的鱼群。 1.准备工作 （1）选择背景 Underwater1； （2）删除默认小猫角色，选择角色 Shark2 和角色 Fish。 2.功能实现 （1）当按下“上键”或“下键”时， Shark2 可以上下移动；当按下“左键”或“右键”时， Shark2 可以左右移动； （2）按下“左键”， Shark2 面向左，按下“右键”， Shark2 面向右；按下“上键”和“下键”， Shark2 的方向不变化； （3）点击绿旗， Fish 出现在随机位置； （4）当 Shark2 碰到 Fish 时，会张嘴闭嘴一次，这时 Fish 会隐藏被”吃掉“，一秒后 Fish 会重新在随机位置出现。",
+      "stemHtml": "<p>经典的大鱼吃小鱼</p><p>在浩瀚的大海中，有一条大鲨鱼，它正张着大嘴肆意地捕食着弱小的鱼群。 1.准备工作</p><p>（1）选择背景 Underwater1；</p><p>（2）删除默认小猫角色，选择角色 Shark2 和角色 Fish。 2.功能实现</p><p>（1）当按下“上键”或“下键”时， Shark2 可以上下移动；当按下“左键”或“右键”时， Shark2 可以左右移动；</p><p>（2）按下“左键”， Shark2 面向左，按下“右键”， Shark2 面向右；按下“上键”和“下键”， Shark2 的方向不变化；</p><p>（3）点击绿旗， Fish 出现在随机位置；</p><p>（4）当 Shark2 碰到 Fish 时，会张嘴闭嘴一次，这时 Fish 会隐藏被”吃掉“，一秒后 Fish 会重新在随机位置出现。</p><p><img src=\"q03-1.jpeg\" /></p>",
+      "images": [
+        "q03-1.jpeg"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "蝙蝠冲关游戏：1.准备工作 （1)导入蝙蝠角色、分别绘制障碍物、大地角色。 2.功能实现 需要达到的效果：通过键盘上的空格键控制蝙蝠往上飞，当碰到障碍物或者大地时，游戏结束，否则得分。 (1)蝙蝠角色：当点击绿旗，蝙蝠自上往下飞，当按下空格键，蝙蝠往上飞，当碰到障碍物或大地时，停止全部; (2)障碍物角色：障碍物不断自左向右移动，障碍物达到最右端后，又回到最开始的位置，向左运动，重复这个过程; (3)大地角色：移到最上层。",
+      "stemHtml": "<p>蝙蝠冲关游戏</p><p><img src=\"q04-1.jpeg\" /></p><p>1.准备工作</p><p>（1)导入蝙蝠角色、分别绘制障碍物、大地角色。 2.功能实现</p><p>需要达到的效果：通过键盘上的空格键控制蝙蝠往上飞，当碰到障碍物或者大地时，游戏结束，否则得分。</p><p>(1)蝙蝠角色：当点击绿旗，蝙蝠自上往下飞，当按下空格键，蝙蝠往上飞，当碰到障碍物或大地时，停止全部;</p><p>(2)障碍物角色：障碍物不断自左向右移动，障碍物达到最右端后，又回到最开始的位置，向左运动，重复这个过程;</p><p>(3)大地角色：移到最上层。</p>",
+      "images": [
+        "q04-1.jpeg"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "走 T 台：准备工作 （1）添加角色 Glow-A 、Glow-B 、Glow-D 、Max; （2）添加背景 Spotlight; 功能实现 （1）点击绿旗女孩站在（0 ，0）的位置，双手落下; （2）点击 B 按钮，女孩改变姿势，双手举高; （3）点击 A 按钮，女孩改变姿势，双手上下摆放; （4）点击 D 按钮，女孩改变姿势，双手抱球; （5）按下空格键，舞台先变为全白，停顿一会（间隔 0.1-0.4 秒），在恢复原状，模拟拍照效果;",
+      "stemHtml": "<p>走 T 台</p><p>准备工作</p><p>（1）添加角色 Glow-A 、Glow-B 、Glow-D 、Max;</p><p>（2）添加背景 Spotlight; 功能实现</p><p>（1）点击绿旗女孩站在（0 ，0）的位置，双手落下;</p><p><img src=\"q05-1.jpeg\" /></p><p>（2）点击 B 按钮，女孩改变姿势，双手举高;</p><p><img src=\"q05-2.jpeg\" /></p><p>（3）点击 A 按钮，女孩改变姿势，双手上下摆放;</p><p><img src=\"q05-3.jpeg\" /></p><p>（4）点击 D 按钮，女孩改变姿势，双手抱球;</p><p><img src=\"q05-4.jpeg\" /></p><p>（5）按下空格键，舞台先变为全白，停顿一会（间隔 0.1-0.4 秒），在恢复原状，模拟拍照效果;</p>",
+      "images": [
+        "q05-1.jpeg",
+        "q05-2.jpeg",
+        "q05-3.jpeg",
+        "q05-4.jpeg"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 4
+    }
+  ]
+}

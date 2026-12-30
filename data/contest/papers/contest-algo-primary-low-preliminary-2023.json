@@ -1,0 +1,1903 @@
+{
+  "paper": {
+    "slug": "contest-algo-primary-low-preliminary-2023",
+    "moduleCode": "contest",
+    "paperKind": "real",
+    "tags": [],
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2023,
+    "month": 0,
+    "groupCode": "primary-low",
+    "roundCode": "preliminary",
+    "setCode": "",
+    "source": "official",
+    "status": "draft",
+    "originalTitle": "2023国青少年信息素养大赛图形化小低组初赛真题",
+    "title": "2023 信息素养大赛 小学低年级组 初赛真题（图形化）",
+    "durationMin": 60,
+    "totalScore": 80,
+    "passScore": 60,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 40,
+        "scorePer": 2,
+        "startNo": 1,
+        "actualCount": 40
+      }
+    ],
+    "sourceFile": "4c0c02d0-fa94-4006-820c-d15ca3d95fe2_2779009b-75c1-48f5-ad0a-39a7422e507b_2023国青少年信息素养大赛图形化小低组初赛真题.docx",
+    "parsedAt": "2026-12-30T11:00:00",
+    "dropped": [],
+    "extraction": {
+      "format": "docx-scan",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.1",
+      "sourceSha256": "135182775428cfcdb9a334f0560eed406fc64e0c63226dc9dfd6674e8b5f7bcc",
+      "attachmentCount": 18,
+      "referencedImageCount": 40,
+      "exportedImageCount": 40,
+      "missingAttachments": [],
+      "warnings": [
+        "原卷为 18 张整页扫描图，已按题号裁切为 40 道整题图片；题面/选项未转写为文字。"
+      ]
+    },
+    "questionCount": 40,
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 40,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 80,
+      "note": "原卷为扫描页，题面与选项保留为整题图片；答案由原卷答案标注识别。",
+      "issues": [],
+      "checkedAt": "2026-12-30T11:00:00",
+      "actualQuestionCount": 40,
+      "actualTotalScore": 80
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 1 题（见题图）",
+      "stemHtml": "<p>第 1 题（见题图）</p><p><img src=\"q01-1.png\" /></p>",
+      "images": [
+        "q01-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 2 题（见题图）",
+      "stemHtml": "<p>第 2 题（见题图）</p><p><img src=\"q02-1.png\" /></p>",
+      "images": [
+        "q02-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 3 题（见题图）",
+      "stemHtml": "<p>第 3 题（见题图）</p><p><img src=\"q03-1.png\" /></p>",
+      "images": [
+        "q03-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 4 题（见题图）",
+      "stemHtml": "<p>第 4 题（见题图）</p><p><img src=\"q04-1.png\" /></p>",
+      "images": [
+        "q04-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 5 题（见题图）",
+      "stemHtml": "<p>第 5 题（见题图）</p><p><img src=\"q05-1.png\" /></p>",
+      "images": [
+        "q05-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 6 题（见题图）",
+      "stemHtml": "<p>第 6 题（见题图）</p><p><img src=\"q06-1.png\" /></p>",
+      "images": [
+        "q06-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 7 题（见题图）",
+      "stemHtml": "<p>第 7 题（见题图）</p><p><img src=\"q07-1.png\" /></p>",
+      "images": [
+        "q07-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 8 题（见题图）",
+      "stemHtml": "<p>第 8 题（见题图）</p><p><img src=\"q08-1.png\" /></p>",
+      "images": [
+        "q08-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 9 题（见题图）",
+      "stemHtml": "<p>第 9 题（见题图）</p><p><img src=\"q09-1.png\" /></p>",
+      "images": [
+        "q09-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 10 题（见题图）",
+      "stemHtml": "<p>第 10 题（见题图）</p><p><img src=\"q10-1.png\" /></p>",
+      "images": [
+        "q10-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 9
+    },
+    {
+      "no": 11,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 11 题（见题图）",
+      "stemHtml": "<p>第 11 题（见题图）</p><p><img src=\"q11-1.png\" /></p>",
+      "images": [
+        "q11-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 10
+    },
+    {
+      "no": 12,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 12 题（见题图）",
+      "stemHtml": "<p>第 12 题（见题图）</p><p><img src=\"q12-1.png\" /></p>",
+      "images": [
+        "q12-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 11
+    },
+    {
+      "no": 13,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 13 题（见题图）",
+      "stemHtml": "<p>第 13 题（见题图）</p><p><img src=\"q13-1.png\" /></p>",
+      "images": [
+        "q13-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 12
+    },
+    {
+      "no": 14,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 14 题（见题图）",
+      "stemHtml": "<p>第 14 题（见题图）</p><p><img src=\"q14-1.png\" /></p>",
+      "images": [
+        "q14-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 13
+    },
+    {
+      "no": 15,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 15 题（见题图）",
+      "stemHtml": "<p>第 15 题（见题图）</p><p><img src=\"q15-1.png\" /></p>",
+      "images": [
+        "q15-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 14
+    },
+    {
+      "no": 16,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 16 题（见题图）",
+      "stemHtml": "<p>第 16 题（见题图）</p><p><img src=\"q16-1.png\" /></p>",
+      "images": [
+        "q16-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 15
+    },
+    {
+      "no": 17,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 17 题（见题图）",
+      "stemHtml": "<p>第 17 题（见题图）</p><p><img src=\"q17-1.png\" /></p>",
+      "images": [
+        "q17-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 16
+    },
+    {
+      "no": 18,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 18 题（见题图）",
+      "stemHtml": "<p>第 18 题（见题图）</p><p><img src=\"q18-1.png\" /></p>",
+      "images": [
+        "q18-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 17
+    },
+    {
+      "no": 19,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 19 题（见题图）",
+      "stemHtml": "<p>第 19 题（见题图）</p><p><img src=\"q19-1.png\" /></p>",
+      "images": [
+        "q19-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 18
+    },
+    {
+      "no": 20,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 20 题（见题图）",
+      "stemHtml": "<p>第 20 题（见题图）</p><p><img src=\"q20-1.png\" /></p>",
+      "images": [
+        "q20-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 19
+    },
+    {
+      "no": 21,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 21 题（见题图）",
+      "stemHtml": "<p>第 21 题（见题图）</p><p><img src=\"q21-1.png\" /></p>",
+      "images": [
+        "q21-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 20
+    },
+    {
+      "no": 22,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 22 题（见题图）",
+      "stemHtml": "<p>第 22 题（见题图）</p><p><img src=\"q22-1.png\" /></p>",
+      "images": [
+        "q22-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 21
+    },
+    {
+      "no": 23,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 23 题（见题图）",
+      "stemHtml": "<p>第 23 题（见题图）</p><p><img src=\"q23-1.png\" /></p>",
+      "images": [
+        "q23-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 22
+    },
+    {
+      "no": 24,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 24 题（见题图）",
+      "stemHtml": "<p>第 24 题（见题图）</p><p><img src=\"q24-1.png\" /></p>",
+      "images": [
+        "q24-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 23
+    },
+    {
+      "no": 25,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 25 题（见题图）",
+      "stemHtml": "<p>第 25 题（见题图）</p><p><img src=\"q25-1.png\" /></p>",
+      "images": [
+        "q25-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 24
+    },
+    {
+      "no": 26,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 26 题（见题图）",
+      "stemHtml": "<p>第 26 题（见题图）</p><p><img src=\"q26-1.png\" /></p>",
+      "images": [
+        "q26-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 25
+    },
+    {
+      "no": 27,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 27 题（见题图）",
+      "stemHtml": "<p>第 27 题（见题图）</p><p><img src=\"q27-1.png\" /></p>",
+      "images": [
+        "q27-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 26
+    },
+    {
+      "no": 28,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 28 题（见题图）",
+      "stemHtml": "<p>第 28 题（见题图）</p><p><img src=\"q28-1.png\" /></p>",
+      "images": [
+        "q28-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 27
+    },
+    {
+      "no": 29,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 29 题（见题图）",
+      "stemHtml": "<p>第 29 题（见题图）</p><p><img src=\"q29-1.png\" /></p>",
+      "images": [
+        "q29-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 28
+    },
+    {
+      "no": 30,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 30 题（见题图）",
+      "stemHtml": "<p>第 30 题（见题图）</p><p><img src=\"q30-1.png\" /></p>",
+      "images": [
+        "q30-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 29
+    },
+    {
+      "no": 31,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 31 题（见题图）",
+      "stemHtml": "<p>第 31 题（见题图）</p><p><img src=\"q31-1.png\" /></p>",
+      "images": [
+        "q31-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 30
+    },
+    {
+      "no": 32,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 32 题（见题图）",
+      "stemHtml": "<p>第 32 题（见题图）</p><p><img src=\"q32-1.png\" /></p>",
+      "images": [
+        "q32-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 31
+    },
+    {
+      "no": 33,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 33 题（见题图）",
+      "stemHtml": "<p>第 33 题（见题图）</p><p><img src=\"q33-1.png\" /></p>",
+      "images": [
+        "q33-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 32
+    },
+    {
+      "no": 34,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 34 题（见题图）",
+      "stemHtml": "<p>第 34 题（见题图）</p><p><img src=\"q34-1.png\" /></p>",
+      "images": [
+        "q34-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 33
+    },
+    {
+      "no": 35,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 35 题（见题图）",
+      "stemHtml": "<p>第 35 题（见题图）</p><p><img src=\"q35-1.png\" /></p>",
+      "images": [
+        "q35-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 34
+    },
+    {
+      "no": 36,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 36 题（见题图）",
+      "stemHtml": "<p>第 36 题（见题图）</p><p><img src=\"q36-1.png\" /></p>",
+      "images": [
+        "q36-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 35
+    },
+    {
+      "no": 37,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 37 题（见题图）",
+      "stemHtml": "<p>第 37 题（见题图）</p><p><img src=\"q37-1.png\" /></p>",
+      "images": [
+        "q37-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 36
+    },
+    {
+      "no": 38,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 38 题（见题图）",
+      "stemHtml": "<p>第 38 题（见题图）</p><p><img src=\"q38-1.png\" /></p>",
+      "images": [
+        "q38-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 37
+    },
+    {
+      "no": 39,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 39 题（见题图）",
+      "stemHtml": "<p>第 39 题（见题图）</p><p><img src=\"q39-1.png\" /></p>",
+      "images": [
+        "q39-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 38
+    },
+    {
+      "no": 40,
+      "section": "单选题",
+      "type": "single",
+      "score": 2,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "第 40 题（见题图）",
+      "stemHtml": "<p>第 40 题（见题图）</p><p><img src=\"q40-1.png\" /></p>",
+      "images": [
+        "q40-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "选项 A（见题图）",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "选项 B（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "选项 C（见题图）",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "选项 D（见题图）",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 39
+    }
+  ]
+}

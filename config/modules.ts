@@ -111,7 +111,7 @@ export const CONTEST_ROUNDS = [
   { code: "final", name: "决赛", short: "决赛" },
 ] as const;
 
-export const CONTEST_YEARS = [2026, 2025, 2024] as const;
+export const CONTEST_YEARS = [2026, 2025, 2024, 2023] as const;
 
 export function findModule(code?: string): ModuleConfig {
   return MODULES.find((m) => m.code === code) ?? MODULES[0];

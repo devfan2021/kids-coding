@@ -1,0 +1,184 @@
+{
+  "paper": {
+    "slug": "contest-drill-2024-semifinal-03-drawing",
+    "moduleCode": "contest",
+    "paperKind": "drill",
+    "tags": [
+      "图形化",
+      "集训",
+      "复赛",
+      "专项",
+      "来源不详",
+      "画图"
+    ],
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2024,
+    "month": 0,
+    "groupCode": "",
+    "roundCode": "semifinal",
+    "setCode": "",
+    "source": "adapted",
+    "status": "draft",
+    "originalTitle": "2024年全国青少年信息素养大赛复赛集训题目图形化Word版",
+    "title": "2024 信息素养复赛集训 · 画图专项",
+    "durationMin": 60,
+    "totalScore": 60,
+    "passScore": 0,
+    "sections": [
+      {
+        "name": "编程题",
+        "type": "coding",
+        "count": 6,
+        "scorePer": 10,
+        "startNo": 1,
+        "actualCount": 6
+      }
+    ],
+    "sourceFile": "f718838c-429d-4f57-86eb-b90e7c925ca9_33774c44-55eb-4598-8420-6c66659103ad_24年全国青少年信息素养大赛复赛集训题目图形化Word版.docx",
+    "parsedAt": "2026-12-30T12:00:00",
+    "dropped": [],
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 6,
+      "missingQuestionCount": 0,
+      "actualQuestionCount": 6,
+      "expectedTotalScore": 60,
+      "actualTotalScore": 60,
+      "note": "来源不详的 2024 复赛集训题目，原卷未提供参考答案，仅作专项练习。",
+      "issues": [],
+      "checkedAt": "2026-12-30T12:00:00"
+    },
+    "extraction": {
+      "format": "docx",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.1",
+      "sourceSha256": "9dee1141ea4d95a7601b839e2f923df5a426b8b6423de0eed8da2fcd0dcffac5",
+      "attachmentCount": 81,
+      "referencedImageCount": 6,
+      "exportedImageCount": 6,
+      "missingAttachments": [],
+      "warnings": [
+        "来源不详，按集训题目归档；原卷无参考答案。",
+        "原文存在排版空格与少量 OCR 错字，已做空格清理，未改动题意。"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "绘制一个比较简单的图形：准备工作 （1）隐藏小猫角色 （2）选择背景 Blue Sky 2 功能实现 （1）小猫的初始位置为(x:0,y:0) （2）线条粗细为 3 ，颜色为蓝色 （3）下图所示的图形由边长为 60 的正六边形旋转得到 （4）画出如图所示图形",
+      "stemHtml": "<p>绘制一个比较简单的图形</p><p>准备工作</p><p>（1）隐藏小猫角色</p><p>（2）选择背景 Blue Sky 2 功能实现</p><p>（1）小猫的初始位置为(x:0,y:0)</p><p>（2）线条粗细为 3 ，颜色为蓝色</p><p>（3）下图所示的图形由边长为 60 的正六边形旋转得到</p><p>（4）画出如图所示图形</p><p><img src=\"q01-1.jpeg\" /></p>",
+      "images": [
+        "q01-1.jpeg"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "画正多边形：1. 准备工作 （1）保留默认的小猫角色 （2）删除默认的空白舞台背景，添加背景“Blue Sky 2 ” 2. 功能实现 （1）点击绿旗，小猫角色面向右方，坐标为(0, 120) ，全部擦除舞台上的图案，设置画笔颜色为“黑色” （2）按下键盘数字 4 ，画出上图所示正方形 （3）按下键盘数字 5 ，画出上图所示五边形 （4）按下键盘数字 6 ，画出上图所示六边形 （5）按下键盘数字 0 ，擦除绘制的图案 注意：多边形的边长自行设定，所有图形不能超出舞台",
+      "stemHtml": "<p>画正多边形</p><p><img src=\"q02-1.png\" /></p><p>1. 准备工作</p><p>（1）保留默认的小猫角色</p><p>（2）删除默认的空白舞台背景，添加背景“Blue Sky 2 ”</p><p>2. 功能实现</p><p>（1）点击绿旗，小猫角色面向右方，坐标为(0, 120) ，全部擦除舞台上的图案，设置画笔颜色为“黑色”</p><p>（2）按下键盘数字 4 ，画出上图所示正方形</p><p>（3）按下键盘数字 5 ，画出上图所示五边形</p><p>（4）按下键盘数字 6 ，画出上图所示六边形</p><p>（5）按下键盘数字 0 ，擦除绘制的图案</p><p>注意：多边形的边长自行设定，所有图形不能超出舞台</p>",
+      "images": [
+        "q02-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "绘制雷达：1. 准备工作 （1）绘制黑色背景； （2）删除默认角色小猫，添加角色 Pencil。 2. 功能实现 （1）画笔的颜色设为黄色， Pencil 的中心点设在笔尖位置，画笔的粗细设为 5； （2）绘制如上所示图形，边长自定义，只要图形不超过舞台范围即可。",
+      "stemHtml": "<p>绘制雷达</p><p><img src=\"q03-1.png\" /></p><p>1. 准备工作</p><p>（1）绘制黑色背景；</p><p>（2）删除默认角色小猫，添加角色 Pencil。</p><p>2. 功能实现</p><p>（1）画笔的颜色设为黄色， Pencil 的中心点设在笔尖位置，画笔的粗细设为 5；</p><p>（2）绘制如上所示图形，边长自定义，只要图形不超过舞台范围即可。</p>",
+      "images": [
+        "q03-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "绘制一朵小发发：【题目要求】 1 、绘制出如图效果图形 2 、将画笔的祖细设置为 1 ，颜色设置为 50 3 、绘制的图形形状与目标图形必须完全一致 4 、自愿使用自定义模块定义“花瓣”的绘制，利用右转 90 度，一笔完成一片花瓣 5 、完成五个目标图型绘制，除第一个目标图形外，其余四个目标图形的颜色随机，位置随 机",
+      "stemHtml": "<p>绘制一朵小发发</p><p>【题目要求】</p><p>1 、绘制出如图效果图形</p><p>2 、将画笔的祖细设置为 1 ，颜色设置为 50</p><p>3 、绘制的图形形状与目标图形必须完全一致</p><p>4 、自愿使用自定义模块定义“花瓣”的绘制，利用右转 90 度，一笔完成一片花瓣</p><p>5 、完成五个目标图型绘制，除第一个目标图形外，其余四个目标图形的颜色随机，位置随</p><p>机</p><p><img src=\"q04-1.jpeg\" /></p>",
+      "images": [
+        "q04-1.jpeg"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "创意画图：1.准备工作 (1) 隐藏小猫角色； (2) 白色背景； 2.功能实现 用画笔工具，绘制三角形，三角形的边长从 40 开始，每画一个三角形，边长增加 2，并旋转 10° , 直到边长大于 120 停止程序。",
+      "stemHtml": "<p>创意画图</p><p>1.准备工作</p><p>(1) 隐藏小猫角色；</p><p>(2) 白色背景； 2.功能实现</p><p>用画笔工具，绘制三角形，三角形的边长从 40 开始，每画一个三角形，边长增加 2，并旋转 10° , 直到边长大于 120 停止程序。</p><p><img src=\"q05-1.png\" /></p>",
+      "images": [
+        "q05-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "编程题",
+      "type": "coding",
+      "score": 10,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "绘制一个矩形：准备工作 （1）保留小猫角色 （2）添加背景 Xy-grid 功能实现 （1）点击绿旗，清空舞台上原有痕迹 （2）设置画笔的粗细为 5 ，初始颜色为红色，初始状态为抬笔 （3）在舞台的正中心落笔，绘制一个分布在第四象限，长为 200 宽为 100 的矩形 （4）",
+      "stemHtml": "<p>绘制一个矩形</p><p>准备工作</p><p>（1）保留小猫角色</p><p>（2）添加背景 Xy-grid 功能实现</p><p>（1）点击绿旗，清空舞台上原有痕迹</p><p>（2）设置画笔的粗细为 5 ，初始颜色为红色，初始状态为抬笔</p><p>（3）在舞台的正中心落笔，绘制一个分布在第四象限，长为 200 宽为 100 的矩形</p><p><img src=\"q06-1.png\" /></p><p>（4）</p>",
+      "images": [
+        "q06-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 5
+    }
+  ]
+}

@@ -172,3 +172,10 @@ data/media/<slug>/   # 题图共用
 - 校验：`scripts/validate_contest.py` 支持扫描 `papers/drill/mock` 三目录，校验 `paperKind`、`tags`（非空/类型/去重）、组别/赛程、题号与题图引用；`npm run validate:data` 同时校验考级与信息素养题库。
 - 导入：`scripts/import_contest.py` 支持 `--kind`、`--tags`、元信息覆盖与 `--out` 候选目录；JSON 直接归一化，MHTML 复用 `import_exam.py` 解析；docx/PDF 分支待实际样本补充。
 - 测试：临时模拟/专项 JSON 入库后验证 `/contest`、`/contest/drill`、`/contest/mock`、`/contest/papers` 与 `/practice/[slug]?mode=practice` 均 200，真题列表不混入模拟/专项卷；验证后已清理临时数据。
+
+### 8.1 2024 复赛集训题目入库（2026-12-30）
+
+- 来源：用户上传《24年全国青少年信息素养大赛复赛集训题目图形化Word版》，来源不详，按专项训练归档；`source = adapted`，整体标签含「来源不详」。
+- 按原文档 9 个章节拆为 9 套刷题集，共 58 道编程题、81 张题图，写入 `data/contest/drill/` 与 `data/media/contest-drill-2024-semifinal-*`。
+- 每套题目标签：`图形化 / 集训 / 复赛 / 专项 / 来源不详 / <章节主题>`；原卷未提供参考答案，`analysis` 留空。
+- 刷题入口 `/contest/drill` 平铺展示 9 套，进入 `/practice/[slug]?mode=practice` 即时练习。
