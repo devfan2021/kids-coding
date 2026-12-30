@@ -321,7 +321,7 @@ export function PracticeShell({
   const backHref = paper.backHref;
 
   return (
-    <div className="min-h-screen pb-24 lg:pb-8">
+    <div className="min-h-screen pb-24 pad:pb-8">
       <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-2.5 md:px-6">
           <Link
@@ -394,7 +394,33 @@ export function PracticeShell({
         </div>
       )}
 
-      <main className="mx-auto w-full max-w-5xl px-4 pt-4 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:gap-6">
+      <main className="mx-auto w-full max-w-5xl px-4 pt-4 md:px-6 pad:grid pad:grid-cols-[232px_minmax(0,1fr)] pad:items-start pad:gap-4 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-6">
+        <aside className="hidden pad:sticky pad:top-20 pad:block pad:self-start">
+          <div className="max-h-[calc(100vh-6.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-medium">答题卡</h2>
+              <span className="text-[11px] text-muted">
+                {answeredCount}/{paper.questions.length}
+              </span>
+            </div>
+            <div className="mt-3">
+              <AnswerGrid
+                questions={paper.questions}
+                answers={answers}
+                current={index}
+                onJump={jump}
+              />
+            </div>
+            <button
+              onClick={openSubmitDialog}
+              disabled={submitting}
+              className="mt-4 min-h-10 w-full rounded-xl bg-brand text-sm text-white disabled:opacity-60"
+            >
+              {submitting ? "交卷中…" : mode === "practice" ? "完成练习" : "交卷"}
+            </button>
+          </div>
+        </aside>
+
         <div>
           <section className="rounded-2xl border border-line bg-white p-4 md:p-6">
             <div className="flex flex-wrap items-center gap-2 text-[11px]">
@@ -552,7 +578,7 @@ export function PracticeShell({
             )}
           </section>
 
-          <div className="mt-4 hidden items-center justify-between gap-3 lg:flex">
+          <div className="mt-4 hidden items-center justify-between gap-3 pad:flex">
             <NavButton disabled={index === 0} onClick={() => jump(index - 1)}>
               上一题
             </NavButton>
@@ -565,35 +591,9 @@ export function PracticeShell({
             </NavButton>
           </div>
         </div>
-
-        <aside className="hidden lg:sticky lg:top-20 lg:block">
-          <div className="rounded-2xl border border-line bg-white p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-medium">答题卡</h2>
-              <span className="text-[11px] text-muted">
-                {answeredCount}/{paper.questions.length}
-              </span>
-            </div>
-            <div className="mt-3">
-              <AnswerGrid
-                questions={paper.questions}
-                answers={answers}
-                current={index}
-                onJump={jump}
-              />
-            </div>
-            <button
-              onClick={openSubmitDialog}
-              disabled={submitting}
-              className="mt-4 min-h-10 w-full rounded-xl bg-brand text-sm text-white disabled:opacity-60"
-            >
-              {submitting ? "交卷中…" : mode === "practice" ? "完成练习" : "交卷"}
-            </button>
-          </div>
-        </aside>
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 px-4 py-2.5 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 px-4 py-2.5 backdrop-blur pad:hidden">
         <div className="mx-auto flex max-w-3xl items-center gap-2">
           <button
             onClick={() => setSheetOpen(true)}
@@ -620,7 +620,7 @@ export function PracticeShell({
 
       {sheetOpen && (
         <div
-          className="fixed inset-0 z-30 flex items-end bg-black/30 lg:hidden"
+          className="fixed inset-0 z-30 flex items-end bg-black/30 pad:hidden"
           onClick={() => setSheetOpen(false)}
         >
           <div

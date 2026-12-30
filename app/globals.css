@@ -9,6 +9,8 @@
   --color-brand-soft: #eef0ff;
   --color-good: #16a34a;
   --color-warn: #d97706;
+  /* Pad 竖屏起（含 iPad mini 744px）与 PC 统一双栏，答题卡常驻左侧 */
+  --breakpoint-pad: 720px;
   --font-sans: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
