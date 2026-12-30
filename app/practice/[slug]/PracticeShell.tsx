@@ -413,8 +413,9 @@ export function PracticeShell({
                 const picked = answers[question.id] ?? [];
                 const answered = picked.length > 0;
                 const feedback = mode === "practice" ? question.feedback : undefined;
+                const ungraded = Boolean(feedback && feedback.correctAnswer.length === 0);
                 const correct =
-                  feedback && answered
+                  feedback && answered && !ungraded
                     ? sameLabels(picked, feedback.correctAnswer)
                     : null;
                 const locked =
@@ -429,7 +430,7 @@ export function PracticeShell({
                           feedback && answered && feedback.correctAnswer.includes(o.label);
                         let stateClass =
                           "border-line bg-white hover:border-brand/40";
-                        if (feedback && answered) {
+                        if (feedback && answered && !ungraded) {
                           if (selected && isRightOption) {
                             stateClass = "border-good/60 bg-good/5";
                           } else if (selected) {
@@ -445,7 +446,7 @@ export function PracticeShell({
                         let badgeClass = selected
                           ? "bg-brand text-white"
                           : "bg-page text-muted";
-                        if (feedback && answered) {
+                        if (feedback && answered && !ungraded) {
                           if (selected && isRightOption) {
                             badgeClass = "bg-good text-white";
                           } else if (selected) {
@@ -504,19 +505,23 @@ export function PracticeShell({
                     {feedback && answered && (
                       <div
                         className={`mt-4 rounded-xl border px-3 py-2.5 ${
-                          correct
-                            ? "border-good/40 bg-good/5"
-                            : "border-red-300 bg-red-50"
+                          ungraded
+                            ? "border-line bg-page"
+                            : correct
+                              ? "border-good/40 bg-good/5"
+                              : "border-red-300 bg-red-50"
                         }`}
                       >
                         <p
                           className={`text-xs font-medium ${
-                            correct ? "text-good" : "text-red-600"
+                            ungraded ? "text-muted" : correct ? "text-good" : "text-red-600"
                           }`}
                         >
-                          {correct
-                            ? "回答正确"
-                            : `回答错误，正确答案：${feedback.correctAnswer.join("、") || "见解析"}`}
+                          {ungraded
+                            ? "原卷未提供答案，本题暂不计分"
+                            : correct
+                              ? "回答正确"
+                              : `回答错误，正确答案：${feedback.correctAnswer.join("、") || "见解析"}`}
                         </p>
                         {feedback.analysisBlocks.length > 0 && (
                           <div className="mt-2 border-t border-line/70 pt-2">

@@ -23,24 +23,6 @@ export interface ModuleConfig {
 
 export const MODULES: ModuleConfig[] = [
   {
-    code: "exam",
-    name: "等级考试",
-    short: "考级",
-    tagline: "电子学会 · CCF",
-    description: "按主办方、科目、等级选择考期真题，整卷模考与顺序练习。",
-    entryPath: "/exam",
-    filters: ["board", "subject", "level"],
-    menu: [
-      {
-        code: "papers",
-        name: "真题练习",
-        description: "按主办方 / 科目 / 等级进入真题列表",
-        path: "/exam",
-        kind: "practice",
-      },
-    ],
-  },
-  {
     code: "contest",
     name: "信息素养大赛",
     short: "信息素养",
@@ -84,12 +66,38 @@ export const MODULES: ModuleConfig[] = [
         path: "/contest/papers",
         kind: "practice",
       },
+      {
+        code: "mock",
+        name: "模拟题",
+        description: "2026 样题查看与在线模拟练习（整理中）",
+        path: "/contest/mock",
+        kind: "practice",
+      },
     ],
   },
+  {
+    code: "exam",
+    name: "等级考试",
+    short: "考级",
+    tagline: "电子学会 · CCF",
+    description: "按主办方、科目、等级选择考期真题，整卷模考与顺序练习。",
+    entryPath: "/exam",
+    filters: ["board", "subject", "level"],
+    menu: [
+      {
+        code: "papers",
+        name: "真题练习",
+        description: "按主办方 / 科目 / 等级进入真题列表",
+        path: "/exam",
+        kind: "practice",
+      },
+    ],
+  },
+
 ];
 
 export const CONTEST_MODULE: ModuleConfig =
-  MODULES.find((m) => m.code === "contest") ?? MODULES[1];
+  MODULES.find((m) => m.code === "contest") ?? MODULES[0];
 
 export const CONTEST_GROUPS = [
   { code: "primary-low", name: "小学组 1-3 年级", short: "小学低年级" },

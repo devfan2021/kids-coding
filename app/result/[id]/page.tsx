@@ -229,11 +229,13 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                   ? "正确"
                   : q.status === "wrong"
                     ? "错误"
-                    : q.status === "scored"
-                      ? `已评 ${q.manualScore}/${q.score} 分`
-                      : q.submission || q.pythonSubmission
-                        ? "待确认"
-                        : "待自评"}
+                    : q.status === "unknown"
+                      ? "未提供答案"
+                      : q.status === "scored"
+                        ? `已评 ${q.manualScore}/${q.score} 分`
+                        : q.submission || q.pythonSubmission
+                          ? "待确认"
+                          : "待自评"}
               </span>
             </div>
 
@@ -247,7 +249,11 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                 </p>
                 <p>
                   <span className="text-muted">正确答案：</span>
-                  {q.correctAnswer.length ? q.correctAnswer.join("、") : "见解析"}
+                  {q.status === "unknown"
+                    ? "原卷未提供答案"
+                    : q.correctAnswer.length
+                      ? q.correctAnswer.join("、")
+                      : "见解析"}
                 </p>
               </div>
             ) : (

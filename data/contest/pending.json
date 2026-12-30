@@ -1,0 +1,16 @@
+{
+  "note": "以下试卷尚未完成解析入库，仅标记缺失，待补充资料后处理。",
+  "items": [
+    {
+      "slug": "contest-algo-primary-low-preliminary-2025",
+      "groupCode": "primary-low",
+      "roundCode": "preliminary",
+      "year": 2025,
+      "title": "2025 信息素养大赛 小学低年级组 初赛真题（图形化）",
+      "expectedQuestionCount": 20,
+      "missingQuestionCount": 20,
+      "reason": "原始文件为整页扫描图片，无文本层且无参考答案，暂未入库；待补充带文本层原卷或答案后解析。",
+      "sourceFile": "e2bdfb89-2292-49f6-b9d8-97491be7ef9f_7393fdb0-5bba-404d-a7e1-331bbf7d9a69_2025信息素养大赛小低组初赛真题.docx"
+    }
+  ]
+}

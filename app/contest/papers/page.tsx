@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import Link from "next/link";
 import {
   CONTEST_GROUPS,
@@ -13,6 +15,27 @@ import { toPaperCard } from "@/lib/view/adapters";
 export const dynamic = "force-dynamic";
 
 type Search = { group?: string; year?: string; round?: string };
+
+type PendingPaper = {
+  slug: string;
+  groupCode: string;
+  roundCode: string;
+  year: number;
+  title: string;
+  expectedQuestionCount: number;
+  missingQuestionCount: number;
+  reason: string;
+};
+
+async function loadPending(): Promise<PendingPaper[]> {
+  try {
+    const raw = await readFile(join(process.cwd(), "data", "contest", "pending.json"), "utf-8");
+    const data = JSON.parse(raw) as { items?: PendingPaper[] };
+    return data.items ?? [];
+  } catch {
+    return [];
+  }
+}
 
 function buildHref(current: Search, patch: Search): string {
   const merged = { ...current, ...patch };
@@ -51,6 +74,12 @@ export default async function ContestPapersPage({
     metas.map((m) => m.id),
   );
   const cards = metas.map((m) => toPaperCard(m, progress[m.id]));
+  const pending = (await loadPending()).filter(
+    (item) =>
+      (!group || item.groupCode === group) &&
+      (!round || item.roundCode === round) &&
+      (!year || item.year === year),
+  );
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 md:max-w-4xl md:px-6">
@@ -107,7 +136,7 @@ export default async function ContestPapersPage({
       </section>
 
       <section className="mt-4 space-y-3">
-        {cards.length === 0 && (
+        {cards.length === 0 && pending.length === 0 && (
           <div className="rounded-xl border border-dashed border-line bg-white px-5 py-10 text-center">
             <p className="text-sm text-ink">信息素养真题正在整理中</p>
             <p className="mt-1 text-xs leading-5 text-muted">
@@ -198,6 +227,35 @@ export default async function ContestPapersPage({
             </article>
           );
         })}
+
+        {pending.map((item) => (
+          <article
+            key={item.slug}
+            className="rounded-xl border border-dashed border-warn/50 bg-white p-3.5 md:p-4"
+          >
+            <div className="flex gap-3">
+              <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-slate-200 py-2 text-muted">
+                <span className="text-[13px] font-medium leading-tight">{item.year}</span>
+                <span className="mt-1 rounded bg-white/70 px-1.5 text-[10px] leading-4">待补全</span>
+              </div>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-[15px] font-medium leading-6 text-ink">{item.title}</h2>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span className="rounded border border-warn/40 bg-warn/5 px-1.5 py-0.5 text-warn">
+                    缺失 {item.missingQuestionCount}/{item.expectedQuestionCount} 题
+                  </span>
+                  <span className="rounded border border-line px-1.5 py-0.5 text-muted">
+                    {groupName(item.groupCode)}
+                  </span>
+                  <span className="rounded border border-line px-1.5 py-0.5 text-muted">
+                    {roundName(item.roundCode)}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-5 text-muted">{item.reason}</p>
+              </div>
+            </div>
+          </article>
+        ))}
       </section>
     </main>
   );

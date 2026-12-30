@@ -32,6 +32,7 @@ model Paper {
   month            Int
   groupCode        String          @default("") // 信息素养组别；考级为空
   roundCode        String          @default("") // 信息素养赛程；考级为空
+  setCode          String          @default("") // 信息素养套别（同组同赛程多套时使用，如 1/2）；考级为空
   title            String
   durationMin      Int             @default(60)
   totalScore       Int             @default(0)
@@ -44,7 +45,7 @@ model Paper {
   questions        PaperQuestion[]
   attempts         Attempt[]
 
-  @@unique([moduleCode, boardCode, subjectCode, level, year, month, groupCode, roundCode])
+  @@unique([moduleCode, boardCode, subjectCode, level, year, month, groupCode, roundCode, setCode])
   @@index([moduleCode, boardCode, subjectCode, level])
 }
 

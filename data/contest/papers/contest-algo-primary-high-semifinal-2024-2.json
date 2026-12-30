@@ -1,0 +1,158 @@
+{
+  "paper": {
+    "slug": "contest-algo-primary-high-semifinal-2024-2",
+    "moduleCode": "contest",
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2024,
+    "month": 0,
+    "groupCode": "primary-high",
+    "roundCode": "semifinal",
+    "setCode": "2",
+    "source": "official",
+    "status": "draft",
+    "originalTitle": "2024小高组复赛真题2",
+    "title": "2024 信息素养大赛 小学高年级组 复赛真题（图形化·第二套）",
+    "durationMin": 90,
+    "totalScore": 120,
+    "passScore": 60,
+    "sections": [
+      {
+        "name": "编程题",
+        "type": "coding",
+        "count": 6,
+        "scorePer": 20,
+        "startNo": 1,
+        "actualCount": 5
+      }
+    ],
+    "sourceFile": "17db1b3c-d607-4c61-b2f0-d6a90ce322cf_a9bd5373-b1cb-4189-bb5e-8e41af204dd9_2024小高组复赛真题2.docx",
+    "parsedAt": "2026-12-30T11:00:00",
+    "dropped": [],
+    "extraction": {
+      "format": "docx",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.1",
+      "sourceSha256": "8c26f4e11d259d09e744e2f3f49cb882035e5fa4314acae8c0dfbcf1baf2053f",
+      "attachmentCount": 15,
+      "referencedImageCount": 11,
+      "exportedImageCount": 11,
+      "missingAttachments": [],
+      "warnings": []
+    },
+    "questionCount": 5,
+    "completeness": {
+      "status": "incomplete",
+      "expectedQuestionCount": 6,
+      "missingQuestionCount": 1,
+      "expectedTotalScore": 120,
+      "note": "现有资料仅含 5 道编程题，缺少 1 题；编程题按每题 20 分人工评分。",
+      "issues": [
+        {
+          "section": "编程题",
+          "position": "6",
+          "note": "现有资料未包含第 6 题"
+        }
+      ],
+      "checkedAt": "2026-12-30T11:00:00",
+      "actualQuestionCount": 5,
+      "actualTotalScore": 100
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "编程题",
+      "type": "coding",
+      "score": 20,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "编程题：绘制下图所示的图形。 参数说明： 1. 参数如图所示； 2. 画笔粗细为 2，颜色不限； 3. 画笔起始位置为 (0, 0)。 4. 五边形边长分别为 20 和 100。",
+      "stemHtml": "<p>编程题：绘制下图所示的图形。</p><p>参数说明：</p><p>1. 参数如图所示；</p><p>2. 画笔粗细为 2，颜色不限；</p><p>3. 画笔起始位置为 (0, 0)。</p><p>4. 五边形边长分别为 20 和 100。</p><p><img src=\"q01-1.png\" /></p>",
+      "images": [
+        "q01-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "参考答案：",
+      "analysisHtml": "<p>参考答案：</p><p><img src=\"q01-2.png\" /></p><p><img src=\"q01-3.png\" /></p>",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "编程题",
+      "type": "coding",
+      "score": 20,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "编程题：绘制下图所示的图形。 参数说明： 1. 参数如图所示； 2. 使用图章绘制如图所示图案，图案中包含多条抛物线轨迹； 3. 角色起始位置为 (0, -120)。",
+      "stemHtml": "<p>编程题：绘制下图所示的图形。</p><p>参数说明：</p><p>1. 参数如图所示；</p><p>2. 使用图章绘制如图所示图案，图案中包含多条抛物线轨迹；</p><p>3. 角色起始位置为 (0, -120)。</p><p><img src=\"q02-1.png\" /></p>",
+      "images": [
+        "q02-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "编程题",
+      "type": "coding",
+      "score": 20,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "编程题 题目描述： 输入任意两个正整数，统计出这两个数之间（包含这两个数）所有能被 7 整除的数的个数，并计算出这些能被 7 整除的数的和。 输入： 起始数 1 终止数 50 输出： 能被 7 整除的数的个数：7 这些数之和：196",
+      "stemHtml": "<p>编程题</p><p>题目描述：</p><p>输入任意两个正整数，统计出这两个数之间（包含这两个数）所有能被 7 整除的数的个数，并计算出这些能被 7 整除的数的和。</p><p>输入：</p><p>起始数 1 终止数 50</p><p>输出：</p><p>能被 7 整除的数的个数：7 这些数之和：196</p>",
+      "images": [],
+      "options": [],
+      "answer": [],
+      "analysis": "参考答案：",
+      "analysisHtml": "<p>参考答案：</p><p><img src=\"q03-1.png\" /></p><p><img src=\"q03-2.png\" /></p>",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "编程题",
+      "type": "coding",
+      "score": 20,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "编程题 小鸡吃东西 农场生活着一群鸡，在地上走来走去，时不时停下来吃东西。 参数说明： 1. 鸡的数量一共 10 只； 2. 鸡在吃东西的时候不会移动，碰到舞台边缘会反弹；鸡走路的速度不限，吃东西的时间不限； 3. 鸡不能走到天上； 4. 对一个角色编程。",
+      "stemHtml": "<p>编程题</p><p>小鸡吃东西</p><p>农场生活着一群鸡，在地上走来走去，时不时停下来吃东西。</p><p>参数说明：</p><p>1. 鸡的数量一共 10 只；</p><p>2. 鸡在吃东西的时候不会移动，碰到舞台边缘会反弹；鸡走路的速度不限，吃东西的时间不限；</p><p>3. 鸡不能走到天上；</p><p>4. 对一个角色编程。</p><p><img src=\"q04-1.png\" /></p>",
+      "images": [
+        "q04-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "参考答案：",
+      "analysisHtml": "<p>参考答案：</p><p><img src=\"q04-2.png\" /></p><p><img src=\"q04-3.png\" /></p>",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "编程题",
+      "type": "coding",
+      "score": 20,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "编程题 克隆树变大 题目描述： 植树节到了，学校组织了植树活动，小明和他的同学们准备在空地上种 4 排树，每一排有 5 棵，请你帮他们种出来。 参数说明： 1. 每一排之间间隔 60，同一排的树间隔 50； 2. 树的初始大小是 20，每过 1 秒，长大 10，最大 50； 3. 树的起始位置 (-100, 60)，要求体现树长大的过程。",
+      "stemHtml": "<p>编程题</p><p>克隆树变大</p><p>题目描述：</p><p>植树节到了，学校组织了植树活动，小明和他的同学们准备在空地上种 4 排树，每一排有 5 棵，请你帮他们种出来。</p><p>参数说明：</p><p>1. 每一排之间间隔 60，同一排的树间隔 50；</p><p>2. 树的初始大小是 20，每过 1 秒，长大 10，最大 50；</p><p>3. 树的起始位置 (-100, 60)，要求体现树长大的过程。</p><p><img src=\"q05-1.png\" /></p>",
+      "images": [
+        "q05-1.png"
+      ],
+      "options": [],
+      "answer": [],
+      "analysis": "参考答案：",
+      "analysisHtml": "<p>参考答案：</p><p><img src=\"q05-2.png\" /></p>",
+      "status": "draft",
+      "sourceOrder": 4
+    }
+  ]
+}

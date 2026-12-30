@@ -36,6 +36,7 @@ export interface PaperMeta {
   month: number;
   groupCode: string;
   roundCode: string;
+  setCode: string;
   title: string;
   durationMin: number;
   totalScore: number;

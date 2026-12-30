@@ -60,6 +60,11 @@ export function gradePaper(
       rows.push({ questionId: q.id, answer: picked, isCorrect: false });
       continue;
     }
+    // 原卷未提供答案的客观题：不计分、不计入已判题数，避免误判为错题
+    if (correctLabels(q).length === 0) {
+      rows.push({ questionId: q.id, answer: picked, isCorrect: false });
+      continue;
+    }
     gradedCount += 1;
     const ok = gradeAnswer(q, picked);
     if (ok) {

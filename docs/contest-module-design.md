@@ -66,7 +66,7 @@ export interface ModuleConfig {
 
 export interface ModuleMenuItem {
   code: string;      // intro | videos | syllabus | materials | papers
-  name: string;      // 赛事介绍 | 赛事视频 | 考试大纲 | 真题练习
+  name: string;      // 赛事介绍 | 赛事视频 | 考试大纲 | 官方资料 | 真题练习 | 模拟题
   path: string;      // /contest/intro 等
   kind: "practice" | "content"; // 练习入口 | 内容页
 }
@@ -91,8 +91,9 @@ export interface ModuleMenuItem {
 │   ├── 考试大纲  /contest/syllabus   大纲、知识点清单、考察范围
 │   └── 官方资料  /contest/materials  官方赛项说明、样题、初赛说明等 PDF 查看入口
 │
-└── 真题练习（练习类）
-    └── 真题列表 /contest/papers
+└── 练习类
+    ├── 真题练习 /contest/papers
+    └── 模拟题   /contest/mock      2026 样题查看与在线模拟练习（占位）
          ├── 组别：小学低年级组 / 小学高年级组 / 初中组
          ├── 年度：2024 / 2025 / 2026（届次）
          └── 赛程：初赛 / 复赛 / 决赛
@@ -108,6 +109,7 @@ export interface ModuleMenuItem {
 | 考试大纲 | `/contest/syllabus` | `data/contest/content/syllabus.md` | 大纲、知识点、考察范围 |
 | 官方资料 | `/contest/materials` | `data/contest/materials.json` + `data/contest/materials/*.pdf` | 只提供 PDF 查看/下载入口，不解析正文；按年份排序，最新年份置顶，历史年份标注 |
 | 真题练习 | `/contest/papers` | `data/contest/papers/*.json` | 组别 × 年度 × 赛程筛选后进入答题 |
+| 模拟题 | `/contest/mock` | 2026 样题 PDF + 后续模拟卷 | 当前提供 2026 样题查看入口，在线模拟练习占位 |
 
 ### 3.2 配套资料数据来源（新增）
 
@@ -147,6 +149,7 @@ data/contest/
 | `/contest/materials` | — | 官方资料列表（PDF 查看/下载入口，按年份归档） |
 | `/contest/materials/[file]` | — | PDF 原件流式查看（inline，不解析内容） |
 | `/contest/papers` | — | 真题列表（组别 × 年度 × 赛程） |
+| `/contest/mock` | — | 模拟题入口（2026 样题查看 + 在线模拟练习占位） |
 | `/papers?module=exam&board=&subject=&level=` | `/papers?board=&subject=&level=` | 考级卷列表（module 可省略，缺省 `exam`） |
 | `/papers?module=contest&group=&year=&round=` | — | 信息素养卷列表（等价于 `/contest/papers` 的查询态） |
 | `/practice/[slug]` `/result/[id]` `/lab` `/wrong` `/favorites` `/me` | 不变 | **不变**（题目 id 以 slug 为前缀，天然区分模块） |
@@ -171,6 +174,7 @@ model Paper {
   moduleCode  String  @default("exam")   // exam | contest
   groupCode   String  @default("")       // 组别（信息素养用，考级为空）
   roundCode   String  @default("")       // 赛程（信息素养用，考级为空）
+  setCode     String  @default("")       // 套别（同组同赛程多套时使用，如 1/2；考级为空）
   // ...
 }
 ```
@@ -181,6 +185,7 @@ model Paper {
 - `subjectCode` 继续表达「编程载体」：信息素养的图形化主题赛复用 `scratch`，这样 `/lab` 的 Scratch 编辑器、判分、`codingEditorName()` 全都不改。
 - `level`：考级含义不变；信息素养卷置 `0`（不使用等级）。
 - `groupCode` / `roundCode`：承载信息素养的组别与赛程；`year` 承载年度（届次）；考级 `groupCode/roundCode` 恒空、`month` 恒 0。
+- `setCode`：同组别、同赛程、同年度存在多套真题时区分（如 2024 复赛两套）；单套卷与考级卷恒空。
 - 主题赛名称暂不进独立字段，由 `title` 与 slug 承载；待同模块出现第二个主题赛时再评估是否加 `themeCode`（见 §8 决策记录）。
 
 ### 5.2 唯一约束
@@ -194,11 +199,11 @@ model Paper {
 升级为：
 
 ```prisma
-@@unique([moduleCode, boardCode, subjectCode, level, year, month, groupCode, roundCode])
+@@unique([moduleCode, boardCode, subjectCode, level, year, month, groupCode, roundCode, setCode])
 ```
 
 - 考级：`moduleCode="exam"`、`groupCode=""`、`roundCode=""`，与原约束等价。
-- 信息素养：`level=0`、`month=0`，靠 `groupCode + roundCode + year` 区分同组别不同年度 / 赛程的卷。
+- 信息素养：`level=0`、`month=0`，靠 `groupCode + roundCode + year + setCode` 区分同组别不同年度 / 赛程 / 套别的卷。
 
 > 风险说明：SQLite 下 Prisma 修改唯一约束会重建表。本次已明确**不保留做题记录**，重建导致的 `Attempt* / Favorite / *Draft / *Submission` 数据丢失属可接受范围；`Question / Paper / PaperQuestion / QuestionOption`（题库本体）由 seed 幂等重导，不受影响。
 
@@ -276,6 +281,8 @@ slug 草案：`contest-algo-<group>-<round>-<year>`（如 `contest-algo-primary-
 | D12 | 资料年份口径 | 以最新年份为准，历史年份标记「历史资料」 | 避免旧年份样题/说明误导备考 |
 | D13 | 第三方样题解读 | 允许收录但必须标注「非官方」 | 2026 样题和解读含备赛信息，但与官方文件区分 |
 | D14 | 赛事视频承载 | 本地 mp4 + 封面存 `data/contest/videos/`，通过路由支持 Range 播放 | 自托管、无外链依赖，Pad 上可直接播放 |
+| D15 | 2025 真题缺失答案处理 | 仍入库并标 `incomplete`；无答案客观题不计分，结果页显示「未提供答案」 | 用户确认先入库题目；不编造答案 |
+| D16 | 同组同赛程多套真题 | 新增 `setCode` 字段并纳入唯一约束；slug 第二套加 `-2` 后缀，标题标明「第一套 / 第二套」 | 2024 复赛小低 / 小高各有两套不同题目，需同时入库且不覆盖 |
 
 ---
 
@@ -298,6 +305,7 @@ slug 草案：`contest-algo-<group>-<round>-<year>`（如 `contest-algo-primary-
 - [ ] `/contest/intro`、`/contest/syllabus` 正确渲染 Markdown；`/contest/videos` 正确渲染视频列表并可播放 2026 规则解读视频（支持进度拖动）。
 - [ ] `/contest/materials` 按年份展示官方资料，2026 最新年份置顶并标记；历史资料有明确提示；点击可在浏览器内查看 PDF 原件。
 - [ ] `/contest/papers` 支持组别 × 年度 × 赛程筛选；暂无数据时显示空列表引导。
+- [ ] `/contest/mock` 提供模拟题入口，可查看 2026 样题 PDF。
 - [ ] `npm run build` 通过；`prisma db push` + `db:seed` 通过，考级 9 卷题目数、分值、图片与升级前一致。
 - [ ] 答题、判分、结果、错题、收藏、`/lab` 在线编程在考级模块下回归通过。
 - [ ] 信息素养导入脚本以占位形态存在，`docs/contest-import-spec.md`（或占位章节）说明后续接入流程。
@@ -336,3 +344,28 @@ slug 草案：`contest-algo-<group>-<round>-<year>`（如 `contest-algo-primary-
 | `2026-silk-road-rules.mp4` | 2026 | 丝路新程 | 12 分 19 秒 | 2026 规则解读视频，封面 `2026-silk-road-rules.jpg` |
 
 > 说明：2026 赛项说明是当前最新官方口径；2019 样题与 2020 初赛说明年份较早，仅作历史参考，不覆盖最新年份资料。视频均为 2026 年规则解读，按最新年份置顶展示。
+
+---
+
+## 13. 信息素养真题入库记录（2026-12-30）
+
+### 13.1 2024 复赛（四套）
+
+| slug | 组别 | 套别 | 题量 | 状态 | 说明 |
+|---|---|---|---|---|---|
+| `contest-algo-primary-low-semifinal-2024` | 小学低年级 | 第一套 | 6 编程 | complete | 原卷 6 道编程题，含参考程序与解析；题库按每题 20 分人工评分（合计 120） |
+| `contest-algo-primary-low-semifinal-2024-2` | 小学低年级 | 第二套 | 6 编程 | complete | 原卷 6 道编程题，含参考程序与解析；题库按每题 20 分人工评分（合计 120） |
+| `contest-algo-primary-high-semifinal-2024` | 小学高年级 | 第一套 | 6 编程 | complete | 原卷 6 道编程题，含图示与部分参考答案；题库按每题 20 分人工评分（合计 120） |
+| `contest-algo-primary-high-semifinal-2024-2` | 小学高年级 | 第二套 | 5 编程 | incomplete | 现有资料仅含 5 题，缺少第 6 题；含参考答案截图，按每题 20 分人工评分（合计 100） |
+
+> 说明：2024 复赛原卷满分为 100 分且未标注每题分值，题库统一按每题 20 分配置人工评分，实际折算以原卷规则为准。
+
+### 13.2 2025 真题（三套）
+
+| slug | 组别 | 赛程 | 题量 | 状态 | 说明 |
+|---|---|---|---|---|---|
+| `contest-algo-primary-high-preliminary-2025` | 小学高年级 | 初赛 | 20（15 单选 + 5 判断） | complete | 原卷含参考答案；每题 5 分，共 100 分 |
+| `contest-algo-primary-high-semifinal-2025` | 小学高年级 | 复赛 | 10（5 选择 + 5 编程） | incomplete | 原卷未提供选择题答案，选择题暂不计分；编程题按每题 20 分人工评分 |
+| `contest-algo-primary-low-semifinal-2025` | 小学低年级 | 复赛 | 10（5 选择 + 5 编程） | incomplete | 同上 |
+
+**待处理**：`2025信息素养大赛小低组初赛真题.docx` 为 6 张整页扫描图片（无文本层、无答案），暂未入库；已在 `data/contest/pending.json` 中标记为「缺失 20/20 题」，真题列表页展示为待补全卡片且不可进入答题；待补充带文本层原卷或答案后再解析。

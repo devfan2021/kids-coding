@@ -36,11 +36,17 @@ type JsonPaper = {
     month: number;
     groupCode?: string;
     roundCode?: string;
+    setCode?: string;
     title: string;
     durationMin?: number;
     totalScore?: number;
     source?: string;
-    completeness?: { status?: string; missingQuestionCount?: number; issues?: { section: string; position: string }[] };
+    completeness?: {
+      status?: string;
+      missingQuestionCount?: number;
+      note?: string;
+      issues?: { section: string; position: string }[];
+    };
   };
   questions: JsonQuestion[];
 };
@@ -58,8 +64,9 @@ async function importPaper(json: JsonPaper, defaultModuleCode: string) {
   const moduleCode = p.moduleCode ?? defaultModuleCode;
   const groupCode = p.groupCode ?? "";
   const roundCode = p.roundCode ?? "";
+  const setCode = p.setCode ?? "";
   const issues = p.completeness?.issues ?? [];
-  const note = issues.map((i) => `${i.section}${i.position}缺失`).join("；");
+  const note = p.completeness?.note ?? issues.map((i) => `${i.section}${i.position}缺失`).join("；");
 
   await prisma.paper.upsert({
     where: { id: p.slug },
@@ -72,6 +79,7 @@ async function importPaper(json: JsonPaper, defaultModuleCode: string) {
       month: p.month,
       groupCode,
       roundCode,
+      setCode,
       title: p.title,
       durationMin: p.durationMin ?? 60,
       totalScore: p.totalScore ?? 0,
@@ -90,6 +98,7 @@ async function importPaper(json: JsonPaper, defaultModuleCode: string) {
       month: p.month,
       groupCode,
       roundCode,
+      setCode,
       title: p.title,
       durationMin: p.durationMin ?? 60,
       totalScore: p.totalScore ?? 0,

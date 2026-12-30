@@ -1,0 +1,927 @@
+{
+  "paper": {
+    "slug": "contest-algo-primary-high-preliminary-2025",
+    "moduleCode": "contest",
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2025,
+    "month": 0,
+    "groupCode": "primary-high",
+    "roundCode": "preliminary",
+    "source": "official",
+    "status": "draft",
+    "originalTitle": "2025年青少年信息素养大赛图形化真题（小高组初赛）",
+    "title": "2025 信息素养大赛 小学高年级组 初赛真题（图形化）",
+    "durationMin": 120,
+    "totalScore": 100,
+    "passScore": 60,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 15,
+        "scorePer": 5,
+        "startNo": 1,
+        "actualCount": 15
+      },
+      {
+        "name": "判断题",
+        "type": "judge",
+        "count": 5,
+        "scorePer": 5,
+        "startNo": 16,
+        "actualCount": 5
+      }
+    ],
+    "sourceFile": "43cf0562-1f56-47bd-9eaf-89d368072a8d_41480c32-4ad5-4f49-b3cf-8d17a73209e0_2025信息素养大赛小高组初赛真题.docx",
+    "parsedAt": "2026-12-30T11:00:00",
+    "dropped": [],
+    "extraction": {
+      "format": "docx",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.1",
+      "sourceSha256": "94cca15f7621966327195002ba747ef413e42455469f372dcb96e92012b1f5eb",
+      "attachmentCount": 35,
+      "referencedImageCount": 35,
+      "exportedImageCount": 35,
+      "missingAttachments": [],
+      "warnings": []
+    },
+    "questionCount": 20,
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 20,
+      "actualQuestionCount": 20,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 100,
+      "actualTotalScore": 100,
+      "note": "",
+      "issues": [],
+      "checkedAt": "2026-12-30T11:00:00"
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "Scratch 点击小绿旗，点击角色，并按下空格键，下列对程序效果表述最完善的是()。",
+      "stemHtml": "<p>Scratch 点击小绿旗，点击角色，并按下空格键，下列对程序效果表述最完善的是()。</p><p><img src=\"q01-1.png\" /></p>",
+      "images": [
+        "q01-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "角色一边变大变小，一边随机移动，并伴随背景音乐",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "角色随机移动，并伴随背景音乐",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "角色变大变小，并伴随背景音乐",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "只有角色变大变小效果",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "蝴蝶位于哪个位置时，以下条件结果为 true?()",
+      "stemHtml": "<p>蝴蝶位于哪个位置时，以下条件结果为 true?()</p><p><img src=\"q02-5.png\" /></p>",
+      "images": [
+        "q02-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q02-1.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q02-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q02-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q02-4.png",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "",
+      "stemHtml": "<p><img src=\"q03-1.png\" /></p>",
+      "images": [
+        "q03-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "切换语言",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "保存文件",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "上传文件",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "没作用",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "以下哪个积木不能作为“如果..那么”的条件?(）",
+      "stemHtml": "<p>以下哪个积木不能作为“如果..那么”的条件?(）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q04-1.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q04-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q04-3.png",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q04-4.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，最终鱼的造型是哪一个?()",
+      "stemHtml": "<p>运行下列程序后，最终鱼的造型是哪一个?()</p><p><img src=\"q05-1.png\" /></p><p><img src=\"q05-2.png\" /></p>",
+      "images": [
+        "q05-1.png",
+        "q05-2.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "fish-a",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "fish-b",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "fish-c",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "fish-d",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行程序后，角色不可能会移动多少步?()",
+      "stemHtml": "<p>运行程序后，角色不可能会移动多少步?()</p><p><img src=\"q06-1.png\" /></p>",
+      "images": [
+        "q06-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "24",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "30",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "8",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "15",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "3-30之间（包括30）且是3的倍数的数。",
+      "analysisHtml": "<p>3-30之间（包括30）且是3的倍数的数。</p>",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，舞台上能看到什么图案?()",
+      "stemHtml": "<p>运行下列程序后，舞台上能看到什么图案?()</p><p><img src=\"q07-5.png\" /></p>",
+      "images": [
+        "q07-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q07-1.png",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q07-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q07-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q07-4.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "360➗5=72，重复6次还是五边形",
+      "analysisHtml": "<p>360➗5=72，重复6次还是五边形</p>",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，最终a和b分别是多少?()",
+      "stemHtml": "<p>运行下列程序后，最终a和b分别是多少?()</p><p><img src=\"q08-1.png\" /></p>",
+      "images": [
+        "q08-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "a是10，b是30",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "a是30，b是10",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "a是40，b是0",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "a是0，b是40",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "关于变量的说法，下列不正确的选项是?()",
+      "stemHtml": "<p>关于变量的说法，下列不正确的选项是?()</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "角色A和角色,B的变量模块中不能有相同名称的变量",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "变量的名称可以自己命名",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "变量具有喜新厌旧的特点",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "变量分为全局变量和私有变量",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "成绩列表如下，运行程序后，列表的第四项是多少?()",
+      "stemHtml": "<p>成绩列表如下，运行程序后，列表的第四项是多少?()</p><p><img src=\"q10-1.png\" /></p>",
+      "images": [
+        "q10-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "34",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "67",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "55",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "88",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 9
+    },
+    {
+      "no": 11,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，舞台上最多看到几只小猫?()",
+      "stemHtml": "<p>运行下列程序后，舞台上最多看到几只小猫?()</p><p><img src=\"q11-1.png\" /></p>",
+      "images": [
+        "q11-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "10",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "11",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "20",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "0",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 10
+    },
+    {
+      "no": 12,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "数量列表如下，运行程序后，角色最终说出的数字是多少?()",
+      "stemHtml": "<p>数量列表如下，运行程序后，角色最终说出的数字是多少?()</p><p><img src=\"q12-1.png\" /></p><p><img src=\"q12-2.png\" /></p>",
+      "images": [
+        "q12-1.png",
+        "q12-2.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "732",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "415",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "340",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "680",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 11
+    },
+    {
+      "no": 13,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序，最终n的结果为多少?()",
+      "stemHtml": "<p>运行下列程序，最终n的结果为多少?()</p><p><img src=\"q13-1.png\" /></p>",
+      "images": [
+        "q13-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "4",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "3",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "2",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "5",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 12
+    },
+    {
+      "no": 14,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "数字列表如下，运行程序后，角色最终说出的数字是?()",
+      "stemHtml": "<p>数字列表如下，运行程序后，角色最终说出的数字是?()</p><p><img src=\"q14-1.png\" /></p><p><img src=\"q14-2.png\" /></p>",
+      "images": [
+        "q14-1.png",
+        "q14-2.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "4",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "5",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "10",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "9",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 13
+    },
+    {
+      "no": 15,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，最终c的值是多少?()",
+      "stemHtml": "<p>运行下列程序后，最终c的值是多少?()</p><p><img src=\"q15-1.png\" /></p>",
+      "images": [
+        "q15-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "7",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "16",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "8",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "17",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 14
+    },
+    {
+      "no": 16,
+      "section": "判断题",
+      "type": "judge",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "将角色大小设为0后，舞台上看不到该角色。()",
+      "stemHtml": "<p>将角色大小设为0后，舞台上看不到该角色。()</p><p><img src=\"q16-1.png\" /></p>",
+      "images": [
+        "q16-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 15
+    },
+    {
+      "no": 17,
+      "section": "判断题",
+      "type": "judge",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序后，舞台上可以绘制一个正六边形。()",
+      "stemHtml": "<p>运行下列程序后，舞台上可以绘制一个正六边形。()</p><p><img src=\"q17-1.png\" /></p><p><img src=\"q17-2.png\" /></p>",
+      "images": [
+        "q17-1.png",
+        "q17-2.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 16
+    },
+    {
+      "no": 18,
+      "section": "判断题",
+      "type": "judge",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序，最终变量的值为 31。()",
+      "stemHtml": "<p>运行下列程序，最终变量的值为 31。()</p><p><img src=\"q18-1.png\" /></p>",
+      "images": [
+        "q18-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 17
+    },
+    {
+      "no": 19,
+      "section": "判断题",
+      "type": "judge",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "",
+      "stemHtml": "<p><img src=\"q19-1.png\" /></p><p><img src=\"q19-2.png\" /></p>",
+      "images": [
+        "q19-1.png",
+        "q19-2.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 18
+    },
+    {
+      "no": 20,
+      "section": "判断题",
+      "type": "judge",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行下列程序，角色会一直转圈。()",
+      "stemHtml": "<p>运行下列程序，角色会一直转圈。()</p><p><img src=\"q20-1.png\" /></p>",
+      "images": [
+        "q20-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "正确",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "错误",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 19
+    }
+  ]
+}

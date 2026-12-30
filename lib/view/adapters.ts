@@ -105,6 +105,7 @@ export interface PaperCardView {
   month: number;
   groupCode: string;
   roundCode: string;
+  setCode: string;
   levelLabel: string;
   questionCount: number;
   expectedCount: number;
@@ -175,8 +176,8 @@ export interface PythonSubmissionView {
 export interface ResultAnswerView extends QuestionView {
   userAnswer: string[];
   correctAnswer: string[];
-  /** scored 仅用于编程题：已人工评分 */
-  status: "correct" | "wrong" | "pending" | "scored";
+  /** scored 仅用于编程题：已人工评分；unknown 表示原卷未提供客观题答案 */
+  status: "correct" | "wrong" | "pending" | "scored" | "unknown";
   manualScore: number | null;
   submission: SubmissionView | null;
   pythonSubmission: PythonSubmissionView | null;
@@ -446,8 +447,14 @@ export function toPracticePaper(
     subjectCode: paper.subjectCode,
     level: paper.level,
     title: paper.title,
-    yearMonth: formatYearMonth(paper.year, paper.month),
-    levelLabel: levelLabel(paper.level),
+    yearMonth:
+      paper.moduleCode === "contest"
+        ? `${paper.year}年`
+        : formatYearMonth(paper.year, paper.month),
+    levelLabel:
+      paper.moduleCode === "contest"
+        ? `${groupName(paper.groupCode)} · ${roundName(paper.roundCode)}${paper.setCode ? ` · 第${paper.setCode}套` : ""}`
+        : levelLabel(paper.level),
     durationMin: paper.durationMin,
     totalScore: paper.totalScore,
     questionCount: paper.questionCount,
@@ -485,7 +492,11 @@ export function toPaperCard(
     month: meta.month,
     groupCode: meta.groupCode,
     roundCode: meta.roundCode,
-    levelLabel: levelLabel(meta.level),
+    setCode: meta.setCode,
+    levelLabel:
+      meta.moduleCode === "contest"
+        ? `${groupName(meta.groupCode)} · ${roundName(meta.roundCode)}${meta.setCode ? ` · 第${meta.setCode}套` : ""}`
+        : levelLabel(meta.level),
     questionCount: meta.questionCount,
     expectedCount: meta.expectedCount,
     completeness: meta.completeness,
@@ -615,13 +626,16 @@ export function toResultQuestions(
     const base = questionView(q, mediaBase, paper.id);
     const mine = answers[q.id];
     const manualScore = mine?.manualScore ?? null;
+    const hasExpected = q.options.some((o) => o.isCorrect);
     const status: ResultAnswerView["status"] = !isObjective(q.type)
       ? manualScore == null
         ? "pending"
         : "scored"
-      : mine?.isCorrect
-        ? "correct"
-        : "wrong";
+      : !hasExpected
+        ? "unknown"
+        : mine?.isCorrect
+          ? "correct"
+          : "wrong";
     return {
       ...base,
       userAnswer: mine?.answer ?? [],
