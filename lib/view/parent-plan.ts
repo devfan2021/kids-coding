@@ -30,6 +30,12 @@ export interface ParentPlanStageView {
 
 export type ParentPlanLinkView = ParentPlanLink;
 
+export interface ParentPlanSectionView {
+  id: string;
+  title: string;
+  items: string[];
+}
+
 export interface ParentPlanDetailView extends ParentPlanCardView {
   tags: string[];
   sourceLabel: string;
@@ -37,6 +43,7 @@ export interface ParentPlanDetailView extends ParentPlanCardView {
     period: string;
     focus: string;
   } | null;
+  sections: ParentPlanSectionView[];
   stages: ParentPlanStageView[];
   practiceLinks: ParentPlanLinkView[];
 }
@@ -92,6 +99,11 @@ export function toParentPlanDetail(
     currentStage: current
       ? { period: current.stage.period, focus: current.stage.focus }
       : null,
+    sections: (plan.sections ?? []).map((section) => ({
+      id: section.id,
+      title: section.title,
+      items: section.items,
+    })),
     stages: plan.stages.map((stage, index) => ({
       no: index + 1,
       id: stage.id,

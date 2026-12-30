@@ -29,6 +29,13 @@ export interface ParentPlanLink {
   note?: string;
 }
 
+/** 跨阶段通用的执行建议（每周节奏、重叠安排、家长陪练原则等） */
+export interface ParentPlanSection {
+  id: string;
+  title: string;
+  items: string[];
+}
+
 export interface ParentPlan {
   slug: string;
   moduleCode: ParentPlanModuleCode;
@@ -38,6 +45,7 @@ export interface ParentPlan {
   tags: string[];
   source: ParentPlanSource;
   updatedAt: string;
+  sections?: ParentPlanSection[];
   stages: ParentPlanStage[];
   practiceLinks: ParentPlanLink[];
 }

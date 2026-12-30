@@ -102,6 +102,37 @@ def validate_links(links: object, path: Path, errors: list[str]) -> None:
             errors.append(f"{path}: practiceLinks[{idx}].note 必须是字符串")
 
 
+def validate_sections(sections: object, path: Path, errors: list[str]) -> None:
+    if sections is None:
+        return
+    if not isinstance(sections, list):
+        errors.append(f"{path}: sections 必须是数组")
+        return
+    seen_ids: set[str] = set()
+    for idx, section in enumerate(sections, 1):
+        if not isinstance(section, dict):
+            errors.append(f"{path}: 第 {idx} 个 section 不是对象")
+            continue
+        section_id = section.get("id")
+        if not isinstance(section_id, str) or not SLUG_RE.match(section_id):
+            errors.append(f"{path}: 第 {idx} 个 section id 非法：{section_id!r}")
+        elif section_id in seen_ids:
+            errors.append(f"{path}: section id 重复：{section_id}")
+        else:
+            seen_ids.add(section_id)
+        if not is_nonempty_str(section.get("title")):
+            errors.append(f"{path}: 第 {idx} 个 section title 不能为空")
+        items = section.get("items")
+        if not isinstance(items, list) or not items:
+            errors.append(f"{path}: 第 {idx} 个 section items 必须是非空数组")
+            continue
+        for item_idx, item in enumerate(items, 1):
+            if not is_nonempty_str(item):
+                errors.append(
+                    f"{path}: 第 {idx} 个 section 第 {item_idx} 条 items 必须是非空字符串"
+                )
+
+
 def validate_stages(stages: object, path: Path, errors: list[str]) -> None:
     if not isinstance(stages, list) or not stages:
         errors.append(f"{path}: stages 必须是非空数组")
@@ -187,6 +218,7 @@ def validate_doc(doc: object, path: Path, errors: list[str]) -> str | None:
         except ValueError:
             errors.append(f"{path}: updatedAt 不是合法日期：{updated_at!r}")
 
+    validate_sections(doc.get("sections"), path, errors)
     validate_stages(doc.get("stages"), path, errors)
     validate_links(doc.get("practiceLinks"), path, errors)
     return slug if isinstance(slug, str) else None

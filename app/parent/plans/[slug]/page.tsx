@@ -75,10 +75,43 @@ export default async function ParentPlanDetailPage({
         <PlanStageTimeline stages={detail.stages} />
       </section>
 
+      {detail.sections.length > 0 && (
+        <section className="mt-5">
+          <div className="flex items-baseline justify-between px-1">
+            <h2 className="text-sm font-medium">执行节奏与原则</h2>
+            <span className="text-[11px] text-muted">可照此执行</span>
+          </div>
+          <div className="mt-3 space-y-3">
+            {detail.sections.map((section) => (
+              <div
+                key={section.id}
+                className="rounded-2xl border border-line bg-white p-4 md:p-5"
+              >
+                <h3 className="text-sm font-medium">{section.title}</h3>
+                <ul className="mt-2.5 space-y-2">
+                  {section.items.map((item, index) => (
+                    <li
+                      key={index}
+                      className="flex gap-2 text-xs leading-5 text-ink/85"
+                    >
+                      <span
+                        className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-brand"
+                        aria-hidden
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="mt-5 rounded-2xl border border-line bg-white p-4 md:p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-sm font-medium">配套练习</h2>
-          <span className="text-[11px] text-muted">进入学生端对应入口</span>
+          <h2 className="text-sm font-medium">相关入口</h2>
+          <span className="text-[11px] text-muted">练习与关联规划</span>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           {detail.practiceLinks.map((link) => (
