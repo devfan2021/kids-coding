@@ -80,6 +80,8 @@ export interface LabQuestionView {
 
 export interface PracticePaperView {
   id: string;
+  paperKind: PaperMeta["paperKind"];
+  backHref: string;
   boardCode: string;
   subjectCode: string;
   level: number;
@@ -101,6 +103,8 @@ export interface PaperCardView {
   href: string;
   title: string;
   moduleCode: string;
+  paperKind: PaperMeta["paperKind"];
+  tags: string[];
   year: number;
   month: number;
   groupCode: string;
@@ -443,17 +447,34 @@ export function toPracticePaper(
   const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return {
     id: paper.id,
+    paperKind: paper.paperKind,
+    backHref:
+      paper.moduleCode === "contest"
+        ? paper.paperKind === "drill"
+          ? "/contest/drill"
+          : paper.paperKind === "mock"
+            ? "/contest/mock"
+            : "/contest/papers"
+        : `/papers?board=${paper.boardCode}&subject=${paper.subjectCode}&level=${paper.level}`,
     boardCode: paper.boardCode,
     subjectCode: paper.subjectCode,
     level: paper.level,
     title: paper.title,
     yearMonth:
       paper.moduleCode === "contest"
-        ? `${paper.year}年`
+        ? paper.paperKind === "drill" || !paper.year
+          ? "刷题练习"
+          : `${paper.year}年`
         : formatYearMonth(paper.year, paper.month),
     levelLabel:
       paper.moduleCode === "contest"
-        ? `${groupName(paper.groupCode)} · ${roundName(paper.roundCode)}${paper.setCode ? ` · 第${paper.setCode}套` : ""}`
+        ? paper.paperKind === "drill"
+          ? paper.tags.length > 0
+            ? paper.tags.join(" · ")
+            : "专项刷题"
+          : paper.paperKind === "mock"
+            ? `${paper.groupCode ? groupName(paper.groupCode) : "信息素养"} · 模拟题${paper.setCode ? ` · 第${paper.setCode}套` : ""}`
+            : `${groupName(paper.groupCode)} · ${roundName(paper.roundCode)}${paper.setCode ? ` · 第${paper.setCode}套` : ""}`
         : levelLabel(paper.level),
     durationMin: paper.durationMin,
     totalScore: paper.totalScore,
@@ -485,9 +506,14 @@ export function toPaperCard(
 ): PaperCardView {
   return {
     id: meta.id,
-    href: `/practice/${meta.id}`,
+    href:
+      meta.paperKind === "drill"
+        ? `/practice/${meta.id}?mode=practice`
+        : `/practice/${meta.id}`,
     title: meta.title,
     moduleCode: meta.moduleCode,
+    paperKind: meta.paperKind,
+    tags: meta.tags,
     year: meta.year,
     month: meta.month,
     groupCode: meta.groupCode,
@@ -495,7 +521,13 @@ export function toPaperCard(
     setCode: meta.setCode,
     levelLabel:
       meta.moduleCode === "contest"
-        ? `${groupName(meta.groupCode)} · ${roundName(meta.roundCode)}${meta.setCode ? ` · 第${meta.setCode}套` : ""}`
+        ? meta.paperKind === "drill"
+          ? meta.tags.length > 0
+            ? meta.tags.join(" · ")
+            : "专项刷题"
+          : meta.paperKind === "mock"
+            ? `${meta.groupCode ? groupName(meta.groupCode) : "信息素养"} · 模拟题${meta.setCode ? ` · 第${meta.setCode}套` : ""}`
+            : `${groupName(meta.groupCode)} · ${roundName(meta.roundCode)}${meta.setCode ? ` · 第${meta.setCode}套` : ""}`
         : levelLabel(meta.level),
     questionCount: meta.questionCount,
     expectedCount: meta.expectedCount,
@@ -524,10 +556,21 @@ export function toAttemptSummaryView(a: AttemptSummary): AttemptSummaryView {
     paperTitle: a.paperTitle,
     meta:
       a.moduleCode === "contest"
-        ? `${a.year}年 · ${groupName(a.groupCode)} · ${roundName(a.roundCode)}`
+        ? a.paperKind === "drill"
+          ? "信息素养 · 刷题"
+          : a.paperKind === "mock"
+            ? `${a.year}年 · ${a.groupCode ? groupName(a.groupCode) : "信息素养"} · 模拟题`
+            : `${a.year}年 · ${groupName(a.groupCode)} · ${roundName(a.roundCode)}`
         : `${formatYearMonth(a.year, a.month)} · ${levelLabel(a.level)}`,
     mode: a.mode,
-    modeLabel: a.mode === "practice" ? "顺序练习" : "真题模考",
+    modeLabel:
+      a.mode === "practice"
+        ? a.paperKind === "drill"
+          ? "刷题练习"
+          : "顺序练习"
+        : a.paperKind === "mock"
+          ? "模拟考试"
+          : "真题模考",
     status: a.status,
     statusLabel: a.status === "submitted" ? "已交卷" : "进行中",
     startedAtLabel: started,

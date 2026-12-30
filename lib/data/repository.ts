@@ -12,6 +12,7 @@ import type {
 
 export interface PaperFilter {
   moduleCode?: string;
+  paperKind?: string;
   boardCode?: string;
   subjectCode?: string;
   level?: number;

@@ -8,7 +8,7 @@
 > **2026-12-30 实现调整（栏目收敛）**：站点定位为自用刷题复习，信息素养首页只保留 4 个入口：真题练习 / 赛事说明 / 规则解读视频 / 官方文件。
 > - 赛事说明与考试大纲合并为「赛事说明」（`data/contest/content/intro.md`），原 `syllabus.md` 已删除；`/contest/syllabus` 保留路由并重定向到 `/contest/intro`。
 > - 「赛事视频」更名为「规则解读视频」，「官方资料」更名为「官方文件」。
-> - 「模拟题」入口下线，`/contest/mock` 保留路由并重定向到 `/contest/materials`；后续有在线模拟题再恢复独立入口。
+> - 「模拟题」入口曾下线；2026-12-30 起按 [contest-practice-design.md](contest-practice-design.md) 恢复为独立练习入口，与「真题练习」「刷题」一起归入首页「刷题」组。
 
 ---
 

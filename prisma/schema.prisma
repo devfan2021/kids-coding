@@ -25,6 +25,8 @@ model User {
 model Paper {
   id               String          @id // 用 slug 作主键，保证重复导入不产生新卷
   moduleCode       String          @default("exam") // exam | contest
+  paperKind        String          @default("real") // real | drill | mock
+  tags             String          @default("[]") // JSON 字符串数组，整套练习集的整体标签
   boardCode        String
   subjectCode      String
   level            Int
@@ -45,7 +47,7 @@ model Paper {
   questions        PaperQuestion[]
   attempts         Attempt[]
 
-  @@unique([moduleCode, boardCode, subjectCode, level, year, month, groupCode, roundCode, setCode])
+  @@index([moduleCode, paperKind])
   @@index([moduleCode, boardCode, subjectCode, level])
 }
 

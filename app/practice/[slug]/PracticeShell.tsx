@@ -318,7 +318,7 @@ export function PracticeShell({
 
   const timeLow = remaining <= 300;
   const editorName = codingEditorName(paper.subjectCode);
-  const backHref = `/papers?board=${paper.boardCode}&subject=${paper.subjectCode}&level=${paper.level}`;
+  const backHref = paper.backHref;
 
   return (
     <div className="min-h-screen pb-24 lg:pb-8">
@@ -335,7 +335,7 @@ export function PracticeShell({
             <p className="truncate text-[13px] font-medium">
               {mode === "practice" && (
                 <span className="mr-1.5 rounded bg-brand-soft px-1.5 py-0.5 text-[10px] font-normal text-brand">
-                  顺序练习
+                  {paper.paperKind === "drill" ? "刷题" : "顺序练习"}
                 </span>
               )}
               {paper.title}

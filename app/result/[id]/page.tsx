@@ -78,7 +78,14 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
   const accuracy = objective.length
     ? Math.round((attempt.correctCount / objective.length) * 100)
     : 0;
-  const backHref = `/papers?board=${paper.boardCode}&subject=${paper.subjectCode}&level=${paper.level}`;
+  const backHref =
+    paper.moduleCode === "contest"
+      ? paper.paperKind === "drill"
+        ? "/contest/drill"
+        : paper.paperKind === "mock"
+          ? "/contest/mock"
+          : "/contest/papers"
+      : `/papers?board=${paper.boardCode}&subject=${paper.subjectCode}&level=${paper.level}`;
   const missing = Math.max(paper.expectedCount - paper.questionCount, 0);
 
   return (

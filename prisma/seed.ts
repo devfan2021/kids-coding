@@ -9,7 +9,10 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 const PAPERS_DIR = join(process.cwd(), "data", "papers");
-const CONTEST_PAPERS_DIR = join(process.cwd(), "data", "contest", "papers");
+const CONTEST_DIR = join(process.cwd(), "data", "contest");
+const CONTEST_PAPERS_DIR = join(CONTEST_DIR, "papers");
+const CONTEST_DRILL_DIR = join(CONTEST_DIR, "drill");
+const CONTEST_MOCK_DIR = join(CONTEST_DIR, "mock");
 
 type JsonOption = { label: string; content?: string; image?: string; isCorrect?: boolean };
 type JsonQuestion = {
@@ -29,6 +32,8 @@ type JsonPaper = {
   paper: {
     slug: string;
     moduleCode?: string;
+    paperKind?: string;
+    tags?: string[];
     boardCode: string;
     subjectCode: string;
     level: number;
@@ -59,9 +64,21 @@ async function seedUser() {
   });
 }
 
-async function importPaper(json: JsonPaper, defaultModuleCode: string) {
+async function importPaper(
+  json: JsonPaper,
+  defaultModuleCode: string,
+  defaultPaperKind = "real",
+) {
   const p = json.paper;
   const moduleCode = p.moduleCode ?? defaultModuleCode;
+  const paperKind = p.paperKind ?? defaultPaperKind;
+  const tags = Array.from(
+    new Set(
+      (Array.isArray(p.tags) ? p.tags : [])
+        .map((tag) => String(tag).trim())
+        .filter(Boolean),
+    ),
+  );
   const groupCode = p.groupCode ?? "";
   const roundCode = p.roundCode ?? "";
   const setCode = p.setCode ?? "";
@@ -72,11 +89,13 @@ async function importPaper(json: JsonPaper, defaultModuleCode: string) {
     where: { id: p.slug },
     update: {
       moduleCode,
+      paperKind,
+      tags: JSON.stringify(tags),
       boardCode: p.boardCode,
       subjectCode: p.subjectCode,
       level: p.level,
-      year: p.year,
-      month: p.month,
+      year: p.year ?? 0,
+      month: p.month ?? 0,
       groupCode,
       roundCode,
       setCode,
@@ -91,11 +110,13 @@ async function importPaper(json: JsonPaper, defaultModuleCode: string) {
     create: {
       id: p.slug,
       moduleCode,
+      paperKind,
+      tags: JSON.stringify(tags),
       boardCode: p.boardCode,
       subjectCode: p.subjectCode,
       level: p.level,
-      year: p.year,
-      month: p.month,
+      year: p.year ?? 0,
+      month: p.month ?? 0,
       groupCode,
       roundCode,
       setCode,
@@ -162,7 +183,7 @@ async function importPaper(json: JsonPaper, defaultModuleCode: string) {
   }
 }
 
-async function importDir(dir: string, defaultModuleCode: string) {
+async function importDir(dir: string, defaultModuleCode: string, defaultPaperKind = "real") {
   if (!existsSync(dir)) return;
   const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
   if (!files.length) {
@@ -171,17 +192,20 @@ async function importDir(dir: string, defaultModuleCode: string) {
   }
   for (const f of files) {
     const json = JSON.parse(readFileSync(join(dir, f), "utf-8")) as JsonPaper;
-    await importPaper(json, defaultModuleCode);
+    await importPaper(json, defaultModuleCode, defaultPaperKind);
+    const kind = json.paper.paperKind ?? defaultPaperKind;
     console.log(
-      `导入 [${defaultModuleCode}] ${json.paper.title} · ${json.questions.length} 题 · ${json.paper.completeness?.status ?? "unknown"}`,
+      `导入 [${defaultModuleCode}/${kind}] ${json.paper.title} · ${json.questions.length} 题 · ${json.paper.completeness?.status ?? "unknown"}`,
     );
   }
 }
 
 async function main() {
   await seedUser();
-  await importDir(PAPERS_DIR, "exam");
-  await importDir(CONTEST_PAPERS_DIR, "contest");
+  await importDir(PAPERS_DIR, "exam", "real");
+  await importDir(CONTEST_PAPERS_DIR, "contest", "real");
+  await importDir(CONTEST_DRILL_DIR, "contest", "drill");
+  await importDir(CONTEST_MOCK_DIR, "contest", "mock");
 }
 
 main()

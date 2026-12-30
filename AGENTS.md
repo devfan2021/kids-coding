@@ -104,6 +104,7 @@ npx prisma db push
   - `cie-python-l1-202606` / `cie-python-l1-202609`：各 37 题 / 100 分 / `complete`（25 单选 + 10 判断 + 2 编程，代码以 `<pre>` 保留换行）
 - **解析器版本** 1.5，支持 MHTML 模板、答案区/解析区图片、选项标号「A、」与「A：」两种写法、按标题识别科目（Scratch/Python/C++/机器人）、`<pre>` 代码块保留换行、被源文档压平的 Python 代码按语句还原为逐行 `<pre>`
 - **在线编程**：Scratch（自托管 scratch-gui）与 Python（浏览器内 Pyodide 0.28.2 + Web Worker + Canvas turtle，服务端不执行用户代码）已接入 `/lab`；草稿自动保存、提交快照、结果页下载与人工确认评分均已上线
+- **信息素养练习入口**：分为「刷题」组（真题练习 / 刷题 / 模拟题）与「赛事资料」组（赛事说明 / 规则解读视频 / 官方文件）；`paperKind` 区分 real / drill / mock，`Paper.tags` 持久化整套标签；`data/contest/papers` 现有 7 套真题，`drill/`、`mock/` 待上传入库（契约见 `docs/contest-practice-design.md`、`docs/contest-import-spec.md`）
 - **未实现**：练习记录 `/me`、PWA、做题后台 `/admin/import`
 - **已知风险**（详见 review.md、incidents.md）：server actions 未校验资源归属（二期前必修）、SQLite 热备份未用 `.backup`、`BASE_PATH` 多处配置；本机 2 核 4GB，浏览器自动化测试必须关闭 Chrome、串行执行，禁止与构建/多实例并行（见 `docs/incidents.md` INC-2026-12-29）
 

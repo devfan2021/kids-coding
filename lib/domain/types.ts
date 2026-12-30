@@ -3,6 +3,7 @@
 export type QuestionType = "single" | "multiple" | "judge" | "coding";
 export type Difficulty = "easy" | "medium" | "hard";
 export type CompletenessStatus = "complete" | "incomplete" | "unknown";
+export type PaperKind = "real" | "drill" | "mock";
 
 export interface Option {
   label: string;
@@ -29,6 +30,8 @@ export interface Question {
 export interface PaperMeta {
   id: string;
   moduleCode: string;
+  paperKind: PaperKind;
+  tags: string[];
   boardCode: string;
   subjectCode: string;
   level: number;
@@ -97,6 +100,7 @@ export interface AttemptSummary {
   paperId: string;
   paperTitle: string;
   moduleCode: string;
+  paperKind: PaperKind;
   boardCode: string;
   subjectCode: string;
   level: number;

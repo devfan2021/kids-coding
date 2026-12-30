@@ -63,6 +63,17 @@ function parseImages(raw: string): string[] {
   }
 }
 
+function parseTags(raw: string): string[] {
+  try {
+    const v = JSON.parse(raw);
+    return Array.isArray(v)
+      ? Array.from(new Set(v.map((tag) => String(tag).trim()).filter(Boolean)))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 type OptionRow = { label: string; content: string; image: string; isCorrect: boolean };
 type QuestionRow = {
   id: string;
@@ -108,6 +119,7 @@ export const paperRepository: PaperRepository = {
       where: {
         status: "published",
         ...(filter.moduleCode ? { moduleCode: filter.moduleCode } : {}),
+        ...(filter.paperKind ? { paperKind: filter.paperKind } : {}),
         ...(filter.boardCode ? { boardCode: filter.boardCode } : {}),
         ...(filter.subjectCode ? { subjectCode: filter.subjectCode } : {}),
         ...(filter.level ? { level: filter.level } : {}),
@@ -121,6 +133,8 @@ export const paperRepository: PaperRepository = {
     return rows.map((r) => ({
       id: r.id,
       moduleCode: r.moduleCode,
+      paperKind: r.paperKind as Paper["paperKind"],
+      tags: parseTags(r.tags),
       boardCode: r.boardCode,
       subjectCode: r.subjectCode,
       level: r.level,
@@ -180,6 +194,8 @@ export const paperRepository: PaperRepository = {
     return {
       id: row.id,
       moduleCode: row.moduleCode,
+      paperKind: row.paperKind as Paper["paperKind"],
+      tags: parseTags(row.tags),
       boardCode: row.boardCode,
       subjectCode: row.subjectCode,
       level: row.level,
@@ -431,6 +447,7 @@ export const attemptRepository: AttemptRepository = {
             id: true,
             title: true,
             moduleCode: true,
+            paperKind: true,
             boardCode: true,
             subjectCode: true,
             level: true,
@@ -460,6 +477,7 @@ export const attemptRepository: AttemptRepository = {
       paperId: r.paperId,
       paperTitle: r.paper.title,
       moduleCode: r.paper.moduleCode,
+      paperKind: r.paper.paperKind as Paper["paperKind"],
       boardCode: r.paper.boardCode,
       subjectCode: r.paper.subjectCode,
       level: r.paper.level,

@@ -11,6 +11,7 @@ import {
 import { CURRENT_USER } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
+import { ContestPaperCard } from "@/components/ContestPaperCard";
 
 export const dynamic = "force-dynamic";
 
@@ -65,6 +66,7 @@ export default async function ContestPapersPage({
 
   const metas = await paperRepository.list({
     moduleCode: "contest",
+    paperKind: "real",
     ...(group ? { groupCode: group } : {}),
     ...(round ? { roundCode: round } : {}),
     ...(year ? { year } : {}),
@@ -159,74 +161,9 @@ export default async function ContestPapersPage({
           </div>
         )}
 
-        {cards.map((c) => {
-          const p = c.progress;
-          const continueHref = p.inProgressAttemptId
-            ? p.inProgressMode === "practice"
-              ? `/practice/${c.id}?mode=practice`
-              : `/practice/${c.id}`
-            : null;
-          return (
-            <article
-              key={c.id}
-              className="rounded-xl border border-line bg-white transition-colors hover:border-brand/40"
-            >
-              <Link
-                href={p.inProgressAttemptId && p.inProgressMode === "practice" ? `/practice/${c.id}?mode=practice` : c.href}
-                prefetch={false}
-                className="flex gap-3 p-3.5 md:p-4"
-              >
-                <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-brand/90 py-2 text-white">
-                  <span className="text-[13px] font-medium leading-tight">{c.year}</span>
-                  <span className="mt-1 rounded bg-white/15 px-1.5 text-[10px] leading-4">真题</span>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-[15px] font-medium leading-6">{c.title}</h2>
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="text-muted">共 {c.questionCount} 题</span>
-                    {c.groupCode && (
-                      <span className="rounded border border-line px-1.5 py-0.5 text-muted">
-                        {groupName(c.groupCode)}
-                      </span>
-                    )}
-                    {c.roundCode && (
-                      <span className="rounded border border-line px-1.5 py-0.5 text-muted">
-                        {roundName(c.roundCode)}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </Link>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3.5 py-2.5 text-[11px] md:px-4">
-                <div className="flex flex-wrap items-center gap-2 text-muted">
-                  {p.submittedCount === 0 && !p.inProgressAttemptId && <span>未开始</span>}
-                  {p.inProgressAttemptId && (
-                    <span className="rounded bg-brand-soft px-1.5 py-0.5 text-brand">进行中</span>
-                  )}
-                  {p.submittedCount > 0 && (
-                    <>
-                      <span>最高分 {p.bestScore} 分</span>
-                      <span>最近得分 {p.latestScore} 分</span>
-                    </>
-                  )}
-                </div>
-                {continueHref ? (
-                  <Link
-                    href={continueHref}
-                    prefetch={false}
-                    className="inline-flex min-h-8 items-center rounded-full bg-brand px-3 text-[11px] font-medium text-white"
-                  >
-                    继续答题
-                  </Link>
-                ) : p.submittedCount > 0 && p.latestAttemptId ? (
-                  <Link href={`/result/${p.latestAttemptId}`} className="text-[11px] text-brand">
-                    查看最近结果
-                  </Link>
-                ) : null}
-              </div>
-            </article>
-          );
-        })}
+        {cards.map((c) => (
+          <ContestPaperCard key={c.id} card={c} />
+        ))}
 
         {pending.map((item) => (
           <article
