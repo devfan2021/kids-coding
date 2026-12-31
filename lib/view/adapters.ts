@@ -545,6 +545,7 @@ export function toPaperCard(
       inProgressMode: null,
       submittedCount: 0,
       bestScore: null,
+      bestAccuracy: null,
       latestScore: null,
       latestAttemptId: null,
       latestMode: null,

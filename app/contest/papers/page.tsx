@@ -79,13 +79,17 @@ export default async function ContestPapersPage({
     user?.role === "learner"
       ? await attemptRepository.paperProgress(user.id, metas.map((m) => m.id))
       : {};
+  const isAdmin = user?.role === "admin";
   const cards = metas.map((m) => toPaperCard(m, progress[m.id], user?.role !== "learner"));
-  const pending = (await loadPending()).filter(
-    (item) =>
-      (!group || item.groupCode === group) &&
-      (!round || item.roundCode === round) &&
-      (!year || item.year === year),
-  );
+  // 待补全卡片与缺题标识属于内部整理状态，仅管理者可见
+  const pending = isAdmin
+    ? (await loadPending()).filter(
+        (item) =>
+          (!group || item.groupCode === group) &&
+          (!round || item.roundCode === round) &&
+          (!year || item.year === year),
+      )
+    : [];
 
   return (
     <main
@@ -169,7 +173,12 @@ export default async function ContestPapersPage({
         )}
 
         {cards.map((c) => (
-          <ContestPaperCard key={c.id} card={c} />
+          <ContestPaperCard
+            key={c.id}
+            card={c}
+            showMissing={isAdmin}
+            showProgress={user?.role === "learner"}
+          />
         ))}
 
         {pending.map((item) => (

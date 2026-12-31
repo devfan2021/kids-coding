@@ -103,7 +103,6 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
           ? "/contest/mock"
           : "/contest/papers"
       : `/papers?board=${paper.boardCode}&subject=${paper.subjectCode}&level=${paper.level}`;
-  const missing = Math.max(paper.expectedCount - paper.questionCount, 0);
   const scoreRatio = maxScore > 0 ? attempt.score / maxScore : 0;
   const scoreTone =
     scoreRatio >= 0.8 ? "text-good" : scoreRatio >= 0.6 ? "text-warn" : "text-rose-500";
@@ -230,12 +229,6 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
             )}
           </div>
         </section>
-      )}
-
-      {paper.completeness === "incomplete" && (
-        <p className="mt-3 rounded-lg border border-warn/40 bg-warn/5 px-3 py-2 text-xs text-warn">
-          本卷缺 {missing} 题，得分仅代表已收录题目。
-        </p>
       )}
 
       <div className="mt-5 flex items-center justify-between">

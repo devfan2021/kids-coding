@@ -124,7 +124,7 @@ export default async function ContestMockPage({
         )}
 
         {cards.map((card) => (
-          <ContestPaperCard key={card.id} card={card} />
+          <ContestPaperCard key={card.id} card={card} showProgress={user?.role === "learner"} />
         ))}
       </section>
     </main>

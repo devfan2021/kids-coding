@@ -1,9 +1,14 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { groupName, roundName } from "@/config/modules";
 import type { PaperCardView } from "@/lib/view/adapters";
 
 interface Props {
   card: PaperCardView;
+  /** 缺题标识只给管理者看，学习者 / 家长 / 游客不展示 */
+  showMissing?: boolean;
+  /** 个人作答进度（未开始 / 进行中 / 答题卡摘要）只给登录的学习者展示 */
+  showProgress?: boolean;
 }
 
 const KIND_LABEL: Record<PaperCardView["paperKind"], string> = {
@@ -24,7 +29,7 @@ const START_LABEL: Record<PaperCardView["paperKind"], string> = {
   drill: "开始刷题",
 };
 
-export function ContestPaperCard({ card }: Props) {
+export function ContestPaperCard({ card, showMissing = false, showProgress = false }: Props) {
   const p = card.progress;
   const isPreview = card.href.startsWith("/preview/");
   const targetHref =
@@ -85,9 +90,14 @@ export function ContestPaperCard({ card }: Props) {
                 第 {card.setCode} 套
               </span>
             )}
-            {card.completeness === "incomplete" && card.paperKind !== "drill" && (
+            {showMissing && card.completeness === "incomplete" && card.paperKind !== "drill" && (
               <span className="rounded border border-warn/40 bg-warn/5 px-1.5 py-0.5 text-warn">
                 缺 {card.missingCount} 题
+              </span>
+            )}
+            {showProgress && p.submittedCount > 0 && p.bestAccuracy !== null && (
+              <span className="rounded border border-brand/30 bg-brand/5 px-1.5 py-0.5 text-brand">
+                最高正确率 {p.bestAccuracy}%
               </span>
             )}
             {visibleTags.map((tag) => (
@@ -102,19 +112,31 @@ export function ContestPaperCard({ card }: Props) {
         </div>
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3.5 py-2.5 text-[11px] md:px-4">
-        <div className="flex flex-wrap items-center gap-2 text-muted">
-          {p.submittedCount === 0 && !p.inProgressAttemptId && <span>未开始</span>}
-          {p.inProgressAttemptId && (
+        <div className="flex flex-wrap items-center gap-3 text-muted">
+          {showProgress && p.submittedCount === 0 && !p.inProgressAttemptId && <span>未开始</span>}
+          {showProgress && p.inProgressAttemptId && (
             <span className="rounded bg-brand-soft px-1.5 py-0.5 text-brand">进行中</span>
           )}
-          {p.submittedCount > 0 && (
+          {showProgress && p.submittedCount > 0 && p.latestAttemptId && (
             <>
-              <span>最高分 {p.bestScore} 分</span>
-              <span>最近得分 {p.latestScore} 分</span>
+              <Link
+                href={`/records/${card.id}`}
+                className="inline-flex items-center gap-1 text-muted hover:text-brand"
+              >
+                <Icon name="history" size={13} />
+                作答记录
+              </Link>
+              <Link
+                href={`/result/${p.latestAttemptId}`}
+                className="inline-flex items-center gap-1 text-muted hover:text-brand"
+              >
+                <Icon name="file-text" size={13} />
+                查看解析
+              </Link>
             </>
           )}
         </div>
-        {continueHref ? (
+        {showProgress && continueHref ? (
           <Link
             href={continueHref}
             prefetch={false}
@@ -122,9 +144,13 @@ export function ContestPaperCard({ card }: Props) {
           >
             继续答题
           </Link>
-        ) : p.submittedCount > 0 && p.latestAttemptId ? (
-          <Link href={`/result/${p.latestAttemptId}`} className="text-[11px] text-brand">
-            查看最近结果
+        ) : showProgress && p.submittedCount > 0 ? (
+          <Link
+            href={targetHref}
+            prefetch={false}
+            className="inline-flex min-h-8 items-center rounded-full border border-brand/50 bg-white px-3 text-[11px] font-medium text-brand"
+          >
+            重新答题
           </Link>
         ) : (
           <Link

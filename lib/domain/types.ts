@@ -94,6 +94,8 @@ export interface PaperProgress {
   inProgressMode: "exam" | "practice" | null;
   submittedCount: number;
   bestScore: number | null;
+  /** 最高正确率（%），按已交卷记录的客观题正确率取最高值；无交卷记录时为 null */
+  bestAccuracy: number | null;
   latestScore: number | null;
   latestAttemptId: string | null;
   latestMode: "exam" | "practice" | null;

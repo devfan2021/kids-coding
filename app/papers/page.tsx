@@ -37,10 +37,11 @@ export default async function PapersPage({
     level,
   });
   const user = await getCurrentUser();
-  const progress =
-    user?.role === "learner"
-      ? await attemptRepository.paperProgress(user.id, metas.map((m) => m.id))
-      : {};
+  const isAdmin = user?.role === "admin";
+  const isLearner = user?.role === "learner";
+  const progress = isLearner
+    ? await attemptRepository.paperProgress(user.id, metas.map((m) => m.id))
+    : {};
   const cards = metas.map((m) => toPaperCard(m, progress[m.id], user?.role !== "learner"));
 
   return (
@@ -117,9 +118,14 @@ export default async function PapersPage({
                     <span className="rounded border border-line px-1.5 py-0.5 text-muted">
                       {board.short}
                     </span>
-                    {c.completeness === "incomplete" && (
+                    {isAdmin && c.completeness === "incomplete" && (
                       <span className="rounded border border-warn/40 bg-warn/5 px-1.5 py-0.5 text-warn">
                         缺 {c.missingCount} 题
+                      </span>
+                    )}
+                    {isLearner && p.submittedCount > 0 && p.bestAccuracy !== null && (
+                      <span className="rounded border border-brand/30 bg-brand/5 px-1.5 py-0.5 text-brand">
+                        最高正确率 {p.bestAccuracy}%
                       </span>
                     )}
                   </div>
@@ -127,21 +133,33 @@ export default async function PapersPage({
               </Link>
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3.5 py-2.5 text-[11px] md:px-4">
-                <div className="flex flex-wrap items-center gap-2 text-muted">
-                  {p.submittedCount === 0 && !p.inProgressAttemptId && <span>未开始</span>}
-                  {p.inProgressAttemptId && (
+                <div className="flex flex-wrap items-center gap-3 text-muted">
+                  {isLearner && p.submittedCount === 0 && !p.inProgressAttemptId && <span>未开始</span>}
+                  {isLearner && p.inProgressAttemptId && (
                     <span className="rounded bg-brand-soft px-1.5 py-0.5 text-brand">
                       进行中{p.inProgressMode === "practice" ? " · 顺序练习" : ""}
                     </span>
                   )}
-                  {p.submittedCount > 0 && (
+                  {isLearner && p.submittedCount > 0 && p.latestAttemptId && (
                     <>
-                      <span>最高分 {p.bestScore} 分</span>
-                      <span>最近得分 {p.latestScore} 分</span>
+                      <Link
+                        href={`/records/${c.id}`}
+                        className="inline-flex items-center gap-1 text-muted hover:text-brand"
+                      >
+                        <Icon name="history" size={13} />
+                        作答记录
+                      </Link>
+                      <Link
+                        href={`/result/${p.latestAttemptId}`}
+                        className="inline-flex items-center gap-1 text-muted hover:text-brand"
+                      >
+                        <Icon name="file-text" size={13} />
+                        查看解析
+                      </Link>
                     </>
                   )}
                 </div>
-                {continueHref ? (
+                {isLearner && continueHref ? (
                   <Link
                     href={continueHref}
                     prefetch={false}
@@ -149,12 +167,13 @@ export default async function PapersPage({
                   >
                     继续答题
                   </Link>
-                ) : p.submittedCount > 0 && p.latestAttemptId ? (
+                ) : isLearner && p.submittedCount > 0 ? (
                   <Link
-                    href={`/result/${p.latestAttemptId}`}
-                    className="text-[11px] text-brand"
+                    href={c.href}
+                    prefetch={false}
+                    className="inline-flex min-h-8 items-center rounded-full border border-brand/50 bg-white px-3 text-[11px] font-medium text-brand"
                   >
-                    查看最近结果
+                    重新答题
                   </Link>
                 ) : null}
               </div>
@@ -163,7 +182,7 @@ export default async function PapersPage({
         })}
       </section>
 
-      {cards.some((c) => c.completeness === "incomplete") && (
+      {isAdmin && cards.some((c) => c.completeness === "incomplete") && (
         <p className="mt-4 text-xs leading-5 text-muted">
           标注「缺 N 题」的卷子缺题原因见导入报告，仍可正常练习，补齐后重新导入会自动转为齐全。
         </p>

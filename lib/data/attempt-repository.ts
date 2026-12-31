@@ -373,6 +373,7 @@ export const attemptRepository: AttemptRepository = {
         inProgressMode: null,
         submittedCount: 0,
         bestScore: null,
+        bestAccuracy: null,
         latestScore: null,
         latestAttemptId: null,
         latestMode: null,
@@ -390,9 +391,25 @@ export const attemptRepository: AttemptRepository = {
         startedAt: true,
         submittedAt: true,
         score: true,
+        correctCount: true,
       },
       orderBy: [{ startedAt: "desc" }],
     });
+
+    // 正确率口径与结果页一致：客观题正确数 / 客观题总数
+    const paperIdsWithAttempt = [...new Set(attempts.map((a) => a.paperId))];
+    const links = paperIdsWithAttempt.length
+      ? await prisma.paperQuestion.findMany({
+          where: { paperId: { in: paperIdsWithAttempt } },
+          select: { paperId: true, question: { select: { type: true } } },
+        })
+      : [];
+    const objectiveCount = new Map<string, number>();
+    for (const link of links) {
+      if (link.question.type === "coding") continue;
+      objectiveCount.set(link.paperId, (objectiveCount.get(link.paperId) ?? 0) + 1);
+    }
+
     for (const a of attempts) {
       const cur = out[a.paperId];
       if (!cur) continue;
@@ -406,6 +423,13 @@ export const attemptRepository: AttemptRepository = {
       }
       cur.submittedCount += 1;
       if (cur.bestScore === null || a.score > cur.bestScore) cur.bestScore = a.score;
+      const objective = objectiveCount.get(a.paperId) ?? 0;
+      if (objective > 0) {
+        const accuracy = Math.round((a.correctCount / objective) * 100);
+        if (cur.bestAccuracy === null || accuracy > cur.bestAccuracy) {
+          cur.bestAccuracy = accuracy;
+        }
+      }
       if (cur.latestAttemptId === null) {
         cur.latestAttemptId = a.id;
         cur.latestScore = a.score;
