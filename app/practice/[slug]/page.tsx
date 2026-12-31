@@ -1,7 +1,13 @@
 import { notFound } from "next/navigation";
 import { CURRENT_USER } from "@/lib/auth";
-import { attemptRepository, paperRepository, studyRepository } from "@/lib/data";
+import {
+  attemptRepository,
+  paperRepository,
+  questionReportRepository,
+  studyRepository,
+} from "@/lib/data";
 import { toPracticePaper } from "@/lib/view/adapters";
+import { groupQuestionReportsByQuestion } from "@/lib/view/question-report";
 import { PracticeShell } from "./PracticeShell";
 
 export const dynamic = "force-dynamic";
@@ -35,6 +41,11 @@ export default async function PracticePage({
   const favorites = (await studyRepository.favoriteIds(CURRENT_USER.id)).filter((id) =>
     paper.questions.some((q) => q.id === id),
   );
+  const reportRows = await questionReportRepository.listForUserPaper(
+    CURRENT_USER.id,
+    paper.id,
+  );
+  const initialReports = groupQuestionReportsByQuestion(reportRows);
 
   return (
     <PracticeShell
@@ -42,6 +53,7 @@ export default async function PracticePage({
       attemptId={attempt.id}
       initialAnswers={draft}
       initialFavorites={favorites}
+      initialReports={initialReports}
       remainingSec={remainingSec}
       initialIndex={initialIndex}
     />

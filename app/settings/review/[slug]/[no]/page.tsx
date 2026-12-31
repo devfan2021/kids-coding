@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { questionReportRepository } from "@/lib/data";
 import { getBankPaper } from "@/lib/data/question-bank";
 import { BASE_PATH } from "@/lib/base-path";
 import { htmlToBlocks } from "@/lib/view/adapters";
+import { toQuestionReportView, type QuestionReportView } from "@/lib/view/question-report";
 import { Blocks } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
 import { DesktopOnlyGate } from "@/components/DesktopOnlyGate";
 import { QuestionEditor, type EditorQuestion } from "@/components/QuestionEditor";
+import { ReportReviewActions } from "@/components/ReportReviewActions";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +49,17 @@ export default async function SettingsReviewQuestionPage({
     question.analysisHtml || question.analysis || "",
     mediaBase,
   );
+  const reportRows = await questionReportRepository.list({
+    paperId: slug,
+    questionNo: no,
+  });
+  const reports = reportRows.map(toQuestionReportView);
+  const pendingReports = reports.filter((r) => r.status === "pending");
+  const orderedReports: QuestionReportView[] = [
+    ...pendingReports,
+    ...reports.filter((r) => r.status !== "pending"),
+  ];
+  const pendingReportIds = pendingReports.map((r) => r.id);
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-5 md:px-6">
@@ -113,6 +127,66 @@ export default async function SettingsReviewQuestionPage({
         </section>
 
         <section className="mt-4 rounded-2xl border border-line bg-white p-4 md:p-5">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-sm font-medium">用户纠错反馈</h2>
+            <span className="text-[11px] text-muted">
+              共 {reports.length} 条
+              {pendingReports.length > 0 ? ` · ${pendingReports.length} 条待处理` : ""}
+            </span>
+          </div>
+          {orderedReports.length === 0 ? (
+            <p className="mt-2 text-[11px] leading-5 text-muted">
+              本题暂无用户反馈。学生可在考试结果页或答题页点击「纠错」提交问题描述。
+            </p>
+          ) : (
+            <ul className="mt-3 space-y-2.5">
+              {orderedReports.map((report) => (
+                <li
+                  key={report.id}
+                  className={`rounded-xl border p-3 ${
+                    report.status === "pending"
+                      ? "border-warn/30 bg-warn/5"
+                      : "border-line bg-page/40"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 ${
+                        report.status === "pending"
+                          ? "bg-warn/10 text-warn"
+                          : report.status === "resolved"
+                            ? "bg-good/10 text-good"
+                            : "bg-page text-muted"
+                      }`}
+                    >
+                      {report.statusLabel}
+                    </span>
+                    <span className="rounded-full bg-white px-1.5 py-0.5 text-muted">
+                      {report.categoryLabel}
+                    </span>
+                    <span className="text-muted">
+                      {report.sourceLabel} · {report.createdAtLabel}
+                    </span>
+                    <span className="ml-auto">
+                      <ReportReviewActions reportId={report.id} status={report.status} />
+                    </span>
+                  </div>
+                  <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-5 text-ink">
+                    {report.detail}
+                  </p>
+                  {report.resolutionNote && (
+                    <p className="mt-1.5 whitespace-pre-wrap break-words text-[11px] leading-5 text-muted">
+                      处理说明：{report.resolutionNote}
+                      {report.resolvedAtLabel ? ` · ${report.resolvedAtLabel}` : ""}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="mt-4 rounded-2xl border border-line bg-white p-4 md:p-5">
           <h2 className="text-sm font-medium">纠错编辑</h2>
           <p className="mt-1 text-[11px] leading-5 text-muted">
             保存流程：写回 JSON（写前自动备份到 backups/question-json/）→ 运行对应校验器 → 校验失败自动回滚 → 通过后 seed 幂等入库 → 本地 git commit。
@@ -122,6 +196,7 @@ export default async function SettingsReviewQuestionPage({
               slug={slug}
               question={editorQuestion}
               allowTypeAndScore={meta.moduleCode !== "exam"}
+              pendingReportIds={pendingReportIds}
             />
           </div>
         </section>

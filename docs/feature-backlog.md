@@ -61,6 +61,7 @@
 | FEAT-012 | `BASE_PATH` 单一事实源 | 现在散落 `.env`、`next.config.mjs`、`lib/base-path.ts`、`deploy.sh`、`ecosystem.config.cjs` 与 nginx，改一处漏一处 404 | 代码侧已统一从 `.env` / 环境变量读取；nginx location 仍需与 `.env` 一致（已在 deploy/README 说明） | 已完成 |
 | FEAT-013 | 收藏移除语义修正 | `removeFavoriteAction` 实际调用 `toggleFavorite`，收藏已删时再次触发会反向新增 | 已拆分为幂等的 `addFavorite` / `removeFavorite`（review F4） | 已完成 |
 | FEAT-014 | 设置入口（仅 PC） | 清理做题记录（全量 + 二次确认）、数据备份与下载、题目纠错审核与在线入库 | 已在 `/settings` 上线；入口为首页齿轮 icon（≥1024px 显示），设计见 [settings-module-design.md](settings-module-design.md) | 已完成 |
+| FEAT-015 | 题目纠错反馈闭环 | 学生在结果页/答题页提交纠错，维护者在后台看到带来源的待处理队列，修复题目后自动标记已修正或归档无需修改 | 新增 `QuestionReport` 数据模型与反馈组件；处理复用 `saveQuestionAction` 同一套 JSON 写回/校验/seed 流程，设计见 [question-correction-design.md](question-correction-design.md) | 已完成 |
 
 ### 验收要点（已完成项）
 
@@ -68,6 +69,7 @@
 - **FEAT-012**：修改 `BASE_PATH` 时只改 `.env`（以及服务器 nginx location），构建与部署代码不再维护重复默认值；现有部署不受影响。
 - **FEAT-013**：取消收藏接口幂等，重复调用不会重新收藏；收藏页状态与数据库一致。
 - **FEAT-014**：设置入口仅 PC 可见；清理做题记录需输入确认且保留收藏；备份可生成/下载；题目纠错写回 JSON 后经校验与 seed 入库，失败自动回滚。
+- **FEAT-015**：结果页与答题页每题可提交纠错反馈（来源、类型、描述、已提交状态）；后台 `/settings/review` 汇总待处理队列与各卷/各题数量；单题页保存修正后对应 pending 反馈标为已修正并记录处理说明，校验失败时反馈保持待处理；可标记无需修改并重新打开；清理做题记录不删除反馈。
 
 ## 已完成补充（2026-12-31）
 

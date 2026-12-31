@@ -20,6 +20,7 @@ model User {
   scratchSubmissions ScratchSubmission[]
   pythonDrafts       PythonDraft[]
   pythonSubmissions  PythonSubmission[]
+  questionReports    QuestionReport[]
 }
 
 model Paper {
@@ -46,6 +47,7 @@ model Paper {
   createdAt        DateTime        @default(now())
   questions        PaperQuestion[]
   attempts         Attempt[]
+  questionReports  QuestionReport[]
 
   @@index([moduleCode, paperKind])
   @@index([moduleCode, boardCode, subjectCode, level])
@@ -70,6 +72,7 @@ model Question {
   scratchSubmissions ScratchSubmission[]
   pythonDrafts       PythonDraft[]
   pythonSubmissions  PythonSubmission[]
+  questionReports    QuestionReport[]
 }
 
 model QuestionOption {
@@ -213,4 +216,31 @@ model PythonSubmission {
 
   @@index([userId, attemptId, questionId, createdAt])
   @@index([userId, questionId])
+}
+
+/// 用户提交的题目纠错反馈：结果页/答题页为来源，维护者后台统一处理
+/// attemptId 仅记录上下文，不设外键，避免清理做题记录时连带删除反馈
+model QuestionReport {
+  id             String    @id @default(cuid())
+  userId         String
+  paperId        String
+  questionId     String
+  questionNo     Int
+  source         String    // result | practice
+  attemptId      String?
+  category       String    @default("other") // stem | options | answer | analysis | image | coding | other
+  detail         String
+  status         String    @default("pending") // pending | resolved | dismissed
+  resolutionNote String    @default("")
+  resolvedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  paper          Paper     @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  question       Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([paperId, status])
+  @@index([status, createdAt])
+  @@index([questionId])
+  @@index([userId, paperId])
 }

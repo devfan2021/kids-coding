@@ -1,4 +1,9 @@
 import type { ParentPlan } from "@/lib/domain/parent-plan";
+import type {
+  CreateQuestionReportInput,
+  QuestionReportRecord,
+  QuestionReportStatus,
+} from "@/lib/domain/question-report";
 import type { ScratchSubmissionCheck } from "@/lib/domain/scratch-grading";
 import type {
   AnswerRecord,
@@ -86,6 +91,33 @@ export interface StudyRepository {
   removeFavorite(userId: string, questionId: string): Promise<void>;
   /** 返回切换后的状态：true 表示已收藏 */
   toggleFavorite(userId: string, questionId: string): Promise<boolean>;
+}
+
+export interface QuestionReportFilter {
+  status?: QuestionReportStatus;
+  paperId?: string;
+  questionNo?: number;
+  userId?: string;
+  limit?: number;
+}
+
+/** 用户题目纠错反馈：结果页/答题页提交，维护者后台统一处理 */
+export interface QuestionReportRepository {
+  create(userId: string, input: CreateQuestionReportInput): Promise<QuestionReportRecord>;
+  get(id: string): Promise<QuestionReportRecord | null>;
+  list(filter?: QuestionReportFilter): Promise<QuestionReportRecord[]>;
+  listForUserPaper(userId: string, paperId: string): Promise<QuestionReportRecord[]>;
+  listByIds(ids: string[]): Promise<QuestionReportRecord[]>;
+  pendingCountByPaper(): Promise<Record<string, number>>;
+  pendingTotal(): Promise<number>;
+  /** 更新反馈状态：pending / resolved / dismissed；回到 pending 时清空处理说明与时间 */
+  setStatus(
+    id: string,
+    status: QuestionReportStatus,
+    resolutionNote?: string,
+  ): Promise<QuestionReportRecord>;
+  /** 批量把仍处于 pending 的反馈标记为 resolved，返回更新条数 */
+  resolveMany(ids: string[], resolutionNote?: string): Promise<number>;
 }
 
 export interface ScratchDraftMeta {

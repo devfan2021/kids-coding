@@ -3,12 +3,14 @@ import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
 import { CodingScoreForm } from "@/components/CodingScoreForm";
 import { Icon } from "@/components/Icon";
+import { QuestionReportButton } from "@/components/QuestionReportButton";
 import { getCurrentUserId } from "@/lib/auth";
 import { BASE_PATH } from "@/lib/base-path";
 import {
   attemptRepository,
   paperRepository,
   pythonSubmissionRepository,
+  questionReportRepository,
   scratchSubmissionRepository,
 } from "@/lib/data";
 import { formatDuration } from "@/lib/domain/format";
@@ -19,6 +21,7 @@ import {
   type ResultSubmissionInput,
 } from "@/lib/view/adapters";
 import { accentTheme, paperAccent } from "@/lib/view/theme";
+import { groupQuestionReportsByQuestion } from "@/lib/view/question-report";
 import { ResultToolbar } from "./ResultToolbar";
 
 export const dynamic = "force-dynamic";
@@ -69,6 +72,8 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
       createdAt: s.createdAt,
     };
   }
+  const reportRows = await questionReportRepository.listForUserPaper(userId, paper.id);
+  const reportsByQuestion = groupQuestionReportsByQuestion(reportRows);
   const questions = toResultQuestions(paper, map, submissionMap, pythonSubmissionMap);
   const typeStats = buildTypeStats(questions);
 
@@ -266,6 +271,16 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                             ? "待确认"
                             : "待自评"}
                 </span>
+              </span>
+              <span className="ml-auto">
+                <QuestionReportButton
+                  paperId={paper.id}
+                  questionId={q.id}
+                  questionNo={q.no}
+                  source="result"
+                  attemptId={attempt.id}
+                  initialReports={reportsByQuestion[q.id] ?? []}
+                />
               </span>
             </div>
 

@@ -5,19 +5,24 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Blocks } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
+import { QuestionReportButton } from "@/components/QuestionReportButton";
 import { BASE_PATH } from "@/lib/base-path";
 import { accentTheme, paperAccent } from "@/lib/view/theme";
 import { formatDuration } from "@/lib/domain/format";
 import { codingEditorName } from "@/lib/domain/python";
 import type { PracticePaperView, QuestionView } from "@/lib/view/adapters";
+import type { QuestionReportView } from "@/lib/view/question-report";
 import { toggleFavoriteAction } from "@/app/actions";
 import { saveAnswerAction, submitAttemptAction } from "./actions";
+
+const EMPTY_REPORTS: QuestionReportView[] = [];
 
 interface Props {
   paper: PracticePaperView;
   attemptId: string;
   initialAnswers: Record<string, string[]>;
   initialFavorites: string[];
+  initialReports: Record<string, QuestionReportView[]>;
   remainingSec: number;
   initialIndex: number;
 }
@@ -50,6 +55,7 @@ export function PracticeShell({
   attemptId,
   initialAnswers,
   initialFavorites,
+  initialReports,
   remainingSec,
   initialIndex,
 }: Props) {
@@ -74,6 +80,8 @@ export function PracticeShell({
   const [submitDialogOpen, setSubmitDialogOpen] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>(initialFavorites);
+  const [reportsByQuestion, setReportsByQuestion] =
+    useState<Record<string, QuestionReportView[]>>(initialReports);
 
   const question = paper.questions[index];
   const answeredCount = useMemo(
@@ -437,6 +445,23 @@ export function PracticeShell({
               <span className="text-muted">{question.difficultyLabel}</span>
               <span className="text-line">|</span>
               <span className="text-muted">第 {question.no} 题 · {question.score} 分</span>
+              <span className="ml-auto">
+                <QuestionReportButton
+                  key={`${paper.id}-${question.id}`}
+                  paperId={paper.id}
+                  questionId={question.id}
+                  questionNo={question.no}
+                  source="practice"
+                  attemptId={attemptId}
+                  initialReports={reportsByQuestion[question.id] ?? EMPTY_REPORTS}
+                  onSubmitted={(report) =>
+                    setReportsByQuestion((prev) => ({
+                      ...prev,
+                      [question.id]: [report, ...(prev[question.id] ?? [])],
+                    }))
+                  }
+                />
+              </span>
             </div>
 
             <Blocks blocks={question.blocks} className="mt-3" />

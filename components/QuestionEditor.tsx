@@ -43,10 +43,12 @@ export function QuestionEditor({
   slug,
   question,
   allowTypeAndScore,
+  pendingReportIds = [],
 }: {
   slug: string;
   question: EditorQuestion;
   allowTypeAndScore: boolean;
+  pendingReportIds?: string[];
 }) {
   const router = useRouter();
   const [type, setType] = useState(question.type);
@@ -66,6 +68,7 @@ export function QuestionEditor({
         ],
   );
   const [result, setResult] = useState<SaveQuestionResult | null>(null);
+  const [resolutionNote, setResolutionNote] = useState("");
   const [pending, startTransition] = useTransition();
 
   const objective = type !== "coding";
@@ -108,9 +111,19 @@ export function QuestionEditor({
       options: objective ? options.map((o) => ({ ...o })) : [],
     };
     startTransition(async () => {
-      const res = await saveQuestionAction(slug, question.no, patch);
+      const res = await saveQuestionAction(
+        slug,
+        question.no,
+        patch,
+        pendingReportIds.length > 0
+          ? { reportIds: pendingReportIds, resolutionNote }
+          : undefined,
+      );
       setResult(res);
-      if (res.ok) router.refresh();
+      if (res.ok) {
+        setResolutionNote("");
+        router.refresh();
+      }
     });
   };
 
@@ -270,6 +283,25 @@ export function QuestionEditor({
           className={`${fieldClass} mt-1 font-mono`}
         />
       </label>
+
+      {pendingReportIds.length > 0 && (
+        <label className="block rounded-xl border border-warn/30 bg-warn/5 p-3">
+          <span className="block text-[11px] font-medium text-warn">
+            保存成功后将同时处理本题 {pendingReportIds.length} 条待处理反馈
+          </span>
+          <span className="mt-0.5 block text-[11px] leading-5 text-muted">
+            这些反馈会标记为「已修正」，并记录下面的处理说明（可选）。
+          </span>
+          <textarea
+            value={resolutionNote}
+            onChange={(e) => setResolutionNote(e.target.value)}
+            rows={2}
+            maxLength={500}
+            placeholder="例如：已修正正确答案；已补充解析说明…"
+            className={`${fieldClass} mt-2`}
+          />
+        </label>
+      )}
 
       <div className="flex flex-wrap items-center gap-3">
         <button

@@ -194,7 +194,11 @@ clearUserData(userId: string): Promise<{ attempts: number; drafts: number; submi
 
 校验失败 → 恢复 `.bak`，向前端返回校验器错误信息（不落库）。入库成功 → 自动 `git add data/... && git commit` 到本地 main，提示维护者 push（见决策 D5）。
 
-#### 4.3.3 与 `/admin/import` 的关系
+#### 4.3.3 学生纠错反馈整合（2026-12-31 增补）
+
+结果页与答题页新增「纠错」入口，用户提交的反馈进入 `QuestionReport` 表；维护者在 `/settings/review` 汇总队列、试卷页与单题页查看并处理。处理方式复用本节既有编辑/写回/校验/seed 链路：保存成功同时将该题待处理反馈标为 `resolved`，或选择「标记无需修改」归档为 `dismissed` 并记录说明，可重新打开。详见 [question-correction-design.md](question-correction-design.md)。
+
+#### 4.3.4 与 `/admin/import` 的关系
 
 - `/admin/import`（可视化导入新卷的校对页）仍暂不纳入一期。
 - 本设计的纠错审核是「**修正已入库卷的已有题**」，与「导入新卷」是两条路径；二者后续可合并到同一「内容维护」板块，但本次只做纠错，不做导入。
@@ -231,7 +235,7 @@ clearUserData(userId: string): Promise<{ attempts: number; drafts: number; submi
 
 ### 6.1 Prisma schema
 
-**无新增表**。纠错直接写 `data/*.json`（唯一事实来源），审计靠 git 提交历史，不额外建「纠错记录」表。清理/备份不涉及 schema 变更。
+题库纠错本身仍直接写 `data/*.json`（唯一事实来源），审计靠 git 提交历史；2026-12-31 增补学生纠错反馈后新增 `QuestionReport` 表记录来源页面、类型、描述、状态（`pending` / `resolved` / `dismissed`）、处理说明与时间，并关联 `User` / `Paper` / `Question`（`attemptId` 仅作上下文字符串，不设外键）。详见 [question-correction-design.md](question-correction-design.md)。清理/备份逻辑不删除反馈。
 
 ### 6.2 仓储接口扩展
 
@@ -307,6 +311,7 @@ saveQuestionAction(slug, no, patch): Promise<{ ok: boolean; report?: string }>
 - [x] 校验通过后 seed 入库，页面与答题页读到修正后的题，旧答案引用不破。
 - [x] 入库后产生本地 git commit；移动端（<1024px）显示「请在电脑上操作」，编辑与危险操作区块在 PC 断点以下隐藏。
 - [x] `npm run build` 通过；`validate:data` 通过；现有 9 套考级卷、9 套信息素养真题、9 套刷题集不受影响。
+- [x] 结果页/答题页可提交纠错反馈，后台汇总队列可查看，保存修正后自动标记反馈已修正，也可归档为无需修改并重新打开（详见 [question-correction-design.md](question-correction-design.md)）。
 
 ---
 
