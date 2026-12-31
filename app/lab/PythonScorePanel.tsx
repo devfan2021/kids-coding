@@ -127,7 +127,7 @@ export function PythonScorePanel({
                   </pre>
                 )}
                 {evaluation.stderr && (
-                  <pre className="whitespace-pre-wrap break-words rounded-lg bg-white p-2 text-[11px] leading-5 text-red-600">
+                  <pre className="whitespace-pre-wrap break-words rounded-lg bg-white p-2 text-[11px] leading-5 text-rose-600">
                     {evaluation.stderr}
                   </pre>
                 )}
@@ -187,7 +187,7 @@ export function PythonScorePanel({
               </button>
             </div>
             {confirmError && (
-              <p role="alert" className="mt-2 text-[11px] text-red-600">
+              <p role="alert" className="mt-2 text-[11px] text-rose-600">
                 {confirmError}
               </p>
             )}

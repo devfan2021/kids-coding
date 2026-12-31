@@ -1,19 +1,24 @@
 import Link from "next/link";
 import { CONTEST_GROUPS, CONTEST_MODULE } from "@/config/modules";
+import { Icon } from "@/components/Icon";
+import { accentTheme } from "@/lib/view/theme";
 
 const PRACTICE_ITEMS = CONTEST_MODULE.menu.filter((item) => item.kind === "practice");
 const CONTENT_ITEMS = CONTEST_MODULE.menu.filter((item) => item.kind === "content");
 
 export default function ContestHomePage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:max-w-4xl md:px-6">
+    <main
+      className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:max-w-4xl md:px-6"
+      style={accentTheme(CONTEST_MODULE.color)}
+    >
       <header className="flex items-center gap-3">
         <Link
           href="/"
           aria-label="返回"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs tracking-wide text-muted">信息素养</p>
@@ -21,7 +26,12 @@ export default function ContestHomePage() {
         </div>
       </header>
 
-      <section className="mt-4 rounded-2xl bg-gradient-to-br from-brand to-indigo-700 p-5 text-white md:p-6">
+      <section
+        className="mt-4 rounded-2xl p-5 text-white md:p-6"
+        style={{
+          background: `linear-gradient(135deg, ${CONTEST_MODULE.color}, #0f766e)`,
+        }}
+      >
         <p className="text-xs text-white/80">2026 · 算法应用主题赛</p>
         <h2 className="mt-1 text-xl font-semibold md:text-2xl">算法赋能文化，编程传承文明</h2>
         <p className="mt-2 text-sm leading-6 text-white/85">
@@ -75,19 +85,36 @@ function MenuCard({
   return (
     <Link
       href={item.path}
-      className="group flex min-h-24 flex-col justify-between rounded-xl border border-line bg-white p-4 transition-colors hover:border-brand/40"
+      className="group flex min-h-24 flex-col justify-between rounded-xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-sm"
     >
       <div>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-[15px] font-medium">{item.name}</h3>
-          <span className="text-[10px] text-muted">
+          <div className="flex items-center gap-2">
+            <span
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+              style={{
+                backgroundColor: `${CONTEST_MODULE.color}14`,
+                color: CONTEST_MODULE.color,
+              }}
+            >
+              <Icon name={item.icon} size={16} />
+            </span>
+            <h3 className="text-[15px] font-medium">{item.name}</h3>
+          </div>
+          <span
+            className={`rounded-full px-2 py-0.5 text-[10px] ${
+              item.kind === "practice"
+                ? "bg-brand-soft text-brand"
+                : "bg-page text-muted"
+            }`}
+          >
             {item.kind === "practice" ? "练习入口" : "内容"}
           </span>
         </div>
         <p className="mt-1.5 text-xs leading-5 text-muted">{item.description}</p>
       </div>
-      <span className="mt-3 text-xs text-brand opacity-80 transition-opacity group-hover:opacity-100">
-        进入 →
+      <span className="mt-3 inline-flex items-center gap-1 text-xs text-brand opacity-80 transition-opacity group-hover:opacity-100">
+        进入 <Icon name="arrow-right" size={13} />
       </span>
     </Link>
   );

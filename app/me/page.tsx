@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { CURRENT_USER } from "@/lib/auth";
 import { attemptRepository } from "@/lib/data";
 import { toAttemptSummaryView } from "@/lib/view/adapters";
@@ -20,7 +21,7 @@ export default async function MePage() {
           aria-label="返回"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
           <h1 className="text-base font-medium">练习记录</h1>
@@ -29,13 +30,17 @@ export default async function MePage() {
             {inProgress.length > 0 ? ` · 进行中 ${inProgress.length} 次` : ""}
           </p>
         </div>
-        <Link href="/wrong" className="text-xs text-muted">
+        <Link href="/wrong" className="inline-flex items-center gap-1 text-xs text-muted">
+          <Icon name="x-circle" size={14} />
           错题本
         </Link>
       </header>
 
       {attempts.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-line bg-white px-5 py-12 text-center">
+          <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+            <Icon name="history" size={20} />
+          </span>
           <p className="text-sm">还没有练习记录</p>
           <p className="mt-1 text-xs text-muted">
             完成一套真题后，这里会记录每次得分、用时和状态。
@@ -59,12 +64,16 @@ export default async function MePage() {
                   </p>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] ${
+                  className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] ${
                     a.status === "in_progress"
                       ? "bg-brand-soft text-brand"
                       : "bg-good/10 text-good"
                   }`}
                 >
+                  <Icon
+                    name={a.status === "in_progress" ? "timer" : "check-circle"}
+                    size={12}
+                  />
                   {a.statusLabel}
                 </span>
               </div>

@@ -79,7 +79,7 @@ export function CodingScoreForm({
         </button>
       </div>
 
-      {error && <p className="mt-1 text-[11px] text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-[11px] text-rose-600">{error}</p>}
     </div>
   );
 }

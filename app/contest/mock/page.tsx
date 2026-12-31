@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { CONTEST_GROUPS } from "@/config/modules";
+import { CONTEST_GROUPS, CONTEST_MODULE } from "@/config/modules";
+import { Icon } from "@/components/Icon";
+import { accentTheme } from "@/lib/view/theme";
 import { CURRENT_USER } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
@@ -49,7 +51,10 @@ export default async function ContestMockPage({
   const cards = metas.map((m) => toPaperCard(m, progress[m.id]));
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 md:max-w-4xl md:px-6">
+    <main
+      className="mx-auto w-full max-w-3xl px-4 pb-16 md:max-w-4xl md:px-6"
+      style={accentTheme(CONTEST_MODULE.color)}
+    >
       <header className="sticky top-0 z-10 -mx-4 border-b border-line bg-page/95 px-4 pb-3 pt-4 backdrop-blur md:-mx-6 md:px-6">
         <div className="flex items-center gap-3">
           <Link
@@ -57,7 +62,7 @@ export default async function ContestMockPage({
             className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
             aria-label="返回"
           >
-            ←
+            <Icon name="chevron-left" size={18} />
           </Link>
           <div className="min-w-0">
             <h1 className="truncate text-base font-medium">信息素养 · 模拟题</h1>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
 import { CodingScoreForm } from "@/components/CodingScoreForm";
+import { Icon } from "@/components/Icon";
 import { getCurrentUserId } from "@/lib/auth";
 import { BASE_PATH } from "@/lib/base-path";
 import {
@@ -17,6 +18,7 @@ import {
   toResultQuestions,
   type ResultSubmissionInput,
 } from "@/lib/view/adapters";
+import { accentTheme, paperAccent } from "@/lib/view/theme";
 import { ResultToolbar } from "./ResultToolbar";
 
 export const dynamic = "force-dynamic";
@@ -87,16 +89,25 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
           : "/contest/papers"
       : `/papers?board=${paper.boardCode}&subject=${paper.subjectCode}&level=${paper.level}`;
   const missing = Math.max(paper.expectedCount - paper.questionCount, 0);
+  const scoreRatio = maxScore > 0 ? attempt.score / maxScore : 0;
+  const scoreTone =
+    scoreRatio >= 0.8 ? "text-good" : scoreRatio >= 0.6 ? "text-warn" : "text-rose-500";
+  const accuracyTone = accuracyTextTone(accuracy);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6">
+    <main
+      className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6"
+      style={accentTheme(
+        paperAccent(paper.moduleCode, paper.boardCode, paper.subjectCode),
+      )}
+    >
       <div className="flex items-center gap-3">
         <Link
           href={backHref}
           aria-label="返回列表"
           className="no-print flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-base font-medium">
@@ -109,12 +120,18 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
 
       <section className="mt-4 rounded-2xl border border-line bg-white p-5">
         <div className="flex items-end gap-2">
-          <span className="text-3xl font-semibold tabular-nums">{attempt.score}</span>
+          <span className={`text-3xl font-semibold tabular-nums ${scoreTone}`}>
+            {attempt.score}
+          </span>
           <span className="pb-1 text-sm text-muted">/ {maxScore} 分</span>
         </div>
         <div className="mt-4 grid grid-cols-3 divide-x divide-line text-center">
-          <Stat label="正确率" value={`${accuracy}%`} />
-          <Stat label="正确题数" value={`${attempt.correctCount}/${objective.length}`} />
+          <Stat label="正确率" value={`${accuracy}%`} valueClass={accuracyTone} />
+          <Stat
+            label="正确题数"
+            value={`${attempt.correctCount}/${objective.length}`}
+            valueClass="text-good"
+          />
           <Stat label="用时" value={formatDuration(attempt.elapsedSec)} />
         </div>
         {pendingCoding.length > 0 && (
@@ -138,13 +155,15 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-xs font-medium">{stat.typeLabel}</span>
-                  <span className="text-sm font-semibold tabular-nums text-brand">
+                  <span
+                    className={`text-sm font-semibold tabular-nums ${accuracyTextTone(stat.accuracy)}`}
+                  >
                     {stat.accuracy}%
                   </span>
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
                   <div
-                    className="h-full rounded-full bg-brand"
+                    className={`h-full rounded-full ${accuracyBarTone(stat.accuracy)}`}
                     style={{ width: `${stat.accuracy}%` }}
                   />
                 </div>
@@ -158,7 +177,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                     {stat.wrongNos.map((no, i) => (
                       <span key={no}>
                         {i > 0 ? "、" : ""}
-                        <a href={`#q-${no}`} className="text-red-600 underline-offset-2 hover:underline">
+                        <a href={`#q-${no}`} className="text-rose-500 underline-offset-2 hover:underline">
                           第 {no} 题
                         </a>
                       </span>
@@ -226,23 +245,27 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                   q.status === "correct"
                     ? "text-good"
                     : q.status === "wrong"
-                      ? "font-medium text-red-600"
+                      ? "font-medium text-rose-500"
                       : q.status === "scored"
                         ? "text-brand"
                         : "text-muted"
                 }
               >
-                {q.status === "correct"
-                  ? "正确"
-                  : q.status === "wrong"
-                    ? "错误"
-                    : q.status === "unknown"
-                      ? "未提供答案"
-                      : q.status === "scored"
-                        ? `已评 ${q.manualScore}/${q.score} 分`
-                        : q.submission || q.pythonSubmission
-                          ? "待确认"
-                          : "待自评"}
+                <span className="inline-flex items-center gap-1">
+                  {q.status === "correct" && <Icon name="check-circle" size={13} />}
+                  {q.status === "wrong" && <Icon name="x-circle" size={13} />}
+                  {q.status === "correct"
+                    ? "正确"
+                    : q.status === "wrong"
+                      ? "错误"
+                      : q.status === "unknown"
+                        ? "未提供答案"
+                        : q.status === "scored"
+                          ? `已评 ${q.manualScore}/${q.score} 分`
+                          : q.submission || q.pythonSubmission
+                            ? "待确认"
+                            : "待自评"}
+                </span>
               </span>
             </div>
 
@@ -289,7 +312,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                       </pre>
                     )}
                     {q.pythonSubmission.stderr && (
-                      <pre className="mt-2 max-h-32 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-white p-2 text-[11px] leading-5 text-red-600">
+                      <pre className="mt-2 max-h-32 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-white p-2 text-[11px] leading-5 text-rose-600">
                         {q.pythonSubmission.stderr}
                       </pre>
                     )}
@@ -328,8 +351,8 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                     <ul className="mt-2 space-y-1 text-[11px] leading-5">
                       {q.submission.checks.map((c) => (
                         <li key={c.id} className="flex gap-2">
-                          <span className={c.passed ? "text-good" : "text-muted"}>
-                            {c.passed ? "✓" : "✗"}
+                          <span className={c.passed ? "text-good" : "text-rose-500"}>
+                            <Icon name={c.passed ? "check-circle" : "x-circle"} size={14} />
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className={c.passed ? "text-ink" : "text-muted"}>
@@ -376,10 +399,26 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function accuracyTextTone(accuracy: number): string {
+  return accuracy >= 80 ? "text-good" : accuracy >= 60 ? "text-warn" : "text-rose-500";
+}
+
+function accuracyBarTone(accuracy: number): string {
+  return accuracy >= 80 ? "bg-good" : accuracy >= 60 ? "bg-warn" : "bg-rose-500";
+}
+
+function Stat({
+  label,
+  value,
+  valueClass = "",
+}: {
+  label: string;
+  value: string;
+  valueClass?: string;
+}) {
   return (
     <div className="px-2">
-      <p className="text-[13px] font-medium tabular-nums">{value}</p>
+      <p className={`text-[13px] font-medium tabular-nums ${valueClass}`}>{value}</p>
       <p className="mt-0.5 text-[11px] text-muted">{label}</p>
     </div>
   );

@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { backupAction } from "@/app/settings/actions";
+import { Icon } from "@/components/Icon";
 import { BASE_PATH } from "@/lib/base-path";
 
 export interface BackupItemView {
@@ -27,18 +28,24 @@ export function BackupCard({ backups }: { backups: BackupItemView[] }) {
   return (
     <div className="rounded-2xl border border-line bg-white p-4 md:p-5">
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-sm font-medium">数据备份</h3>
-          <p className="mt-1 text-xs leading-5 text-muted">
-            在线热备份 SQLite（完整性校验通过后落盘），保留最近 10 份；备份不含 .uploads 草稿文件。
-          </p>
+        <div className="flex items-start gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+            <Icon name="download" size={18} />
+          </span>
+          <div>
+            <h3 className="text-sm font-medium">数据备份</h3>
+            <p className="mt-1 text-xs leading-5 text-muted">
+              在线热备份 SQLite（完整性校验通过后落盘），保留最近 10 份；备份不含 .uploads 草稿文件。
+            </p>
+          </div>
         </div>
         <button
           type="button"
           onClick={onBackup}
           disabled={pending}
-          className="shrink-0 min-h-9 rounded-full bg-brand px-4 text-xs font-medium text-white disabled:opacity-50"
+          className="inline-flex shrink-0 min-h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-xs font-medium text-white disabled:opacity-50"
         >
+          <Icon name="download" size={13} />
           {pending ? "备份中…" : "立即备份"}
         </button>
       </div>
@@ -48,7 +55,7 @@ export function BackupCard({ backups }: { backups: BackupItemView[] }) {
           className={`mt-3 max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-lg border px-3 py-2 text-[11px] leading-5 ${
             message.ok
               ? "border-good/30 bg-good/5 text-good"
-              : "border-red-200 bg-red-50 text-red-600"
+              : "border-rose-200 bg-rose-50 text-rose-600"
           }`}
         >
           {message.text}

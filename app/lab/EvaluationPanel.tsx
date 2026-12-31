@@ -173,7 +173,7 @@ export function EvaluationPanel({
               </button>
             </div>
             {confirmError && (
-              <p role="alert" className="mt-2 text-[11px] text-red-600">
+              <p role="alert" className="mt-2 text-[11px] text-rose-600">
                 {confirmError}
               </p>
             )}

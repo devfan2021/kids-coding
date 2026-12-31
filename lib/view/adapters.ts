@@ -80,6 +80,7 @@ export interface LabQuestionView {
 
 export interface PracticePaperView {
   id: string;
+  moduleCode: string;
   paperKind: PaperMeta["paperKind"];
   backHref: string;
   boardCode: string;
@@ -447,6 +448,7 @@ export function toPracticePaper(
   const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return {
     id: paper.id,
+    moduleCode: paper.moduleCode,
     paperKind: paper.paperKind,
     backHref:
       paper.moduleCode === "contest"

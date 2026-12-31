@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { CURRENT_USER } from "@/lib/auth";
 import { attemptRepository } from "@/lib/data";
 import { listBackups } from "@/lib/data/maintenance";
@@ -34,7 +35,7 @@ export default async function SettingsPage() {
           aria-label="返回"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs tracking-wide text-muted">维护者入口</p>
@@ -66,15 +67,22 @@ export default async function SettingsPage() {
           </div>
           <Link
             href="/settings/review"
-            className="mt-2 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-brand/40 md:p-5"
+            className="mt-2 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-sm md:p-5"
           >
-            <div>
-              <h3 className="text-sm font-medium">题目纠错审核与重新入库</h3>
-              <p className="mt-1 text-xs leading-5 text-muted">
-                浏览考级与信息素养题库，在线修正题干 / 选项 / 答案 / 解析后写回 JSON，自动校验并重新入库。
-              </p>
+            <div className="flex items-start gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <Icon name="pencil" size={18} />
+              </span>
+              <div>
+                <h3 className="text-sm font-medium">题目纠错审核与重新入库</h3>
+                <p className="mt-1 text-xs leading-5 text-muted">
+                  浏览考级与信息素养题库，在线修正题干 / 选项 / 答案 / 解析后写回 JSON，自动校验并重新入库。
+                </p>
+              </div>
             </div>
-            <span className="shrink-0 text-sm text-brand">进入 →</span>
+            <span className="inline-flex shrink-0 items-center gap-1 text-sm text-brand">
+              进入 <Icon name="arrow-right" size={15} />
+            </span>
           </Link>
         </section>
       </DesktopOnlyGate>

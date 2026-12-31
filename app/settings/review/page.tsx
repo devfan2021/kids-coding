@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
+import { CONTEST_MODULE } from "@/config/modules";
 import { listBankPapers, type BankPaperMeta } from "@/lib/data/question-bank";
+import { accentTheme, SEMANTIC } from "@/lib/view/theme";
 import { DesktopOnlyGate } from "@/components/DesktopOnlyGate";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +42,7 @@ export default async function SettingsReviewPage() {
           aria-label="返回设置"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs tracking-wide text-muted">设置 · 内容维护</p>
@@ -54,9 +57,26 @@ export default async function SettingsReviewPage() {
         </p>
 
         {[...groups.entries()].map(([key, list]) => (
-          <section key={key} className="mt-5">
+          <section
+            key={key}
+            className="mt-5"
+            style={accentTheme(
+              key.startsWith("contest") ? CONTEST_MODULE.color : SEMANTIC.brand,
+            )}
+          >
             <div className="flex items-baseline justify-between px-1">
-              <h2 className="text-sm font-medium">{GROUP_LABEL[key] ?? key}</h2>
+              <h2 className="flex items-center gap-1.5 text-sm font-medium">
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{
+                    backgroundColor: key.startsWith("contest")
+                      ? CONTEST_MODULE.color
+                      : SEMANTIC.brand,
+                  }}
+                  aria-hidden
+                />
+                {GROUP_LABEL[key] ?? key}
+              </h2>
               <span className="text-[11px] text-muted">{list.length} 套</span>
             </div>
             <div className="mt-2 space-y-2">

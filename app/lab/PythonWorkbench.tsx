@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { saveCodingScoreAction } from "@/app/actions";
+import { Icon } from "@/components/Icon";
 import type { PythonRunResult, TurtleOp } from "@/lib/domain/python";
 import type { LabQuestionView } from "@/lib/view/adapters";
 import { PythonEditor } from "./PythonEditor";
@@ -592,7 +593,7 @@ export function PythonWorkbench({
           title="关闭并返回题目"
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-muted disabled:opacity-50"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </button>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-sm font-medium">Python 编辑器</h1>

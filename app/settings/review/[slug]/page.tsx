@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Icon } from "@/components/Icon";
+import { CONTEST_MODULE } from "@/config/modules";
 import { getBankPaper } from "@/lib/data/question-bank";
+import { accentTheme, SEMANTIC } from "@/lib/view/theme";
 import { DesktopOnlyGate } from "@/components/DesktopOnlyGate";
 
 export const dynamic = "force-dynamic";
@@ -28,14 +31,19 @@ export default async function SettingsReviewPaperPage({
   const { meta, doc } = record;
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-5 md:px-6">
+    <main
+      className="mx-auto w-full max-w-4xl px-4 pb-16 pt-5 md:px-6"
+      style={accentTheme(
+        meta.moduleCode === "contest" ? CONTEST_MODULE.color : SEMANTIC.brand,
+      )}
+    >
       <header className="flex items-center gap-3">
         <Link
           href="/settings/review"
           aria-label="返回试卷列表"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs tracking-wide text-muted">
@@ -77,7 +85,9 @@ export default async function SettingsReviewPaperPage({
                     {q.type === "coding" ? " · 人工评分" : ""}
                   </p>
                 </div>
-                <span className="shrink-0 text-xs text-brand">编辑 →</span>
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs text-brand">
+                  编辑 <Icon name="arrow-right" size={13} />
+                </span>
               </Link>
             );
           })}

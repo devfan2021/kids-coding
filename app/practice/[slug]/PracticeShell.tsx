@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Blocks } from "@/components/Blocks";
+import { Icon } from "@/components/Icon";
 import { BASE_PATH } from "@/lib/base-path";
+import { accentTheme, paperAccent } from "@/lib/view/theme";
 import { formatDuration } from "@/lib/domain/format";
 import { codingEditorName } from "@/lib/domain/python";
 import type { PracticePaperView, QuestionView } from "@/lib/view/adapters";
@@ -321,7 +323,12 @@ export function PracticeShell({
   const backHref = paper.backHref;
 
   return (
-    <div className="min-h-screen pb-24 pad:pb-8">
+    <div
+      className="min-h-screen pb-24 pad:pb-8"
+      style={accentTheme(
+        paperAccent(paper.moduleCode, paper.boardCode, paper.subjectCode),
+      )}
+    >
       <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-2.5 md:px-6">
           <Link
@@ -329,7 +336,7 @@ export function PracticeShell({
             aria-label="返回列表"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-muted"
           >
-            ←
+            <Icon name="chevron-left" size={18} />
           </Link>
           <div className="min-w-0 flex-1">
             <p className="truncate text-[13px] font-medium">
@@ -460,7 +467,7 @@ export function PracticeShell({
                           if (selected && isRightOption) {
                             stateClass = "border-good/60 bg-good/5";
                           } else if (selected) {
-                            stateClass = "border-red-300 bg-red-50";
+                            stateClass = "border-rose-300 bg-rose-50";
                           } else if (isRightOption) {
                             stateClass = "border-good/40 bg-good/5";
                           } else {
@@ -476,7 +483,7 @@ export function PracticeShell({
                           if (selected && isRightOption) {
                             badgeClass = "bg-good text-white";
                           } else if (selected) {
-                            badgeClass = "bg-red-500 text-white";
+                            badgeClass = "bg-rose-500 text-white";
                           } else if (isRightOption) {
                             badgeClass = "bg-good/15 text-good";
                           }
@@ -535,12 +542,12 @@ export function PracticeShell({
                             ? "border-line bg-page"
                             : correct
                               ? "border-good/40 bg-good/5"
-                              : "border-red-300 bg-red-50"
+                              : "border-rose-300 bg-rose-50"
                         }`}
                       >
                         <p
                           className={`text-xs font-medium ${
-                            ungraded ? "text-muted" : correct ? "text-good" : "text-red-600"
+                            ungraded ? "text-muted" : correct ? "text-good" : "text-rose-600"
                           }`}
                         >
                           {ungraded
@@ -795,7 +802,7 @@ export function PracticeShell({
             {submitError && (
               <div
                 role="alert"
-                className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-600"
+                className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-600"
               >
                 {submitError}
               </div>

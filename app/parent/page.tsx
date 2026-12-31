@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { MODULES } from "@/config/modules";
+import { Icon } from "@/components/Icon";
 import { planRepository } from "@/lib/data";
 import { toParentPlanCard } from "@/lib/view/parent-plan";
+import { accentTheme } from "@/lib/view/theme";
 import { ParentPlanCard } from "@/components/ParentPlanCard";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +39,7 @@ export default async function ParentHomePage() {
           aria-label="返回学生端"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs tracking-wide text-muted">家长入口</p>
@@ -53,9 +55,21 @@ export default async function ParentHomePage() {
         const modulePlans = cards.filter((card) => card.moduleCode === module.code);
         const empty = emptyText(module.code);
         return (
-          <section key={module.code} className="mt-5">
+          <section
+            key={module.code}
+            className="mt-5"
+            style={accentTheme(module.color)}
+          >
             <div className="flex items-baseline justify-between px-1">
-              <h2 className="text-sm font-medium">{module.name}</h2>
+              <h2 className="flex items-center gap-1.5 text-sm font-medium">
+                <span
+                  className="flex h-6 w-6 items-center justify-center rounded-lg"
+                  style={{ backgroundColor: `${module.color}14`, color: module.color }}
+                >
+                  <Icon name={module.icon} size={14} />
+                </span>
+                {module.name}
+              </h2>
               <span className="text-[11px] text-muted">
                 {modulePlans.length > 0 ? `${modulePlans.length} 份规划` : "暂无规划"}
               </span>

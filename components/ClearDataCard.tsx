@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { clearUserDataAction, type ClearDataResult } from "@/app/settings/actions";
+import { Icon } from "@/components/Icon";
 import type { UserDataStats } from "@/lib/data/repository";
 
 export function ClearDataCard({ stats }: { stats: UserDataStats }) {
@@ -28,13 +29,18 @@ export function ClearDataCard({ stats }: { stats: UserDataStats }) {
   return (
     <div className="rounded-2xl border border-line bg-white p-4 md:p-5">
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-sm font-medium">清理做题记录</h3>
-          <p className="mt-1 text-xs leading-5 text-muted">
-            清空全部作答、草稿与编程提交（全量，不可恢复）；收藏夹保留。
-          </p>
+        <div className="flex items-start gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-500">
+            <Icon name="trash-2" size={18} />
+          </span>
+          <div>
+            <h3 className="text-sm font-medium">清理做题记录</h3>
+            <p className="mt-1 text-xs leading-5 text-muted">
+              清空全部作答、草稿与编程提交（全量，不可恢复）；收藏夹保留。
+            </p>
+          </div>
         </div>
-        <span className="shrink-0 rounded-full bg-page px-2 py-0.5 text-[11px] text-muted">
+        <span className="shrink-0 rounded-full bg-rose-500/10 px-2 py-0.5 text-[11px] text-rose-500">
           危险操作
         </span>
       </div>
@@ -61,13 +67,13 @@ export function ClearDataCard({ stats }: { stats: UserDataStats }) {
             setResult(null);
             setConfirming(true);
           }}
-          className="mt-3 min-h-10 rounded-full border border-red-300 bg-red-50 px-4 text-xs font-medium text-red-600"
+          className="mt-3 min-h-10 rounded-full border border-rose-300 bg-rose-50 px-4 text-xs font-medium text-rose-600"
         >
           清理做题记录
         </button>
       ) : (
-        <div className="mt-3 rounded-xl border border-red-200 bg-red-50/60 p-3">
-          <p className="text-xs leading-5 text-red-700">
+        <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50/60 p-3">
+          <p className="text-xs leading-5 text-rose-700">
             将删除 {stats.attempts} 条作答、{stats.drafts} 个草稿、{stats.submissions} 个提交及其磁盘存档，
             错题本与练习记录会同步清空，且无法恢复。请输入「清空」确认：
           </p>
@@ -76,13 +82,13 @@ export function ClearDataCard({ stats }: { stats: UserDataStats }) {
               value={word}
               onChange={(e) => setWord(e.target.value)}
               placeholder="输入 清空"
-              className="min-h-9 w-36 rounded-lg border border-line bg-white px-3 text-xs outline-none focus:border-red-400"
+              className="min-h-9 w-36 rounded-lg border border-line bg-white px-3 text-xs outline-none focus:border-rose-400"
             />
             <button
               type="button"
               disabled={word.trim() !== "清空" || pending}
               onClick={onConfirm}
-              className="min-h-9 rounded-full bg-red-600 px-4 text-xs font-medium text-white disabled:opacity-40"
+              className="min-h-9 rounded-full bg-rose-500 px-4 text-xs font-medium text-white disabled:opacity-40"
             >
               {pending ? "清理中…" : "确认清空"}
             </button>
@@ -104,7 +110,7 @@ export function ClearDataCard({ stats }: { stats: UserDataStats }) {
       {result && (
         <p
           className={`mt-3 text-xs leading-5 ${
-            result.ok ? "text-good" : "text-red-600"
+            result.ok ? "text-good" : "text-rose-600"
           }`}
         >
           {result.ok

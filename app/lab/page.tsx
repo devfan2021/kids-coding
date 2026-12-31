@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Blocks } from "@/components/Blocks";
+import { Icon } from "@/components/Icon";
 import { getCurrentUserId } from "@/lib/auth";
 import { BASE_PATH } from "@/lib/base-path";
+import { accentTheme, paperAccent, SEMANTIC } from "@/lib/view/theme";
 import {
   attemptRepository,
   paperRepository,
@@ -95,6 +97,9 @@ export default async function LabPage({
       : [];
 
   const question = paper && codingQuestion ? toLabQuestion(paper, codingQuestion) : null;
+  const accent = paper
+    ? paperAccent(paper.moduleCode, paper.boardCode, paper.subjectCode)
+    : SEMANTIC.brand;
 
   // 当前作答里该题已确认的人工评分，切换题目后同步展示
   let initialConfirmedScore: number | null = null;
@@ -131,33 +136,38 @@ export default async function LabPage({
         }
       : null;
     return (
-      <PythonWorkbench
-        key={question?.id ?? "no-question"}
-        paperTitle={paper.title}
-        question={question}
-        closeHref={closeHref}
-        attemptId={validAttemptId}
-        basePath={BASE_PATH}
-        initialCode={draft?.code ?? ""}
-        initialStdin={draft?.stdin ?? ""}
-        initialUpdatedAt={draft ? draft.meta.updatedAt.toISOString() : null}
-        codingQuestions={codingQuestions}
-        initialEvaluation={initialEvaluation}
-        initialConfirmedScore={initialConfirmedScore}
-      />
+      <div style={accentTheme(accent)}>
+        <PythonWorkbench
+          key={question?.id ?? "no-question"}
+          paperTitle={paper.title}
+          question={question}
+          closeHref={closeHref}
+          attemptId={validAttemptId}
+          basePath={BASE_PATH}
+          initialCode={draft?.code ?? ""}
+          initialStdin={draft?.stdin ?? ""}
+          initialUpdatedAt={draft ? draft.meta.updatedAt.toISOString() : null}
+          codingQuestions={codingQuestions}
+          initialEvaluation={initialEvaluation}
+          initialConfirmedScore={initialConfirmedScore}
+        />
+      </div>
     );
   }
 
   if (question && paper && paper.subjectCode !== "scratch") {
     return (
-      <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6">
+      <main
+        className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6"
+        style={accentTheme(accent)}
+      >
         <div className="flex items-center gap-3">
           <Link
             href={closeHref}
             aria-label="关闭并返回题目"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-muted"
           >
-            ←
+            <Icon name="chevron-left" size={18} />
           </Link>
           <div className="min-w-0">
             <h1 className="truncate text-base font-medium">在线编程</h1>
@@ -203,17 +213,19 @@ export default async function LabPage({
     : null;
 
   return (
-    <LabWorkbench
-      key={question?.id ?? "no-question"}
-      paperTitle={paper?.title ?? null}
-      question={question}
-      closeHref={closeHref}
-      hasDraft={Boolean(draft)}
-      attemptId={validAttemptId}
-      basePath={BASE_PATH}
-      codingQuestions={codingQuestions}
-      initialEvaluation={initialEvaluation}
-      initialConfirmedScore={initialConfirmedScore}
-    />
+    <div style={accentTheme(accent)}>
+      <LabWorkbench
+        key={question?.id ?? "no-question"}
+        paperTitle={paper?.title ?? null}
+        question={question}
+        closeHref={closeHref}
+        hasDraft={Boolean(draft)}
+        attemptId={validAttemptId}
+        basePath={BASE_PATH}
+        codingQuestions={codingQuestions}
+        initialEvaluation={initialEvaluation}
+        initialConfirmedScore={initialConfirmedScore}
+      />
+    </div>
   );
 }

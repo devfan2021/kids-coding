@@ -13,7 +13,7 @@ const KIND_LABEL: Record<PaperCardView["paperKind"], string> = {
 };
 
 const BADGE_CLASS: Record<PaperCardView["paperKind"], string> = {
-  real: "bg-brand/90",
+  real: "bg-brand",
   mock: "bg-indigo-600",
   drill: "bg-slate-700",
 };

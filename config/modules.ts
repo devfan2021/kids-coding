@@ -10,6 +10,7 @@ export interface ModuleMenuItem {
   description: string;
   path: string;
   kind: "practice" | "content";
+  icon: IconName;
 }
 
 export interface ModuleConfig {
@@ -45,6 +46,7 @@ export const MODULES: ModuleConfig[] = [
         description: "按组别 / 年度 / 赛程进入真题列表",
         path: "/contest/papers",
         kind: "practice",
+        icon: "file-text",
       },
       {
         code: "drill",
@@ -52,6 +54,7 @@ export const MODULES: ModuleConfig[] = [
         description: "专项与杂项练习集，即时判分看解析",
         path: "/contest/drill",
         kind: "practice",
+        icon: "zap",
       },
       {
         code: "mock",
@@ -59,6 +62,7 @@ export const MODULES: ModuleConfig[] = [
         description: "整卷计时模拟，按组别与年度筛选",
         path: "/contest/mock",
         kind: "practice",
+        icon: "timer",
       },
       {
         code: "intro",
@@ -66,6 +70,7 @@ export const MODULES: ModuleConfig[] = [
         description: "赛制、分组、平行场景、大纲范围与评分规则",
         path: "/contest/intro",
         kind: "content",
+        icon: "book-open",
       },
       {
         code: "videos",
@@ -73,6 +78,7 @@ export const MODULES: ModuleConfig[] = [
         description: "按年份与场景归档的规则解读视频",
         path: "/contest/videos",
         kind: "content",
+        icon: "play-circle",
       },
       {
         code: "materials",
@@ -80,6 +86,7 @@ export const MODULES: ModuleConfig[] = [
         description: "赛项说明、样题解读、历史样题等 PDF 原件",
         path: "/contest/materials",
         kind: "content",
+        icon: "file-down",
       },
     ],
   },
@@ -100,6 +107,7 @@ export const MODULES: ModuleConfig[] = [
         description: "按主办方 / 科目 / 等级进入真题列表",
         path: "/exam",
         kind: "practice",
+        icon: "file-text",
       },
     ],
   },

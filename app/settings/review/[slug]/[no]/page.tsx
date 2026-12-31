@@ -4,6 +4,7 @@ import { getBankPaper } from "@/lib/data/question-bank";
 import { BASE_PATH } from "@/lib/base-path";
 import { htmlToBlocks } from "@/lib/view/adapters";
 import { Blocks } from "@/components/Blocks";
+import { Icon } from "@/components/Icon";
 import { DesktopOnlyGate } from "@/components/DesktopOnlyGate";
 import { QuestionEditor, type EditorQuestion } from "@/components/QuestionEditor";
 
@@ -54,7 +55,7 @@ export default async function SettingsReviewQuestionPage({
           aria-label="返回题目列表"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs tracking-wide text-muted">

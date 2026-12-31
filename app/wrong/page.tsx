@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { StudyCard } from "@/components/StudyCard";
 import { CURRENT_USER } from "@/lib/auth";
 import { studyRepository } from "@/lib/data";
 import { toStudyCard } from "@/lib/view/adapters";
+import { accentTheme, SEMANTIC } from "@/lib/view/theme";
 
 export const dynamic = "force-dynamic";
 
@@ -29,28 +31,38 @@ export default async function WrongPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6">
+    <main
+      className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6"
+      style={accentTheme(SEMANTIC.bad)}
+    >
       <header className="flex items-center gap-3">
         <Link
           href="/"
           aria-label="返回"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
-          <h1 className="text-base font-medium">错题本</h1>
+          <h1 className="flex items-center gap-1.5 text-base font-medium">
+            <Icon name="x-circle" size={18} className="text-rose-500" />
+            错题本
+          </h1>
           <p className="text-xs text-muted">
             {cards.length ? `共 ${cards.length} 道错题` : "还没有错题"}
           </p>
         </div>
-        <Link href="/favorites" className="text-xs text-muted">
+        <Link href="/favorites" className="inline-flex items-center gap-1 text-xs text-muted">
+          <Icon name="star" size={14} />
           收藏夹
         </Link>
       </header>
 
       {cards.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-line bg-white px-5 py-12 text-center">
+          <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 text-rose-500">
+            <Icon name="x-circle" size={20} />
+          </span>
           <p className="text-sm">还没有错题</p>
           <p className="mt-1 text-xs text-muted">做完一套真题，答错的题会自动收进来。</p>
           <Link
@@ -63,7 +75,10 @@ export default async function WrongPage() {
       ) : (
         <>
           <section className="mt-4 rounded-xl border border-brand/25 bg-brand-soft/40 p-3.5">
-            <h2 className="text-sm font-medium">错题重练</h2>
+            <h2 className="flex items-center gap-1.5 text-sm font-medium">
+              <Icon name="rotate-ccw" size={15} className="text-rose-500" />
+              错题重练
+            </h2>
             <p className="mt-1 text-[11px] leading-5 text-muted">
               以顺序练习重做错题：作答后即时看解析，重练不会重复累加错题次数。
             </p>

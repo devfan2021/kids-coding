@@ -13,7 +13,7 @@ export function PlanStageTimeline({ stages }: Props) {
           className={[
             "rounded-2xl border p-4 md:p-5",
             stage.current
-              ? "border-brand/40 bg-white shadow-[0_0_0_1px_rgba(75,63,227,0.06)]"
+              ? "border-brand/40 bg-white shadow-sm"
               : "border-line bg-white",
           ].join(" ")}
         >

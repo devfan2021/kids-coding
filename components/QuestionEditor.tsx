@@ -290,7 +290,7 @@ export function QuestionEditor({
           className={`rounded-xl border px-3 py-2.5 text-xs leading-5 ${
             result.ok
               ? "border-good/30 bg-good/5 text-good"
-              : "border-red-200 bg-red-50 text-red-700"
+              : "border-rose-200 bg-rose-50 text-rose-700"
           }`}
         >
           <p className="font-medium">{result.message.split("\n")[0]}</p>

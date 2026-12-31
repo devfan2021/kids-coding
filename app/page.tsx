@@ -71,7 +71,9 @@ export default function HomePage() {
           className="col-span-2 flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px] transition-colors hover:border-brand/40"
         >
           <span className="flex items-center gap-2">
-            <Icon name="history" size={16} className="text-muted" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-soft text-brand">
+              <Icon name="history" size={15} />
+            </span>
             练习记录
           </span>
           <Icon name="arrow-right" size={14} className="text-muted" />
@@ -81,7 +83,9 @@ export default function HomePage() {
           className="flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px] transition-colors hover:border-brand/40"
         >
           <span className="flex items-center gap-2">
-            <Icon name="x-circle" size={16} className="text-muted" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500/10 text-rose-500">
+              <Icon name="x-circle" size={15} />
+            </span>
             错题本
           </span>
           <Icon name="arrow-right" size={14} className="text-muted" />
@@ -91,7 +95,9 @@ export default function HomePage() {
           className="flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px] transition-colors hover:border-brand/40"
         >
           <span className="flex items-center gap-2">
-            <Icon name="star" size={16} className="text-muted" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-warn/10 text-warn">
+              <Icon name="star" size={15} />
+            </span>
             收藏夹
           </span>
           <Icon name="arrow-right" size={14} className="text-muted" />

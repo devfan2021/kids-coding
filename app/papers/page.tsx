@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { findBoard, findSubject } from "@/config/exams";
+import { Icon } from "@/components/Icon";
 import { CURRENT_USER } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
+import { accentTheme } from "@/lib/view/theme";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +43,10 @@ export default async function PapersPage({
   const cards = metas.map((m) => toPaperCard(m, progress[m.id]));
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 md:max-w-4xl md:px-6">
+    <main
+      className="mx-auto w-full max-w-3xl px-4 pb-16 md:max-w-4xl md:px-6"
+      style={accentTheme(subject.color)}
+    >
       <header className="sticky top-0 z-10 -mx-4 border-b border-line bg-page/95 px-4 pb-3 pt-4 backdrop-blur md:-mx-6 md:px-6">
         <div className="flex items-center gap-3">
           <Link
@@ -49,7 +54,7 @@ export default async function PapersPage({
             className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
             aria-label="返回"
           >
-            ←
+            <Icon name="chevron-left" size={18} />
           </Link>
           <div className="min-w-0">
             <h1 className="truncate text-base font-medium">真题练习</h1>
@@ -63,6 +68,12 @@ export default async function PapersPage({
       <section className="mt-4 space-y-3">
         {cards.length === 0 && (
           <div className="rounded-xl border border-dashed border-line bg-white px-5 py-10 text-center">
+            <span
+              className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl"
+              style={{ backgroundColor: `${subject.color}14`, color: subject.color }}
+            >
+              <Icon name="file-text" size={20} />
+            </span>
             <p className="text-sm text-ink">该分类还没有真题</p>
             <p className="mt-1 text-xs text-muted">
               先按 `docs/plan.md` 的格式整理 Word，跑一次导入即可出现在这里。
@@ -87,7 +98,10 @@ export default async function PapersPage({
                 prefetch={false}
                 className="flex gap-3 p-3.5 md:p-4"
               >
-                <div className="flex w-14 shrink-0 flex-col items-center justify-center rounded-lg bg-slate-700 py-2 text-white">
+                <div
+                  className="flex w-14 shrink-0 flex-col items-center justify-center rounded-lg py-2 text-white"
+                  style={{ backgroundColor: subject.color }}
+                >
                   <span className="text-[13px] font-medium leading-tight">{c.year}</span>
                   <span className="text-[11px] leading-tight opacity-75">
                     {String(c.month).padStart(2, "0")}月

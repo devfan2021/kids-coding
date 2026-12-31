@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import type { ParentPlanCardView } from "@/lib/view/parent-plan";
 
 interface Props {
@@ -28,7 +29,9 @@ export function ParentPlanCard({ card }: Props) {
               当前：{card.currentStagePeriod}
             </span>
           )}
-          <span className="ml-auto text-brand">查看规划 →</span>
+          <span className="ml-auto inline-flex items-center gap-1 text-brand">
+            查看规划 <Icon name="arrow-right" size={13} />
+          </span>
         </div>
       </Link>
     </article>

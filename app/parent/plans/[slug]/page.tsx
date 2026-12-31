@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Icon } from "@/components/Icon";
+import { findModule } from "@/config/modules";
 import { planRepository } from "@/lib/data";
 import { toParentPlanDetail } from "@/lib/view/parent-plan";
+import { accentTheme } from "@/lib/view/theme";
 import { PlanStageTimeline } from "@/components/PlanStageTimeline";
 
 export const dynamic = "force-dynamic";
@@ -15,16 +18,20 @@ export default async function ParentPlanDetailPage({
   const plan = await planRepository.get(slug);
   if (!plan) notFound();
   const detail = toParentPlanDetail(plan);
+  const module = findModule(detail.moduleCode);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6">
+    <main
+      className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 md:px-6"
+      style={accentTheme(module.color)}
+    >
       <header className="flex items-center gap-3">
         <Link
           href="/parent"
           aria-label="返回家长规划"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muted">{detail.targetLabel}</p>
@@ -59,7 +66,10 @@ export default async function ParentPlanDetailPage({
 
       {detail.currentStage && (
         <section className="mt-3 rounded-2xl border border-brand/25 bg-brand-soft/50 p-4 md:p-5">
-          <p className="text-[11px] text-brand">当前阶段</p>
+          <p className="flex items-center gap-1 text-[11px] text-brand">
+            <Icon name="timer" size={12} />
+            当前阶段
+          </p>
           <p className="mt-1 text-sm font-medium">{detail.currentStage.period}</p>
           <p className="mt-1.5 text-xs leading-5 text-ink/80">
             {detail.currentStage.focus}
@@ -118,9 +128,9 @@ export default async function ParentPlanDetailPage({
             <Link
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-9 items-center rounded-full border border-line bg-white px-3.5 text-xs text-ink transition-colors hover:border-brand/40 hover:text-brand"
+              className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line bg-white px-3.5 text-xs text-ink transition-colors hover:border-brand/40 hover:text-brand"
             >
-              {link.label} →
+              {link.label} <Icon name="arrow-right" size={13} />
             </Link>
           ))}
         </div>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { saveCodingScoreAction } from "@/app/actions";
+import { Icon } from "@/components/Icon";
 import { MAX_SB3_BYTES } from "@/lib/domain/scratch";
 import type { LabQuestionView } from "@/lib/view/adapters";
 import { EvaluationPanel, type EvaluationView } from "./EvaluationPanel";
@@ -506,7 +507,7 @@ export function LabWorkbench({
           title="关闭并返回题目"
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-muted disabled:opacity-50"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </button>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-sm font-medium">
@@ -547,7 +548,7 @@ export function LabWorkbench({
             <span
               title={saveError ?? undefined}
               className={`max-w-[96px] shrink-0 truncate text-[11px] ${
-                saveError ? "text-red-600" : "text-muted"
+                saveError ? "text-rose-600" : "text-muted"
               }`}
             >
               {statusText}
