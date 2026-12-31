@@ -117,7 +117,9 @@ function Chip({
       className={[
         "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] transition-colors",
         active
-          ? "text-white"
+          ? color
+            ? "text-white"
+            : "bg-brand text-white"
           : "border border-line bg-white text-ink hover:bg-brand-soft",
       ].join(" ")}
       style={active && color ? { backgroundColor: color } : undefined}
