@@ -99,6 +99,21 @@ export const questionReportRepository: QuestionReportRepository = {
       attemptId = attempt.id;
     }
 
+    // 相同内容且仍在待处理中的重复提交直接复用原记录，避免连点/重试产生多条重复反馈
+    const duplicate = await prisma.questionReport.findFirst({
+      where: {
+        userId,
+        paperId: input.paperId,
+        questionId: input.questionId,
+        category: input.category,
+        detail,
+        status: "pending",
+      },
+      orderBy: { createdAt: "desc" },
+      include: questionReportInclude,
+    });
+    if (duplicate) return mapQuestionReportRow(duplicate);
+
     const row = await prisma.questionReport.create({
       data: {
         userId,

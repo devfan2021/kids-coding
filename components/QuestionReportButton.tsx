@@ -29,6 +29,30 @@ function statusBadgeClass(status: QuestionReportStatus): string {
   return "bg-page text-muted";
 }
 
+function ReportItem({ report }: { report: QuestionReportView }) {
+  return (
+    <li className="rounded-lg border border-line bg-page/50 px-2.5 py-2 text-[11px] leading-5">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span
+          className={`rounded-full px-1.5 py-0.5 text-[10px] ${statusBadgeClass(report.status)}`}
+        >
+          {report.statusLabel}
+        </span>
+        <span className="text-muted">
+          {report.categoryLabel} · {report.sourceLabel} · {report.createdAtLabel}
+        </span>
+      </div>
+      <p className="mt-1 whitespace-pre-wrap break-words text-ink">{report.detail}</p>
+      {report.resolutionNote && (
+        <p className="mt-1 whitespace-pre-wrap break-words text-muted">
+          处理说明：{report.resolutionNote}
+          {report.resolvedAtLabel ? ` · ${report.resolvedAtLabel}` : ""}
+        </p>
+      )}
+    </li>
+  );
+}
+
 export function QuestionReportButton({
   paperId,
   questionId,
@@ -47,6 +71,10 @@ export function QuestionReportButton({
   const [toast, setToast] = useState<string | null>(null);
 
   const latest = reports[0] ?? null;
+  const olderReports = reports.slice(1);
+  // 只要还有待处理反馈，按钮就保持「待处理」，避免最新一条已修正遮盖历史未处理项
+  const hasPending = reports.some((r) => r.status === "pending");
+  const summaryStatus = hasPending ? "pending" : (latest?.status ?? null);
 
   useEffect(() => {
     if (!open) return;
@@ -59,7 +87,7 @@ export function QuestionReportButton({
 
   useEffect(() => {
     if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2600);
+    const timer = window.setTimeout(() => setToast(null), 3000);
     return () => window.clearTimeout(timer);
   }, [toast]);
 
@@ -94,7 +122,7 @@ export function QuestionReportButton({
         setError(res.error.message);
         return;
       }
-      setReports((prev) => [res.report, ...prev]);
+      setReports((prev) => [res.report, ...prev.filter((r) => r.id !== res.report.id)]);
       onSubmitted?.(res.report);
       setDetail("");
       setOpen(false);
@@ -106,20 +134,22 @@ export function QuestionReportButton({
     }
   }
 
-  const buttonTone = latest
-    ? latest.status === "pending"
+  const buttonTone =
+    summaryStatus === "pending"
       ? "border-warn/40 bg-warn/5 text-warn"
-      : latest.status === "resolved"
+      : summaryStatus === "resolved"
         ? "border-good/40 bg-good/5 text-good"
-        : "border-line bg-page text-muted"
-    : "border-line bg-white text-muted hover:border-brand/40 hover:text-brand";
-  const buttonLabel = latest
-    ? latest.status === "pending"
+        : summaryStatus
+          ? "border-line bg-page text-muted"
+          : "border-line bg-white text-muted hover:border-brand/40 hover:text-brand";
+  const buttonLabel =
+    summaryStatus === "pending"
       ? "已反馈 · 待处理"
-      : latest.status === "resolved"
+      : summaryStatus === "resolved"
         ? "已反馈 · 已修正"
-        : "已反馈 · 无需修改"
-    : "纠错";
+        : summaryStatus
+          ? "已反馈 · 无需修改"
+          : "纠错";
 
   return (
     <>
@@ -128,7 +158,7 @@ export function QuestionReportButton({
         onClick={openDialog}
         className={`no-print inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] transition-colors ${buttonTone}`}
       >
-        <Icon name={latest?.status === "resolved" ? "check-circle" : "flag"} size={12} />
+        <Icon name={summaryStatus === "resolved" ? "check-circle" : "flag"} size={12} />
         {buttonLabel}
       </button>
 
@@ -171,39 +201,28 @@ export function QuestionReportButton({
               </button>
             </div>
 
-            {reports.length > 0 && (
+            {latest && (
               <div className="mt-4">
                 <p className="text-[11px] font-medium text-muted">
-                  我的反馈（{reports.length} 条）
+                  {olderReports.length > 0
+                    ? `我的反馈（共 ${reports.length} 条）`
+                    : "我的反馈"}
                 </p>
-                <ul className="mt-1.5 max-h-40 space-y-1.5 overflow-y-auto">
-                  {reports.map((report) => (
-                    <li
-                      key={report.id}
-                      className="rounded-lg border border-line bg-page/50 px-2.5 py-2 text-[11px] leading-5"
-                    >
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span
-                          className={`rounded-full px-1.5 py-0.5 text-[10px] ${statusBadgeClass(report.status)}`}
-                        >
-                          {report.statusLabel}
-                        </span>
-                        <span className="text-muted">
-                          {report.categoryLabel} · {report.sourceLabel} · {report.createdAtLabel}
-                        </span>
-                      </div>
-                      <p className="mt-1 whitespace-pre-wrap break-words text-ink">
-                        {report.detail}
-                      </p>
-                      {report.resolutionNote && (
-                        <p className="mt-1 whitespace-pre-wrap break-words text-muted">
-                          处理说明：{report.resolutionNote}
-                          {report.resolvedAtLabel ? ` · ${report.resolvedAtLabel}` : ""}
-                        </p>
-                      )}
-                    </li>
-                  ))}
+                <ul className="mt-1.5 space-y-1.5">
+                  <ReportItem report={latest} />
                 </ul>
+                {olderReports.length > 0 && (
+                  <details className="mt-1.5">
+                    <summary className="cursor-pointer text-[11px] text-muted hover:text-brand">
+                      查看历史反馈（{olderReports.length} 条）
+                    </summary>
+                    <ul className="mt-1.5 max-h-40 space-y-1.5 overflow-y-auto">
+                      {olderReports.map((report) => (
+                        <ReportItem key={report.id} report={report} />
+                      ))}
+                    </ul>
+                  </details>
+                )}
               </div>
             )}
 
@@ -283,9 +302,9 @@ export function QuestionReportButton({
         <div
           role="status"
           aria-live="polite"
-          className="no-print pointer-events-none fixed bottom-8 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-slate-900/90 px-4 py-2.5 text-xs font-medium text-white shadow-lg"
+          className="no-print pointer-events-none fixed left-1/2 top-[calc(env(safe-area-inset-top)+16px)] z-[60] flex -translate-x-1/2 items-center gap-2 rounded-full bg-slate-900/95 px-5 py-3 text-sm font-medium text-white shadow-xl ring-1 ring-black/5"
         >
-          <Icon name="check-circle" size={14} />
+          <Icon name="check-circle" size={16} className="text-emerald-400" />
           {toast}
         </div>
       )}
