@@ -9,9 +9,12 @@
 #   bash deploy/deploy.sh --no-scratch   # 跳过 Scratch 编辑器静态产物（运维端不用 Scratch 在线编程时）
 #   bash deploy/deploy.sh --no-python    # 跳过 Python 运行时静态产物（运维端不用 Python 在线编程时）
 #   bash deploy/deploy.sh --dirty        # 允许工作区有未提交改动（仅调试用）
+#   bash deploy/deploy.sh --allow-dev-dir # 在非生产目录发布（仅调试，需目录护栏放行）
 #
+# 目录护栏：默认只允许在 PROD_DIR（默认 /var/www/kids-coding-exam）发布，
+# 防止在开发工作区（如 /root/paseo-agent/kids-coding）误跑导致 pm2 切错运行目录。
 # 模型：nginx 只做反向代理，Node 进程常驻，代码目录不放进 nginx root。
-# 可用环境变量覆盖：APP_DIR BRANCH APP_NAME PORT BASE_PATH SERVICE_MANAGER BACKUP_DIR KEEP_BACKUPS
+# 可用环境变量覆盖：APP_DIR BRANCH APP_NAME PORT BASE_PATH SERVICE_MANAGER BACKUP_DIR KEEP_BACKUPS PROD_DIR
 #
 set -Eeuo pipefail
 
@@ -26,6 +29,7 @@ BACKUP_DIR="${BACKUP_DIR:-$APP_DIR/backups}"
 KEEP_BACKUPS="${KEEP_BACKUPS:-10}"
 HEALTH_URL="${HEALTH_URL:-}"
 LOCK_FILE="${TMPDIR:-/tmp}/${APP_NAME}-deploy.lock"
+PROD_DIR="${PROD_DIR:-/var/www/kids-coding-exam}"   # 目录护栏认定的生产目录；设为空可关闭护栏
 
 DO_PULL=1
 DO_INSTALL=1
@@ -35,6 +39,7 @@ DO_PYTHON=1
 DO_BUILD=1
 DO_NGINX=0
 ALLOW_DIRTY=0
+ALLOW_DEV_DIR=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -46,6 +51,7 @@ while [[ $# -gt 0 ]]; do
     --no-build)   DO_BUILD=0 ;;
     --nginx)      DO_NGINX=1 ;;
     --dirty)      ALLOW_DIRTY=1 ;;
+    --allow-dev-dir) ALLOW_DEV_DIR=1 ;;
     -h|--help)    sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "未知参数: $1"; exit 2 ;;
   esac
@@ -65,6 +71,18 @@ say()  { printf '\033[36m[%02d] %s\033[0m\n' "$((++STEP))" "$*"; }
 ok()   { printf '\033[32m     ✓ %s\033[0m\n' "$*"; }
 warn() { printf '\033[33m     ! %s\033[0m\n' "$*"; }
 die()  { printf '\033[31m     ✗ %s\033[0m\n' "$*"; exit 1; }
+
+# ------------------------------------------------------------------ 0 目录护栏
+# 防止在开发工作区（如 /root/paseo-agent/kids-coding）误跑发布：
+# ecosystem.config.cjs 的 cwd 是相对脚本目录，从错误目录执行会让 pm2 切错运行目录。
+# 归一化路径后比较，符号链接/尾斜杠不影响判断。
+if [[ -n "$PROD_DIR" ]] && [[ $ALLOW_DEV_DIR -eq 0 ]]; then
+  _GUARD_APP="$(readlink -f "$APP_DIR" || true)"
+  _GUARD_PROD="$(readlink -f "$PROD_DIR" || true)"
+  if [[ "$_GUARD_APP" != "$_GUARD_PROD" ]]; then
+    die "目录护栏：$_GUARD_APP 不是生产目录 $_GUARD_PROD。请在 $_GUARD_PROD 执行发布；若确需在此目录发布（仅调试），加 --allow-dev-dir，或设置 PROD_DIR=$_GUARD_APP"
+  fi
+fi
 
 PREV_SHA=""
 DB_BACKUP=""

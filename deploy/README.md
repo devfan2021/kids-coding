@@ -34,7 +34,7 @@
 | 项 | 当前线上值 | 最低要求/说明 |
 |---|---|---|
 | 系统 | Rocky Linux 9.4（x86_64），root 运行 | Linux 服务器，bash |
-| 代码目录 | `/var/www/kids-coding-exam` | 可在别处，但 systemd 模板与本文命令按此路径写 |
+| 代码目录 | `/var/www/kids-coding-exam` | 可在别处，但 systemd 模板与本文命令按此路径写；也是发布脚本目录护栏的默认 `PROD_DIR` |
 | 分支/远端 | `main` / `https://github.com/devfan2021/kids-coding.git` | 发布脚本会 `reset --hard origin/main` |
 | Node / npm | Node v24.24.0 / npm 11.21.3 | Node ≥ 20 |
 | Python 3 | Python 3.9.25 | ≥ 3.8，仅题库校验/入库用，标准库即可 |
@@ -363,6 +363,8 @@ bash deploy/deploy.sh              # git fetch/reset → 安装/校验/构建 �
 bash deploy/deploy.sh --nginx      # 本次改了 nginx 配置时加上
 ```
 
+> **目录护栏**：`deploy.sh` 默认只允许在 `PROD_DIR`（默认 `/var/www/kids-coding-exam`）执行。因为 `deploy/ecosystem.config.cjs` 的 `cwd` 是相对脚本目录（`path.resolve(__dirname, "..")`），在开发工作区（如 `/root/paseo-agent/kids-coding`）误跑会让 pm2 切错运行目录。在别处执行会报「目录护栏」并退出；确需在非生产目录发布（仅调试）时加 `--allow-dev-dir`，或 `PROD_DIR=/你的目录 bash deploy/deploy.sh`，或 `PROD_DIR="" bash deploy/deploy.sh` 关闭护栏。
+
 当前线上服务器手工发布等价步骤：
 
 ```bash
@@ -384,12 +386,14 @@ git fetch --prune origin main && git reset --hard origin/main && bash deploy/dep
 | `--no-build` | 不重新构建，只做备份/同步/重启（调试用） |
 | `--nginx` | 校验并 reload nginx |
 | `--dirty` | 允许工作区有未提交改动（仅调试） |
+| `--allow-dev-dir` | 在非生产目录发布（仅调试，跳过目录护栏） |
 
 可用环境变量覆盖：
 
 | 变量 | 默认值 | 说明 |
 |---|---|---|
 | `APP_DIR` | 脚本所在项目根目录 | 项目路径 |
+| `PROD_DIR` | `/var/www/kids-coding-exam` | 目录护栏认定的生产目录；设为空可关闭护栏 |
 | `BRANCH` | `main` | 发布分支 |
 | `APP_NAME` | `kids-coding-exam` | 部署锁与日志文件名；pm2 应用名在 `deploy/ecosystem.config.cjs` 中 |
 | `PORT` | `3000` | 健康检查端口；改 Node 端口需同步改 `deploy/ecosystem.config.cjs` 与 nginx |
