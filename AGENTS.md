@@ -27,6 +27,7 @@
 | 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7 | plan 偏产品规划，未实现项以 §12 与 backlog 为准 |
 | 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | 每项带状态列；修复后同步状态 |
 | 做架构加固（归属校验 / 成绩快照 / 仓储拆分 / 迁移 / 测试） | [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md)（评审结论见 [docs/architecture-review-2026-12-31.md](docs/architecture-review-2026-12-31.md)） | 结构级，先评审设计文档再动代码 |
+| 设计用户账号与角色（多用户基础） | [docs/user-account-design.md](docs/user-account-design.md) | 账号分配制、暂不注册；结构级，先评审再实现 |
 | 排查线上/测试环境性能或稳定性事故 | [docs/incidents.md](docs/incidents.md) | 先看事故防复发规则，避免重演 |
 | 发布/迁移到云主机、修改部署或环境定制 | [deploy/README.md](deploy/README.md) 的「定制项清单」「首次部署」「迁移已有数据」 | 只看 deploy.sh 会漏掉线上环境与仓库外配置 |
 | 评估后续优化项 | [docs/optimization-backlog.md](docs/optimization-backlog.md) | — |
@@ -51,7 +52,7 @@
 5. **不得编造内容**：原卷没有的题目、答案、解析不补；`incomplete` 不得改成 `complete`；不得删除 `dropped`、`warnings` 来制造通过结果。
 6. **不得为让校验通过而修改 fixture 或原文哈希**。fixture 只在人工确认内容后更新。
 7. **配置收敛**：主办方、科目、等级的取值集中在 [config/exams.ts](config/exams.ts)，不要散落在页面里。
-8. **一期不做多用户**（登录、注册、权限后台、Postgres）。但 `Attempt`、`Favorite` 继续带 `userId`，不要为省事去掉。
+8. **多用户基础按「账号分配制」落地**：一期引入登录与角色（learner / parent / admin，见 [docs/user-account-design.md](docs/user-account-design.md)），暂不支持注册、不接 Postgres、不做完整权限后台 UI；游客未登录只读。`Attempt`、`Favorite` 继续带 `userId`，不要为省事去掉。
 9. **部署定制必须入文档**：新增或修改部署相关的路径、端口、外网依赖、静态产物、环境变量、存档目录或运行时版本时，同步更新 [deploy/README.md](deploy/README.md) 的「定制项清单」与操作步骤，确保只拿源码在新服务器按文档就能运行。
 10. **结构级改动先设计后实现**：新增模块、新增分类维度、改路由结构、改数据模型这类「结构级」改动，必须先写设计文档（含背景、方案、数据模型、决策记录、验收标准）放到 `docs/` 目录，评审通过后再动代码。小改动（样式、文案、bug 修复）不受此限。
 11. **信息素养解析前先核对来源**：每次解析前必须运行 `python3 scripts/check_contest_source.py "<原始文件>" ...`（`import_contest.py` 已内置）；出现重复来源、改名/年份/组别/赛程冲突、元数据缺失等告警时，先反馈人工核对，确认后再加 `--allow-review` 入库，不得跳过核对。
@@ -114,6 +115,7 @@ npx prisma db push
 - **家长规划**：首页右上角「家长入口」进入 `/parent` 总览与 `/parent/plans/[slug]`；首期只读展示 2027 信息素养备赛规划（`contest-2027.json`）与 2027 年 3 月电子学会 Scratch 一级规划（`exam-cie-scratch-l1-2027-03.json`），含每周节奏与双线重叠安排，由 `scripts/validate_parent_plans.py` 校验；契约见 `docs/parent-module-design.md`
 - **UI 视觉改版（P0–P2 完成）**：引入 `lucide-react` 图标体系（统一出口 `components/Icon.tsx`，stroke 1.8 与旧齿轮 SVG 一致）；模块色 / 科目色 / 图标沉淀进 `config/modules.ts`、`config/exams.ts`（对齐硬约束 #7）；`lib/view/theme.ts` 的 `accentTheme()` 按模块/科目色覆盖主题变量，信息素养统一青色、考级按科目色（Scratch 橙 / Python 蓝 / C++ 靛 / 机器人绿）、错题 rose、收藏 amber；首页、`/exam`、信息素养、答题、结果、记录/错题/收藏、设置、家长规划与在线编程均已图标化 + 色彩语义化；设计契约见 `docs/ui-design.md`
 - **已完成补齐**：练习记录 `/me`、PWA（manifest / 图标 / Service Worker / 离线页 / 注册）、结果页题型统计与打印/导出 PDF、错题重练、`practice` 模式、同卷编程题切换、SQLite 在线热备份与定时备份模板、`BASE_PATH` 单一配置源、设置入口 `/settings`（仅 PC：全量清理做题记录、数据备份与下载、题目纠错审核与在线入库）均已上线；学生题目纠错反馈（结果页/答题页提交，`QuestionReport` 表，`/settings/review/**` 汇总处理并复用 `saveQuestionAction` 写回/校验/seed 链路）已上线，设计见 `docs/question-correction-design.md`
+- **架构加固与多用户基础（设计中，待评审）**：新增工程架构评审 [docs/architecture-review-2026-12-31.md](docs/architecture-review-2026-12-31.md)、落地设计 [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md) 与用户账号角色设计 [docs/user-account-design.md](docs/user-account-design.md)；一期拟演进为「账号分配制多用户基础」（管理者分配、暂不支持注册，角色 learner/parent/admin），归属校验/成绩快照/仓储拆分/迁移/测试按阶段实施；评审通过前不动代码
 - **未实现 / 待补**：可视化导入新卷校对页 `/admin/import`（设置页已支持已入库题目的纠错写回与重新入库）；按知识点聚合的薄弱项（题库 `kpCode` 未标注，当前仅题型统计）；2025 小低组初赛真卷（扫描件缺文本与答案）；C++ 等其他科目在线编程；真实 Pad 主屏/双指缩放人工验收
 - **已知风险**（详见 review.md、incidents.md、architecture-review-2026-12-31.md）：`saveAnswerAction` / `submitAttemptAction` 未校验 `attempt.userId`（二期前必修，review S1）；数据库仍用 `prisma db push` 无版本化迁移（review O2）；HTML 渲染器对部分标签未处理与图片 `alt` 语义不足（R1 部分完成 / R2）；`lib/data/prisma-repository.ts` 已膨胀为 1429 行超大单例、草稿/提交文件与元数据缺少事务边界、交卷成绩读取重读当前题库可能随纠错漂移、无应用级自动化测试（均登记于 [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md)，待评审）；Scratch 仅静态检查 `project.json`，无运行态动态评分（OPT-002）；本机 2 核 4GB，浏览器自动化测试必须关闭 Chrome、串行执行，禁止与构建/多实例并行（见 `docs/incidents.md` INC-2026-12-29）
 

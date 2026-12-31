@@ -31,7 +31,8 @@
 
 | 阶段 | 内容 | 优先级 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 阶段一 | §3.1 归属校验（P0）、§3.2 成绩快照不可变（P1）、§3.5 测试基建（P1） | 第一优先 | 无 | 待评审 |
+| 阶段零 | 用户账号与角色模型（见 [user-account-design.md](user-account-design.md)） | 第一优先（前置） | 无 | 待评审 |
+| 阶段一 | §3.1 归属校验（P0）、§3.2 成绩快照不可变（P1）、§3.5 测试基建（P1） | 第一优先 | 阶段零 | 待评审 |
 | 阶段二 | §3.3 仓储拆分（P1）、§3.4 文件补偿与一致性（P1） | 第二优先 | 测试基建 | 待评审 |
 | 阶段三 | §3.6 Prisma Migrate（P2）、§3.7 错误结构统一（P2） | 第二/三优先 | 阶段二 | 待评审 |
 | 阶段四（按需） | HTML 标签渲染 + 图片 alt（对应 review R1/R2）、题目本体 ID 拆分（review D3）、Scratch 动态评分（OPT-002） | 第三优先 | 待评估 | 本设计不展开 |
@@ -66,8 +67,8 @@
 1. **仓储接口强制 `userId + attemptId`**：`saveAnswer` / `submit` / `get` / `getDraft` / `answersOf` 全部改为 `(userId: string, attemptId: string, …)`。
 2. **查询统一改用 `findFirst({ where: { id: attemptId, userId } })`**；未命中时返回 `null` / 抛领域错误，**不区分「不存在」与「无权」**，避免通过报错差异枚举他人资源。
 3. **`loadGradable`（`submit()` 内部）同样接受 `userId` 并过滤**，保证交卷也走归属校验。
-4. **server action / 页面在入口解析当前用户**：`getCurrentUserId()`（唯一入口见 `lib/auth.ts`），把 userId 传给仓储；不在前端传 userId。
-5. **维护者角色校验边界**：在 `lib/auth.ts` 增加 `requireMaintainer()`（一期固定返回本机用户、二期替换为 `role === "admin"` 校验）；`app/settings/actions.ts` 的写操作（清数据 / 备份删除 / 纠错写回 / 反馈处理）开头调用，替代「仅靠 PC 隐藏入口」。
+4. **server action / 页面在入口解析当前用户**：`getCurrentUserId()` 从 httpOnly signed cookie 会话读当前用户 id（认证边界见 [user-account-design.md](user-account-design.md)），把 userId 传给仓储；不在前端传 userId。
+5. **维护者角色校验边界**：在 `lib/auth.ts` 增加 `requireMaintainer()`（校验 `role === "admin"`，见用户角色设计）；`app/settings/actions.ts` 的写操作（清数据 / 备份删除 / 纠错写回 / 反馈处理）开头调用，替代「仅靠 PC 隐藏入口」。
 
 **不改**：`Attempt`、`Favorite` 继续带 `userId`（硬约束 #8），本阶段只收敛校验，不引入登录。
 
@@ -205,7 +206,7 @@ model Attempt {
 | 编号 | 决策 | 结论 | 理由 |
 |---|---|---|---|
 | H1 | 归属校验的「未命中」语义 | `findFirst({ id, userId })`，不区分不存在与无权，统一返回 null/拒绝 | 避免通过报错差异枚举他人资源 |
-| H2 | userId 由谁传入 | server action / 页面用 `getCurrentUserId()` 解析，前端不传 | 唯一认证边界，二期只改 `lib/auth.ts` |
+| H2 | userId 由谁传入 | server action / 页面用 `getCurrentUserId()` 从会话解析，前端不传 | 唯一认证边界；会话与角色模型见 [user-account-design.md](user-account-design.md) |
 | H3 | 交卷成绩是否可被纠错回溯 | 不可变，交卷持久化快照，只提示不重算 | 成绩是「某时点的判定」，纠错应向前生效 |
 | H4 | 快照是否迁移历史数据 | 否，空快照回退现状行为 | 历史卷无需重算，避免误导 |
 | H5 | 仓储拆分是否改行为 | 纯重构零行为变更，先建测试再拆 | 降低回归风险 |
