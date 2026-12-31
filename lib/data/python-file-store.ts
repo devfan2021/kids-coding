@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, unlink, writeFile } from "node:fs/promises";
 import { dirname, join, sep } from "node:path";
 import { isSafePythonId, PythonCodeError } from "@/lib/domain/python";
 
@@ -72,6 +72,17 @@ export const pythonDraftFileStore = {
       if (err.code !== "ENOENT") throw err;
     });
   },
+
+  async removeAllForUser(userId: string): Promise<void> {
+    if (!isSafePythonId(userId)) {
+      throw new PythonCodeError("INVALID_INPUT", "非法的用户标识");
+    }
+    const userDir = join(DRAFT_ROOT, userId);
+    if (!userDir.startsWith(DRAFT_ROOT + sep)) {
+      throw new PythonCodeError("INVALID_INPUT", "非法的用户目录");
+    }
+    await rm(userDir, { recursive: true, force: true });
+  },
 };
 
 /** 提交快照只落在 .uploads/python-submissions 下，不对外公开 */
@@ -99,5 +110,16 @@ export const pythonSubmissionFileStore = {
       if ((err as NodeJS.ErrnoException).code === "ENOENT") return null;
       throw err;
     }
+  },
+
+  async removeAllForUser(userId: string): Promise<void> {
+    if (!isSafePythonId(userId)) {
+      throw new PythonCodeError("INVALID_INPUT", "非法的用户标识");
+    }
+    const userDir = join(SUBMISSION_ROOT, userId);
+    if (!userDir.startsWith(SUBMISSION_ROOT + sep)) {
+      throw new PythonCodeError("INVALID_INPUT", "非法的用户目录");
+    }
+    await rm(userDir, { recursive: true, force: true });
   },
 };

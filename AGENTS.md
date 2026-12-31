@@ -14,7 +14,7 @@
 | 辅助脚本 | Python 3.8+ 标准库，负责真题解析与题库校验 |
 | 数据链路 | 官方真题 `.doc`（实为 MHTML）→ 结构化 JSON + 独立图片 → 独立校验 → 幂等入库 |
 | 部署形态 | nginx 子路径反代 → Node 常驻进程（pm2）→ SQLite |
-| 已上线 | 选考试、真题列表、答题（答题卡/计时/续答）、成绩解析、错题本与重练、收藏、练习记录、Scratch/Python 在线编程与代码存档、PWA、信息素养、家长规划 |
+| 已上线 | 选考试、真题列表、答题（答题卡/计时/续答）、成绩解析、错题本与重练、收藏、练习记录、Scratch/Python 在线编程与代码存档、PWA、信息素养、家长规划、设置（清理记录/备份/题目纠错入库） |
 | 部署与迁移 | [deploy/README.md](deploy/README.md)：定制项清单、首次部署、数据迁移、备份恢复 |
 
 ---
@@ -32,7 +32,7 @@
 | 审核一期待完善功能 | [docs/feature-backlog.md](docs/feature-backlog.md) | 多用户/二期能力不在本清单 |
 | 上线/修复功能或调整状态后 | 同步更新对应设计文档、backlog、review、plan 与本文 §6 | 不允许只改代码不改文档 |
 | 只想确认现状 | 本文 §6 | — |
-| 新增模块 / 改路由结构 / 改数据模型（结构级） | 先写设计文档放 `docs/`，如 [docs/contest-module-design.md](docs/contest-module-design.md) | 评审通过后再动代码 |
+| 新增模块 / 改路由结构 / 改数据模型（结构级） | 先写设计文档放 `docs/`，如 [docs/contest-module-design.md](docs/contest-module-design.md)、[docs/settings-module-design.md](docs/settings-module-design.md) | 评审通过后再动代码 |
 | 新增赛事视频 / 考纲等资源文件 | [docs/resources.md](docs/resources.md) | 单文件 >300MB 禁止入库，>100MB 需先定 Git LFS 或独立脚本 |
 
 `docs/exam-import-spec.md` 是题库工作的**唯一执行契约**，包含输入边界、JSON 契约、双跑对比、人工校对清单和交付报告模板。改动该文档必须同步校验器与 fixture。
@@ -109,8 +109,8 @@ npx prisma db push
 - **在线编程**：Scratch（自托管 scratch-gui）与 Python（浏览器内 Pyodide 0.28.2 + Web Worker + Canvas turtle，服务端不执行用户代码）已接入 `/lab`；草稿自动保存、提交快照、结果页下载与人工确认评分均已上线
 - **信息素养练习入口**：分为「刷题」组（真题练习 / 刷题 / 模拟题）与「赛事资料」组（赛事说明 / 规则解读视频 / 官方文件）；`paperKind` 区分 real / drill / mock，`Paper.tags` 持久化整套标签；`data/contest/papers` 现有 9 套真题，`drill/` 现有 9 套 2024 复赛集训刷题集，`mock/` 暂为空；2025 小低组初赛真卷待补资料（`data/contest/pending.json`），导入契约见 `docs/contest-practice-design.md`、`docs/contest-import-spec.md`
 - **家长规划**：首页右上角「家长入口」进入 `/parent` 总览与 `/parent/plans/[slug]`；首期只读展示 2027 信息素养备赛规划（`contest-2027.json`）与 2027 年 3 月电子学会 Scratch 一级规划（`exam-cie-scratch-l1-2027-03.json`），含每周节奏与双线重叠安排，由 `scripts/validate_parent_plans.py` 校验；契约见 `docs/parent-module-design.md`
-- **已完成补齐**：练习记录 `/me`、PWA（manifest / 图标 / Service Worker / 离线页 / 注册）、结果页题型统计与打印/导出 PDF、错题重练、`practice` 模式、同卷编程题切换、SQLite 在线热备份与定时备份模板、`BASE_PATH` 单一配置源均已上线
-- **未实现 / 待补**：可视化导入校对页 `/admin/import`；按知识点聚合的薄弱项（题库 `kpCode` 未标注，当前仅题型统计）；信息素养模拟卷（`mock/` 为空）与 2025 小低组初赛真卷（扫描件缺文本与答案）；C++ 等其他科目在线编程；真实 Pad 主屏/双指缩放人工验收
+- **已完成补齐**：练习记录 `/me`、PWA（manifest / 图标 / Service Worker / 离线页 / 注册）、结果页题型统计与打印/导出 PDF、错题重练、`practice` 模式、同卷编程题切换、SQLite 在线热备份与定时备份模板、`BASE_PATH` 单一配置源、设置入口 `/settings`（仅 PC：全量清理做题记录、数据备份与下载、题目纠错审核与在线入库）均已上线
+- **未实现 / 待补**：可视化导入新卷校对页 `/admin/import`（设置页已支持已入库题目的纠错写回与重新入库）；按知识点聚合的薄弱项（题库 `kpCode` 未标注，当前仅题型统计）；信息素养模拟卷（`mock/` 为空）与 2025 小低组初赛真卷（扫描件缺文本与答案）；C++ 等其他科目在线编程；真实 Pad 主屏/双指缩放人工验收
 - **已知风险**（详见 review.md、incidents.md）：`saveAnswerAction` / `submitAttemptAction` 未校验 `attempt.userId`（二期前必修，review S1）；数据库仍用 `prisma db push` 无版本化迁移（review O2）；HTML 渲染器对部分标签未处理与图片 `alt` 语义不足（R1 部分完成 / R2）；Scratch 仅静态检查 `project.json`，无运行态动态评分（OPT-002）；本机 2 核 4GB，浏览器自动化测试必须关闭 Chrome、串行执行，禁止与构建/多实例并行（见 `docs/incidents.md` INC-2026-12-29）
 
 ---
@@ -121,6 +121,7 @@ npx prisma db push
 app/            页面与 server actions（只做取数编排与渲染）
   practice/     答题页与客户端交互
   result/  wrong/  favorites/  me/  复盘与记录
+  settings/     设置（仅 PC）：清理/备份/题目纠错审核与重新入库
   lab/          在线编程（Scratch / Python）
   contest/      信息素养（真题 / 刷题 / 模拟题 / 资料 / 视频）
   parent/       家长规划

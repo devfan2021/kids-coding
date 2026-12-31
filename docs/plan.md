@@ -87,6 +87,8 @@
 /lab                     在线编程（Scratch / Python）
 /parent                  家长规划总览（首页右上角入口）
 /parent/plans/[slug]     家长规划详情
+/settings                设置（仅 PC：清理记录 / 备份 / 题目纠错入库）
+/settings/review         题目纠错审核（按卷与题）
 /admin/import            题库导入与校对（仅 admin，暂未实现）
 ```
 
@@ -468,6 +470,7 @@ app/
   lab/                         在线编程：Scratch iframe + Python Pyodide
   contest/                     信息素养：真题 / 刷题 / 模拟题 / 资料 / 视频
   parent/                      家长规划总览与详情
+  settings/                    设置（仅 PC）：清理记录、备份、题目纠错审核与重新入库
   actions.ts                   收藏 / 编程人工评分 server actions
   api/                         elapsed、Scratch/Python 草稿与提交文件 Route Handler
   media/[...path]/route.ts     题图直读 data/media
@@ -493,7 +496,7 @@ prisma/
 ```
 
 > 已实现：选考试、真题/信息素养列表、答题（exam / practice）、结果与题型统计、错题本与重练、收藏、练习记录 `/me`、在线编程 `/lab`、PWA、家长规划、信息素养资料与视频。
-> 尚未实现：可视化导入校对页 `/admin/import`、按知识点聚合的薄弱项（题库 `kpCode` 待标注）、信息素养模拟卷内容（`data/contest/mock` 暂无数据）。
+> 尚未实现：可视化导入新卷校对页 `/admin/import`、按知识点聚合的薄弱项（题库 `kpCode` 待标注）、信息素养模拟卷内容（`data/contest/mock` 暂无数据）；题目纠错已在 `/settings/review` 上线。
 
 
 ### 7.2 数据与结构分离（硬约束）
@@ -646,5 +649,6 @@ Pad 不是「后续适配」，而是一期的并列终端：答题页第一版�
 - [ ] 真实 Pad 上手验收：主屏全屏启动、双指缩放、旋转与单手跳题
 - [x] 缺题的卷在列表与答题页显示「缺 N 题」标记，补题重跑后状态转为 `complete`
 - [x] 题库 JSON 改动后可重跑导入，不产生重复卷/重复题
+- [x] 设置入口（仅 PC）可清理做题记录（二次确认）、生成并下载备份、在线纠错题目并写回 JSON 校验入库
 
 > 状态说明（2026-12-31）：以上勾选按当前实现与已完成的自动化/页面走查记录同步；真实 Pad 真机体验仍按 §8 单独走查。未完成项与后续评估见 `docs/feature-backlog.md`、`docs/optimization-backlog.md`。

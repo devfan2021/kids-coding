@@ -10,12 +10,34 @@ export default function HomePage() {
             <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />
             个人备赛 · 少儿编程与信息素养
           </p>
-          <Link
-            href="/parent"
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-brand/40 hover:text-brand"
-          >
-            家长入口 <span aria-hidden>→</span>
-          </Link>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Link
+              href="/parent"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-brand/40 hover:text-brand"
+            >
+              家长入口 <span aria-hidden>→</span>
+            </Link>
+            <Link
+              href="/settings"
+              aria-label="设置"
+              title="设置"
+              className="hidden h-7 w-7 items-center justify-center rounded-full border border-line bg-white text-muted transition-colors hover:border-brand/40 hover:text-brand lg:inline-flex"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5"
+                aria-hidden
+              >
+                <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+                <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.6a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01A1.7 1.7 0 0 0 10.05 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03Z" />
+              </svg>
+            </Link>
+          </div>
         </div>
         <h1 className="mt-3 text-2xl font-semibold md:text-3xl">选考试，开始刷题</h1>
         <p className="mt-2 max-w-xl text-sm leading-6 text-muted">

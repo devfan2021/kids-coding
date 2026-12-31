@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, unlink, writeFile } from "node:fs/promises";
 import { dirname, join, sep } from "node:path";
 import { isSafeScratchId, ScratchDraftError } from "@/lib/domain/scratch";
 
@@ -56,5 +56,16 @@ export const scratchSubmissionStore = {
       if ((err as NodeJS.ErrnoException).code === "ENOENT") return null;
       throw err;
     }
+  },
+
+  async removeAllForUser(userId: string): Promise<void> {
+    if (!isSafeScratchId(userId)) {
+      throw new ScratchDraftError("INVALID_INPUT", "非法的用户标识");
+    }
+    const userDir = join(ROOT, userId);
+    if (!userDir.startsWith(ROOT + sep)) {
+      throw new ScratchDraftError("INVALID_INPUT", "非法的用户目录");
+    }
+    await rm(userDir, { recursive: true, force: true });
   },
 };

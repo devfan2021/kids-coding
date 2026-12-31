@@ -276,6 +276,40 @@ async function loadGradable(attemptId: string) {
 }
 
 export const attemptRepository: AttemptRepository = {
+  async userDataStats(userId) {
+    const [attempts, scratchDrafts, pythonDrafts, scratchSubs, pythonSubs] =
+      await Promise.all([
+        prisma.attempt.count({ where: { userId } }),
+        prisma.scratchDraft.count({ where: { userId } }),
+        prisma.pythonDraft.count({ where: { userId } }),
+        prisma.scratchSubmission.count({ where: { userId } }),
+        prisma.pythonSubmission.count({ where: { userId } }),
+      ]);
+    return {
+      attempts,
+      drafts: scratchDrafts + pythonDrafts,
+      submissions: scratchSubs + pythonSubs,
+    };
+  },
+
+  async clearUserData(userId) {
+    const stats = await this.userDataStats(userId);
+    await prisma.$transaction(async (tx) => {
+      // Attempt 级联删除 AttemptAnswer / ScratchSubmission / PythonSubmission
+      await tx.attempt.deleteMany({ where: { userId } });
+      await tx.scratchDraft.deleteMany({ where: { userId } });
+      await tx.pythonDraft.deleteMany({ where: { userId } });
+    });
+    // 收藏保留；磁盘存档与数据库一一对应，事务提交后清理
+    await Promise.all([
+      scratchFileStore.removeAllForUser(userId),
+      scratchSubmissionStore.removeAllForUser(userId),
+      pythonDraftFileStore.removeAllForUser(userId),
+      pythonSubmissionFileStore.removeAllForUser(userId),
+    ]);
+    return stats;
+  },
+
   async start(userId, paperId, mode) {
     const existing = await prisma.attempt.findFirst({
       where: { userId, paperId, mode, status: "in_progress" },

@@ -46,7 +46,7 @@
 
 | 编号 | 严重度 | 位置 | 问题 | 建议 | 状态 |
 |---|---|---|---|---|---|
-| S1 | 🔴 | `app/practice/[slug]/actions.ts`、`app/actions.ts` | `saveAnswerAction` / `submitAttemptAction` 不校验资源归属：拿到任意 `attemptId` 即可改答案、交卷；收藏与编程评分 action 已使用当前用户 | 一期单用户可接受；二期必须加「attempt.userId === 当前用户」校验，server action 内做（不是仅靠前端） | 未处理（二期前必修） |
+| S1 | 🔴 | `app/practice/[slug]/actions.ts`、`app/actions.ts`、`app/settings/actions.ts` | `saveAnswerAction` / `submitAttemptAction` 不校验资源归属：拿到任意 `attemptId` 即可改答案、交卷；收藏、编程评分与设置清理均使用当前用户，但题库纠错写回无登录态校验（仅靠入口 PC 隐藏） | 一期单用户可接受；二期必须加「attempt.userId === 当前用户」校验与维护者权限校验，server action 内做（不是仅靠前端） | 未处理（二期前必修） |
 | S2 | 🟡 | `lib/data/prisma-repository.ts` `submit()` | 交卷无幂等保护，重复调用会覆盖 `submittedAt / score / elapsedSec / correctCount`；多标签页同开同一 attempt 时可能双交卷 | `submit()` 内先判断状态，已交卷直接返回原记录；或使用带条件的 update | 已修复（`49cd23b`：状态幂等 + 条件更新） |
 | S3 | 🟢 | `app/actions.ts` `toggleFavoriteAction` | 入参 `questionId` 不存在时无友好错误；server action 未统一错误处理 | 校验存在性并返回结构化结果；server action 统一包一层错误处理 | 部分处理（仓储已校验题目存在，actions 错误结构未统一） |
 
@@ -161,3 +161,4 @@
 |---|---|---|
 | 2026-12-28 | `934a950` | 初评，记录 S/D/O/F/R/C 各类问题 |
 | 2026-12-31 | `49cd23b` + 当前代码 | S2/S3(部分)/D1/D2/D4/O1/O3/O4/F1-F4/R3/C1-C3 已同步；剩余 S1、S3、D3、O2、R1(部分)、R2；plan §7.1/§7.3/§11/§12 与 feature/optimization backlog 一并更新 |
+| 2026-12-31 | 设置模块上线 | 新增 `/settings`（仅 PC）：清理记录、备份、题目纠错写回 JSON → 校验 → seed → 本地 commit；S1 位置补充 settings actions；未改变一期单用户前提 |

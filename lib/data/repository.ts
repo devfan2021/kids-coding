@@ -34,7 +34,17 @@ export interface PaperRepository {
   get(id: string): Promise<Paper | null>;
 }
 
+export interface UserDataStats {
+  attempts: number;
+  drafts: number;
+  submissions: number;
+}
+
 export interface AttemptRepository {
+  /** 设置页「清理做题记录」二次确认前的统计 */
+  userDataStats(userId: string): Promise<UserDataStats>;
+  /** 清空当前用户做题记录：Attempt/AttemptAnswer、Scratch/Python 草稿与提交及磁盘存档；保留收藏 */
+  clearUserData(userId: string): Promise<UserDataStats>;
   start(userId: string, paperId: string, mode: "exam" | "practice"): Promise<AttemptRecord>;
   saveAnswer(
     attemptId: string,

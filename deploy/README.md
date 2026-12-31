@@ -44,7 +44,7 @@
 | 子路径 | `/kids-coding` | 与 `.env`、nginx、构建参数一致 |
 | SQLite | `prisma/dev.db`（`DATABASE_URL="file:./dev.db"`，相对 schema 文件） | 不入库 |
 | 用户存档目录 | `.uploads/{scratch,scratch-submissions,python,python-submissions}` | 不入库，需与 DB 一起备份/迁移 |
-| 部署备份 | `backups/dev-*.db` 与 `backups/uploads-data-*.tar.gz`，默认保留最近 10 份 | 不入库，不会自动同步到别处 |
+| 部署备份 | `backups/dev-*.db` 与 `backups/uploads-data-*.tar.gz`，默认保留最近 10 份；设置页纠错备份在 `backups/question-json/` | 不入库，不会自动同步到别处 |
 | 静态运行时产物 | `public/scratch`（约 140MB，1332 个素材）；`public/python/pyodide`（约 12MB） | 不入库，发布脚本自动生成 |
 | 固定运行时版本 | Scratch GUI `5.2.16` + React `16.14.0`；Pyodide `0.28.2` | 分别锁定在 `scripts/install-scratch.mjs`、`scripts/install-python-runtime.mjs` |
 | 当前服务器网络定制 | npm registry 设为 `https://registry.npmmirror.com`；root 的 `~/.gitconfig` 把 `https://github.com/` 重写到 `https://gh-proxy.com/https://github.com/` | **不在仓库里**，新服务器需要时手动配置 |
@@ -107,6 +107,15 @@
 
   也可用 cron：`30 3 * * * cd /var/www/kids-coding-exam && bash deploy/backup-db.sh >> logs/backup.log 2>&1`。定时任务只备份 SQLite；`.uploads/` 的草稿/提交快照可随每次发布备份，重要数据请另存异地。
 - **备份存放**：`backups/` 在项目目录内、只保留最近 10 份，不会自动上传异地；重要数据请自行定期下载到本机或其他存储。
+
+### 3.3 设置页（仅电脑端）与运行时外部命令
+
+`/settings` 是维护者入口（宽度 ≥ 1024px 才显示），依赖服务器本机可直接执行以下命令与写文件权限：
+
+- **清理做题记录**：删除当前用户 `Attempt/AttemptAnswer/ScratchSubmission/PythonSubmission/ScratchDraft/PythonDraft` 及 `.uploads/{scratch,scratch-submissions,python,python-submissions}/<userId>/` 磁盘存档，保留 `Favorite`；需要 `prisma/dev.db` 与 `.uploads/` 可写。
+- **数据备份**：调用 `bash deploy/backup-db.sh`（内部用 `python3` 与 `scripts/backup_sqlite.py`）写入 `backups/dev-*.db`，页面可下载；需要 Python 3、bash 与 `backups/` 可写。
+- **题目纠错入库**：写回 `data/` 下题库 JSON（先备份到 `backups/question-json/`）→ 调 `python3 scripts/validate_exam.py` 或 `validate_contest.py` → `node_modules/tsx/dist/cli.mjs prisma/seed.ts` 入库 → `git add/commit`。要求 `data/` 可写、Node 能启动子进程、仓库目录是 git 工作树且已配置提交身份（`git config user.name/user.email`）。
+- **重要**：设置页纠错会在服务器本地产生 git commit；下次 `deploy.sh` 会 `git reset --hard origin/main`，**发布前必须先把这个 commit push 回远端仓库**（或在发布前手动合回），否则服务器上未推送的纠错会被重置覆盖。
 - **不复用旧 DB 的干净安装**：不拷贝 `prisma/dev.db` 与 `.uploads/` 即可，首次发布会自动建库并导入 9 套题库。
 
 ### 3.3 外网依赖与离线/弱网处理

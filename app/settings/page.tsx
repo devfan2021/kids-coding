@@ -1,0 +1,83 @@
+import Link from "next/link";
+import { CURRENT_USER } from "@/lib/auth";
+import { attemptRepository } from "@/lib/data";
+import { listBackups } from "@/lib/data/maintenance";
+import { formatDateTime } from "@/lib/domain/format";
+import { BackupCard, type BackupItemView } from "@/components/BackupCard";
+import { ClearDataCard } from "@/components/ClearDataCard";
+import { DesktopOnlyGate } from "@/components/DesktopOnlyGate";
+
+export const dynamic = "force-dynamic";
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+}
+
+export default async function SettingsPage() {
+  const [stats, backups] = await Promise.all([
+    attemptRepository.userDataStats(CURRENT_USER.id),
+    listBackups(),
+  ]);
+  const backupViews: BackupItemView[] = backups.map((b) => ({
+    name: b.name,
+    sizeLabel: formatBytes(b.sizeBytes),
+    createdAtLabel: formatDateTime(new Date(b.createdAt)),
+  }));
+
+  return (
+    <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-5 md:px-6">
+      <header className="flex items-center gap-3">
+        <Link
+          href="/"
+          aria-label="返回"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
+        >
+          ←
+        </Link>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs tracking-wide text-muted">维护者入口</p>
+          <h1 className="mt-0.5 text-base font-medium md:text-lg">设置</h1>
+        </div>
+      </header>
+
+      <DesktopOnlyGate>
+        <p className="mt-4 rounded-xl border border-brand/20 bg-brand-soft/40 px-3.5 py-2.5 text-xs leading-5 text-muted">
+          这里放本机数据维护与题库纠错：清理做题记录、数据备份、题目纠错审核与重新入库。题库唯一事实来源仍是
+          data/ 下的 JSON，纠错只写 JSON 再校验入库，不会直接改数据库。
+        </p>
+
+        <section className="mt-5">
+          <div className="flex items-baseline justify-between px-1">
+            <h2 className="text-sm font-medium">数据维护</h2>
+            <span className="text-[11px] text-muted">本机 SQLite 与 .uploads 存档</span>
+          </div>
+          <div className="mt-2 grid gap-3 lg:grid-cols-2">
+            <ClearDataCard stats={stats} />
+            <BackupCard backups={backupViews} />
+          </div>
+        </section>
+
+        <section className="mt-5">
+          <div className="flex items-baseline justify-between px-1">
+            <h2 className="text-sm font-medium">内容维护</h2>
+            <span className="text-[11px] text-muted">仅电脑端</span>
+          </div>
+          <Link
+            href="/settings/review"
+            className="mt-2 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-brand/40 md:p-5"
+          >
+            <div>
+              <h3 className="text-sm font-medium">题目纠错审核与重新入库</h3>
+              <p className="mt-1 text-xs leading-5 text-muted">
+                浏览考级与信息素养题库，在线修正题干 / 选项 / 答案 / 解析后写回 JSON，自动校验并重新入库。
+              </p>
+            </div>
+            <span className="shrink-0 text-sm text-brand">进入 →</span>
+          </Link>
+        </section>
+      </DesktopOnlyGate>
+    </main>
+  );
+}

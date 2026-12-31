@@ -60,19 +60,21 @@
 | FEAT-011 | SQLite 安全热备份与定时备份 | 避免运行中直接 `cp` 拷到半写库；防止错题、草稿、提交记录丢失 | 已使用 `scripts/backup_sqlite.py`（SQLite 在线 Backup API + 完整性校验）；deploy 前备份 + `backup-db.sh` 与 systemd timer 模板已提供（review O1） | 已完成 |
 | FEAT-012 | `BASE_PATH` 单一事实源 | 现在散落 `.env`、`next.config.mjs`、`lib/base-path.ts`、`deploy.sh`、`ecosystem.config.cjs` 与 nginx，改一处漏一处 404 | 代码侧已统一从 `.env` / 环境变量读取；nginx location 仍需与 `.env` 一致（已在 deploy/README 说明） | 已完成 |
 | FEAT-013 | 收藏移除语义修正 | `removeFavoriteAction` 实际调用 `toggleFavorite`，收藏已删时再次触发会反向新增 | 已拆分为幂等的 `addFavorite` / `removeFavorite`（review F4） | 已完成 |
+| FEAT-014 | 设置入口（仅 PC） | 清理做题记录（全量 + 二次确认）、数据备份与下载、题目纠错审核与在线入库 | 已在 `/settings` 上线；入口为首页齿轮 icon（≥1024px 显示），设计见 [settings-module-design.md](settings-module-design.md) | 已完成 |
 
 ### 验收要点（已完成项）
 
 - **FEAT-011**：备份文件可在新库直接恢复；备份期间不阻塞答题；保留最近 N 份并清理过期备份。
 - **FEAT-012**：修改 `BASE_PATH` 时只改 `.env`（以及服务器 nginx location），构建与部署代码不再维护重复默认值；现有部署不受影响。
 - **FEAT-013**：取消收藏接口幂等，重复调用不会重新收藏；收藏页状态与数据库一致。
+- **FEAT-014**：设置入口仅 PC 可见；清理做题记录需输入确认且保留收藏；备份可生成/下载；题目纠错写回 JSON 后经校验与 seed 入库，失败自动回滚。
 
 ## 当前剩余事项（2026-12-31）
 
 | 事项 | 说明 | 状态 |
 |---|---|---|
 | FEAT-009 剩余：知识点维度统计 | 结果页目前只有题型统计；需先完成题库 `kpCode` 标注，再做薄弱知识点聚合与专项练习 | 待题库标注 |
-| 可视化导入校对页 `/admin/import` | 当前使用 `import_exam.py` / `import_contest.py` + 校验器 + 人工校对，无后台界面 | 暂不纳入一期 |
+| 可视化导入新卷校对页 `/admin/import` | 当前使用 `import_exam.py` / `import_contest.py` + 校验器 + 人工校对；已入库题目的纠错已在 `/settings/review` 支持 | 暂不纳入一期 |
 | 信息素养模拟卷 | `data/contest/mock/` 为空，`/contest/mock` 显示空状态；等待实际模拟卷资料后按导入规范入库 | 待补内容 |
 | 2025 小低组初赛真题 | `data/contest/pending.json` 已登记；原文件为整页扫描图且无答案，暂未入库 | 待补资料 |
 | 信息素养导入器扩展 | 目前支持结构化 JSON / MHTML；docx、PDF、二进制 doc 分支待拿到样本后评估 | 待评估 |
@@ -96,3 +98,4 @@
 |---|---|---|
 | 2026-12-29 | 初版整理 | 待逐项确认优先级、范围与验收标准 |
 | 2026-12-31 | 按 `49cd23b` 后代码与线上状态同步 | FEAT-001~008、FEAT-010~013 已完成；FEAT-009 题型统计完成、知识点统计待标注；补充「当前剩余事项」与文档同步维护约定 |
+| 2026-12-31 | 设置模块上线 | 新增 FEAT-014 已完成（入口/清理/备份/题目纠错入库）；`/admin/import` 范围调整为「导入新卷」 |

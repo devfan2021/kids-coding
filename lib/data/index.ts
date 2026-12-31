@@ -18,6 +18,7 @@ export type {
   PaperRepository,
   AttemptRepository,
   StudyRepository,
+  UserDataStats,
   ScratchDraftMeta,
   ScratchDraftRecord,
   ScratchDraftRepository,
