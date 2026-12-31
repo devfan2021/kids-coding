@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { MODULES } from "@/config/modules";
 import { Icon } from "@/components/Icon";
+import { LogoutButton } from "@/components/LogoutButton";
 import { getCurrentUser } from "@/lib/auth";
-import { logoutAction } from "@/app/login/actions";
 
 export const dynamic = "force-dynamic";
 
@@ -41,11 +41,7 @@ export default async function HomePage() {
                 <Link href="/account/password" className="hidden text-[11px] text-muted hover:text-brand sm:inline">
                   {user.nickname}
                 </Link>
-                <form action={logoutAction}>
-                  <button className="rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted hover:text-brand">
-                    退出
-                  </button>
-                </form>
+                <LogoutButton />
               </>
             ) : (
               <Link href="/login" className="rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted hover:text-brand">
