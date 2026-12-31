@@ -78,6 +78,9 @@ export const userRepository: UserRepository = {
   },
 
   async updateAccount(id, patch) {
+    // 只有角色、启停或密码变化才让旧会话失效；仅改昵称等资料不应把用户踢下线
+    const invalidatesSessions =
+      patch.role !== undefined || patch.isActive !== undefined || patch.passwordHash !== undefined;
     const user = await prisma.user.update({
       where: { id },
       data: {
@@ -85,7 +88,7 @@ export const userRepository: UserRepository = {
         ...(patch.role !== undefined ? { role: patch.role } : {}),
         ...(patch.isActive !== undefined ? { isActive: patch.isActive } : {}),
         ...(patch.passwordHash !== undefined ? { passwordHash: patch.passwordHash } : {}),
-        authVersion: { increment: 1 },
+        ...(invalidatesSessions ? { authVersion: { increment: 1 } } : {}),
       },
     });
     return mapUserAccount(user);

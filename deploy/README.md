@@ -22,7 +22,7 @@
 
 - **服务器不执行学生代码**：Python 在浏览器内用 Pyodide 运行，Scratch 在浏览器内用 scratch-gui 运行。服务器只在发布时用 `python3` 做题库校验与入库，不需要为在线编程安装 Python 沙箱或 Scratch 运行时。
 - 代码目录只用于运行 Node，**不会**配成 nginx 的 `root`。
-- 账号分配制登录：会话由 `AUTH_SECRET` 签名；首次部署需将历史 `local` 用户提升为初始管理者，历史作答与草稿仍保留原归属。
+- 账号分配制登录：会话由 `AUTH_SECRET` 签名；首次部署需将历史 `local` 用户提升为初始管理者，历史作答与草稿仍保留原归属。会话 cookie 的 `Secure` 标志按实际请求协议自动决定：当前纯 HTTP 部署不带 `Secure`（否则浏览器直接丢弃 cookie，登录后立刻掉回登录页）；日后换成 HTTPS，nginx 需保留 `X-Forwarded-Proto $scheme`，cookie 自动带 `Secure`。
 - `BASE_PATH` 的唯一配置源是 `.env`：`next.config.mjs`、`lib/base-path.ts`、`deploy.sh` 都从环境变量读取并在构建期注入前端；nginx 无法读取 `.env`，其 `location` 需与 `.env` 保持一致（默认 `/kids-coding`）。
 
 ---

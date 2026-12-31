@@ -59,7 +59,13 @@ export async function updateAccountAction(formData: FormData): Promise<void> {
       back("linked-role");
     }
   }
-  await userRepository.updateAccount(id, { role, isActive });
+  // 只提交实际变更的字段：管理员保存自己那一行且未改动时，不应递增 authVersion 导致自己掉登录
+  const patch: { role?: typeof account.role; isActive?: boolean } = {};
+  if (role !== account.role) patch.role = role;
+  if (isActive !== account.isActive) patch.isActive = isActive;
+  if (patch.role !== undefined || patch.isActive !== undefined) {
+    await userRepository.updateAccount(id, patch);
+  }
   back();
 }
 

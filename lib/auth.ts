@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { BASE_PATH } from "@/lib/base-path";
 import { userRepository } from "@/lib/data";
@@ -75,13 +75,31 @@ function decodeSession(value: string | undefined): SessionPayload | null {
   }
 }
 
+/**
+ * 会话 cookie 的 Secure 标志必须跟随实际访问协议：
+ * 线上目前是纯 HTTP（nginx 80 + IP），production 下强行 Secure 会被浏览器直接丢弃，
+ * 表现为登录成功后立刻又回到登录页；升级 HTTPS 后自动带上 Secure。
+ */
+async function isHttpsRequest(): Promise<boolean> {
+  const h = await headers();
+  const origin = h.get("origin");
+  if (origin) {
+    try {
+      return new URL(origin).protocol === "https:";
+    } catch {
+      return false;
+    }
+  }
+  return h.get("x-forwarded-proto")?.split(",")[0]?.trim() === "https";
+}
+
 export async function setUserSession(userId: string, authVersion: number): Promise<void> {
   const expiresAt = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
   const value = encodeSession({ sub: userId, exp: expiresAt, ver: authVersion });
   const jar = await cookies();
   jar.set(SESSION_COOKIE, value, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: await isHttpsRequest(),
     sameSite: "lax",
     path: BASE_PATH || "/",
     maxAge: SESSION_TTL_SECONDS,
@@ -92,7 +110,7 @@ export async function clearUserSession(): Promise<void> {
   const jar = await cookies();
   jar.set(SESSION_COOKIE, "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: await isHttpsRequest(),
     sameSite: "lax",
     path: BASE_PATH || "/",
     maxAge: 0,
