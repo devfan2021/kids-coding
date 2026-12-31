@@ -1,9 +1,15 @@
 /** 考试分类配置：只改这里即可增删主办方 / 科目 / 等级 */
 
+import type { IconName } from "@/components/Icon";
+
 export interface SubjectConfig {
   code: string;
   name: string;
   levels: number[];
+  /** lucide 图标名，对应 components/Icon.tsx 的注册表 */
+  icon: IconName;
+  /** 科目主色（hex），用于 chip 选中态与图标底 */
+  color: string;
 }
 
 export interface BoardConfig {
@@ -19,10 +25,10 @@ export const BOARDS: BoardConfig[] = [
     name: "中国电子学会",
     short: "电子学会",
     subjects: [
-      { code: "scratch", name: "Scratch", levels: [1, 2, 3, 4] },
-      { code: "python", name: "Python", levels: [1, 2, 3, 4, 5, 6] },
-      { code: "cpp", name: "C/C++", levels: [1, 2, 3, 4, 5, 6, 7, 8] },
-      { code: "robot", name: "机器人", levels: [1, 2, 3, 4, 5, 6] },
+      { code: "scratch", name: "Scratch", levels: [1, 2, 3, 4], icon: "puzzle", color: "#f59e0b" },
+      { code: "python", name: "Python", levels: [1, 2, 3, 4, 5, 6], icon: "terminal", color: "#0ea5e9" },
+      { code: "cpp", name: "C/C++", levels: [1, 2, 3, 4, 5, 6, 7, 8], icon: "braces", color: "#6366f1" },
+      { code: "robot", name: "机器人", levels: [1, 2, 3, 4, 5, 6], icon: "bot", color: "#10b981" },
     ],
   },
   {
@@ -30,9 +36,9 @@ export const BOARDS: BoardConfig[] = [
     name: "中国计算机学会",
     short: "CCF",
     subjects: [
-      { code: "block", name: "图形化", levels: [1, 2, 3, 4, 5, 6, 7, 8] },
-      { code: "python", name: "Python", levels: [1, 2, 3, 4, 5, 6, 7, 8] },
-      { code: "cpp", name: "C/C++", levels: [1, 2, 3, 4, 5, 6, 7, 8] },
+      { code: "block", name: "图形化", levels: [1, 2, 3, 4, 5, 6, 7, 8], icon: "puzzle", color: "#f59e0b" },
+      { code: "python", name: "Python", levels: [1, 2, 3, 4, 5, 6, 7, 8], icon: "terminal", color: "#0ea5e9" },
+      { code: "cpp", name: "C/C++", levels: [1, 2, 3, 4, 5, 6, 7, 8], icon: "braces", color: "#6366f1" },
     ],
   },
 ];

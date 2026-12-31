@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BOARDS, findBoard, findSubject } from "@/config/exams";
+import { Icon, type IconName } from "@/components/Icon";
 
 type Search = { board?: string; subject?: string; level?: string };
 
@@ -23,7 +24,7 @@ export default async function ExamPage({
           aria-label="返回"
           className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
-          ←
+          <Icon name="chevron-left" size={18} />
         </Link>
         <div>
           <p className="text-xs tracking-wide text-muted">少儿编程等级考试</p>
@@ -53,6 +54,8 @@ export default async function ExamPage({
               href={`/exam?board=${board.code}&subject=${s.code}`}
               active={s.code === subject.code}
               text={s.name}
+              icon={s.icon}
+              color={s.color}
             />
           ))}
         </FilterRow>
@@ -76,9 +79,7 @@ export default async function ExamPage({
         <span className="text-sm">
           {board.short} · {subject.name} · {level}级 真题
         </span>
-        <span aria-hidden className="text-lg">
-          →
-        </span>
+        <Icon name="arrow-right" size={18} />
       </Link>
 
       <p className="mt-6 text-xs leading-5 text-muted">
@@ -97,17 +98,33 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
   );
 }
 
-function Chip({ href, active, text }: { href: string; active: boolean; text: string }) {
+function Chip({
+  href,
+  active,
+  text,
+  icon,
+  color,
+}: {
+  href: string;
+  active: boolean;
+  text: string;
+  icon?: IconName;
+  color?: string;
+}) {
   return (
     <Link
       href={href}
       className={[
-        "inline-flex min-h-9 items-center rounded-full px-3.5 text-[13px] transition-colors",
+        "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] transition-colors",
         active
-          ? "bg-brand text-white"
+          ? "text-white"
           : "border border-line bg-white text-ink hover:bg-brand-soft",
       ].join(" ")}
+      style={active && color ? { backgroundColor: color } : undefined}
     >
+      {icon && (
+        <Icon name={icon} size={15} style={active ? undefined : { color }} />
+      )}
       {text}
     </Link>
   );

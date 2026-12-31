@@ -1,5 +1,7 @@
 /** 顶层模块与信息素养维度配置：只改这里即可增删模块 / 栏目 / 组别 / 赛程 */
 
+import type { IconName } from "@/components/Icon";
+
 export type ModuleCode = "exam" | "contest";
 
 export interface ModuleMenuItem {
@@ -19,6 +21,10 @@ export interface ModuleConfig {
   entryPath: string;
   filters: string[];
   menu: ModuleMenuItem[];
+  /** lucide 图标名，对应 components/Icon.tsx 的注册表 */
+  icon: IconName;
+  /** 模块主色（hex），用于入口卡图标底与进入文案 */
+  color: string;
 }
 
 export const MODULES: ModuleConfig[] = [
@@ -30,6 +36,8 @@ export const MODULES: ModuleConfig[] = [
     description: "真题、专项刷题与模拟题，附赛事说明、规则解读视频和官方文件。",
     entryPath: "/contest",
     filters: ["group", "year", "round"],
+    icon: "lightbulb",
+    color: "#14b8a6",
     menu: [
       {
         code: "papers",
@@ -83,6 +91,8 @@ export const MODULES: ModuleConfig[] = [
     description: "按主办方、科目、等级选择考期真题，整卷模考与顺序练习。",
     entryPath: "/exam",
     filters: ["board", "subject", "level"],
+    icon: "graduation-cap",
+    color: "#4b3fe3",
     menu: [
       {
         code: "papers",
