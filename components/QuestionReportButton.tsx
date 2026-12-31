@@ -44,7 +44,7 @@ export function QuestionReportButton({
   const [detail, setDetail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
   const latest = reports[0] ?? null;
 
@@ -57,9 +57,14 @@ export function QuestionReportButton({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, submitting]);
 
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
   function openDialog() {
     setError(null);
-    setSuccess(null);
     setOpen(true);
   }
 
@@ -67,7 +72,6 @@ export function QuestionReportButton({
     if (submitting) return;
     setOpen(false);
     setError(null);
-    setSuccess(null);
   }
 
   async function onSubmit(event: React.FormEvent) {
@@ -76,7 +80,6 @@ export function QuestionReportButton({
     if (!text || submitting) return;
     setSubmitting(true);
     setError(null);
-    setSuccess(null);
     try {
       const res = await submitQuestionReportAction({
         paperId,
@@ -94,7 +97,8 @@ export function QuestionReportButton({
       setReports((prev) => [res.report, ...prev]);
       onSubmitted?.(res.report);
       setDetail("");
-      setSuccess("已提交，维护者会在后台统一核查处理。");
+      setOpen(false);
+      setToast("反馈提交成功");
     } catch {
       setError("提交失败，请检查网络后重试");
     } finally {
@@ -252,11 +256,6 @@ export function QuestionReportButton({
                   {error}
                 </div>
               )}
-              {success && (
-                <div className="mt-3 rounded-xl border border-good/30 bg-good/5 px-3 py-2 text-xs text-good">
-                  {success}
-                </div>
-              )}
 
               <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <button
@@ -277,6 +276,17 @@ export function QuestionReportButton({
               </div>
             </form>
           </div>
+        </div>
+      )}
+
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="no-print pointer-events-none fixed bottom-8 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-slate-900/90 px-4 py-2.5 text-xs font-medium text-white shadow-lg"
+        >
+          <Icon name="check-circle" size={14} />
+          {toast}
         </div>
       )}
     </>
