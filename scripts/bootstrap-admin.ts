@@ -19,33 +19,40 @@ if (!isValidPassword(password)) {
   throw new Error("Set BOOTSTRAP_ADMIN_PASSWORD (10-128 UTF-8 bytes).");
 }
 
-const prisma = new PrismaClient();
-try {
-  const activeAdmins = await prisma.user.count({
-    where: { role: "admin", isActive: true },
-  });
-  if (activeAdmins > 0) throw new Error("An active admin already exists; use settings to manage accounts.");
+async function main() {
+  const prisma = new PrismaClient();
+  try {
+    const activeAdmins = await prisma.user.count({
+      where: { role: "admin", isActive: true },
+    });
+    if (activeAdmins > 0) throw new Error("An active admin already exists; use settings to manage accounts.");
 
-  const passwordHash = await hashPassword(password);
-  await prisma.user.upsert({
-    where: { id: "local" },
-    update: {
-      username,
-      nickname,
-      role: "admin",
-      passwordHash,
-      isActive: true,
-      authVersion: { increment: 1 },
-    },
-    create: {
-      id: "local",
-      username,
-      nickname,
-      role: "admin",
-      passwordHash,
-    },
-  });
-  console.log(`Initial admin account provisioned: ${username}. Existing local data remains attached.`);
-} finally {
-  await prisma.$disconnect();
+    const passwordHash = await hashPassword(password);
+    await prisma.user.upsert({
+      where: { id: "local" },
+      update: {
+        username,
+        nickname,
+        role: "admin",
+        passwordHash,
+        isActive: true,
+        authVersion: { increment: 1 },
+      },
+      create: {
+        id: "local",
+        username,
+        nickname,
+        role: "admin",
+        passwordHash,
+      },
+    });
+    console.log(`Initial admin account provisioned: ${username}. Existing local data remains attached.`);
+  } finally {
+    await prisma.$disconnect();
+  }
 }
+
+main().catch((err) => {
+  console.error(err instanceof Error ? err.message : err);
+  process.exit(1);
+});
