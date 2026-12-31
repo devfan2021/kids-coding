@@ -162,3 +162,4 @@
 | 2026-12-28 | `934a950` | 初评，记录 S/D/O/F/R/C 各类问题 |
 | 2026-12-31 | `49cd23b` + 当前代码 | S2/S3(部分)/D1/D2/D4/O1/O3/O4/F1-F4/R3/C1-C3 已同步；剩余 S1、S3、D3、O2、R1(部分)、R2；plan §7.1/§7.3/§11/§12 与 feature/optimization backlog 一并更新 |
 | 2026-12-31 | 设置模块上线 | 新增 `/settings`（仅 PC）：清理记录、备份、题目纠错写回 JSON → 校验 → seed → 本地 commit；S1 位置补充 settings actions；未改变一期单用户前提 |
+| 2026-12-31 | 架构评审 + 加固设计 | 新增独立工程架构评审 [architecture-review-2026-12-31.md](architecture-review-2026-12-31.md) 与落地设计 [architecture-hardening-design.md](architecture-hardening-design.md)（待评审）。新增 P1 风险：仓储超大单例、DB 与上传文件无事务边界、交卷成绩随题库纠错漂移、无应用级自动化测试。既有 S1/O2/S3/R1/R2/D3/OPT-002 归并为阶段化方案（阶段一至四），详见加固设计文档 |

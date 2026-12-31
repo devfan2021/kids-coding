@@ -26,6 +26,7 @@
 | 新增/重做真题解析、题库校验 | [docs/exam-import-spec.md](docs/exam-import-spec.md) | 只读代码会漏掉验收流程 |
 | 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7 | plan 偏产品规划，未实现项以 §12 与 backlog 为准 |
 | 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | 每项带状态列；修复后同步状态 |
+| 做架构加固（归属校验 / 成绩快照 / 仓储拆分 / 迁移 / 测试） | [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md)（评审结论见 [docs/architecture-review-2026-12-31.md](docs/architecture-review-2026-12-31.md)） | 结构级，先评审设计文档再动代码 |
 | 排查线上/测试环境性能或稳定性事故 | [docs/incidents.md](docs/incidents.md) | 先看事故防复发规则，避免重演 |
 | 发布/迁移到云主机、修改部署或环境定制 | [deploy/README.md](deploy/README.md) 的「定制项清单」「首次部署」「迁移已有数据」 | 只看 deploy.sh 会漏掉线上环境与仓库外配置 |
 | 评估后续优化项 | [docs/optimization-backlog.md](docs/optimization-backlog.md) | — |
@@ -114,7 +115,7 @@ npx prisma db push
 - **UI 视觉改版（P0–P2 完成）**：引入 `lucide-react` 图标体系（统一出口 `components/Icon.tsx`，stroke 1.8 与旧齿轮 SVG 一致）；模块色 / 科目色 / 图标沉淀进 `config/modules.ts`、`config/exams.ts`（对齐硬约束 #7）；`lib/view/theme.ts` 的 `accentTheme()` 按模块/科目色覆盖主题变量，信息素养统一青色、考级按科目色（Scratch 橙 / Python 蓝 / C++ 靛 / 机器人绿）、错题 rose、收藏 amber；首页、`/exam`、信息素养、答题、结果、记录/错题/收藏、设置、家长规划与在线编程均已图标化 + 色彩语义化；设计契约见 `docs/ui-design.md`
 - **已完成补齐**：练习记录 `/me`、PWA（manifest / 图标 / Service Worker / 离线页 / 注册）、结果页题型统计与打印/导出 PDF、错题重练、`practice` 模式、同卷编程题切换、SQLite 在线热备份与定时备份模板、`BASE_PATH` 单一配置源、设置入口 `/settings`（仅 PC：全量清理做题记录、数据备份与下载、题目纠错审核与在线入库）均已上线；学生题目纠错反馈（结果页/答题页提交，`QuestionReport` 表，`/settings/review/**` 汇总处理并复用 `saveQuestionAction` 写回/校验/seed 链路）已上线，设计见 `docs/question-correction-design.md`
 - **未实现 / 待补**：可视化导入新卷校对页 `/admin/import`（设置页已支持已入库题目的纠错写回与重新入库）；按知识点聚合的薄弱项（题库 `kpCode` 未标注，当前仅题型统计）；2025 小低组初赛真卷（扫描件缺文本与答案）；C++ 等其他科目在线编程；真实 Pad 主屏/双指缩放人工验收
-- **已知风险**（详见 review.md、incidents.md）：`saveAnswerAction` / `submitAttemptAction` 未校验 `attempt.userId`（二期前必修，review S1）；数据库仍用 `prisma db push` 无版本化迁移（review O2）；HTML 渲染器对部分标签未处理与图片 `alt` 语义不足（R1 部分完成 / R2）；Scratch 仅静态检查 `project.json`，无运行态动态评分（OPT-002）；本机 2 核 4GB，浏览器自动化测试必须关闭 Chrome、串行执行，禁止与构建/多实例并行（见 `docs/incidents.md` INC-2026-12-29）
+- **已知风险**（详见 review.md、incidents.md、architecture-review-2026-12-31.md）：`saveAnswerAction` / `submitAttemptAction` 未校验 `attempt.userId`（二期前必修，review S1）；数据库仍用 `prisma db push` 无版本化迁移（review O2）；HTML 渲染器对部分标签未处理与图片 `alt` 语义不足（R1 部分完成 / R2）；`lib/data/prisma-repository.ts` 已膨胀为 1429 行超大单例、草稿/提交文件与元数据缺少事务边界、交卷成绩读取重读当前题库可能随纠错漂移、无应用级自动化测试（均登记于 [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md)，待评审）；Scratch 仅静态检查 `project.json`，无运行态动态评分（OPT-002）；本机 2 核 4GB，浏览器自动化测试必须关闭 Chrome、串行执行，禁止与构建/多实例并行（见 `docs/incidents.md` INC-2026-12-29）
 
 ---
 
