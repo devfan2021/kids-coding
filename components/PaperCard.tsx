@@ -51,28 +51,26 @@ export function PaperCard({
       ? `/practice/${card.id}?mode=practice`
       : `/practice/${card.id}`
     : null;
-  const targetHref = continueHref ?? card.href;
   const hasSubmitted = showProgress && p.submittedCount > 0 && Boolean(p.latestAttemptId);
 
-  // 主操作按钮：两个模块、游客与学习者都用同一套规则
-  let actionLabel: string;
-  let actionHref: string;
-  let outline = false;
+  // 整行即主操作，右侧只留方向提示，不再放重复按钮：
+  // 游客 / 未开始 → 进卷子；进行中 → 续答；已交卷 → 默认查看解析（重新答题放次操作行，避免误触）
+  let primaryLabel: string;
+  let primaryHref: string;
   if (showProgress) {
     if (continueHref) {
-      actionLabel = "继续答题";
-      actionHref = continueHref;
-    } else if (p.submittedCount > 0) {
-      actionLabel = "重新答题";
-      actionHref = card.href;
-      outline = true;
+      primaryLabel = "继续答题";
+      primaryHref = continueHref;
+    } else if (p.submittedCount > 0 && p.latestAttemptId) {
+      primaryLabel = "查看解析";
+      primaryHref = `/result/${p.latestAttemptId}`;
     } else {
-      actionLabel = START_LABEL[card.paperKind];
-      actionHref = card.href;
+      primaryLabel = START_LABEL[card.paperKind];
+      primaryHref = card.href;
     }
   } else {
-    actionLabel = isPreview ? "预览题目" : START_LABEL[card.paperKind];
-    actionHref = card.href;
+    primaryLabel = isPreview ? "预览题目" : START_LABEL[card.paperKind];
+    primaryHref = card.href;
   }
 
   const showYear = card.year > 0 && card.paperKind !== "drill";
@@ -89,8 +87,11 @@ export function PaperCard({
 
   return (
     <article className="rounded-xl border border-line bg-white transition-colors hover:border-brand/40">
-      <div className="flex items-center gap-3 p-3.5 md:p-4">
-        <Link href={targetHref} prefetch={false} className="flex min-w-0 flex-1 gap-3">
+      <Link
+        href={primaryHref}
+        prefetch={false}
+        className="flex items-center gap-3 p-3.5 md:p-4"
+      >
           <div
             className={`flex w-16 shrink-0 flex-col items-center justify-center rounded-lg py-2 text-white ${
               badgeColor ? "" : BADGE_CLASS[card.paperKind]
@@ -162,19 +163,11 @@ export function PaperCard({
               ))}
             </div>
           </div>
-        </Link>
-        <Link
-          href={actionHref}
-          prefetch={false}
-          className={
-            outline
-              ? "inline-flex min-h-8 shrink-0 items-center rounded-full border border-brand/50 bg-white px-3 text-[11px] font-medium text-brand"
-              : "inline-flex min-h-8 shrink-0 items-center rounded-full bg-brand px-3 text-[11px] font-medium text-white"
-          }
-        >
-          {actionLabel}
-        </Link>
-      </div>
+        <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium text-brand">
+          {primaryLabel}
+          <Icon name="arrow-right" size={13} />
+        </span>
+      </Link>
 
       {showProgress && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-3.5 py-2 text-[11px] text-muted md:px-4">
@@ -194,11 +187,12 @@ export function PaperCard({
                 作答记录
               </Link>
               <Link
-                href={`/result/${p.latestAttemptId}`}
+                href={card.href}
+                prefetch={false}
                 className="inline-flex items-center gap-1 text-muted hover:text-brand"
               >
-                <Icon name="file-text" size={13} />
-                查看解析
+                <Icon name="rotate-ccw" size={13} />
+                重新答题
               </Link>
             </>
           )}
