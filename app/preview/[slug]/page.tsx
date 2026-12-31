@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
+import { getCurrentUser } from "@/lib/auth";
 import { paperRepository } from "@/lib/data";
 import { toPracticePaper } from "@/lib/view/adapters";
 import { accentTheme, paperAccent } from "@/lib/view/theme";
@@ -17,9 +18,19 @@ export default async function PaperPreviewPage({
   const paper = await paperRepository.get(slug);
   if (!paper) notFound();
   const view = toPracticePaper(paper, "exam");
-  const loginHref = `/login?next=${encodeURIComponent(
-    `/practice/${paper.id}${paper.paperKind === "drill" ? "?mode=practice" : ""}`,
-  )}`;
+  const user = await getCurrentUser();
+  const practicePath = `/practice/${paper.id}${
+    paper.paperKind === "drill" ? "?mode=practice&start=1" : "?start=1"
+  }`;
+  const loginHref = `/login?next=${encodeURIComponent(practicePath)}`;
+  const viewerLabel =
+    user?.role === "learner"
+      ? "只读预览"
+      : user?.role === "parent"
+        ? "家长只读预览"
+        : user?.role === "admin"
+          ? "管理员只读预览"
+          : "游客只读预览";
 
   return (
     <main
@@ -35,13 +46,20 @@ export default async function PaperPreviewPage({
           <Icon name="chevron-left" size={18} />
         </Link>
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-muted">游客只读预览 · {view.levelLabel}</p>
+          <p className="text-xs text-muted">{viewerLabel} · {view.levelLabel}</p>
           <h1 className="truncate text-base font-medium">{view.title}</h1>
           <p className="text-xs text-muted">{view.questionCount} 题 · {view.durationMin} 分钟</p>
         </div>
-        <Link href={loginHref} className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-brand px-3 text-xs font-medium text-white">
-          登录后答题
-        </Link>
+        {!user && (
+          <Link href={loginHref} className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-brand px-3 text-xs font-medium text-white">
+            登录后答题
+          </Link>
+        )}
+        {user?.role === "learner" && (
+          <Link href={practicePath} prefetch={false} className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-brand px-3 text-xs font-medium text-white">
+            去答题
+          </Link>
+        )}
       </header>
 
       <p className="mt-4 rounded-xl border border-brand/20 bg-brand-soft/40 px-3.5 py-2.5 text-xs leading-5 text-muted">

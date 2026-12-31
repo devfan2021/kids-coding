@@ -107,7 +107,7 @@ export default async function RecordsPage({
             完成这套试卷并交卷后，这里会保存每次作答的答题卡。
           </p>
           <Link
-            href={`/practice/${paper.id}${paper.paperKind === "drill" ? "?mode=practice" : ""}`}
+            href={`/practice/${paper.id}${paper.paperKind === "drill" ? "?mode=practice&start=1" : "?start=1"}`}
             prefetch={false}
             className="mt-4 inline-flex min-h-10 items-center rounded-full bg-brand px-4 text-[13px] text-white"
           >
@@ -158,8 +158,8 @@ export default async function RecordsPage({
     };
   }).filter((g): g is NonNullable<typeof g> => g !== null);
 
-  const retryHref = `/practice/${paper.id}${
-    selected.mode === "practice" ? "?mode=practice" : ""
+  const retryHref = `/practice/${paper.id}?start=1${
+    selected.mode === "practice" ? "&mode=practice" : ""
   }`;
 
   return (

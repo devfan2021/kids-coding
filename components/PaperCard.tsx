@@ -52,6 +52,8 @@ export function PaperCard({
       : `/practice/${card.id}`
     : null;
   const hasSubmitted = showProgress && p.submittedCount > 0 && Boolean(p.latestAttemptId);
+  // 显式开始/重新答题：带 start=1 让答题页新建作答后回到规范地址，避免误触发
+  const startHref = `${card.href}${card.href.includes("?") ? "&" : "?"}start=1`;
 
   // 整行即主操作，右侧只留方向提示，不再放重复按钮：
   // 游客 / 未开始 → 进卷子；进行中 → 续答；已交卷 → 默认查看解析（重新答题放次操作行，避免误触）
@@ -66,7 +68,7 @@ export function PaperCard({
       primaryHref = `/result/${p.latestAttemptId}`;
     } else {
       primaryLabel = START_LABEL[card.paperKind];
-      primaryHref = card.href;
+      primaryHref = startHref;
     }
   } else {
     primaryLabel = isPreview ? "预览题目" : START_LABEL[card.paperKind];
@@ -187,7 +189,7 @@ export function PaperCard({
                 作答记录
               </Link>
               <Link
-                href={card.href}
+                href={startHref}
                 prefetch={false}
                 className="inline-flex items-center gap-1 text-muted hover:text-brand"
               >

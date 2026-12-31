@@ -234,8 +234,8 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
       <div className="mt-5 flex items-center justify-between">
         <h2 className="text-sm font-medium">逐题解析</h2>
         <Link
-          href={`/practice/${paper.id}${
-            attempt.mode === "practice" ? "?mode=practice" : ""
+          href={`/practice/${paper.id}?start=1${
+            attempt.mode === "practice" ? "&mode=practice" : ""
           }`}
           prefetch={false}
           className="no-print text-xs text-brand"

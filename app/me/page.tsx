@@ -112,7 +112,7 @@ export default async function MePage() {
                   </Link>
                 )}
                 <Link
-                  href={`/practice/${a.paperId}${a.mode === "practice" ? "?mode=practice" : ""}`}
+                  href={`/practice/${a.paperId}${a.mode === "practice" ? "?mode=practice&start=1" : "?start=1"}`}
                   prefetch={false}
                   className="inline-flex min-h-9 items-center px-1 text-xs text-muted"
                 >

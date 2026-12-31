@@ -87,7 +87,7 @@ export default async function WrongPage() {
               {[...retryGroups.values()].map((g) => (
                 <Link
                   key={g.paperId}
-                  href={`/practice/${g.paperId}?mode=practice&q=${g.firstNo}`}
+                  href={`/practice/${g.paperId}?mode=practice&start=1&q=${g.firstNo}`}
                   prefetch={false}
                   className="inline-flex min-h-9 items-center rounded-full bg-brand px-3 text-xs font-medium text-white"
                 >
@@ -103,7 +103,7 @@ export default async function WrongPage() {
                 card={card}
                 footer={
                   <Link
-                    href={`/practice/${card.paperId}?mode=practice&q=${card.no}`}
+                    href={`/practice/${card.paperId}?mode=practice&start=1&q=${card.no}`}
                     prefetch={false}
                     className="min-h-8 rounded-full border border-brand/40 bg-brand/5 px-3 py-1.5 text-xs font-medium text-brand"
                   >
