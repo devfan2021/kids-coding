@@ -24,7 +24,7 @@
 | 你要做的事 | 必读 | 不要只读 |
 |---|---|---|
 | 新增/重做真题解析、题库校验 | [docs/exam-import-spec.md](docs/exam-import-spec.md) | 只读代码会漏掉验收流程 |
-| 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7 | plan 偏产品规划，未实现项以 §12 与 backlog 为准 |
+| 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7；[docs/ui-design.md](docs/ui-design.md) 的 §2、§5、§9 | plan 偏产品规划；UI 交互与卡片布局以 ui-design.md 的准则为准 |
 | 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | 每项带状态列；修复后同步状态 |
 | 做架构加固（归属校验 / 成绩快照 / 仓储拆分 / 迁移 / 测试） | [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md)（评审结论见 [docs/architecture-review-2026-12-31.md](docs/architecture-review-2026-12-31.md)） | 结构级，先评审设计文档再动代码 |
 | 调整用户账号与角色 | [docs/user-account-design.md](docs/user-account-design.md) | 账号分配制、暂不注册；登录与角色边界已上线 |
@@ -57,6 +57,7 @@
 10. **结构级改动先设计后实现**：新增模块、新增分类维度、改路由结构、改数据模型这类「结构级」改动，必须先写设计文档（含背景、方案、数据模型、决策记录、验收标准）放到 `docs/` 目录，评审通过后再动代码。小改动（样式、文案、bug 修复）不受此限。
 11. **信息素养解析前先核对来源**：每次解析前必须运行 `python3 scripts/check_contest_source.py "<原始文件>" ...`（`import_contest.py` 已内置）；出现重复来源、改名/年份/组别/赛程冲突、元数据缺失等告警时，先反馈人工核对，确认后再加 `--allow-review` 入库，不得跳过核对。
 12. **文档状态实时同步**：功能上线、缺陷修复、范围调整、数据变化或内容入库后，必须在同一次改动中同步相关文档与清单状态：`docs/feature-backlog.md`、`docs/optimization-backlog.md`、`docs/review.md`、`docs/plan.md`、本文件 §6，以及涉及模块的设计/导入规范。不得留下过期的「未实现」「待处理」或旧数量口径；已完成项保留记录并标 `已完成`，部分完成写清剩余项。
+13. **UI 交互与布局遵循统一准则**：改页面、卡片、操作入口时必须遵守 [docs/ui-design.md](docs/ui-design.md) §9——一张卡片一个主操作、禁止与整行同目标的重复按钮、空白操作行不渲染、内部信息仅管理员可见、个人进度仅本人可见、同类列表必须共用组件并同时检查考级与信息素养等所有模块。验收前逐项过 §9.3 清单。
 
 ---
 
