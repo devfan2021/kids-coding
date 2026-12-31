@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
-import { ContestPaperCard } from "@/components/ContestPaperCard";
+import { PaperCard } from "@/components/PaperCard";
 import { Icon } from "@/components/Icon";
 import { CONTEST_MODULE } from "@/config/modules";
 import { accentTheme } from "@/lib/view/theme";
@@ -67,7 +67,7 @@ export default async function ContestDrillPage() {
         )}
 
         {cards.map((card) => (
-          <ContestPaperCard key={card.id} card={card} showProgress={user?.role === "learner"} />
+          <PaperCard key={card.id} card={card} showProgress={user?.role === "learner"} />
         ))}
       </section>
     </main>

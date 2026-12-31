@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { findBoard, findSubject } from "@/config/exams";
 import { Icon } from "@/components/Icon";
+import { PaperCard } from "@/components/PaperCard";
 import { getCurrentUser } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
@@ -83,103 +84,16 @@ export default async function PapersPage({
           </div>
         )}
 
-        {cards.map((c) => {
-          const p = c.progress;
-          const continueHref = p.inProgressAttemptId
-            ? p.inProgressMode === "practice"
-              ? `/practice/${c.id}?mode=practice`
-              : `/practice/${c.id}`
-            : null;
-          return (
-            <article
-              key={c.id}
-              className="rounded-xl border border-line bg-white transition-colors hover:border-brand/40"
-            >
-              <Link
-                href={p.inProgressAttemptId && p.inProgressMode === "practice" ? `/practice/${c.id}?mode=practice` : c.href}
-                prefetch={false}
-                className="flex gap-3 p-3.5 md:p-4"
-              >
-                <div
-                  className="flex w-14 shrink-0 flex-col items-center justify-center rounded-lg py-2 text-white"
-                  style={{ backgroundColor: subject.color }}
-                >
-                  <span className="text-[13px] font-medium leading-tight">{c.year}</span>
-                  <span className="text-[11px] leading-tight opacity-75">
-                    {String(c.month).padStart(2, "0")}月
-                  </span>
-                  <span className="mt-1 rounded bg-white/15 px-1.5 text-[10px] leading-4">真题</span>
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-[15px] font-medium leading-6">{c.title}</h2>
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="text-muted">共 {c.questionCount} 题</span>
-                    <span className="rounded border border-line px-1.5 py-0.5 text-muted">
-                      {board.short}
-                    </span>
-                    {isAdmin && c.completeness === "incomplete" && (
-                      <span className="rounded border border-warn/40 bg-warn/5 px-1.5 py-0.5 text-warn">
-                        缺 {c.missingCount} 题
-                      </span>
-                    )}
-                    {isLearner && p.submittedCount > 0 && p.bestAccuracy !== null && (
-                      <span className="rounded border border-brand/30 bg-brand/5 px-1.5 py-0.5 text-brand">
-                        最高正确率 {p.bestAccuracy}%
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </Link>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3.5 py-2.5 text-[11px] md:px-4">
-                <div className="flex flex-wrap items-center gap-3 text-muted">
-                  {isLearner && p.submittedCount === 0 && !p.inProgressAttemptId && <span>未开始</span>}
-                  {isLearner && p.inProgressAttemptId && (
-                    <span className="rounded bg-brand-soft px-1.5 py-0.5 text-brand">
-                      进行中{p.inProgressMode === "practice" ? " · 顺序练习" : ""}
-                    </span>
-                  )}
-                  {isLearner && p.submittedCount > 0 && p.latestAttemptId && (
-                    <>
-                      <Link
-                        href={`/records/${c.id}`}
-                        className="inline-flex items-center gap-1 text-muted hover:text-brand"
-                      >
-                        <Icon name="history" size={13} />
-                        作答记录
-                      </Link>
-                      <Link
-                        href={`/result/${p.latestAttemptId}`}
-                        className="inline-flex items-center gap-1 text-muted hover:text-brand"
-                      >
-                        <Icon name="file-text" size={13} />
-                        查看解析
-                      </Link>
-                    </>
-                  )}
-                </div>
-                {isLearner && continueHref ? (
-                  <Link
-                    href={continueHref}
-                    prefetch={false}
-                    className="inline-flex min-h-8 items-center rounded-full bg-brand px-3 text-[11px] font-medium text-white"
-                  >
-                    继续答题
-                  </Link>
-                ) : isLearner && p.submittedCount > 0 ? (
-                  <Link
-                    href={c.href}
-                    prefetch={false}
-                    className="inline-flex min-h-8 items-center rounded-full border border-brand/50 bg-white px-3 text-[11px] font-medium text-brand"
-                  >
-                    重新答题
-                  </Link>
-                ) : null}
-              </div>
-            </article>
-          );
-        })}
+        {cards.map((c) => (
+          <PaperCard
+            key={c.id}
+            card={c}
+            showMissing={isAdmin}
+            showProgress={isLearner}
+            badgeColor={subject.color}
+            metaTag={board.short}
+          />
+        ))}
       </section>
 
       {isAdmin && cards.some((c) => c.completeness === "incomplete") && (

@@ -14,7 +14,7 @@ import { accentTheme } from "@/lib/view/theme";
 import { getCurrentUser } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
-import { ContestPaperCard } from "@/components/ContestPaperCard";
+import { PaperCard } from "@/components/PaperCard";
 
 export const dynamic = "force-dynamic";
 
@@ -173,7 +173,7 @@ export default async function ContestPapersPage({
         )}
 
         {cards.map((c) => (
-          <ContestPaperCard
+          <PaperCard
             key={c.id}
             card={c}
             showMissing={isAdmin}

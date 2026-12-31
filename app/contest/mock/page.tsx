@@ -5,7 +5,7 @@ import { accentTheme } from "@/lib/view/theme";
 import { getCurrentUser } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
-import { ContestPaperCard } from "@/components/ContestPaperCard";
+import { PaperCard } from "@/components/PaperCard";
 
 export const dynamic = "force-dynamic";
 
@@ -124,7 +124,7 @@ export default async function ContestMockPage({
         )}
 
         {cards.map((card) => (
-          <ContestPaperCard key={card.id} card={card} showProgress={user?.role === "learner"} />
+          <PaperCard key={card.id} card={card} showProgress={user?.role === "learner"} />
         ))}
       </section>
     </main>
