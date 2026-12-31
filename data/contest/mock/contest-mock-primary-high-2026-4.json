@@ -1,0 +1,785 @@
+{
+  "paper": {
+    "slug": "contest-mock-primary-high-2026-4",
+    "moduleCode": "contest",
+    "paperKind": "mock",
+    "tags": [
+      "模拟卷",
+      "挑战题",
+      "小学高年级组",
+      "2026年",
+      "图形化",
+      "来源不详"
+    ],
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2026,
+    "month": 0,
+    "groupCode": "primary-high",
+    "roundCode": "",
+    "setCode": "4",
+    "source": "adapted",
+    "status": "draft",
+    "originalTitle": "图形化编程·挑战题模拟四卷",
+    "title": "2026 信息素养大赛 小学高年级组 模拟卷（图形化·挑战题模拟4卷）",
+    "durationMin": 60,
+    "totalScore": 75,
+    "passScore": 45,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 15,
+        "scorePer": 5,
+        "startNo": 1,
+        "actualCount": 15
+      }
+    ],
+    "sourceFile": "38b61eca-1a97-4fe7-b9c9-caa698bdf415_8f7be5e4-c1fb-4f51-be63-7304e53c54e4_全国青少年信息素养大赛图形化编程（挑战题模拟四卷）.docx",
+    "parsedAt": "2026-12-31T12:00:00",
+    "dropped": [],
+    "extraction": {
+      "format": "docx",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.2",
+      "sourceSha256": "802b22e014e271b9d8511f4509f4c7bbe81d5f6af664c29612584c218a19ae48",
+      "attachmentCount": 39,
+      "referencedImageCount": 39,
+      "exportedImageCount": 39,
+      "missingAttachments": [],
+      "warnings": [
+        "原文档未标注年份与组别，按 2026 年小学高年级组模拟卷归档，待人工确认。",
+        "题目为第三方挑战题模拟卷，来源不详；按原卷答案与解析入库。"
+      ]
+    },
+    "questionCount": 15,
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 15,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 75,
+      "note": "来源不详的挑战题模拟卷，按原卷答案解析；原卷未标注组别/年份，按 2026 小学高年级组归档。",
+      "issues": [],
+      "checkedAt": "2026-12-31T12:00:00",
+      "actualQuestionCount": 15,
+      "actualTotalScore": 75
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行下面程序，输入4和7后，角色说出的内容是？（ ）",
+      "stemHtml": "<p>执行下面程序，输入4和7后，角色说出的内容是？（ ）</p><p><img src=\"q01-1.png\" /></p>",
+      "images": [
+        "q01-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "4，7",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "7，7",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "7，4",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "4，4",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行下面程序，输出是？（ ）",
+      "stemHtml": "<p>执行下面程序，输出是？（ ）</p><p><img src=\"q02-1.png\" /></p>",
+      "images": [
+        "q02-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "大学 中庸 孟子 论语",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "论语 大学 孟子 中庸",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "大学 孟子 中庸 论语",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "论语 大学 中庸 孟子",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行下面程序后，变量“sum”的值是？（ ）",
+      "stemHtml": "<p>执行下面程序后，变量“sum”的值是？（ ）</p><p><img src=\"q03-1.png\" /></p>",
+      "images": [
+        "q03-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "15",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "20",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "25",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "30",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "计算9除以5的商和余数，应该使用下面哪组积木？（ ）",
+      "stemHtml": "<p>计算9除以5的商和余数，应该使用下面哪组积木？（ ）</p>",
+      "images": [
+        "q04-1.png",
+        "q04-2.png",
+        "q04-3.png",
+        "q04-4.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q04-1.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q04-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q04-3.png",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q04-4.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "小学五年级短跑测评，男生能在10.8秒跑完50米即为及格，8.6秒跑完50米为优秀。下列哪组积木可以判断成绩为优秀？（ ）",
+      "stemHtml": "<p>小学五年级短跑测评，男生能在10.8秒跑完50米即为及格，8.6秒跑完50米为优秀。下列哪组积木可以判断成绩为优秀？（ ）</p><p><img src=\"q05-1.png\" /></p>",
+      "images": [
+        "q05-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "1和4",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "1和3",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "2和3",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "3和4",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "程序中有列表“数组”，保存了不同的数值，在图中空白处填上哪组积木，可以删除“数组”中的重复项？（ ）",
+      "stemHtml": "<p>程序中有列表“数组”，保存了不同的数值，在图中空白处填上哪组积木，可以删除“数组”中的重复项？（ ）</p><p><img src=\"q06-1.png\" /></p>",
+      "images": [
+        "q06-1.png",
+        "q06-2.png",
+        "q06-3.png",
+        "q06-4.png",
+        "q06-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q06-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q06-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q06-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q06-5.png",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行下面程序，输入一个三位数，程序会计算出这个三位数各个数位上的数字之和，程序中的空白处应该填写？（   ）",
+      "stemHtml": "<p>执行下面程序，输入一个三位数，程序会计算出这个三位数各个数位上的数字之和，程序中的空白处应该填写？（   ）</p><p><img src=\"q07-1.png\" /></p>",
+      "images": [
+        "q07-1.png",
+        "q07-2.png",
+        "q07-3.png",
+        "q07-4.png",
+        "q07-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q07-2.png",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q07-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q07-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q07-5.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行下面程序，输入21后，变量“数”的值为？（ ）",
+      "stemHtml": "<p>执行下面程序，输入21后，变量“数”的值为？（ ）</p><p><img src=\"q08-1.png\" /></p>",
+      "images": [
+        "q08-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "8",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "10",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "15",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "10.5",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行下列程序，输入dihg后，变量“字符串”的值是？（ ）",
+      "stemHtml": "<p>执行下列程序，输入dihg后，变量“字符串”的值是？（ ）</p><p><img src=\"q09-1.png\" /></p>",
+      "images": [
+        "q09-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "dihg",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "dghig",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "dihghi",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "dghigh",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下图是由多个正方形组合绘制的图形。绘制该图形的程序如图所示，程序中空白处应该填写的是？（ ）",
+      "stemHtml": "<p>下图是由多个正方形组合绘制的图形。绘制该图形的程序如图所示，程序中空白处应该填写的是？（ ）</p><p><img src=\"q10-1.png\" /></p><p><img src=\"q10-2.png\" /></p>",
+      "images": [
+        "q10-1.png",
+        "q10-2.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "11",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "12",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "13",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "14",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 9
+    },
+    {
+      "no": 11,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行下面程序后，“列表”的前两项分别是？（ ）",
+      "stemHtml": "<p>执行下面程序后，“列表”的前两项分别是？（ ）</p><p><img src=\"q11-1.png\" /></p>",
+      "images": [
+        "q11-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "3、3",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "3、5",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "5、3",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "5、5",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 10
+    },
+    {
+      "no": 12,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "利用Scratch程序进行抽奖，具体奖项存储在名为”奖项“的列表中，程序中的空白处应该填写？（ ）",
+      "stemHtml": "<p>利用Scratch程序进行抽奖，具体奖项存储在名为”奖项“的列表中，程序中的空白处应该填写？（ ）</p><p><img src=\"q12-1.png\" /></p><p><img src=\"q12-2.png\" /></p>",
+      "images": [
+        "q12-1.png",
+        "q12-2.png",
+        "q12-3.png",
+        "q12-4.png",
+        "q12-5.png",
+        "q12-6.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q12-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q12-4.png",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q12-5.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q12-6.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 11
+    },
+    {
+      "no": 13,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下面哪段程序不能在列表中生成10项1-10的随机数？（ ）",
+      "stemHtml": "<p>下面哪段程序不能在列表中生成10项1-10的随机数？（ ）</p>",
+      "images": [
+        "q13-1.png",
+        "q13-2.png",
+        "q13-3.png",
+        "q13-4.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q13-1.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q13-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q13-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q13-4.png",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 12
+    },
+    {
+      "no": 14,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "鸡和兔一共有30只，共有80条腿，如果想用下面的程序求出鸡、兔各有几只，那么程序中空白的部分应该分别填入？（ ）",
+      "stemHtml": "<p>鸡和兔一共有30只，共有80条腿，如果想用下面的程序求出鸡、兔各有几只，那么程序中空白的部分应该分别填入？（ ）</p><p><img src=\"q14-1.png\" /></p>",
+      "images": [
+        "q14-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "80 , 2 , 4",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "30 , 2 , 4",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "80 , 4 , 2",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "30 , 4 , 2",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 13
+    },
+    {
+      "no": 15,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "“藏头诗”是指将所说之事分藏于诗句之首，将全诗每句中的头一个字组合起来可以传达作者的某种特有的思想，是杂体诗中的一种。如明朝大学问家徐渭(字文长)游西湖时，面对平湖秋月胜景，即席写下了七绝一首: 平湖一色万顷秋， 湖光渺渺水长流。 秋月圆圆世间少， 月好四时最宜秋。 执行下面程序，若要实现选择每句诗的首字组成“平湖秋月”一词，那么程序中箭头所指的空白处应该填写？（ ）",
+      "stemHtml": "<p>“藏头诗”是指将所说之事分藏于诗句之首，将全诗每句中的头一个字组合起来可以传达作者的某种特有的思想，是杂体诗中的一种。如明朝大学问家徐渭(字文长)游西湖时，面对平湖秋月胜景，即席写下了七绝一首:</p><p>平湖一色万顷秋，</p><p>湖光渺渺水长流。</p><p>秋月圆圆世间少，</p><p>月好四时最宜秋。</p><p>执行下面程序，若要实现选择每句诗的首字组成“平湖秋月”一词，那么程序中箭头所指的空白处应该填写？（ ）</p><p><img src=\"q15-1.png\" /></p>",
+      "images": [
+        "q15-1.png",
+        "q15-2.png",
+        "q15-3.png",
+        "q15-4.png",
+        "q15-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q15-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q15-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q15-4.png",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q15-5.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 14
+    }
+  ]
+}

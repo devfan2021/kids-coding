@@ -1,0 +1,556 @@
+{
+  "paper": {
+    "slug": "contest-mock-primary-high-2026",
+    "moduleCode": "contest",
+    "paperKind": "mock",
+    "tags": [
+      "模拟卷",
+      "挑战题",
+      "小学高年级组",
+      "2026年",
+      "图形化",
+      "来源不详"
+    ],
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2026,
+    "month": 0,
+    "groupCode": "primary-high",
+    "roundCode": "",
+    "setCode": "1",
+    "source": "adapted",
+    "status": "draft",
+    "originalTitle": "图形化编程·挑战题模拟一卷",
+    "title": "2026 信息素养大赛 小学高年级组 模拟卷（图形化·挑战题模拟1卷）",
+    "durationMin": 60,
+    "totalScore": 50,
+    "passScore": 30,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 10,
+        "scorePer": 5,
+        "startNo": 1,
+        "actualCount": 10
+      }
+    ],
+    "sourceFile": "573efa20-e0dd-4504-a81b-7098d35c06aa_977206be-d3ac-4d7d-aabb-f458193647c0_全国青少年信息素养大赛图形化编程（挑战题模拟一卷）.docx",
+    "parsedAt": "2026-12-31T12:00:00",
+    "dropped": [],
+    "extraction": {
+      "format": "docx",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.2",
+      "sourceSha256": "f81faddfc5f0da41f84b23940655ad19a1a2d1c92ea980997abc2967fc386daa",
+      "attachmentCount": 37,
+      "referencedImageCount": 37,
+      "exportedImageCount": 37,
+      "missingAttachments": [],
+      "warnings": [
+        "原文档未标注年份与组别，按 2026 年小学高年级组模拟卷归档，待人工确认。",
+        "题目为第三方挑战题模拟卷，来源不详；按原卷答案与解析入库。"
+      ]
+    },
+    "questionCount": 10,
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 10,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 50,
+      "note": "来源不详的挑战题模拟卷，按原卷答案解析；原卷未标注组别/年份，按 2026 小学高年级组归档。",
+      "issues": [],
+      "checkedAt": "2026-12-31T12:00:00",
+      "actualQuestionCount": 10,
+      "actualTotalScore": 50
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下面哪个选项程序可以交换下图列表中第2项和第3项的位置？（）",
+      "stemHtml": "<p>下面哪个选项程序可以交换下图列表中第2项和第3项的位置？（）</p><p><img src=\"q01-1.png\" /></p><p><img src=\"q01-2.png\" /></p>",
+      "images": [
+        "q01-1.png",
+        "q01-2.png",
+        "q01-3.png",
+        "q01-4.png",
+        "q01-5.png",
+        "q01-6.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q01-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q01-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q01-5.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q01-6.png",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "easy",
+      "kpCode": "",
+      "stem": "雷峰塔景区的门票价格政策是：成人40元/人；6周岁（含6周岁）以下的实行免票；6周岁以上、18周岁（含18周岁）以下的可购买半票（20元/人）；70周岁（不含70周岁）以上老人凭有效证件可享半票优惠。雷峰塔景区门票价格计算流程图如下图所示，图中“①”处的正确选项是？（ ）（注：“≤”读作小于等于，表示小于或等于）",
+      "stemHtml": "<p>雷峰塔景区的门票价格政策是：成人40元/人；6周岁（含6周岁）以下的实行免票；6周岁以上、18周岁（含18周岁）以下的可购买半票（20元/人）；70周岁（不含70周岁）以上老人凭有效证件可享半票优惠。雷峰塔景区门票价格计算流程图如下图所示，图中“①”处的正确选项是？（ ）（注：“≤”读作小于等于，表示小于或等于）</p><p><img src=\"q02-1.png\" /></p>",
+      "images": [
+        "q02-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "年龄＜18",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "年龄≤18",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "年龄＞18",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "年龄≥18",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "hard",
+      "kpCode": "",
+      "stem": "角色当前造型如下图所示，在执行以下程序后，舞台中会出现下列哪个选项中的图案？（ ）",
+      "stemHtml": "<p>角色当前造型如下图所示，在执行以下程序后，舞台中会出现下列哪个选项中的图案？（ ）</p><p><img src=\"q03-1.png\" /></p><p><img src=\"q03-2.png\" /></p>",
+      "images": [
+        "q03-1.png",
+        "q03-2.png",
+        "q03-3.png",
+        "q03-4.png",
+        "q03-5.png",
+        "q03-6.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q03-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q03-4.png",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q03-5.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q03-6.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "hard",
+      "kpCode": "",
+      "stem": "现有一个数字序列：1,2,3,4,5,6,7,8,9,10,11。现在用二分查找的方式查找数字8，请问最少需要几次查找？（ ）",
+      "stemHtml": "<p>现有一个数字序列：1,2,3,4,5,6,7,8,9,10,11。现在用二分查找的方式查找数字8，请问最少需要几次查找？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "1",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "2",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "3",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "4",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "hard",
+      "kpCode": "",
+      "stem": "执行下面程序后在舞台中出现的图案是？（ ）",
+      "stemHtml": "<p>执行下面程序后在舞台中出现的图案是？（ ）</p><p><img src=\"q05-1.png\" /></p><p><img src=\"q05-2.png\" /></p>",
+      "images": [
+        "q05-1.png",
+        "q05-2.png",
+        "q05-3.png",
+        "q05-4.png",
+        "q05-5.png",
+        "q05-6.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q05-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q05-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q05-5.png",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q05-6.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "hard",
+      "kpCode": "",
+      "stem": "下面程序的执行效果跟哪个选项的执行效果一样？（ ）",
+      "stemHtml": "<p>下面程序的执行效果跟哪个选项的执行效果一样？（ ）</p><p><img src=\"q06-1.png\" /></p>",
+      "images": [
+        "q06-1.png",
+        "q06-2.png",
+        "q06-3.png",
+        "q06-4.png",
+        "q06-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q06-2.png",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q06-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q06-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q06-5.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "老师在黑板上挂了一张世界地图，并给亚洲、欧洲、美洲、非洲、大洋洲分别标上了1、2、3、4、5五个数字编号，再让同学们指出五大洲对应的编号，有五名同学分别做了回答。\n\n\n\nA同学：3号是欧洲，2号是美洲；\n\n\nB同学：4号是亚洲，2号是大洋洲；\n\n\nC同学：1号是亚洲，5号是非洲；\n\n\nD同学：4号是非洲，3号是大洋洲；\n\n\nE同学：2号是欧洲，5号是美洲。 最后老师对五名同学的回答做出评价：你们每个人都只说对了一半。 下列选项中说法正确的是？（ ）",
+      "stemHtml": "<p>老师在黑板上挂了一张世界地图，并给亚洲、欧洲、美洲、非洲、大洋洲分别标上了1、2、3、4、5五个数字编号，再让同学们指出五大洲对应的编号，有五名同学分别做了回答。</p><p>A同学：3号是欧洲，2号是美洲；</p><p>B同学：4号是亚洲，2号是大洋洲；</p><p>C同学：1号是亚洲，5号是非洲；</p><p>D同学：4号是非洲，3号是大洋洲；</p><p>E同学：2号是欧洲，5号是美洲。</p><p>最后老师对五名同学的回答做出评价：你们每个人都只说对了一半。</p><p>下列选项中说法正确的是？（ ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "1号是美洲",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "2号是亚洲",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "3号是欧洲",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "5号是大洋洲",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "easy",
+      "kpCode": "",
+      "stem": "克隆小鸡角色，程序中“①”处的数值应该是多少？（ ）",
+      "stemHtml": "<p>克隆小鸡角色，程序中“①”处的数值应该是多少？（ ）</p><p><img src=\"q08-1.png\" /></p><p><img src=\"q08-2.png\" /></p><p><img src=\"q08-3.png\" /></p>",
+      "images": [
+        "q08-1.png",
+        "q08-2.png",
+        "q08-3.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "3",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "4",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "5",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "以上都不对",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "列表“六（2）班科学”存放六班所有同学的科学成绩，要想计算平均分，请问其中的“代码1”和“代码2”分别是什么？（ ）",
+      "stemHtml": "<p>列表“六（2）班科学”存放六班所有同学的科学成绩，要想计算平均分，请问其中的“代码1”和“代码2”分别是什么？（ ）</p><p><img src=\"q09-1.png\" /></p>",
+      "images": [
+        "q09-1.png",
+        "q09-2.png",
+        "q09-3.png",
+        "q09-4.png",
+        "q09-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q09-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q09-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q09-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q09-5.png",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下面程序将输入的内容倒过来，例如输入“我爱妈妈”，角色会说“妈妈爱我”。请问程序中的“①”是？（ ）",
+      "stemHtml": "<p>下面程序将输入的内容倒过来，例如输入“我爱妈妈”，角色会说“妈妈爱我”。请问程序中的“①”是？（ ）</p><p><img src=\"q10-1.png\" /></p>",
+      "images": [
+        "q10-1.png",
+        "q10-2.png",
+        "q10-3.png",
+        "q10-4.png",
+        "q10-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q10-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q10-3.png",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q10-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q10-5.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 9
+    }
+  ]
+}

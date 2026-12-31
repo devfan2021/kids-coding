@@ -3,7 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { CURRENT_USER } from "@/lib/auth";
 import { attemptRepository, type UserDataStats } from "@/lib/data";
-import { runBackup, type RunBackupResult } from "@/lib/data/maintenance";
+import {
+  deleteBackup,
+  runBackup,
+  type DeleteBackupResult,
+  type RunBackupResult,
+} from "@/lib/data/maintenance";
 import {
   commitQuestionChange,
   QuestionBankError,
@@ -35,6 +40,12 @@ export async function clearUserDataAction(): Promise<ClearDataResult> {
 export async function backupAction(): Promise<RunBackupResult> {
   const result = await runBackup();
   revalidatePath("/settings");
+  return result;
+}
+
+export async function deleteBackupAction(name: string): Promise<DeleteBackupResult> {
+  const result = await deleteBackup(name);
+  if (result.ok) revalidatePath("/settings");
   return result;
 }
 

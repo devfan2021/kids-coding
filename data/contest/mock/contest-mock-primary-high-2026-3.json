@@ -1,0 +1,788 @@
+{
+  "paper": {
+    "slug": "contest-mock-primary-high-2026-3",
+    "moduleCode": "contest",
+    "paperKind": "mock",
+    "tags": [
+      "模拟卷",
+      "挑战题",
+      "小学高年级组",
+      "2026年",
+      "图形化",
+      "来源不详"
+    ],
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2026,
+    "month": 0,
+    "groupCode": "primary-high",
+    "roundCode": "",
+    "setCode": "3",
+    "source": "adapted",
+    "status": "draft",
+    "originalTitle": "图形化编程·挑战题模拟三卷",
+    "title": "2026 信息素养大赛 小学高年级组 模拟卷（图形化·挑战题模拟3卷）",
+    "durationMin": 60,
+    "totalScore": 75,
+    "passScore": 45,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 15,
+        "scorePer": 5,
+        "startNo": 1,
+        "actualCount": 15
+      }
+    ],
+    "sourceFile": "af1c125f-047d-4735-9c7d-185c3cbc4815_a6305bc4-9ccc-4dee-99bd-de7411a053ea_全国青少年信息素养大赛图形化编程（挑战题模拟三卷）.docx",
+    "parsedAt": "2026-12-31T12:00:00",
+    "dropped": [],
+    "extraction": {
+      "format": "docx",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.2",
+      "sourceSha256": "6447bf2a2c01fb3e53f02196cd4eb4b3a2ec614af073914ca1bef9b7d5e25384",
+      "attachmentCount": 43,
+      "referencedImageCount": 43,
+      "exportedImageCount": 43,
+      "missingAttachments": [],
+      "warnings": [
+        "原文档未标注年份与组别，按 2026 年小学高年级组模拟卷归档，待人工确认。",
+        "题目为第三方挑战题模拟卷，来源不详；按原卷答案与解析入库。"
+      ]
+    },
+    "questionCount": 15,
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 15,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 75,
+      "note": "来源不详的挑战题模拟卷，按原卷答案解析；原卷未标注组别/年份，按 2026 小学高年级组归档。",
+      "issues": [],
+      "checkedAt": "2026-12-31T12:00:00",
+      "actualQuestionCount": 15,
+      "actualTotalScore": 75
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行如下图所示的程序，输入60后，变量“数值”的值为（   ）。",
+      "stemHtml": "<p>运行如下图所示的程序，输入60后，变量“数值”的值为（   ）。</p><p><img src=\"q01-1.png\" /></p>",
+      "images": [
+        "q01-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "60",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "80",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "40",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "100",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行程序，画出如下图所示的图案，程序中空缺处应该填写的数值是（  ）",
+      "stemHtml": "<p>运行程序，画出如下图所示的图案，程序中空缺处应该填写的数值是（  ）</p><p><img src=\"q02-1.png\" /></p><p><img src=\"q02-2.png\" /></p>",
+      "images": [
+        "q02-1.png",
+        "q02-2.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "6  30 120",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "6  120 120",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "3  60  120",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "6  120   60",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行如下所示的程序，变量“sum”的值是（     ）",
+      "stemHtml": "<p>运行如下所示的程序，变量“sum”的值是（     ）</p><p><img src=\"q03-1.png\" /></p><p><img src=\"q03-1.png\" /></p>",
+      "images": [
+        "q03-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "50",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "55",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "45",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "60",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行程序，输入cdefgh后，变量“字符串”的值是（     ）",
+      "stemHtml": "<p>运行程序，输入cdefgh后，变量“字符串”的值是（     ）</p><p><img src=\"q04-1.png\" /></p>",
+      "images": [
+        "q04-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "hfd",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "dfh0",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "0dfh",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "dfh",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "建立一个查询重名的系统，程序中的空缺处应该依次填写（    ）",
+      "stemHtml": "<p>建立一个查询重名的系统，程序中的空缺处应该依次填写（    ）</p><p><img src=\"q05-1.png\" /></p><p><img src=\"q05-2.png\" /></p>",
+      "images": [
+        "q05-1.png",
+        "q05-2.png",
+        "q05-3.png",
+        "q05-4.png",
+        "q05-5.png",
+        "q05-6.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q05-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q05-4.png",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q05-5.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q05-6.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "如图用列表做了一个随机抽签程序，程序中的空缺处应该填写（  ）",
+      "stemHtml": "<p>如图用列表做了一个随机抽签程序，程序中的空缺处应该填写（  ）</p><p><img src=\"q06-1.png\" /></p><p><img src=\"q06-2.png\" /></p>",
+      "images": [
+        "q06-1.png",
+        "q06-2.png",
+        "q06-3.png",
+        "q06-4.png",
+        "q06-5.png",
+        "q06-6.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q06-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q06-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q06-5.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q06-6.png",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "在Scratch3中，关于列表描述错误的是（    ）",
+      "stemHtml": "<p>在Scratch3中，关于列表描述错误的是（    ）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "可以将列表的指定项进行删除或替换",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "建立列表时，可以同时建立名为“date”和“Date”的列表。",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "列表只能作用于指定的角色，不能作用于所有的角色。",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "列表和变量一样，都可以在舞台上显示或隐藏。",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "如图所示下面的三个程序，可以计算出既是3的倍数又是5的倍数的程序是（   ）",
+      "stemHtml": "<p>如图所示下面的三个程序，可以计算出既是3的倍数又是5的倍数的程序是（   ）</p><p><img src=\"q08-1.png\" /></p><p><img src=\"q08-2.png\" /></p><p><img src=\"q08-3.png\" /></p>",
+      "images": [
+        "q08-1.png",
+        "q08-2.png",
+        "q08-3.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "①、②",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "①、③",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "②、③",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "①、②、③",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "刚结束的数学考试，满分是100分，成绩大于等于90的即为优秀，那么，判断分数为优秀的条件为（    ） ① ② ③",
+      "stemHtml": "<p>刚结束的数学考试，满分是100分，成绩大于等于90的即为优秀，那么，判断分数为优秀的条件为（    ）</p><p>①</p><p><img src=\"q09-1.png\" /></p><p>②</p><p><img src=\"q09-2.png\" /></p><p>③</p><p><img src=\"q09-3.png\" /></p>",
+      "images": [
+        "q09-1.png",
+        "q09-2.png",
+        "q09-3.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "①   ③",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "③",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "①  ②",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "①  ② ③",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行程序，输入ABCDEF后，小猫说出的内容是？（）",
+      "stemHtml": "<p>运行程序，输入ABCDEF后，小猫说出的内容是？（）</p><p><img src=\"q10-1.png\" /></p>",
+      "images": [
+        "q10-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "0ABCDEF",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "FEDCBA",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "0FEDCBA",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "ABCDEF0",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 9
+    },
+    {
+      "no": 11,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行如下所示程序后，角色说出的数值为（  ）",
+      "stemHtml": "<p>运行如下所示程序后，角色说出的数值为（  ）</p><p><img src=\"q11-1.png\" /></p>",
+      "images": [
+        "q11-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "48",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "0",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "90",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "180",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 10
+    },
+    {
+      "no": 12,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "自制如下所示的积木，运行程序后，角色在舞台上画出的图形为（    ）",
+      "stemHtml": "<p>自制如下所示的积木，运行程序后，角色在舞台上画出的图形为（    ）</p><p><img src=\"q12-1.png\" /></p>",
+      "images": [
+        "q12-1.png",
+        "q12-2.png",
+        "q12-3.png",
+        "q12-4.png",
+        "q12-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q12-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q12-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q12-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q12-5.png",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 11
+    },
+    {
+      "no": 13,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行以下程序，输入一个三位数，程序计算出这个三位数各个数位上的数字之和，程序中的空白处应该填写（   ）",
+      "stemHtml": "<p>运行以下程序，输入一个三位数，程序计算出这个三位数各个数位上的数字之和，程序中的空白处应该填写（   ）</p><p><img src=\"q13-1.png\" /></p>",
+      "images": [
+        "q13-1.png",
+        "q13-2.png",
+        "q13-3.png",
+        "q13-4.png",
+        "q13-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q13-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q13-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q13-4.png",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q13-5.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 12
+    },
+    {
+      "no": 14,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "自制一个积木，如下所示，输入指定的时间，初始的x坐标，折返点的x坐标，一级y坐标，角色会进行一次往返跑。程序中空缺出应该依次填写的内容为（     ）",
+      "stemHtml": "<p>自制一个积木，如下所示，输入指定的时间，初始的x坐标，折返点的x坐标，一级y坐标，角色会进行一次往返跑。程序中空缺出应该依次填写的内容为（     ）</p><p><img src=\"q14-1.png\" /></p>",
+      "images": [
+        "q14-1.png",
+        "q14-2.png",
+        "q14-3.png",
+        "q14-4.png",
+        "q14-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q14-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q14-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q14-4.png",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q14-5.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 13
+    },
+    {
+      "no": 15,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "依次输入两个数，然后将这两个数的值进行交换，可以实现该功能的程序是（） ①                   ②                    ③",
+      "stemHtml": "<p>依次输入两个数，然后将这两个数的值进行交换，可以实现该功能的程序是（）</p><p><img src=\"q15-1.png\" /></p><p><img src=\"q15-2.png\" /></p><p><img src=\"q15-3.png\" /></p><p>①                   ②                    ③</p>",
+      "images": [
+        "q15-1.png",
+        "q15-2.png",
+        "q15-3.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "①",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "②",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "①  ③",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "③",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 14
+    }
+  ]
+}

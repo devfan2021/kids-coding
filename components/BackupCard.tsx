@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { backupAction } from "@/app/settings/actions";
+import { backupAction, deleteBackupAction } from "@/app/settings/actions";
 import { Icon } from "@/components/Icon";
 import { BASE_PATH } from "@/lib/base-path";
 
@@ -15,12 +15,22 @@ export interface BackupItemView {
 export function BackupCard({ backups }: { backups: BackupItemView[] }) {
   const router = useRouter();
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [confirming, setConfirming] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
   const onBackup = () => {
     startTransition(async () => {
       const res = await backupAction();
       setMessage({ ok: res.ok, text: res.message });
+      if (res.ok) router.refresh();
+    });
+  };
+
+  const onDelete = (name: string) => {
+    startTransition(async () => {
+      const res = await deleteBackupAction(name);
+      setMessage({ ok: res.ok, text: res.message });
+      setConfirming(null);
       if (res.ok) router.refresh();
     });
   };
@@ -71,19 +81,59 @@ export function BackupCard({ backups }: { backups: BackupItemView[] }) {
         ) : (
           <ul className="mt-1.5 divide-y divide-line rounded-lg border border-line">
             {backups.map((b) => (
-              <li key={b.name} className="flex items-center justify-between gap-3 px-3 py-2">
-                <div className="min-w-0">
-                  <p className="truncate font-mono text-[11px] text-ink">{b.name}</p>
-                  <p className="text-[11px] text-muted">
-                    {b.createdAtLabel} · {b.sizeLabel}
-                  </p>
+              <li key={b.name} className="px-3 py-2">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="truncate font-mono text-[11px] text-ink">{b.name}</p>
+                    <p className="text-[11px] text-muted">
+                      {b.createdAtLabel} · {b.sizeLabel}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <a
+                      href={`${BASE_PATH}/settings/backup/${b.name}`}
+                      className="rounded-full border border-line px-2.5 py-1 text-[11px] text-brand"
+                    >
+                      下载
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMessage(null);
+                        setConfirming(b.name);
+                      }}
+                      disabled={pending}
+                      className="rounded-full border border-rose-200 px-2.5 py-1 text-[11px] text-rose-600 disabled:opacity-50"
+                    >
+                      删除
+                    </button>
+                  </div>
                 </div>
-                <a
-                  href={`${BASE_PATH}/settings/backup/${b.name}`}
-                  className="shrink-0 rounded-full border border-line px-2.5 py-1 text-[11px] text-brand"
-                >
-                  下载
-                </a>
+                {confirming === b.name && (
+                  <div className="mt-2 rounded-lg border border-rose-200 bg-rose-50/60 px-3 py-2">
+                    <p className="text-[11px] leading-5 text-rose-700">
+                      确认删除 {b.name}？删除后不可恢复。
+                    </p>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onDelete(b.name)}
+                        disabled={pending}
+                        className="min-h-8 rounded-full bg-rose-500 px-3 text-[11px] font-medium text-white disabled:opacity-40"
+                      >
+                        {pending ? "删除中…" : "确认删除"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirming(null)}
+                        disabled={pending}
+                        className="min-h-8 rounded-full border border-line px-3 text-[11px] text-muted"
+                      >
+                        取消
+                      </button>
+                    </div>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

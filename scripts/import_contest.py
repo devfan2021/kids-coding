@@ -29,6 +29,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from check_contest_source import check_source, format_report, load_existing
 from validate_contest import validate_doc
 
 DIR_NAME = {"real": "papers", "drill": "drill", "mock": "mock"}
@@ -225,12 +226,39 @@ def main() -> int:
         action="append",
         help="整体标签，可重复传或逗号分隔，例如 --tags 图形化,算法初步",
     )
+    parser.add_argument(
+        "--allow-review",
+        action="store_true",
+        help="人工确认来源核对告警后继续解析",
+    )
     args = parser.parse_args()
 
     source = Path(args.source)
     if not source.is_file():
         print(f"文件不存在：{source}", file=sys.stderr)
         return 2
+
+    # 解析前强制核对：重复来源、改名/年份冲突、元数据缺失等需人工确认
+    preflight = check_source(
+        source,
+        kind=args.kind,
+        group=args.group,
+        round_code=args.round,
+        year=args.year,
+        set_code=args.set_code,
+        title=args.title,
+        existing=load_existing(),
+    )
+    if not preflight["ok"]:
+        print(format_report(preflight), file=sys.stderr)
+        if not args.allow_review:
+            print(
+                "解析前核对未通过：请人工确认后再决定是否入库；确认无误可加 --allow-review 继续解析。",
+                file=sys.stderr,
+            )
+            return 1
+        print("已按 --allow-review 放行，继续解析。", file=sys.stderr)
+
     out_root = Path(args.out)
     out_dir = out_root / DIR_NAME[args.kind]
     out_dir.mkdir(parents=True, exist_ok=True)

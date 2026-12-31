@@ -98,7 +98,7 @@ export interface ModuleMenuItem {
 │
 └── 练习类
     ├── 真题练习 /contest/papers
-    └── 模拟题   /contest/mock      2026 样题查看与在线模拟练习（占位）
+    └── 模拟题   /contest/mock      模拟卷列表（2026 样题查看 + 已入库挑战题模拟卷）
          ├── 组别：小学低年级组 / 小学高年级组 / 初中组
          ├── 年度：2024 / 2025 / 2026（届次）
          └── 赛程：初赛 / 复赛 / 决赛
@@ -114,7 +114,7 @@ export interface ModuleMenuItem {
 | 考试大纲 | `/contest/syllabus` | `data/contest/content/syllabus.md` | 大纲、知识点、考察范围 |
 | 官方资料 | `/contest/materials` | `data/contest/materials.json` + `data/contest/materials/*.pdf` | 只提供 PDF 查看/下载入口，不解析正文；按年份排序，最新年份置顶，历史年份标注 |
 | 真题练习 | `/contest/papers` | `data/contest/papers/*.json` | 组别 × 年度 × 赛程筛选后进入答题 |
-| 模拟题 | `/contest/mock` | 2026 样题 PDF + 后续模拟卷 | 当前提供 2026 样题查看入口，在线模拟练习占位 |
+| 模拟题 | `/contest/mock` | 2026 样题 PDF + `data/contest/mock/*.json` | 2026 样题查看入口 + 已入库模拟卷列表 |
 
 ### 3.2 配套资料数据来源（新增）
 
@@ -154,7 +154,7 @@ data/contest/
 | `/contest/materials` | — | 官方资料列表（PDF 查看/下载入口，按年份归档） |
 | `/contest/materials/[file]` | — | PDF 原件流式查看（inline，不解析内容） |
 | `/contest/papers` | — | 真题列表（组别 × 年度 × 赛程） |
-| `/contest/mock` | — | 模拟题入口（2026 样题查看 + 在线模拟练习占位） |
+| `/contest/mock` | — | 模拟题入口（2026 样题查看 + 模拟卷列表） |
 | `/papers?module=exam&board=&subject=&level=` | `/papers?board=&subject=&level=` | 考级卷列表（module 可省略，缺省 `exam`） |
 | `/papers?module=contest&group=&year=&round=` | — | 信息素养卷列表（等价于 `/contest/papers` 的查询态） |
 | `/practice/[slug]` `/result/[id]` `/lab` `/wrong` `/favorites` `/me` | 不变 | **不变**（题目 id 以 slug 为前缀，天然区分模块） |

@@ -1,0 +1,765 @@
+{
+  "paper": {
+    "slug": "contest-mock-primary-high-2026-5",
+    "moduleCode": "contest",
+    "paperKind": "mock",
+    "tags": [
+      "模拟卷",
+      "挑战题",
+      "小学高年级组",
+      "2026年",
+      "图形化",
+      "来源不详"
+    ],
+    "boardCode": "cie",
+    "subjectCode": "scratch",
+    "level": 0,
+    "year": 2026,
+    "month": 0,
+    "groupCode": "primary-high",
+    "roundCode": "",
+    "setCode": "5",
+    "source": "adapted",
+    "status": "draft",
+    "originalTitle": "图形化编程·挑战题模拟五卷",
+    "title": "2026 信息素养大赛 小学高年级组 模拟卷（图形化·挑战题模拟5卷）",
+    "durationMin": 60,
+    "totalScore": 75,
+    "passScore": 45,
+    "sections": [
+      {
+        "name": "单选题",
+        "type": "single",
+        "count": 15,
+        "scorePer": 5,
+        "startNo": 1,
+        "actualCount": 15
+      }
+    ],
+    "sourceFile": "c5214336-e4f1-40b8-b7bb-7d254892ad23_8a7f442a-e7d9-4673-a55d-0002f64bb090_全国青少年信息素养大赛图形化编程（挑战题模拟五卷）.docx",
+    "parsedAt": "2026-12-31T12:00:00",
+    "dropped": [],
+    "extraction": {
+      "format": "docx",
+      "parser": "scripts/import_contest.py",
+      "parserVersion": "0.2",
+      "sourceSha256": "340dbbdaf20ff7732816aba7eb0f50ad9796a1e4c6ebb337fa393a6486ace835",
+      "attachmentCount": 23,
+      "referencedImageCount": 23,
+      "exportedImageCount": 23,
+      "missingAttachments": [],
+      "warnings": [
+        "原文档未标注年份与组别，按 2026 年小学高年级组模拟卷归档，待人工确认。",
+        "题目为第三方挑战题模拟卷，来源不详；按原卷答案与解析入库。"
+      ]
+    },
+    "questionCount": 15,
+    "completeness": {
+      "status": "complete",
+      "expectedQuestionCount": 15,
+      "missingQuestionCount": 0,
+      "expectedTotalScore": 75,
+      "note": "来源不详的挑战题模拟卷，按原卷答案解析；原卷未标注组别/年份，按 2026 小学高年级组归档。",
+      "issues": [],
+      "checkedAt": "2026-12-31T12:00:00",
+      "actualQuestionCount": 15,
+      "actualTotalScore": 75
+    }
+  },
+  "questions": [
+    {
+      "no": 1,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行下图程序后，“花名”列表的第3项是？（ ）",
+      "stemHtml": "<p>执行下图程序后，“花名”列表的第3项是？（ ）</p><p><img src=\"q01-1.png\" /></p>",
+      "images": [
+        "q01-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "莲花",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "丁香",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "合欢",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "月季",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "列表基本知识，选C。",
+      "analysisHtml": "<p>列表基本知识，选C。</p>",
+      "status": "draft",
+      "sourceOrder": 0
+    },
+    {
+      "no": 2,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行如下图所示程序后，其结果为？（ ）",
+      "stemHtml": "<p>执行如下图所示程序后，其结果为？（ ）</p><p><img src=\"q02-1.png\" /></p>",
+      "images": [
+        "q02-1.png",
+        "q02-2.png",
+        "q02-3.png",
+        "q02-4.png",
+        "q02-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q02-2.png",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q02-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q02-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q02-5.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "列表基本知识，选A。",
+      "analysisHtml": "<p>列表基本知识，选A。</p>",
+      "status": "draft",
+      "sourceOrder": 1
+    },
+    {
+      "no": 3,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "点击绿旗后，积木“draw”执行了几次？（ ）",
+      "stemHtml": "<p>点击绿旗后，积木“draw”执行了几次？（ ）</p><p><img src=\"q03-1.png\" /></p>",
+      "images": [
+        "q03-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "1次",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "2次",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "3次",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "无数次",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "函数基本知识，选D。",
+      "analysisHtml": "<p>函数基本知识，选D。</p>",
+      "status": "draft",
+      "sourceOrder": 2
+    },
+    {
+      "no": 4,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下图中，一共有多少个三角形？（）",
+      "stemHtml": "<p>下图中，一共有多少个三角形？（）</p><p><img src=\"q04-1.png\" /></p>",
+      "images": [
+        "q04-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "9",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "10",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "11",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "12",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "逻辑基本知识，选D。",
+      "analysisHtml": "<p>逻辑基本知识，选D。</p>",
+      "status": "draft",
+      "sourceOrder": 3
+    },
+    {
+      "no": 5,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "运行如下图所示的程序，输入BEEFCAFE后，角色说出的数值是（ ）。",
+      "stemHtml": "<p>运行如下图所示的程序，输入BEEFCAFE后，角色说出的数值是（ ）。</p><p><img src=\"q05-1.png\" /></p>",
+      "images": [
+        "q05-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "0",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "4",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "5",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "3",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 4
+    },
+    {
+      "no": 6,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行下段程序，会得到什么图形？（）",
+      "stemHtml": "<p>执行下段程序，会得到什么图形？（）</p><p><img src=\"q06-1.png\" /></p>",
+      "images": [
+        "q06-1.png",
+        "q06-2.png",
+        "q06-3.png",
+        "q06-4.png",
+        "q06-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q06-2.png",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q06-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q06-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q06-5.png",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "循环语句基本知识，选D。",
+      "analysisHtml": "<p>循环语句基本知识，选D。</p>",
+      "status": "draft",
+      "sourceOrder": 5
+    },
+    {
+      "no": 7,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "重新排列2345，使得每一个数字都不在原来的位置上，一共有（ ）种排法。",
+      "stemHtml": "<p>重新排列2345，使得每一个数字都不在原来的位置上，一共有（ ）种排法。</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "6",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "7",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "8",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "9",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "逻辑基本知识，选D。",
+      "analysisHtml": "<p>逻辑基本知识，选D。</p>",
+      "status": "draft",
+      "sourceOrder": 6
+    },
+    {
+      "no": 8,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "点击绿旗，下列程序的执行结果为（）。",
+      "stemHtml": "<p>点击绿旗，下列程序的执行结果为（）。</p><p><img src=\"q08-1.png\" /></p>",
+      "images": [
+        "q08-1.png",
+        "q08-2.png",
+        "q08-3.png",
+        "q08-4.png",
+        "q08-5.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "",
+          "image": "q08-2.png",
+          "isCorrect": true
+        },
+        {
+          "label": "B",
+          "content": "",
+          "image": "q08-3.png",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "",
+          "image": "q08-4.png",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "",
+          "image": "q08-5.png",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "analysis": "函数基本知识，选A。",
+      "analysisHtml": "<p>函数基本知识，选A。</p>",
+      "status": "draft",
+      "sourceOrder": 7
+    },
+    {
+      "no": 9,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下列关于函数的说法不正确的是？（）",
+      "stemHtml": "<p>下列关于函数的说法不正确的是？（）</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "函数可以简化程序。",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "函数可以没有参数。",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "函数可以重复使用。",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "函数不可以调用自身。",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 8
+    },
+    {
+      "no": 10,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "阅读下段程序，说出的结果是（）。",
+      "stemHtml": "<p>阅读下段程序，说出的结果是（）。</p><p><img src=\"q10-1.png\" /></p>",
+      "images": [
+        "q10-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "a o e",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "o e s",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "a l s",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "a e s",
+          "image": "",
+          "isCorrect": true
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "analysis": "字符串基本知识，选D.",
+      "analysisHtml": "<p>字符串基本知识，选D.</p>",
+      "status": "draft",
+      "sourceOrder": 9
+    },
+    {
+      "no": 11,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "执行以下程序，最终变量“i”的值为（ ）。",
+      "stemHtml": "<p>执行以下程序，最终变量“i”的值为（ ）。</p><p><img src=\"q11-1.png\" /></p>",
+      "images": [
+        "q11-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "7",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "6",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "5",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "0",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 10
+    },
+    {
+      "no": 12,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "如下图流程图所示，当n=5时，则输出sum为（）。",
+      "stemHtml": "<p>如下图流程图所示，当n=5时，则输出sum为（）。</p><p><img src=\"q12-1.png\" /></p>",
+      "images": [
+        "q12-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "14",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "15",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "16",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "17",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "算法基本知识，选B。",
+      "analysisHtml": "<p>算法基本知识，选B。</p>",
+      "status": "draft",
+      "sourceOrder": 11
+    },
+    {
+      "no": 13,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "下面积木的值为（ ）。",
+      "stemHtml": "<p>下面积木的值为（ ）。</p><p><img src=\"q13-1.png\" /></p>",
+      "images": [
+        "q13-1.png"
+      ],
+      "options": [
+        {
+          "label": "A",
+          "content": "l",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "r",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "o",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "w",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 12
+    },
+    {
+      "no": 14,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "编程老师在心里默想了一个一百以内的数字，同学猜一个数，老师会说“大了”，“小了”，或者“猜对了”。有同学非常聪明，使用二分查找的方法，最多猜多少次，就能找到老师心里想的数字（）。",
+      "stemHtml": "<p>编程老师在心里默想了一个一百以内的数字，同学猜一个数，老师会说“大了”，“小了”，或者“猜对了”。有同学非常聪明，使用二分查找的方法，最多猜多少次，就能找到老师心里想的数字（）。</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "8",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "7",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "C",
+          "content": "6",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "D",
+          "content": "5",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 13
+    },
+    {
+      "no": 15,
+      "section": "单选题",
+      "type": "single",
+      "score": 5,
+      "difficulty": "medium",
+      "kpCode": "",
+      "stem": "关于递归，以下说法错误的是（）。",
+      "stemHtml": "<p>关于递归，以下说法错误的是（）。</p>",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "content": "递归适用于循环层数不确定的情形。",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "B",
+          "content": "递归就是函数自己调用自己。",
+          "image": "",
+          "isCorrect": false
+        },
+        {
+          "label": "C",
+          "content": "只有使用循环才可以实现递归。",
+          "image": "",
+          "isCorrect": true
+        },
+        {
+          "label": "D",
+          "content": "递归的基本思想是把规模较大的问题转化成为规模小的相似的子问题来解决。",
+          "image": "",
+          "isCorrect": false
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "analysis": "",
+      "analysisHtml": "",
+      "status": "draft",
+      "sourceOrder": 14
+    }
+  ]
+}

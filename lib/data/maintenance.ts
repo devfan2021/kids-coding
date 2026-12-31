@@ -1,4 +1,4 @@
-import { readdir, stat } from "node:fs/promises";
+import { readdir, stat, unlink } from "node:fs/promises";
 import { join, normalize, sep } from "node:path";
 import { runCommand } from "./run-command";
 
@@ -58,6 +58,26 @@ export async function runBackup(): Promise<RunBackupResult> {
     file: match?.[0],
     message: (result.stdout || "备份完成").trim(),
   };
+}
+
+export interface DeleteBackupResult {
+  ok: boolean;
+  message: string;
+}
+
+/** 删除 backups/ 下符合命名规则的 .db，防止路径穿越 */
+export async function deleteBackup(name: string): Promise<DeleteBackupResult> {
+  const file = resolveBackupFile(name);
+  if (!file) return { ok: false, message: "非法备份文件名" };
+  try {
+    await unlink(file);
+    return { ok: true, message: `已删除备份：${name}` };
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") {
+      return { ok: false, message: "备份不存在或已删除" };
+    }
+    return { ok: false, message: err instanceof Error ? err.message : "删除失败" };
+  }
 }
 
 /** 仅允许下载 backups/ 下符合命名规则的 .db，防止路径穿越 */

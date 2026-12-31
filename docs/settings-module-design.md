@@ -153,6 +153,7 @@ clearUserData(userId: string): Promise<{ attempts: number; drafts: number; submi
 | 立即备份 | server action `backupAction` 用 `child_process.spawn` 执行 `bash deploy/backup-db.sh`，返回备份文件名 |
 | 备份列表 | 扫描 `backups/dev-*.db`，按时间倒序展示（文件名、大小、时间） |
 | 下载备份 | Route Handler `GET /settings/backup/[name]` 校验文件名后流式返回 `.db`（防路径穿越，复用 media route 的 `normalize + startsWith` 手法） |
+| 删除备份 | 列表每项提供「删除」按钮，点击后行内二次确认（确认删除 / 取消），确认后 server action 校验文件名并删除 `backups/` 下对应 `.db`，删除后刷新列表 |
 
 #### 4.2.2 边界
 
@@ -296,6 +297,7 @@ saveQuestionAction(slug, no, patch): Promise<{ ok: boolean; report?: string }>
 - [x] 「立即备份」产出 `backups/dev-<时间>.db`，列表显示最近 N 份。
 - [x] 备份文件可下载，且 `integrity_check` 通过（备份脚本已保证）。
 - [x] 非法文件名请求返回 404/400，无路径穿越。
+- [x] 备份列表支持逐项删除，删除前需二次确认，确认后文件从 `backups/` 移除并刷新列表。
 
 ### 8.3 题目纠错审核与入库
 
