@@ -33,10 +33,14 @@ export function CodingScoreForm({
     setError("");
     startTransition(async () => {
       try {
-        await saveCodingScoreAction(attemptId, questionId, value);
+        const res = await saveCodingScoreAction(attemptId, questionId, value);
+        if (!res.ok) {
+          setError(res.error.message);
+          return;
+        }
         router.refresh();
-      } catch (e) {
-        setError(e instanceof Error ? e.message : "分数保存失败，请重试");
+      } catch {
+        setError("分数保存失败，请重试");
       }
     });
   }

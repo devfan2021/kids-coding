@@ -1,11 +1,25 @@
-import { getCurrentUserId } from "@/lib/auth";
+import { AppError, errorResponse as jsonError } from "@/lib/domain/errors";
+import { apiLearner } from "@/lib/api-auth";
 import { pythonSubmissionRepository } from "@/lib/data";
-import { PythonCodeError } from "@/lib/domain/python";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "no-store" };
+
+function errorResponse(error: string, status: number) {
+  const code =
+    status === 404
+      ? "NOT_FOUND"
+      : status === 403
+        ? "FORBIDDEN"
+        : status === 400 || status === 413
+          ? "VALIDATION"
+          : status === 401
+            ? "FORBIDDEN"
+            : "INTERNAL";
+  return jsonError(new AppError(code, error, status), { headers: NO_STORE });
+}
 
 /** 下载自己某次提交的 .py 源码快照 */
 export async function GET(
@@ -13,10 +27,12 @@ export async function GET(
   ctx: { params: Promise<{ id: string }> },
 ) {
   const { id } = await ctx.params;
+  const auth = await apiLearner();
+  if (!auth.ok) return auth.response;
   try {
-    const record = await pythonSubmissionRepository.readFile(getCurrentUserId(), id);
+    const record = await pythonSubmissionRepository.readFile(auth.user.id, id);
     if (!record) {
-      return Response.json({ error: "提交记录不存在" }, { status: 404, headers: NO_STORE });
+      return errorResponse("提交记录不存在", 404);
     }
     const bytes = new TextEncoder().encode(record.code);
     return new Response(bytes, {
@@ -28,10 +44,7 @@ export async function GET(
       },
     });
   } catch (err) {
-    if (err instanceof PythonCodeError) {
-      return Response.json({ error: err.message }, { status: 400, headers: NO_STORE });
-    }
     console.error("[python-submission] 读取失败", err);
-    return Response.json({ error: "读取失败，请稍后重试" }, { status: 500, headers: NO_STORE });
+    return jsonError(err, { headers: NO_STORE, fallbackMessage: "读取失败，请稍后重试" });
   }
 }

@@ -10,10 +10,15 @@ datasource db {
 
 model User {
   id                 String              @id @default(cuid())
+  username           String              @unique @default("local")
   email              String?             @unique
   nickname           String
-  role               String              @default("learner") // learner | admin
+  role               String              @default("learner") // learner | parent | admin
+  passwordHash       String?
+  isActive           Boolean             @default(true)
+  authVersion        Int                 @default(0)
   createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @default(now()) @updatedAt
   attempts           Attempt[]
   favorites          Favorite[]
   scratchDrafts      ScratchDraft[]
@@ -21,30 +26,45 @@ model User {
   pythonDrafts       PythonDraft[]
   pythonSubmissions  PythonSubmission[]
   questionReports    QuestionReport[]
+  guardianOf         GuardianLink[]      @relation("guardian")
+  childrenOf         GuardianLink[]      @relation("child")
+}
+
+model GuardianLink {
+  id         String   @id @default(cuid())
+  guardianId String
+  childId    String
+  createdAt  DateTime @default(now())
+  guardian   User     @relation("guardian", fields: [guardianId], references: [id], onDelete: Cascade)
+  child      User     @relation("child", fields: [childId], references: [id], onDelete: Cascade)
+
+  @@unique([guardianId, childId])
+  @@index([childId])
 }
 
 model Paper {
-  id               String          @id // 用 slug 作主键，保证重复导入不产生新卷
-  moduleCode       String          @default("exam") // exam | contest
-  paperKind        String          @default("real") // real | drill | mock
-  tags             String          @default("[]") // JSON 字符串数组，整套练习集的整体标签
+  id               String           @id // 用 slug 作主键，保证重复导入不产生新卷
+  moduleCode       String           @default("exam") // exam | contest
+  paperKind        String           @default("real") // real | drill | mock
+  tags             String           @default("[]") // JSON 字符串数组，整套练习集的整体标签
   boardCode        String
   subjectCode      String
   level            Int
   year             Int
   month            Int
-  groupCode        String          @default("") // 信息素养组别；考级为空
-  roundCode        String          @default("") // 信息素养赛程；考级为空
-  setCode          String          @default("") // 信息素养套别（同组同赛程多套时使用，如 1/2）；考级为空
+  groupCode        String           @default("") // 信息素养组别；考级为空
+  roundCode        String           @default("") // 信息素养赛程；考级为空
+  setCode          String           @default("") // 信息素养套别（同组同赛程多套时使用，如 1/2）；考级为空
   title            String
-  durationMin      Int             @default(60)
-  totalScore       Int             @default(0)
-  source           String          @default("official") // official | adapted | original
-  status           String          @default("draft") // draft | published
-  expectedCount    Int             @default(0)
-  completeness     String          @default("unknown") // complete | incomplete | unknown
-  completenessNote String          @default("")
-  createdAt        DateTime        @default(now())
+  durationMin      Int              @default(60)
+  totalScore       Int              @default(0)
+  source           String           @default("official") // official | adapted | original
+  status           String           @default("draft") // draft | published
+  expectedCount    Int              @default(0)
+  completeness     String           @default("unknown") // complete | incomplete | unknown
+  completenessNote String           @default("")
+  contentHash      String           @default("") // seed 时对题目/答案/分值/解析计算稳定哈希
+  createdAt        DateTime         @default(now())
   questions        PaperQuestion[]
   attempts         Attempt[]
   questionReports  QuestionReport[]
@@ -110,6 +130,8 @@ model Attempt {
   elapsedSec         Int                 @default(0)
   score              Int                 @default(0)
   correctCount       Int                 @default(0)
+  snapshotJson       String              @default("{}") // 交卷时逐题判分快照
+  paperSnapshotKey   String              @default("") // 交卷时 Paper.contentHash 的拷贝
   user               User                @relation(fields: [userId], references: [id])
   paper              Paper               @relation(fields: [paperId], references: [id])
   answers            AttemptAnswer[]
@@ -226,7 +248,7 @@ model QuestionReport {
   paperId        String
   questionId     String
   questionNo     Int
-  source         String    // result | practice
+  source         String // result | practice
   attemptId      String?
   category       String    @default("other") // stem | options | answer | analysis | image | coding | other
   detail         String

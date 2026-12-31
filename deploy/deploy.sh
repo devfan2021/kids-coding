@@ -158,8 +158,8 @@ say "备份数据库"
 if [[ -f prisma/dev.db ]]; then
   DB_BACKUP="$BACKUP_DIR/dev-$(date +%Y%m%d-%H%M%S).db"
   # 使用 SQLite 在线 Backup API 热备份，避免运行中 cp 到半写库
-  python3 scripts/backup_sqlite.py --source prisma/dev.db --dest "$DB_BACKUP"
-  ok "已在线备份到 $DB_BACKUP"
+  python3 scripts/backup_sqlite.py --source prisma/dev.db --dest "$DB_BACKUP" --uploads .uploads
+  ok "已在线备份到 $DB_BACKUP（已校验 .uploads 一致性）"
   # 只保留最近 N 份
   ls -1t "$BACKUP_DIR"/dev-*.db 2>/dev/null | tail -n +$((KEEP_BACKUPS + 1)) | xargs -r rm -f
 else
@@ -181,10 +181,27 @@ else
   warn "还没有 Scratch/Python 草稿或提交快照，跳过备份"
 fi
 
-say "同步表结构"
+say "同步表结构（Prisma Migrate）"
 npx prisma generate
-npx prisma db push --skip-generate
-ok "表结构已同步"
+# 首次引入迁移时，旧库无 _prisma_migrations 表：先按旧的 baseline 标记 0001，
+# 再由 migrate deploy 应用后续迁移（0002+），避免 P3005 阻塞发布。
+if [[ -f prisma/dev.db ]]; then
+  LEGACY_DB=$(python3 - <<'PY'
+import sqlite3
+conn = sqlite3.connect("file:prisma/dev.db?mode=ro", uri=True)
+try:
+    tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    print("yes" if "User" in tables and "_prisma_migrations" not in tables else "no")
+finally:
+    conn.close()
+PY
+)
+  if [[ "$LEGACY_DB" == "yes" ]]; then
+    npx prisma migrate resolve --applied 0001_init
+  fi
+fi
+npx prisma migrate deploy
+ok "表结构已通过迁移同步"
 
 if [[ $DO_SEED -eq 1 ]]; then
   say "校验并同步题库（JSON/图片 → 独立校验 → SQLite，幂等）"

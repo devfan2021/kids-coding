@@ -9,6 +9,7 @@ import {
   levelLabel,
 } from "@/lib/domain/format";
 import { isObjective } from "@/lib/domain/scoring";
+import type { ResultSnapshot } from "@/lib/domain/result-snapshot";
 import type { ScratchSubmissionCheck } from "@/lib/domain/scratch-grading";
 import { BASE_PATH } from "@/lib/base-path";
 import { groupName, roundName } from "@/config/modules";
@@ -505,11 +506,13 @@ export function toPracticePaper(
 export function toPaperCard(
   meta: PaperMeta,
   progress?: PaperProgress,
+  preview = false,
 ): PaperCardView {
   return {
     id: meta.id,
-    href:
-      meta.paperKind === "drill"
+    href: preview
+      ? `/preview/${meta.id}`
+      : meta.paperKind === "drill"
         ? `/practice/${meta.id}?mode=practice`
         : `/practice/${meta.id}`,
     title: meta.title,
@@ -665,32 +668,45 @@ export function toResultQuestions(
   answers: Record<string, { answer: string[]; isCorrect: boolean; manualScore?: number | null }>,
   submissions: Record<string, ResultSubmissionInput> = {},
   pythonSubmissions: Record<string, ResultPythonSubmissionInput> = {},
+  snapshot: ResultSnapshot | null = null,
 ): ResultAnswerView[] {
   const mediaBase = `${BASE_PATH}/media/${paper.id}`;
   return paper.questions.map((q) => {
-    const base = questionView(q, mediaBase, paper.id);
+    const snap = snapshot?.[q.id];
+    const rawBase = questionView(q, mediaBase, paper.id);
+    const base = snap ? { ...rawBase, score: snap.score } : rawBase;
     const mine = answers[q.id];
-    const manualScore = mine?.manualScore ?? null;
-    const hasExpected = q.options.some((o) => o.isCorrect);
+    const manualScore = mine?.manualScore ?? snap?.manualScore ?? null;
+    const correctAnswer = snap
+      ? snap.correctOptions
+      : q.options.filter((o) => o.isCorrect).map((o) => o.label);
     const status: ResultAnswerView["status"] = !isObjective(q.type)
       ? manualScore == null
         ? "pending"
         : "scored"
-      : !hasExpected
+      : correctAnswer.length === 0
         ? "unknown"
-        : mine?.isCorrect
-          ? "correct"
-          : "wrong";
+        : snap
+          ? snap.isCorrect
+            ? "correct"
+            : "wrong"
+          : mine?.isCorrect
+            ? "correct"
+            : "wrong";
+    const analysisText = snap ? snap.analysis : q.analysis;
     return {
       ...base,
-      userAnswer: mine?.answer ?? [],
-      correctAnswer: q.options.filter((o) => o.isCorrect).map((o) => o.label),
+      userAnswer: snap ? snap.answer : (mine?.answer ?? []),
+      correctAnswer,
       status,
       manualScore,
       submission: submissionView(submissions[q.id]),
       pythonSubmission: pythonSubmissionView(pythonSubmissions[q.id]),
-      analysisBlocks: htmlToBlocks(q.analysisHtml || q.analysis, mediaBase),
-      analysisText: q.analysis,
+      analysisBlocks: htmlToBlocks(
+        snap ? snap.analysisHtml || snap.analysis : q.analysisHtml || q.analysis,
+        mediaBase,
+      ),
+      analysisText,
     };
   });
 }

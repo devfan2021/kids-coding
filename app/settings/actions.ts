@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { CURRENT_USER } from "@/lib/auth";
+import { requireMaintainer } from "@/lib/auth";
 import { attemptRepository, questionReportRepository, type UserDataStats } from "@/lib/data";
 import {
   deleteBackup,
@@ -19,32 +19,42 @@ import {
   type QuestionPatchInput,
 } from "@/lib/data/question-bank";
 import { QUESTION_REPORT_NOTE_MAX } from "@/lib/domain/question-report";
+import {
+  AppError,
+  actionFailure,
+  toAppError,
+  type ErrorPayload,
+} from "@/lib/domain/errors";
 
 export interface ClearDataResult {
   ok: boolean;
   deleted?: UserDataStats;
-  error?: string;
+  error?: ErrorPayload;
 }
 
 export async function clearUserDataAction(): Promise<ClearDataResult> {
   try {
-    const deleted = await attemptRepository.clearUserData(CURRENT_USER.id);
+    const admin = await requireMaintainer();
+    const deleted = await attemptRepository.clearUserData(admin.id);
     for (const path of ["/", "/me", "/wrong", "/favorites", "/papers", "/exam", "/contest", "/lab", "/settings"]) {
       revalidatePath(path);
     }
     return { ok: true, deleted };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : "清理失败" };
+    const failure = actionFailure(err, "清理失败");
+    return { ok: false, error: failure.error };
   }
 }
 
 export async function backupAction(): Promise<RunBackupResult> {
+  await requireMaintainer();
   const result = await runBackup();
   revalidatePath("/settings");
   return result;
 }
 
 export async function deleteBackupAction(name: string): Promise<DeleteBackupResult> {
+  await requireMaintainer();
   const result = await deleteBackup(name);
   if (result.ok) revalidatePath("/settings");
   return result;
@@ -56,6 +66,7 @@ export interface SaveQuestionResult {
   message: string;
   warning?: string;
   resolvedReports?: number;
+  error?: ErrorPayload;
 }
 
 export interface SaveQuestionOptions {
@@ -71,6 +82,7 @@ export async function saveQuestionAction(
   patch: QuestionPatchInput,
   options?: SaveQuestionOptions,
 ): Promise<SaveQuestionResult> {
+  await requireMaintainer();
   let backupPath = "";
   let relPath = "";
   try {
@@ -82,7 +94,12 @@ export async function saveQuestionAction(
       ),
     );
     if (reportIds.length > 50) {
-      return { ok: false, stage: "update", message: "一次最多处理 50 条反馈" };
+      return {
+        ok: false,
+        stage: "update",
+        message: "一次最多处理 50 条反馈",
+        error: { code: "VALIDATION", message: "一次最多处理 50 条反馈" },
+      };
     }
     const resolutionNote = String(options?.resolutionNote ?? "")
       .trim()
@@ -98,6 +115,10 @@ export async function saveQuestionAction(
           ok: false,
           stage: "update",
           message: "反馈记录不存在或已处理，请刷新页面重试",
+          error: {
+            code: "CONFLICT",
+            message: "反馈记录不存在或已处理，请刷新页面重试",
+          },
         };
       }
     }
@@ -109,20 +130,24 @@ export async function saveQuestionAction(
     const validated = await validateBankPaper(updated.meta);
     if (!validated.ok) {
       await restoreQuestionBackup(slug, backupPath);
+      const message = validated.output || "题库校验失败，已恢复修改前文件";
       return {
         ok: false,
         stage: "validate",
-        message: validated.output || "题库校验失败，已恢复修改前文件",
+        message,
+        error: { code: "VALIDATION", message },
       };
     }
 
     const seeded = await reseedDatabase();
     if (!seeded.ok) {
       await restoreQuestionBackup(slug, backupPath);
+      const message = seeded.output || "入库失败，已恢复修改前 JSON";
       return {
         ok: false,
         stage: "seed",
-        message: seeded.output || "入库失败，已恢复修改前 JSON",
+        message,
+        error: { code: "INTERNAL", message },
       };
     }
 
@@ -159,19 +184,18 @@ export async function saveQuestionAction(
     };
   } catch (err) {
     if (err instanceof QuestionBankError) {
-      return { ok: false, stage: "update", message: err.message };
+      const failure = actionFailure(new AppError("VALIDATION", err.message));
+      return { ok: false, stage: "update", message: failure.error.message, error: failure.error };
     }
-    return {
-      ok: false,
-      stage: "update",
-      message: err instanceof Error ? err.message : "保存失败",
-    };
+    const failure = actionFailure(err, "保存失败");
+    return { ok: false, stage: "update", message: failure.error.message, error: failure.error };
   }
 }
 
 export interface QuestionReportActionResult {
   ok: boolean;
   message: string;
+  error?: ErrorPayload;
 }
 
 export async function dismissQuestionReportAction(
@@ -179,9 +203,16 @@ export async function dismissQuestionReportAction(
   note?: string,
 ): Promise<QuestionReportActionResult> {
   try {
+    await requireMaintainer();
     const report = await questionReportRepository.get(reportId);
-    if (!report) return { ok: false, message: "反馈记录不存在" };
-    if (report.status !== "pending") return { ok: false, message: "该反馈已处理" };
+    if (!report) {
+      const message = "反馈记录不存在";
+      return { ok: false, message, error: { code: "NOT_FOUND", message } };
+    }
+    if (report.status !== "pending") {
+      const message = "该反馈已处理";
+      return { ok: false, message, error: { code: "CONFLICT", message } };
+    }
     await questionReportRepository.setStatus(
       reportId,
       "dismissed",
@@ -190,10 +221,8 @@ export async function dismissQuestionReportAction(
     revalidatePath("/settings/review", "layout");
     return { ok: true, message: "已标记为无需修改" };
   } catch (err) {
-    return {
-      ok: false,
-      message: err instanceof Error ? err.message : "操作失败",
-    };
+    const failure = actionFailure(err, "操作失败");
+    return { ok: false, message: failure.error.message, error: failure.error };
   }
 }
 
@@ -201,15 +230,17 @@ export async function reopenQuestionReportAction(
   reportId: string,
 ): Promise<QuestionReportActionResult> {
   try {
+    await requireMaintainer();
     const report = await questionReportRepository.get(reportId);
-    if (!report) return { ok: false, message: "反馈记录不存在" };
+    if (!report) {
+      const message = "反馈记录不存在";
+      return { ok: false, message, error: { code: "NOT_FOUND", message } };
+    }
     await questionReportRepository.setStatus(reportId, "pending");
     revalidatePath("/settings/review", "layout");
     return { ok: true, message: "已重新打开" };
   } catch (err) {
-    return {
-      ok: false,
-      message: err instanceof Error ? err.message : "操作失败",
-    };
+    const failure = actionFailure(err, "操作失败");
+    return { ok: false, message: failure.error.message, error: failure.error };
   }
 }

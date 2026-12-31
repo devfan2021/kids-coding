@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { requirePageRole } from "@/lib/auth";
 import { Icon } from "@/components/Icon";
 import { findModule } from "@/config/modules";
 import { planRepository } from "@/lib/data";
@@ -14,6 +15,7 @@ export default async function ParentPlanDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await requirePageRole(["parent"], "/parent");
   const { slug } = await params;
   const plan = await planRepository.get(slug);
   if (!plan) notFound();

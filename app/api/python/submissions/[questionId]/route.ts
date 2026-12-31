@@ -1,12 +1,7 @@
-import { getCurrentUserId } from "@/lib/auth";
+import { AppError, errorResponse as jsonError } from "@/lib/domain/errors";
+import { apiLearner } from "@/lib/api-auth";
 import { pythonSubmissionRepository } from "@/lib/data";
-import {
-  MAX_PYTHON_CODE_BYTES,
-  MAX_PYTHON_OUTPUT_BYTES,
-  MAX_PYTHON_STDIN_BYTES,
-  PythonCodeError,
-  type PythonCodeErrorCode,
-} from "@/lib/domain/python";
+import { MAX_PYTHON_CODE_BYTES, MAX_PYTHON_OUTPUT_BYTES, MAX_PYTHON_STDIN_BYTES } from "@/lib/domain/python";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,21 +11,19 @@ const MAX_BODY_BYTES =
   MAX_PYTHON_CODE_BYTES + MAX_PYTHON_STDIN_BYTES + MAX_PYTHON_OUTPUT_BYTES * 2 + 4096;
 
 function errorResponse(error: string, status: number) {
-  return Response.json({ error }, { status, headers: NO_STORE });
+  const code =
+    status === 404
+      ? "NOT_FOUND"
+      : status === 403
+        ? "FORBIDDEN"
+        : status === 400 || status === 413
+          ? "VALIDATION"
+          : status === 401
+            ? "FORBIDDEN"
+            : "INTERNAL";
+  return jsonError(new AppError(code, error, status), { headers: NO_STORE });
 }
 
-function statusForError(code: PythonCodeErrorCode): number {
-  switch (code) {
-    case "NOT_FOUND":
-      return 404;
-    case "TOO_LARGE":
-      return 413;
-    case "NOT_CODING":
-    case "INVALID_INPUT":
-    case "INVALID_FORMAT":
-      return 400;
-  }
-}
 
 /** 提交代码快照与运行输出，返回存档元数据 */
 export async function POST(
@@ -38,6 +31,8 @@ export async function POST(
   ctx: { params: Promise<{ questionId: string }> },
 ) {
   const { questionId } = await ctx.params;
+  const auth = await apiLearner();
+  if (!auth.ok) return auth.response;
   const attemptId = new URL(request.url).searchParams.get("attemptId") ?? "";
   if (!attemptId) {
     return errorResponse("缺少作答记录标识", 400);
@@ -74,7 +69,7 @@ export async function POST(
 
   try {
     const meta = await pythonSubmissionRepository.submit(
-      getCurrentUserId(),
+      auth.user.id,
       attemptId,
       questionId,
       { code: body.code, stdin, stdout, stderr },
@@ -95,10 +90,7 @@ export async function POST(
       { headers: NO_STORE },
     );
   } catch (err) {
-    if (err instanceof PythonCodeError) {
-      return errorResponse(err.message, statusForError(err.code));
-    }
     console.error("[python-submission] 提交失败", err);
-    return errorResponse("提交评分失败，请稍后重试", 500);
+    return jsonError(err, { headers: NO_STORE, fallbackMessage: "提交评分失败，请稍后重试" });
   }
 }

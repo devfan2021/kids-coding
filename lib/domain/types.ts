@@ -51,6 +51,7 @@ export interface PaperMeta {
 }
 
 export interface Paper extends PaperMeta {
+  contentHash: string;
   questions: Question[];
 }
 
@@ -64,6 +65,10 @@ export interface AttemptRecord {
   elapsedSec: number;
   score: number;
   correctCount: number;
+  /** 交卷时逐题判分快照；历史数据为空 */
+  snapshot: import("./result-snapshot").ResultSnapshot | null;
+  /** 交卷时题库 contentHash；历史数据为空串 */
+  paperSnapshotKey: string;
 }
 
 export interface AnswerRecord {

@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { AuthError, requireMaintainer } from "@/lib/auth";
 import { resolveBackupFile } from "@/lib/data/maintenance";
 
 export const runtime = "nodejs";
@@ -9,6 +10,15 @@ export async function GET(
   _request: Request,
   ctx: { params: Promise<{ name: string }> },
 ) {
+  try {
+    await requireMaintainer();
+  } catch (error) {
+    if (!(error instanceof AuthError)) throw error;
+    return new Response(error.message, {
+      status: error.code === "UNAUTHENTICATED" ? 401 : 403,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
   const { name } = await ctx.params;
   const file = resolveBackupFile(name);
   if (!file) return new Response("Not found", { status: 404 });

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { CURRENT_USER } from "@/lib/auth";
 import { attemptRepository } from "@/lib/data";
 import { listBackups } from "@/lib/data/maintenance";
 import { formatDateTime } from "@/lib/domain/format";
 import { BackupCard, type BackupItemView } from "@/components/BackupCard";
 import { ClearDataCard } from "@/components/ClearDataCard";
 import { DesktopOnlyGate } from "@/components/DesktopOnlyGate";
+import { requirePageRole } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -17,8 +17,9 @@ function formatBytes(bytes: number): string {
 }
 
 export default async function SettingsPage() {
+  const admin = await requirePageRole(["admin"], "/settings");
   const [stats, backups] = await Promise.all([
-    attemptRepository.userDataStats(CURRENT_USER.id),
+    attemptRepository.userDataStats(admin.id),
     listBackups(),
   ]);
   const backupViews: BackupItemView[] = backups.map((b) => ({
@@ -59,6 +60,13 @@ export default async function SettingsPage() {
             <BackupCard backups={backupViews} />
           </div>
         </section>
+        <Link
+          href="/settings/users"
+          className="mt-4 flex items-center justify-between rounded-xl border border-line bg-white p-4 text-sm hover:border-brand/40"
+        >
+          账号与家长关联
+          <Icon name="arrow-right" size={15} className="text-muted" />
+        </Link>
 
         <section className="mt-5">
           <div className="flex items-baseline justify-between px-1">

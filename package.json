@@ -10,9 +10,12 @@
     "validate:data": "python3 scripts/validate_exam.py --data data && python3 scripts/validate_contest.py --data data/contest && python3 scripts/validate_parent_plans.py --data data/parent",
     "predb:seed": "npm run validate:data",
     "db:seed": "tsx prisma/seed.ts",
+    "user:bootstrap": "tsx scripts/bootstrap-admin.ts",
     "scratch:install": "node scripts/install-scratch.mjs",
     "python:install": "node scripts/install-python-runtime.mjs",
-    "import": "python3 scripts/import_exam.py"
+    "import": "python3 scripts/import_exam.py",
+    "test": "vitest run",
+    "db:migrate": "prisma migrate deploy"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
@@ -20,6 +23,7 @@
     "@codemirror/language": "^6.13.1",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
+    "@next/env": "^15.5.31",
     "@prisma/client": "^6.19.3",
     "lucide-react": "^1.97.0",
     "next": "^15.5.31",
@@ -35,6 +39,7 @@
     "prisma": "^6.19.3",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
   }
 }

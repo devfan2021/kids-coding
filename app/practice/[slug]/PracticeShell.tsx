@@ -264,8 +264,14 @@ export function PracticeShell({
       durationSec,
     );
     try {
-      const id = await submitAttemptAction(attemptId, elapsedSec);
-      router.push(`/result/${id}`);
+      const res = await submitAttemptAction(attemptId, elapsedSec);
+      if (!res.ok) {
+        submittingRef.current = false;
+        setSubmitting(false);
+        setSubmitError(res.error.message);
+        return;
+      }
+      router.push(`/result/${res.data.attemptId}`);
     } catch {
       submittingRef.current = false;
       setSubmitting(false);
@@ -316,9 +322,13 @@ export function PracticeShell({
   function toggleFavorite(id: string) {
     const saved = favorites.includes(id);
     setFavorites((prev) => (saved ? prev.filter((x) => x !== id) : [...prev, id]));
-    void toggleFavoriteAction(id).catch(() => {
-      setFavorites((prev) => (saved ? [...prev, id] : prev.filter((x) => x !== id)));
-    });
+    void toggleFavoriteAction(id)
+      .then((res) => {
+        if (!res.ok) throw new Error(res.error.message);
+      })
+      .catch(() => {
+        setFavorites((prev) => (saved ? [...prev, id] : prev.filter((x) => x !== id)));
+      });
   }
 
   function jump(to: number) {

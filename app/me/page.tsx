@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { CURRENT_USER } from "@/lib/auth";
+import { requirePageRole } from "@/lib/auth";
 import { attemptRepository } from "@/lib/data";
 import { toAttemptSummaryView } from "@/lib/view/adapters";
 
 export const dynamic = "force-dynamic";
 
 export default async function MePage() {
-  const attempts = (await attemptRepository.listForUser(CURRENT_USER.id)).map(
+  const user = await requirePageRole(["learner"], "/me");
+  const attempts = (await attemptRepository.listForUser(user.id)).map(
     toAttemptSummaryView,
   );
   const submitted = attempts.filter((a) => a.status === "submitted");

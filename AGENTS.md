@@ -2,7 +2,7 @@
 
 给在本仓库工作的 AI agent 与协作者的入口文件。**先读完这一页，再按任务跳转到对应文档。**
 
-项目：少儿编程等级考试（电子学会 Scratch / Python 等）真题练习站。一期定位是单用户自用，但数据层已按未来多用户隔离设计。
+项目：少儿编程等级考试（电子学会 Scratch / Python 等）真题练习站。自用优先，现已落地账号分配制多用户基础与角色隔离。
 
 ---
 
@@ -27,11 +27,11 @@
 | 改页面、交互、答题逻辑 | [docs/plan.md](docs/plan.md) 的 §3、§4、§7 | plan 偏产品规划，未实现项以 §12 与 backlog 为准 |
 | 处理已知缺陷、排优先级 | [docs/review.md](docs/review.md) | 每项带状态列；修复后同步状态 |
 | 做架构加固（归属校验 / 成绩快照 / 仓储拆分 / 迁移 / 测试） | [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md)（评审结论见 [docs/architecture-review-2026-12-31.md](docs/architecture-review-2026-12-31.md)） | 结构级，先评审设计文档再动代码 |
-| 设计用户账号与角色（多用户基础） | [docs/user-account-design.md](docs/user-account-design.md) | 账号分配制、暂不注册；结构级，先评审再实现 |
+| 调整用户账号与角色 | [docs/user-account-design.md](docs/user-account-design.md) | 账号分配制、暂不注册；登录与角色边界已上线 |
 | 排查线上/测试环境性能或稳定性事故 | [docs/incidents.md](docs/incidents.md) | 先看事故防复发规则，避免重演 |
 | 发布/迁移到云主机、修改部署或环境定制 | [deploy/README.md](deploy/README.md) 的「定制项清单」「首次部署」「迁移已有数据」 | 只看 deploy.sh 会漏掉线上环境与仓库外配置 |
 | 评估后续优化项 | [docs/optimization-backlog.md](docs/optimization-backlog.md) | — |
-| 审核一期待完善功能 | [docs/feature-backlog.md](docs/feature-backlog.md) | 多用户/二期能力不在本清单 |
+| 审核待完善功能 | [docs/feature-backlog.md](docs/feature-backlog.md) | 以清单状态为准 |
 | 上线/修复功能或调整状态后 | 同步更新对应设计文档、backlog、review、plan 与本文 §6 | 不允许只改代码不改文档 |
 | 只想确认现状 | 本文 §6 | — |
 | 新增模块 / 改路由结构 / 改数据模型（结构级） | 先写设计文档放 `docs/`，如 [docs/contest-module-design.md](docs/contest-module-design.md)、[docs/settings-module-design.md](docs/settings-module-design.md) | 评审通过后再动代码 |
@@ -45,7 +45,7 @@
 
 违反其中任何一条，即使功能跑通也算返工。
 
-1. **分层单向**：`app/` → `lib/view/` → `lib/domain/`。页面不得直接引用 Prisma；只有 [lib/data/prisma-repository.ts](lib/data/prisma-repository.ts) 访问数据库，且对外只暴露 [lib/data/repository.ts](lib/data/repository.ts) 的接口。
+1. **分层单向**：`app/` → `lib/view/` → `lib/domain/`。页面不得直接引用 Prisma；只有 `lib/data/` 领域仓储（`paper/attempt/study/question-report/scratch/python/user-repository.ts` + `shared.ts`）访问数据库，且对外只暴露 [lib/data/repository.ts](lib/data/repository.ts) 与 [lib/data/index.ts](lib/data/index.ts) 的接口。
 2. **判分只有一处**：[lib/domain/scoring.ts](lib/domain/scoring.ts) 是纯函数。`exam` 模式下不得把 `isCorrect`、`analysis` 下发到客户端。
 3. **题库唯一事实来源是 `data/papers/*.json`**。不得手改数据库、不得在页面里补数据；改题库只能改 JSON 并重跑 seed。
 4. **解析产物必须先过独立校验**，再提升到 `data/`。校验器报错时，优先级高于“构建能跑”。
@@ -67,6 +67,9 @@
 npm run dev
 npm run build
 
+# 自动化测试（串行，勿与 build 并行）
+npm test
+
 # 题库：解析 → 独立校验 → 入库
 python3 scripts/import_exam.py "<真题文件>" --out .import/run1
 python3 scripts/validate_exam.py --data .import/run1 --paper <slug> \
@@ -76,7 +79,12 @@ python3 scripts/validate_exam.py --data data          # 全量校验（db:seed �
 npm run db:seed                                      # 会先自动跑 validate:data
 
 # 数据库
-npx prisma db push
+npx prisma db push          # 本地开发
+npm run db:migrate          # 生产/版本化迁移：prisma migrate deploy
+
+# 存档一致性
+python3 scripts/cleanup_orphans.py --db prisma/dev.db --uploads .uploads [--apply]
+python3 scripts/backup_sqlite.py --source prisma/dev.db --dest backups/dev-xxx.db --uploads .uploads
 ```
 
 本地缺少 `.env` 时，命令前显式补 `DATABASE_URL="file:./dev.db"`。
@@ -92,7 +100,7 @@ npx prisma db push
 | 题库 / 解析器 / 校验器 | 连续解析两次 → `--compare` 一致 → 基线校验通过 → 人工校对清单逐项确认 |
 | 页面 / 交互 | `npm run build` 通过 → 手机与 Pad 横竖屏各走一遍答题闭环（答案、题号、倒计时不丢） |
 | 部署脚本 | `bash -n deploy/deploy.sh` 通过，并在本机以跳过项演练一次 |
-| 数据结构 | `prisma db push` + `db:seed` 通过，旧卷答案与图片不变 |
+| 数据结构 | schema 变更生成迁移，本地 `prisma db push` / `npm run db:migrate` 与 `db:seed` 通过，旧卷答案与图片不变，`npm test` 通过 |
 | 文档同步 | 涉及功能/缺陷/范围/数据状态变化时，同步更新 backlog、review、plan、AGENTS §6 与对应设计/导入规范，禁止过期状态 |
 
 只跑通构建，不算完成。
@@ -115,9 +123,10 @@ npx prisma db push
 - **家长规划**：首页右上角「家长入口」进入 `/parent` 总览与 `/parent/plans/[slug]`；首期只读展示 2027 信息素养备赛规划（`contest-2027.json`）与 2027 年 3 月电子学会 Scratch 一级规划（`exam-cie-scratch-l1-2027-03.json`），含每周节奏与双线重叠安排，由 `scripts/validate_parent_plans.py` 校验；契约见 `docs/parent-module-design.md`
 - **UI 视觉改版（P0–P2 完成）**：引入 `lucide-react` 图标体系（统一出口 `components/Icon.tsx`，stroke 1.8 与旧齿轮 SVG 一致）；模块色 / 科目色 / 图标沉淀进 `config/modules.ts`、`config/exams.ts`（对齐硬约束 #7）；`lib/view/theme.ts` 的 `accentTheme()` 按模块/科目色覆盖主题变量，信息素养统一青色、考级按科目色（Scratch 橙 / Python 蓝 / C++ 靛 / 机器人绿）、错题 rose、收藏 amber；首页、`/exam`、信息素养、答题、结果、记录/错题/收藏、设置、家长规划与在线编程均已图标化 + 色彩语义化；设计契约见 `docs/ui-design.md`
 - **已完成补齐**：练习记录 `/me`、PWA（manifest / 图标 / Service Worker / 离线页 / 注册）、结果页题型统计与打印/导出 PDF、错题重练、`practice` 模式、同卷编程题切换、SQLite 在线热备份与定时备份模板、`BASE_PATH` 单一配置源、设置入口 `/settings`（仅 PC：全量清理做题记录、数据备份与下载、题目纠错审核与在线入库）均已上线；学生题目纠错反馈（结果页/答题页提交，`QuestionReport` 表，`/settings/review/**` 汇总处理并复用 `saveQuestionAction` 写回/校验/seed 链路）已上线，设计见 `docs/question-correction-design.md`
-- **架构加固与多用户基础（设计中，待评审）**：新增工程架构评审 [docs/architecture-review-2026-12-31.md](docs/architecture-review-2026-12-31.md)、落地设计 [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md) 与用户账号角色设计 [docs/user-account-design.md](docs/user-account-design.md)；一期拟演进为「账号分配制多用户基础」（管理者分配、暂不支持注册，角色 learner/parent/admin），归属校验/成绩快照/仓储拆分/迁移/测试按阶段实施；评审通过前不动代码
+- **用户态与权限基础（已实现）**：账号分配制登录（learner / parent / admin）、signed httpOnly cookie、密码修改、管理者账号分配/停用/角色与家长关联；访客只读预览；答题、结果、草稿、提交与编程评分均校验当前 learner 归属。历史 `local` 数据由 `user:bootstrap` 保留并提升为初始 admin
+- **工程加固阶段一至三（已实现，见 [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md)）**：交卷成绩快照不可变（`Attempt.snapshotJson` + `Paper.contentHash`，结果页按交卷时判定展示并提示题库更新，历史空快照回退当前题库）；vitest 测试基建（`npm test`，4 文件 18 用例覆盖 scoring/adapters/errors/临时 SQLite 仓储）；`lib/data` 拆为领域仓储 + `shared.ts`（`prisma-repository.ts` 已删除）；草稿/提交写文件失败补偿、`scripts/cleanup_orphans.py` 孤立文件清理、`backup_sqlite.py --uploads` 一致性校验；Prisma Migrate（`prisma/migrations/0001_init` + `0002_user_accounts_snapshot`，deploy 自动处理旧库 baseline 并 `migrate deploy`）；统一 `lib/domain/errors.ts` 的 `AppError` / `ActionResult` / 结构化 HTTP 错误
 - **未实现 / 待补**：可视化导入新卷校对页 `/admin/import`（设置页已支持已入库题目的纠错写回与重新入库）；按知识点聚合的薄弱项（题库 `kpCode` 未标注，当前仅题型统计）；2025 小低组初赛真卷（扫描件缺文本与答案）；C++ 等其他科目在线编程；真实 Pad 主屏/双指缩放人工验收
-- **已知风险**（详见 review.md、incidents.md、architecture-review-2026-12-31.md）：`saveAnswerAction` / `submitAttemptAction` 未校验 `attempt.userId`（二期前必修，review S1）；数据库仍用 `prisma db push` 无版本化迁移（review O2）；HTML 渲染器对部分标签未处理与图片 `alt` 语义不足（R1 部分完成 / R2）；`lib/data/prisma-repository.ts` 已膨胀为 1429 行超大单例、草稿/提交文件与元数据缺少事务边界、交卷成绩读取重读当前题库可能随纠错漂移、无应用级自动化测试（均登记于 [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md)，待评审）；Scratch 仅静态检查 `project.json`，无运行态动态评分（OPT-002）；本机 2 核 4GB，浏览器自动化测试必须关闭 Chrome、串行执行，禁止与构建/多实例并行（见 `docs/incidents.md` INC-2026-12-29）
+- **已知风险**（详见 review.md、incidents.md、architecture-hardening-design.md §7）：HTML 渲染器标签与图片 `alt` 待完善（R1/R2，阶段四按需）；错题跨卷聚合未做（D3，低优先）；Scratch 仅静态检查 `project.json`，无运行态动态评分（OPT-002）；历史空快照作答与题库更新后结果页题干/选项仍读当前题库（不涉及判分，已有提示条）；本机 2 核 4GB，浏览器自动化测试与 `npm test` 必须串行执行，禁止与构建/多实例并行（见 `docs/incidents.md` INC-2026-12-29）
 
 ---
 
@@ -132,8 +141,8 @@ app/            页面与 server actions（只做取数编排与渲染）
   contest/      信息素养（真题 / 刷题 / 模拟题 / 资料 / 视频）
   parent/       家长规划
 lib/
-  data/         仓储层：唯一访问数据库的位置
-  domain/       纯逻辑：判分、题型、格式化，无 IO、无 React
+  data/         仓储层：领域仓储（paper/attempt/study/question-report/scratch/python/user）+ shared，唯一访问数据库的位置
+  domain/       纯逻辑：判分、题型、格式化、统一错误（errors.ts），无 IO、无 React
   view/         Prisma 行 → 视图模型，HTML → 结构化块
 components/     渲染组件，唯一 HTML 转块的出口
 config/         考试分类与等级配置
@@ -144,7 +153,9 @@ data/
   media/        题图，按 slug 分目录
   validation/   机器校验报告
 resources/      内容类资源目录（规划中，见 docs/resources.md；当前赛事视频/资料实际放 data/contest/videos、materials）
-scripts/        import_exam.py / import_contest.py（解析）、validate_*.py（独立校验）、backup_sqlite.py（热备份）
+scripts/        import_exam.py / import_contest.py（解析）、validate_*.py（独立校验）、backup_sqlite.py（热备份 + uploads 校验）、cleanup_orphans.py（孤立文件清理）
+tests/          vitest 测试（scoring / adapters / errors / 临时 SQLite 仓储集成）
+prisma/migrations/ 版本化迁移（0001_init、0002_user_accounts_snapshot）
 tests/fixtures/ 回归基线
 deploy/         发布脚本、nginx、pm2、systemd 模板
 docs/           规划、评审、解析规范

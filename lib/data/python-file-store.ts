@@ -112,6 +112,13 @@ export const pythonSubmissionFileStore = {
     }
   },
 
+  async remove(userId: string, storageKey: string): Promise<void> {
+    const file = resolveSubmissionPath(userId, storageKey);
+    await unlink(file).catch((err: NodeJS.ErrnoException) => {
+      if (err.code !== "ENOENT") throw err;
+    });
+  },
+
   async removeAllForUser(userId: string): Promise<void> {
     if (!isSafePythonId(userId)) {
       throw new PythonCodeError("INVALID_INPUT", "非法的用户标识");

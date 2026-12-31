@@ -91,7 +91,7 @@ export function QuestionReportButton({
         detail: text,
       });
       if (!res.ok) {
-        setError(res.error);
+        setError(res.error.message);
         return;
       }
       setReports((prev) => [res.report, ...prev]);

@@ -115,7 +115,7 @@ export function ClearDataCard({ stats }: { stats: UserDataStats }) {
         >
           {result.ok
             ? `已清空：作答 ${result.deleted?.attempts ?? 0} 条、草稿 ${result.deleted?.drafts ?? 0} 个、提交 ${result.deleted?.submissions ?? 0} 个。`
-            : `清理失败：${result.error ?? "未知错误"}`}
+            : `清理失败：${result.error?.message ?? "未知错误"}`}
         </p>
       )}
     </div>

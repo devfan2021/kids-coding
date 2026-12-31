@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CONTEST_GROUPS, CONTEST_MODULE } from "@/config/modules";
 import { Icon } from "@/components/Icon";
 import { accentTheme } from "@/lib/view/theme";
-import { CURRENT_USER } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
 import { ContestPaperCard } from "@/components/ContestPaperCard";
@@ -44,11 +44,12 @@ export default async function ContestMockPage({
   const metas = all.filter(
     (m) => (!group || m.groupCode === group) && (!year || m.year === year),
   );
-  const progress = await attemptRepository.paperProgress(
-    CURRENT_USER.id,
-    metas.map((m) => m.id),
-  );
-  const cards = metas.map((m) => toPaperCard(m, progress[m.id]));
+  const user = await getCurrentUser();
+  const progress =
+    user?.role === "learner"
+      ? await attemptRepository.paperProgress(user.id, metas.map((m) => m.id))
+      : {};
+  const cards = metas.map((m) => toPaperCard(m, progress[m.id], user?.role !== "learner"));
 
   return (
     <main

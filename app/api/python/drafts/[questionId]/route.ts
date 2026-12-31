@@ -1,11 +1,7 @@
-import { getCurrentUserId } from "@/lib/auth";
+import { AppError, errorResponse as jsonError } from "@/lib/domain/errors";
+import { apiLearner } from "@/lib/api-auth";
 import { pythonDraftRepository } from "@/lib/data";
-import {
-  MAX_PYTHON_CODE_BYTES,
-  MAX_PYTHON_STDIN_BYTES,
-  PythonCodeError,
-  type PythonCodeErrorCode,
-} from "@/lib/domain/python";
+import { MAX_PYTHON_CODE_BYTES, MAX_PYTHON_STDIN_BYTES } from "@/lib/domain/python";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,31 +10,31 @@ const NO_STORE = { "Cache-Control": "no-store" };
 const MAX_BODY_BYTES = MAX_PYTHON_CODE_BYTES * 2 + MAX_PYTHON_STDIN_BYTES + 1024;
 
 function errorResponse(error: string, status: number) {
-  return Response.json({ error }, { status, headers: NO_STORE });
+  const code =
+    status === 404
+      ? "NOT_FOUND"
+      : status === 403
+        ? "FORBIDDEN"
+        : status === 400 || status === 413
+          ? "VALIDATION"
+          : status === 401
+            ? "FORBIDDEN"
+            : "INTERNAL";
+  return jsonError(new AppError(code, error, status), { headers: NO_STORE });
 }
 
-function statusForError(code: PythonCodeErrorCode): number {
-  switch (code) {
-    case "NOT_FOUND":
-      return 404;
-    case "TOO_LARGE":
-      return 413;
-    case "NOT_CODING":
-    case "INVALID_INPUT":
-    case "INVALID_FORMAT":
-      return 400;
-  }
-}
 
 export async function GET(
   _request: Request,
   ctx: { params: Promise<{ questionId: string }> },
 ) {
   const { questionId } = await ctx.params;
+  const auth = await apiLearner();
+  if (!auth.ok) return auth.response;
   try {
-    const draft = await pythonDraftRepository.read(getCurrentUserId(), questionId);
+    const draft = await pythonDraftRepository.read(auth.user.id, questionId);
     if (!draft) {
-      return Response.json({ error: "草稿不存在" }, { status: 404, headers: NO_STORE });
+      return errorResponse("草稿不存在", 404);
     }
     return Response.json(
       {
@@ -52,11 +48,8 @@ export async function GET(
       { headers: NO_STORE },
     );
   } catch (err) {
-    if (err instanceof PythonCodeError) {
-      return errorResponse(err.message, statusForError(err.code));
-    }
     console.error("[python-draft] 读取失败", err);
-    return errorResponse("读取失败，请稍后重试", 500);
+    return jsonError(err, { headers: NO_STORE, fallbackMessage: "读取失败，请稍后重试" });
   }
 }
 
@@ -65,6 +58,8 @@ export async function PUT(
   ctx: { params: Promise<{ questionId: string }> },
 ) {
   const { questionId } = await ctx.params;
+  const auth = await apiLearner();
+  if (!auth.ok) return auth.response;
   const declared = Number(request.headers.get("content-length") ?? "");
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
     return errorResponse("代码或输入内容过长", 413);
@@ -86,7 +81,7 @@ export async function PUT(
 
   try {
     const meta = await pythonDraftRepository.save(
-      getCurrentUserId(),
+      auth.user.id,
       questionId,
       body.code,
       stdin,
@@ -101,10 +96,7 @@ export async function PUT(
       { headers: NO_STORE },
     );
   } catch (err) {
-    if (err instanceof PythonCodeError) {
-      return errorResponse(err.message, statusForError(err.code));
-    }
     console.error("[python-draft] 保存失败", err);
-    return errorResponse("保存失败，请稍后重试", 500);
+    return jsonError(err, { headers: NO_STORE, fallbackMessage: "保存失败，请稍后重试" });
   }
 }

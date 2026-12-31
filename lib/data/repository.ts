@@ -1,4 +1,5 @@
 import type { ParentPlan } from "@/lib/domain/parent-plan";
+import type { UserRole } from "@/lib/domain/user";
 import type {
   CreateQuestionReportInput,
   QuestionReportRecord,
@@ -33,6 +34,49 @@ export interface PlanRepository {
   get(slug: string): Promise<ParentPlan | null>;
 }
 
+export interface UserAccount {
+  id: string;
+  username: string;
+  nickname: string;
+  role: UserRole;
+  isActive: boolean;
+  createdAt: Date;
+}
+
+export interface AuthAccount extends UserAccount {
+  passwordHash: string | null;
+  authVersion: number;
+}
+
+export interface GuardianLinkRecord {
+  id: string;
+  guardianId: string;
+  childId: string;
+  guardianNickname: string;
+  childNickname: string;
+}
+
+export interface UserRepository {
+  findForAuthentication(username: string): Promise<AuthAccount | null>;
+  findById(id: string): Promise<AuthAccount | null>;
+  listAccounts(): Promise<UserAccount[]>;
+  createAccount(input: {
+    username: string;
+    nickname: string;
+    role: UserRole;
+    passwordHash: string;
+  }): Promise<UserAccount>;
+  updateAccount(
+    id: string,
+    patch: { nickname?: string; role?: UserRole; isActive?: boolean; passwordHash?: string },
+  ): Promise<UserAccount>;
+  listChildren(guardianId: string): Promise<UserAccount[]>;
+  listGuardianLinks(): Promise<GuardianLinkRecord[]>;
+  isGuardianOf(guardianId: string, childId: string): Promise<boolean>;
+  addGuardianLink(guardianId: string, childId: string): Promise<void>;
+  removeGuardianLink(guardianId: string, childId: string): Promise<void>;
+}
+
 /** 数据层契约：页面只依赖接口，不关心底层是 JSON、Prisma 还是远端 API */
 export interface PaperRepository {
   list(filter: PaperFilter): Promise<PaperMeta[]>;
@@ -52,6 +96,7 @@ export interface AttemptRepository {
   clearUserData(userId: string): Promise<UserDataStats>;
   start(userId: string, paperId: string, mode: "exam" | "practice"): Promise<AttemptRecord>;
   saveAnswer(
+    userId: string,
     attemptId: string,
     questionId: string,
     answer: string[],
@@ -61,15 +106,15 @@ export interface AttemptRepository {
   saveElapsed(userId: string, attemptId: string, elapsedSec: number): Promise<number>;
   /** 读取服务端计时事实源，用于刷新/切后台后的倒计时校准 */
   getTiming(userId: string, attemptId: string): Promise<AttemptTiming | null>;
-  getDraft(attemptId: string): Promise<Record<string, string[]>>;
+  getDraft(userId: string, attemptId: string): Promise<Record<string, string[]>>;
   /** 幂等交卷：已交卷直接返回原记录，并在首次交卷时统一回写逐题判分快照 */
-  submit(attemptId: string, elapsedSec?: number): Promise<AttemptRecord>;
-  get(attemptId: string): Promise<AttemptRecord | null>;
+  submit(userId: string, attemptId: string, elapsedSec?: number): Promise<AttemptRecord>;
+  get(userId: string, attemptId: string): Promise<AttemptRecord | null>;
   /** 练习记录（/me）按开始时间倒序 */
   listForUser(userId: string): Promise<AttemptSummary[]>;
   /** /papers 卡片个人进度：进行中、最高分、最近得分 */
   paperProgress(userId: string, paperIds: string[]): Promise<Record<string, PaperProgress>>;
-  answersOf(attemptId: string): Promise<AnswerRecord[]>;
+  answersOf(userId: string, attemptId: string): Promise<AnswerRecord[]>;
   /** 记录编程题人工评分，并重算该次作答总分；分数超出 0..该题分值则报错 */
   scoreCoding(
     userId: string,

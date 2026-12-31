@@ -1,4 +1,5 @@
 /** Scratch 草稿相关的纯逻辑与常量，可被服务端与浏览器端共用 */
+import { AppError, type AppErrorCode } from "./errors";
 
 export const MAX_SB3_BYTES = 20 * 1024 * 1024;
 
@@ -21,12 +22,17 @@ export type ScratchDraftErrorCode =
   | "NOT_FOUND"
   | "NOT_CODING";
 
-export class ScratchDraftError extends Error {
-  readonly code: ScratchDraftErrorCode;
+function mapScratchErrorCode(code: ScratchDraftErrorCode): AppErrorCode {
+  if (code === "NOT_FOUND") return "NOT_FOUND";
+  return "VALIDATION";
+}
+
+export class ScratchDraftError extends AppError {
+  readonly legacyCode: ScratchDraftErrorCode;
 
   constructor(code: ScratchDraftErrorCode, message: string) {
-    super(message);
+    super(mapScratchErrorCode(code), message, code === "TOO_LARGE" ? 413 : undefined);
     this.name = "ScratchDraftError";
-    this.code = code;
+    this.legacyCode = code;
   }
 }

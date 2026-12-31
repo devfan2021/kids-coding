@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PrismaClient } from "@prisma/client";
+import { computePaperContentHash } from "../lib/domain/paper-hash";
 
 const prisma = new PrismaClient();
 const PAPERS_DIR = join(process.cwd(), "data", "papers");
@@ -84,6 +85,20 @@ async function importPaper(
   const setCode = p.setCode ?? "";
   const issues = p.completeness?.issues ?? [];
   const note = p.completeness?.note ?? issues.map((i) => `${i.section}${i.position}缺失`).join("；");
+  const contentHash = computePaperContentHash(
+    json.questions.map((q) => ({
+      id: `${p.slug}-q${String(q.no).padStart(2, "0")}`,
+      stem: q.stem ?? "",
+      score: q.score,
+      analysis: q.analysis ?? "",
+      options: (q.options ?? []).map((o) => ({
+        label: o.label,
+        content: o.content ?? "",
+        image: o.image ?? "",
+        isCorrect: Boolean(o.isCorrect),
+      })),
+    })),
+  );
 
   await prisma.paper.upsert({
     where: { id: p.slug },
@@ -106,6 +121,7 @@ async function importPaper(
       expectedCount: json.questions.length + (p.completeness?.missingQuestionCount ?? 0),
       completeness: p.completeness?.status ?? "unknown",
       completenessNote: note,
+      contentHash,
     },
     create: {
       id: p.slug,
@@ -128,6 +144,7 @@ async function importPaper(
       expectedCount: json.questions.length + (p.completeness?.missingQuestionCount ?? 0),
       completeness: p.completeness?.status ?? "unknown",
       completenessNote: note,
+      contentHash,
     },
   });
 

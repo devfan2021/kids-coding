@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { MODULES } from "@/config/modules";
 import { Icon } from "@/components/Icon";
+import { getCurrentUser } from "@/lib/auth";
+import { logoutAction } from "@/app/login/actions";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const user = await getCurrentUser();
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 md:max-w-4xl md:px-6 md:pt-12">
       <header>
@@ -12,21 +17,41 @@ export default function HomePage() {
             个人备赛 · 少儿编程与信息素养
           </p>
           <div className="flex shrink-0 items-center gap-1.5">
-            <Link
-              href="/parent"
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-brand/40 hover:text-brand"
-            >
-              <Icon name="users" size={13} />
-              家长入口
-            </Link>
-            <Link
-              href="/settings"
-              aria-label="设置"
-              title="设置"
-              className="hidden h-7 w-7 items-center justify-center rounded-full border border-line bg-white text-muted transition-colors hover:border-brand/40 hover:text-brand lg:inline-flex"
-            >
-              <Icon name="settings" size={15} />
-            </Link>
+            {user?.role === "parent" && (
+              <Link
+                href="/parent"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-brand/40 hover:text-brand"
+              >
+                <Icon name="users" size={13} />
+                家长入口
+              </Link>
+            )}
+            {user?.role === "admin" && (
+              <Link
+                href="/settings"
+                aria-label="设置"
+                title="设置"
+                className="hidden h-7 w-7 items-center justify-center rounded-full border border-line bg-white text-muted transition-colors hover:border-brand/40 hover:text-brand lg:inline-flex"
+              >
+                <Icon name="settings" size={15} />
+              </Link>
+            )}
+            {user ? (
+              <>
+                <Link href="/account/password" className="hidden text-[11px] text-muted hover:text-brand sm:inline">
+                  {user.nickname}
+                </Link>
+                <form action={logoutAction}>
+                  <button className="rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted hover:text-brand">
+                    退出
+                  </button>
+                </form>
+              </>
+            ) : (
+              <Link href="/login" className="rounded-full border border-line bg-white px-2.5 py-1 text-[11px] text-muted hover:text-brand">
+                登录
+              </Link>
+            )}
           </div>
         </div>
         <h1 className="mt-3 text-2xl font-semibold md:text-3xl">选考试，开始刷题</h1>
@@ -65,7 +90,7 @@ export default function HomePage() {
         ))}
       </section>
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      {user?.role === "learner" && <div className="mt-4 grid grid-cols-2 gap-3">
         <Link
           href="/me"
           className="col-span-2 flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px] transition-colors hover:border-brand/40"
@@ -102,7 +127,7 @@ export default function HomePage() {
           </span>
           <Icon name="arrow-right" size={14} className="text-muted" />
         </Link>
-      </div>
+      </div>}
 
       <section
         aria-label="免责声明"

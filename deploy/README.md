@@ -22,7 +22,7 @@
 
 - **服务器不执行学生代码**：Python 在浏览器内用 Pyodide 运行，Scratch 在浏览器内用 scratch-gui 运行。服务器只在发布时用 `python3` 做题库校验与入库，不需要为在线编程安装 Python 沙箱或 Scratch 运行时。
 - 代码目录只用于运行 Node，**不会**配成 nginx 的 `root`。
-- 一期无登录：固定单用户 `local`（见 `lib/auth.ts`），所有作答/草稿/收藏都归属该用户。
+- 账号分配制登录：会话由 `AUTH_SECRET` 签名；首次部署需将历史 `local` 用户提升为初始管理者，历史作答与草稿仍保留原归属。
 - `BASE_PATH` 的唯一配置源是 `.env`：`next.config.mjs`、`lib/base-path.ts`、`deploy.sh` 都从环境变量读取并在构建期注入前端；nginx 无法读取 `.env`，其 `location` 需与 `.env` 保持一致（默认 `/kids-coding`）。
 
 ---
@@ -75,6 +75,7 @@
 | 定制项 | 当前值 | 生效位置 | 修改时要同步 |
 |---|---|---|---|
 | `BASE_PATH` 子路径 | `/kids-coding` | **唯一配置源 `.env`**：`next.config.mjs` 用 `@next/env` 读取后写入 next 配置并注入前端 `lib/base-path.ts`；`deploy.sh` 读取并 `export` 给构建/PM2；nginx 仅需同步 `location` 与 `X-Forwarded-Prefix` | 只改 `.env` 的 `BASE_PATH`（以及 nginx 对应的 `location`/`X-Forwarded-Prefix`，nginx 无法读取 `.env`），然后重新执行 `bash deploy/deploy.sh` 构建；代码与 ecosystem 中已无兜底默认值 |
+| `AUTH_SECRET` 会话签名密钥 | 服务器独立随机值，至少 32 字节 | `.env`；用于签名 httpOnly 登录 cookie | 新部署用 `openssl rand -base64 48` 生成并妥善保管；更换会使所有现有会话失效 |
 | `PORT` Node 端口 | `3000` | `deploy/ecosystem.config.cjs` 的 `args` 和 `env.PORT`；nginx `proxy_pass`；`deploy.sh` 健康检查 `HEALTH_URL` | 改 nginx 配置与 ecosystem；如端口非 3000，发布时用 `PORT=新端口 bash deploy/deploy.sh` 让健康检查对齐 |
 | 应用目录 | `/var/www/kids-coding-exam` | `deploy.sh` 默认取脚本所在项目根目录，可放任意目录 | 使用 systemd 时同步改 `deploy/kids-exam.service` 里的 `WorkingDirectory` 与日志路径 |
 | 进程管理 | pm2 | `deploy/ecosystem.config.cjs`（名称、内存上限、日志） | 改 systemd：`SERVICE_MANAGER=systemd bash deploy/deploy.sh`，按需改 `deploy/kids-exam.service` 的用户/路径，并确认该用户对 `prisma/dev.db`、`.uploads/`、`data/` 有读写权限 |
@@ -84,7 +85,7 @@
 
 ### 3.2 数据、存档与备份
 
-- **数据库**：SQLite 文件 `prisma/dev.db`。`deploy.sh` 每次发布先用 `scripts/backup_sqlite.py` 的 SQLite 在线 Backup API（分步拷贝 + `integrity_check` + 原子替换）备份到 `backups/dev-<时间>.db`，再执行 `npx prisma generate`、`npx prisma db push --skip-generate`、`npm run db:seed`（seed 前自动跑 `validate:data`）。`db push` 非破坏性；seed 按 `data/papers/*.json` 幂等 upsert，不会清空作答历史。
+- **数据库**：SQLite 文件 `prisma/dev.db`。`deploy.sh` 每次发布先用 `scripts/backup_sqlite.py` 的 SQLite 在线 Backup API（分步拷贝 + `integrity_check` + 原子替换）备份到 `backups/dev-<时间>.db`（同时带 `--uploads .uploads` 校验存档一致性），再执行 `npx prisma generate`、`npx prisma migrate deploy`、`npm run db:seed`（seed 前自动跑 `validate:data`）。迁移文件在 `prisma/migrations/`，新变更必须作为迁移提交；首次从旧库切入迁移时，脚本检测到无 `_prisma_migrations` 且已有 `User` 表会自动 `prisma migrate resolve --applied 0001_init`，再应用后续迁移。seed 按 `data/papers/*.json` 幂等 upsert，不会清空作答历史。
 - **用户在期存档**：文件落在项目根 `.uploads/`，不在 `public/`，只能通过带归属校验的 API 下载：
 
   | 数据 | 文件路径 | 元数据表 |
@@ -95,7 +96,14 @@
   | Python 提交快照（不可变追加） | `.uploads/python-submissions/<userId>/<attemptId>/<questionId>-<submissionId>.py` | `PythonSubmission`（含 stdin/stdout/stderr 快照） |
 
   发布脚本的 `uploads-data-*.tar.gz` 会打包上述 4 个目录；`.uploads/` 根目录下另外存放的原始上传文档（如导入用的真题 `.doc`/图片）**不在自动备份内**，需要时手动复制。
-- **备份一致性**：SQLite 与 `.uploads/` 是一一对应的，恢复或迁移时必须成对处理同一时间点的 DB 与 tar 包。DB 备份现在通过 `scripts/backup_sqlite.py` 在线热备份，不直接 `cp` 运行中的数据库文件；备份文件完整性校验通过后才落盘，可直接作为新库恢复。
+- **备份一致性**：SQLite 与 `.uploads/` 是一一对应的，恢复或迁移时必须成对处理同一时间点的 DB 与 tar 包。DB 备份通过 `scripts/backup_sqlite.py` 在线热备份，不直接 `cp` 运行中的数据库文件；备份文件完整性校验通过后才落盘，可直接作为新库恢复。发布会自动带 `--uploads .uploads` 校验缺失文件 / 多余文件 / 大小或 sha256 不一致并告警，也可手动执行：
+  ```bash
+  python3 scripts/backup_sqlite.py --source prisma/dev.db --dest backups/dev-manual.db --uploads .uploads
+  # 清理未被数据库引用的孤立存档文件（默认只列出，加 --apply 才删除）
+  python3 scripts/cleanup_orphans.py --db prisma/dev.db --uploads .uploads
+  python3 scripts/cleanup_orphans.py --db prisma/dev.db --uploads .uploads --apply
+  ```
+  建议先备份再清理；`--apply` 只删除 `.uploads/{scratch,scratch-submissions,python,python-submissions}` 中无元数据引用的文件，缺失文件只报告不补建。
 - **定时备份**：可随时手动执行 `bash deploy/backup-db.sh`（在线备份 SQLite 并按 `KEEP_BACKUPS` 清理旧备份）。需要定时执行时，仓库提供 systemd 模板：
 
   ```bash
@@ -211,9 +219,10 @@ cp .env.example .env
 ```dotenv
 DATABASE_URL="file:./dev.db"
 BASE_PATH="/kids-coding"
+AUTH_SECRET="<至少 32 字节的随机密钥>"
 ```
 
-`.env` 在 `.gitignore` 中，不会随 Git 提交，也不会被 `git reset --hard` 删除。目前没有登录、密钥或第三方 API token 需要配置。
+`.env` 在 `.gitignore` 中，不会随 Git 提交，也不会被 `git reset --hard` 删除。每个环境必须有独立的 `AUTH_SECRET`；不要使用示例占位值或将该密钥提交到 Git。
 
 ### 4.5 配置 nginx
 
@@ -247,8 +256,8 @@ bash deploy/deploy.sh --nginx
 1. 环境检查（Node ≥ 20、Python 3、`.env`、git 仓库、无并发部署）
 2. `git fetch` + `git reset --hard origin/main`
 3. `npm ci`
-4. 备份已有 `prisma/dev.db` 与 `.uploads/` 存档（首次为空则提示跳过）
-5. `prisma generate` + `prisma db push --skip-generate` 建库
+4. 备份已有 `prisma/dev.db` 与 `.uploads/` 存档（首次为空则提示跳过；数据库备份同时校验 `.uploads` 一致性）
+5. `prisma generate` + `prisma migrate deploy` 应用迁移（旧库首次自动 resolve baseline 0001）
 6. `npm run db:seed`：先独立校验 `data/papers/*.json` 与图片，再幂等导入题库
 7. `npm run scratch:install`：生成 `public/scratch`（需网络或已有产物）
 8. `npm run python:install`：生成 `public/python/pyodide`（需网络或已有产物）
@@ -258,6 +267,23 @@ bash deploy/deploy.sh --nginx
 12. `--nginx` 时校验并 reload nginx
 
 题库校验失败会阻断 seed 和后续发布，不会用坏数据覆盖数据库。
+
+#### 首次启用账号
+
+首次部署成功并完成数据库 schema 更新后，在服务器上仅执行一次初始管理员提升。输入账号、昵称与初始密码时使用 shell 隐藏密码输入，避免把密码写进命令历史：
+
+```bash
+cd /var/www/kids-coding-exam
+read -rp "管理员账号: " BOOTSTRAP_ADMIN_USERNAME
+read -rp "管理员昵称: " BOOTSTRAP_ADMIN_NICKNAME
+read -srp "管理员初始密码（至少 10 字节）: " BOOTSTRAP_ADMIN_PASSWORD; echo
+export BOOTSTRAP_ADMIN_USERNAME BOOTSTRAP_ADMIN_NICKNAME BOOTSTRAP_ADMIN_PASSWORD
+npm run user:bootstrap
+unset BOOTSTRAP_ADMIN_USERNAME BOOTSTRAP_ADMIN_NICKNAME BOOTSTRAP_ADMIN_PASSWORD
+pm2 restart kids-coding-exam --update-env
+```
+
+脚本会把原 `local` 用户提升为管理者（保留其作答、收藏、草稿、提交与纠错记录），不会搬移或删除数据；若已有启用中的管理者则拒绝再次初始化。后续账号由 `/settings/users` 创建和停用，无公开注册入口。用户登录后可在首页点击昵称修改密码。
 
 ### 4.7 开机自启
 
@@ -426,13 +452,13 @@ pm2 startOrReload deploy/ecosystem.config.cjs --update-env
 pm2 stop kids-coding-exam
 cp backups/dev-<时间>.db prisma/dev.db
 tar -xzf backups/uploads-data-<时间>.tar.gz -C .uploads
-npx prisma generate && npx prisma db push --skip-generate
+npx prisma generate && npm run db:migrate   # 应用迁移；若恢复的是引入迁移前的旧备份，先执行 npx prisma migrate resolve --applied 0001_init
 npm run db:seed       # 只同步题库 JSON，不会清空作答历史
 npm run build
 pm2 start kids-coding-exam && pm2 save
 ```
 
-只恢复数据库不恢复 `.uploads/`，会导致存档元数据存在但源文件缺失（草稿/提交下载 404）。
+只恢复数据库不恢复 `.uploads/`，会导致存档元数据存在但源文件缺失（草稿/提交下载 404）。恢复后可用 `python3 scripts/cleanup_orphans.py --db prisma/dev.db --uploads .uploads` 检查两侧是否一致。
 
 ### 7.3 排查入口
 
@@ -450,8 +476,8 @@ pm2 start kids-coding-exam && pm2 save
 
 ## 8. 注意事项
 
-- **数据库**：SQLite 单文件，当前面向单用户自用；在线备份使用 SQLite Backup API（`scripts/backup_sqlite.py`），备份在本地 `backups/`，重要数据请另存异地。正式给多人用之前建议按 `AGENTS.md` / `docs/review.md` 规划迁移 Postgres，并改用数据库自身的在线备份/快照。
-- **安全边界**：一期无登录鉴权，所有数据归属固定 `local` 用户；不要将 Node 的 3000 端口直接暴露公网。接口层已对草稿/提交做归属校验与路径安全校验。
+- **数据库**：SQLite 单文件，当前采用账号分配制；在线备份使用 SQLite Backup API（`scripts/backup_sqlite.py`），备份在本地 `backups/`，重要数据请另存异地。
+- **安全边界**：未登录用户只读浏览题目；作答、结果与用户存档要求 learner 登录，家长只能读取显式关联孩子的汇总记录，维护功能要求 admin。不要将 Node 的 3000 端口直接暴露公网。
 - **题图**：`data/media/` 随仓库走；题库 JSON 是唯一事实来源，上线后不要手改 `prisma/dev.db`。
 - **磁盘空间**：`node_modules` 约 800MB、`public/scratch` 约 140MB、`public/python` 约 12MB、`.next` 约 130MB，加上每份 DB 备份和 uploads tar，建议新服务器磁盘至少预留 3–5GB。`.next`、`node_modules` 不入库，由部署自动生成。
 - **权限**：运行用户需要对项目根目录、`prisma/`、`.uploads/`、`backups/`、`logs/` 有写权限；`data/` 与 `public/` 需可读。

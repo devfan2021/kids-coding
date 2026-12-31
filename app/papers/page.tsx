@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { findBoard, findSubject } from "@/config/exams";
 import { Icon } from "@/components/Icon";
-import { CURRENT_USER } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/auth";
 import { attemptRepository, paperRepository } from "@/lib/data";
 import { toPaperCard } from "@/lib/view/adapters";
 import { accentTheme } from "@/lib/view/theme";
@@ -36,11 +36,12 @@ export default async function PapersPage({
     subjectCode: subject.code,
     level,
   });
-  const progress = await attemptRepository.paperProgress(
-    CURRENT_USER.id,
-    metas.map((m) => m.id),
-  );
-  const cards = metas.map((m) => toPaperCard(m, progress[m.id]));
+  const user = await getCurrentUser();
+  const progress =
+    user?.role === "learner"
+      ? await attemptRepository.paperProgress(user.id, metas.map((m) => m.id))
+      : {};
+  const cards = metas.map((m) => toPaperCard(m, progress[m.id], user?.role !== "learner"));
 
   return (
     <main

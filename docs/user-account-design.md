@@ -1,6 +1,6 @@
 # 用户账号与角色设计文档
 
-> 状态：设计中（待评审）
+> 状态：已实现（2026-12-31；公开注册与找回密码不在范围内）
 > 日期：2026-12-31
 > 范围：从「单用户固定本机用户」演进到「账号分配制的多用户基础」——管理者分配账号、暂不支持公开注册；角色最简 learner / parent / admin；家长只读查看关联孩子。
 > 关联文档：[architecture-hardening-design.md](architecture-hardening-design.md)、[architecture-review-2026-12-31.md](architecture-review-2026-12-31.md)、[review.md](review.md)、[plan.md](plan.md)、[feature-backlog.md](feature-backlog.md)
@@ -9,7 +9,7 @@
 
 ## 1. 背景与目标
 
-现状：`lib/auth.ts` 固定返回 `CURRENT_USER = { id: "local", nickname: "本机用户" }`，`User.role` 只有 `learner | admin` 且未被真正使用。工程架构评审 P0 指出「固定本机用户掩盖了资源归属越权」——所有做题数据都以同一个 `userId` 落库，无法区分是谁做的。
+现状：最初 `lib/auth.ts` 固定返回 `CURRENT_USER = { id: "local", nickname: "本机用户" }`，所有作答数据都以同一个 `userId` 落库。当前实现以账号分配制身份替代固定用户，并在仓储入口校验作答归属。
 
 目标：
 
@@ -52,13 +52,15 @@
 ```prisma
 model User {
   id           String   @id @default(cuid())
+  username     String   @unique @default("local") // 登录账号，不要求邮箱
   email        String?  @unique
   nickname     String
   role         String   @default("learner") // learner | parent | admin
   passwordHash String?                        // 新增：账号分配制，管理者设初始密码
   isActive     Boolean  @default(true)       // 新增：停用账号
+  authVersion  Int      @default(0)          // 密码/角色/状态变更时使旧会话失效
   createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  updatedAt    DateTime @default(now()) @updatedAt
   // 关系：attempts / favorites / drafts / submissions / questionReports 保持不变
   guardianOf   GuardianLink[] @relation("guardian")
   childrenOf   GuardianLink[] @relation("child")
@@ -89,13 +91,14 @@ model GuardianLink {
 ## 4. 认证与会话
 
 1. **认证边界集中 `lib/auth.ts`（唯一入口）**：
-   - `getCurrentUserId()`：从 httpOnly signed cookie 会话读用户 id；未登录返回 `null`（不再是固定 `"local"`）。
-   - `requireUser()`：未登录抛 `FORBIDDEN`。
+   - `getCurrentUser()`：从 httpOnly signed cookie 会话读当前用户；未登录返回 `null`。
+   - `requireUser()` / `requireLearner()`：未登录或角色不符时拒绝操作。
    - `requireMaintainer()`：`role === "admin"`。
    - `requireParentOf(childId)`：`role === "parent"` 且存在对应 `GuardianLink`。
-2. **会话方案**：轻量 httpOnly + signed cookie（存 userId + 过期时间），服务端校验；**不引入完整 Auth.js**（后续可平滑替换）。
-3. **密码**：管理者创建账号时设置初始密码（或生成临时密码），用户登录后可修改；密码用 bcrypt/argon2 哈希存储。
-4. **登录入口**：新增 `/login`（账号 + 密码登录、登出）；learner 与 parent 共用同一登录入口，按角色路由到各自首页。
+2. **会话方案**：轻量 httpOnly + HMAC 签名 cookie（存 userId、过期时间与 authVersion），服务端每次校验账号状态；不引入完整 Auth.js。
+3. **密码**：管理者创建账号时设置初始密码，用户登录后可修改；使用 Node `crypto.scrypt`、随机盐和恒时比较。
+4. **登录入口**：`/login` 账号 + 密码登录，首页提供登出与密码修改；learner 与 parent 共用入口，按角色路由。
+5. **账号维护**：`/settings/users` 由 admin 创建账号、分配角色、停用账号与维护家长关联；不提供公开注册。
 
 ---
 
@@ -103,7 +106,7 @@ model GuardianLink {
 
 归属校验落在用户模型之上，替代 `architecture-hardening-design.md` §3.1 中「固定 local 用户」的描述：
 
-- 仓储方法统一 `findFirst({ where: { id: xxx, userId: getCurrentUserId() } })`。
+- 仓储方法统一用服务端解析的当前 userId；作答资源按 `{ id: attemptId, userId }` 条件读取。
 - 家长只读接口用 `requireParentOf(childId)` 校验关联，不靠 userId 前缀推断。
 - 管理者全局能力用 `requireMaintainer()`，不依赖「仅 PC 隐藏入口」。
 
@@ -113,11 +116,11 @@ model GuardianLink {
 
 当前所有 `Attempt` / `Favorite` / 草稿 / 提交 / 纠错反馈的 `userId` 均为 `"local"`。迁移策略：
 
-1. 首次初始化时创建初始 `admin` 账号（nickname 取「管理员」，初始密码由环境变量或首次启动引导设置）。
-2. 历史 `userId = "local"` 的数据一次性 bulk 更新到初始 admin 账号 id（迁移前自动热备份，失败可回滚）。
-3. 之后新建的 learner / parent 账号均走账号分配流程。
+1. `npm run user:bootstrap` 首次初始化 admin；设置 `BOOTSTRAP_ADMIN_USERNAME`、`BOOTSTRAP_ADMIN_NICKNAME`、`BOOTSTRAP_ADMIN_PASSWORD` 后运行，脚本拒绝覆盖已有启用 admin。
+2. 初始 admin 沿用历史用户 id `local`，提升该 User 记录角色并设置用户名/密码，因此所有 `userId = "local"` 记录仍保持原关系，不执行全表重写。
+3. 之后新建的 learner / parent 账号均由 `/settings/users` 创建。
 
-> 迁移脚本需覆盖全部含 `userId` 的表：`Attempt`、`Favorite`、`ScratchDraft`、`ScratchSubmission`、`PythonDraft`、`PythonSubmission`、`QuestionReport`。
+> 若未来决定更换初始用户 id，迁移脚本必须覆盖全部含 `userId` 的表：`Attempt`、`Favorite`、`ScratchDraft`、`ScratchSubmission`、`PythonDraft`、`PythonSubmission`、`QuestionReport`。
 
 ---
 
@@ -132,6 +135,8 @@ model GuardianLink {
 | U5 | 家长-孩子关联 | `GuardianLink` 显式关联 | 不靠 id 前缀推断，可审计、支持多孩/多家长 |
 | U6 | 历史 `local` 数据 | bulk 迁移到初始 admin 账号 | 一次性、迁移前备份、失败回滚 |
 | U7 | 与 P0 归属校验的顺序 | 先落用户/角色模型，再在其上实现归属校验 | 归属校验的「当前用户」必须来自真实身份，而非补丁 |
+| U8 | 登录名 | 单独的唯一 `username`，邮箱保持可选 | 家庭账号不一定有邮箱；昵称也不应承担唯一性 |
+| U9 | 密码哈希 | Node `crypto.scrypt`，随机盐与内存上限、恒时比较 | 无原生依赖，使用标准库密码 KDF |
 | G1 | 游客能否看题 | 可只读浏览与预览（题干/选项，不含答案/解析） | 降低体验门槛，不泄露判分口径 |
 | G2 | 游客能否做题 | 首期不能；完整做题需登录 | 避免游客试做产生的判分快照/错题/计时一致性成本 |
 | G3 | 游客做题数据是否本地保存并在登录后合并 | 不保存、不合并 | 判分快照/错题/收藏/计时依赖服务端一致性，localStorage 合并易脏数据、回归成本高 |
@@ -141,12 +146,12 @@ model GuardianLink {
 
 ## 8. 验收标准
 
-- [ ] 管理者可创建/停用账号、分配角色、设置初始密码；无公开注册入口。
-- [ ] learner 登录后只能读写自己的 Attempt / 收藏 / 草稿 / 提交；伪造他人 attemptId 被拒绝（返回 FORBIDDEN，不泄露资源是否存在）。
-- [ ] parent 登录后可只读查看所关联孩子的练习记录与成绩，不能看未关联孩子，不能答题。
-- [ ] admin 可访问 `/settings` 全部能力；非 admin 访问被拒绝（服务端校验，非仅前端隐藏）。
-- [ ] 游客可浏览试卷列表与题目预览（题干/选项），不可见答案/解析，无做题/交卷/错题/收藏/记录入口。
-- [ ] 历史 `local` 数据迁移后归属初始 admin，且 `npx prisma db push`、`npx tsc --noEmit`、`npm run build`、`npm run validate:data`、`vitest run` 通过。
+- [x] 管理者可创建/停用账号、分配角色、设置初始密码；无公开注册入口。
+- [x] learner 登录后只能读写自己的 Attempt / 收藏 / 草稿 / 提交；伪造他人 attemptId 在服务端被统一拒绝或按不存在处理。
+- [x] parent 登录后只读查看所关联孩子练习记录与成绩汇总，不能访问未关联孩子或答题。
+- [x] admin 可访问 `/settings` 全部能力；非 admin 的页面、动作与备份下载由服务端拒绝。
+- [x] 游客可浏览试卷列表与题目预览（题干/选项），不可见答案/解析，不产生做题数据。
+- [ ] 初始管理员提升及历史数据保留需按部署文档在目标数据库演练；本地类型检查、构建与题库校验通过。
 
 ---
 

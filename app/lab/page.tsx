@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Blocks } from "@/components/Blocks";
 import { Icon } from "@/components/Icon";
-import { getCurrentUserId } from "@/lib/auth";
+import { requirePageRole } from "@/lib/auth";
 import { BASE_PATH } from "@/lib/base-path";
 import { accentTheme, paperAccent, SEMANTIC } from "@/lib/view/theme";
 import {
@@ -40,6 +40,7 @@ export default async function LabPage({
   }>;
 }) {
   const sp = await searchParams;
+  const user = await requirePageRole(["learner"], "/lab");
   const paperId = typeof sp.paper === "string" ? sp.paper : undefined;
   const noRaw = typeof sp.no === "string" ? sp.no : undefined;
   const no = noRaw && /^\d+$/.test(noRaw) ? Number(noRaw) : NaN;
@@ -60,7 +61,7 @@ export default async function LabPage({
   if (paper && codingQuestion) {
     let fromResult = false;
     if (attemptId) {
-      const attempt = await attemptRepository.get(attemptId);
+      const attempt = await attemptRepository.get(user.id, attemptId);
       if (attempt && attempt.paperId === paper.id) {
         validAttemptId = attempt.id;
         if (from !== "practice" && (from === "result" || attemptId)) {
@@ -104,19 +105,19 @@ export default async function LabPage({
   // 当前作答里该题已确认的人工评分，切换题目后同步展示
   let initialConfirmedScore: number | null = null;
   if (validAttemptId && question) {
-    const answers = await attemptRepository.answersOf(validAttemptId);
+    const answers = await attemptRepository.answersOf(user.id, validAttemptId);
     initialConfirmedScore =
       answers.find((a) => a.questionId === question.id)?.manualScore ?? null;
   }
 
   if (paper?.subjectCode === "python") {
     const draft = question
-      ? await pythonDraftRepository.read(getCurrentUserId(), question.id)
+      ? await pythonDraftRepository.read(user.id, question.id)
       : null;
     const latest =
       question && validAttemptId
         ? await pythonSubmissionRepository.getLatest(
-            getCurrentUserId(),
+            user.id,
             validAttemptId,
             question.id,
           )
@@ -187,12 +188,12 @@ export default async function LabPage({
   }
 
   const draft = question
-    ? await scratchDraftRepository.getMeta(getCurrentUserId(), question.id)
+    ? await scratchDraftRepository.getMeta(user.id, question.id)
     : null;
   const latest =
     question && validAttemptId
       ? await scratchSubmissionRepository.getLatest(
-          getCurrentUserId(),
+          user.id,
           validAttemptId,
           question.id,
         )

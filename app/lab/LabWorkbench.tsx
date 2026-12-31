@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { saveCodingScoreAction } from "@/app/actions";
+import { readApiErrorMessage } from "@/lib/domain/errors";
 import { Icon } from "@/components/Icon";
 import { MAX_SB3_BYTES } from "@/lib/domain/scratch";
 import type { LabQuestionView } from "@/lib/view/adapters";
@@ -199,7 +200,7 @@ export function LabWorkbench({
             let message = `保存失败（${res.status}）`;
             try {
               const body = await res.json();
-              if (body && typeof body.error === "string") message = body.error;
+              message = readApiErrorMessage(body, message);
             } catch {
               // 忽略非 JSON 错误体
             }
@@ -428,14 +429,14 @@ export function LabWorkbench({
           cache: "no-store",
         },
       );
-      let body: { error?: string } & Partial<EvaluationView> = {};
+      let body: { error?: unknown } & Partial<EvaluationView> = {};
       try {
-        body = (await res.json()) as { error?: string } & Partial<EvaluationView>;
+        body = (await res.json()) as { error?: unknown } & Partial<EvaluationView>;
       } catch {
         // 忽略非 JSON 错误体
       }
       if (!res.ok) {
-        throw new Error(body.error || `提交评分失败（${res.status}）`);
+        throw new Error(readApiErrorMessage(body, `提交评分失败（${res.status}）`));
       }
       if (
         typeof body.id !== "string" ||
@@ -462,10 +463,14 @@ export function LabWorkbench({
       setConfirming(true);
       setConfirmError("");
       try {
-        await saveCodingScoreAction(attemptId, questionId, score);
+        const res = await saveCodingScoreAction(attemptId, questionId, score);
+        if (!res.ok) {
+          setConfirmError(res.error.message);
+          return;
+        }
         setConfirmedScore(score);
-      } catch (err) {
-        setConfirmError(err instanceof Error ? err.message : "分数确认失败，请重试");
+      } catch {
+        setConfirmError("分数确认失败，请重试");
       } finally {
         setConfirming(false);
       }

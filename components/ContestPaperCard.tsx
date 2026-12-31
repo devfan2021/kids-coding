@@ -26,6 +26,7 @@ const START_LABEL: Record<PaperCardView["paperKind"], string> = {
 
 export function ContestPaperCard({ card }: Props) {
   const p = card.progress;
+  const isPreview = card.href.startsWith("/preview/");
   const targetHref =
     p.inProgressAttemptId && p.inProgressMode === "practice"
       ? `/practice/${card.id}?mode=practice`
@@ -131,7 +132,7 @@ export function ContestPaperCard({ card }: Props) {
             prefetch={false}
             className="inline-flex min-h-8 items-center rounded-full bg-brand px-3 text-[11px] font-medium text-white"
           >
-            {START_LABEL[card.paperKind]}
+            {isPreview ? "预览题目" : START_LABEL[card.paperKind]}
           </Link>
         )}
       </div>

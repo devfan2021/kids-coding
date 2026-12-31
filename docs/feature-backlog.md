@@ -1,8 +1,8 @@
-# 一期待完善功能清单（单用户模式）
+# 一期待完善功能清单（账号分配制）
 
 > 状态同步：**2026-12-31**（按 `main @ 49cd23b` 与当前代码逐项复核）
-> 用途：记录一期（单用户自用）值得做但尚未实现的功能，供后续逐项审核、排期与验收。
-> 范围：只列一期单用户范围内的功能；多用户、权限后台、Postgres 等二期能力不列入。
+> 用途：记录当前产品值得做但尚未实现的功能，供后续逐项审核、排期与验收。
+> 范围：账号分配制登录、三类角色与基础数据隔离已上线；公开注册、找回密码、Postgres 与完整 RBAC 不在当前范围。
 > 维护约定：功能上线、口径变化或状态调整时，必须在同一次改动中同步更新本文件，不允许保留过期的「未实现」记录。
 > 关联文档：[plan.md](plan.md)、[review.md](review.md)、[optimization-backlog.md](optimization-backlog.md)、[contest-import-spec.md](contest-import-spec.md)
 
@@ -62,6 +62,7 @@
 | FEAT-013 | 收藏移除语义修正 | `removeFavoriteAction` 实际调用 `toggleFavorite`，收藏已删时再次触发会反向新增 | 已拆分为幂等的 `addFavorite` / `removeFavorite`（review F4） | 已完成 |
 | FEAT-014 | 设置入口（仅 PC） | 清理做题记录（全量 + 二次确认）、数据备份与下载、题目纠错审核与在线入库 | 已在 `/settings` 上线；入口为首页齿轮 icon（≥1024px 显示），设计见 [settings-module-design.md](settings-module-design.md) | 已完成 |
 | FEAT-015 | 题目纠错反馈闭环 | 学生在结果页/答题页提交纠错，维护者在后台看到带来源的待处理队列，修复题目后自动标记已修正或归档无需修改 | 新增 `QuestionReport` 数据模型与反馈组件；处理复用 `saveQuestionAction` 同一套 JSON 写回/校验/seed 流程，设计见 [question-correction-design.md](question-correction-design.md) | 已完成 |
+| FEAT-016 | 工程加固阶段一至三 | 交卷成绩不可随题库纠错漂移；仓储超大单例；文件与元数据不一致；schema 无迁移历史；错误结构不统一；缺少自动化测试 | 交卷快照 + `Paper.contentHash`、`lib/data` 领域仓储拆分、文件补偿 + `cleanup_orphans.py` + 备份 `--uploads` 校验、Prisma Migrate（0001/0002）、`AppError`/`ActionResult` 统一错误、vitest（4 文件 18 用例）；设计见 [architecture-hardening-design.md](architecture-hardening-design.md) | 已完成 |
 
 ### 验收要点（已完成项）
 
@@ -70,10 +71,13 @@
 - **FEAT-013**：取消收藏接口幂等，重复调用不会重新收藏；收藏页状态与数据库一致。
 - **FEAT-014**：设置入口仅 PC 可见；清理做题记录需输入确认且保留收藏；备份可生成/下载；题目纠错写回 JSON 后经校验与 seed 入库，失败自动回滚。
 - **FEAT-015**：结果页与答题页每题可提交纠错反馈（来源、类型、描述、已提交状态）；后台 `/settings/review` 汇总待处理队列与各卷/各题数量；单题页保存修正后对应 pending 反馈标为已修正并记录处理说明，校验失败时反馈保持待处理；可标记无需修改并重新打开；清理做题记录不删除反馈。
+- **FEAT-016**：跨用户 `attemptId` 被拒；重复交卷幂等；题库修改重新 seed 后历史结果页分数与解析不变并提示题库更新；`npm test` 通过；草稿/提交元数据写失败不留可查询记录；孤立文件可预览/清理，备份校验 `.uploads` 对应关系；空库与旧库均可 `prisma migrate deploy`；server action 与 route handler 统一返回 `{ code, message }` 错误。
 
 ## 已完成补充（2026-12-31）
 
 - **信息素养模拟卷**：已入库 5 套 2026 小学高年级组挑战题模拟卷（模拟一至五卷，共 65 题），`/contest/mock` 不再为空；来源不详，按模拟卷归档并标注待人工确认。
+- **用户态与权限基础**：上线登录/登出、密码修改、admin 账号分配与停用、家长-孩子关联、访客只读预览、作答归属校验与 admin server-side 权限。历史 `local` 数据由引导脚本原 id 提升给初始 admin，详见 `user-account-design.md`。
+- **工程加固阶段一至三**：交卷成绩快照不可变、vitest 自动化测试、领域仓储拆分、文件补偿与备份校验、Prisma Migrate、统一错误结构全部落地，详见 [architecture-hardening-design.md](architecture-hardening-design.md)。
 
 ## 当前剩余事项（2026-12-31）
 
@@ -85,12 +89,14 @@
 | 信息素养导入器扩展 | 目前支持结构化 JSON / MHTML；docx、PDF、二进制 doc 分支待拿到样本后评估 | 待评估 |
 | Scratch 运行态动态评分 | 见 [optimization-backlog.md](optimization-backlog.md) OPT-002；当前仅静态检查 `project.json` | 待评估 |
 | 其他赛道在线编程 | `/lab` 已支持 Scratch / Python，C++ 等科目仍提示暂未接入 | 待评估 |
+| 工程加固阶段四 | HTML 标签渲染 R1 与图片 `alt` R2、题目本体 ID 拆分 D3、Scratch 运行态动态评分 OPT-002 | 按需评估 |
+| 历史空快照作答 | 上线快照前的历史 attempt 仍回退当前题库展示（不重算、不迁移），必要时另行评估补历史快照 | 低优先 |
 
 ## 暂不纳入一期
 
 | 事项 | 原因 | 重新评估条件 |
 |---|---|---|
-| 多用户注册登录、权限后台、Postgres | 明确属于二期范围 | 准备对外开放给其他孩子时 |
+| 公开注册、自助找回密码、Postgres、完整 RBAC | 当前账号分配制已覆盖一期家庭使用；暂缓开放注册与更重型权限系统 | 需要开放用户自助注册、规模化管理或更高并发时 |
 | `/admin/import` 可视化后台 | 现有脚本 + `preview.html` + 校验器已够用 | 非技术用户需要自助录题时 |
 | 随机组卷、专项练习 | 一期规划明确不做 | 题库量与真实练习需求稳定后 |
 | CCF / 更多科目 | 先聚焦电子学会现有题库与信息素养图形化 | 对应科目真题与解析稳定产出后 |
@@ -104,3 +110,4 @@
 | 2026-12-29 | 初版整理 | 待逐项确认优先级、范围与验收标准 |
 | 2026-12-31 | 按 `49cd23b` 后代码与线上状态同步 | FEAT-001~008、FEAT-010~013 已完成；FEAT-009 题型统计完成、知识点统计待标注；补充「当前剩余事项」与文档同步维护约定 |
 | 2026-12-31 | 设置模块上线 | 新增 FEAT-014 已完成（入口/清理/备份/题目纠错入库）；`/admin/import` 范围调整为「导入新卷」 |
+| 2026-12-31 | 工程加固阶段一至三 | 新增 FEAT-016 已完成（交卷快照、测试基建、仓储拆分、文件补偿、Prisma Migrate、错误结构统一）；剩余事项仅保留阶段四与内容/体验项 |

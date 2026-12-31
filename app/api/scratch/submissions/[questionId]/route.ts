@@ -1,10 +1,7 @@
-import { getCurrentUserId } from "@/lib/auth";
+import { AppError, errorResponse as jsonError } from "@/lib/domain/errors";
+import { apiLearner } from "@/lib/api-auth";
 import { scratchSubmissionRepository } from "@/lib/data";
-import {
-  MAX_SB3_BYTES,
-  ScratchDraftError,
-  type ScratchDraftErrorCode,
-} from "@/lib/domain/scratch";
+import { MAX_SB3_BYTES } from "@/lib/domain/scratch";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,21 +9,19 @@ export const dynamic = "force-dynamic";
 const NO_STORE = { "Cache-Control": "no-store" };
 
 function errorResponse(error: string, status: number) {
-  return Response.json({ error }, { status, headers: NO_STORE });
+  const code =
+    status === 404
+      ? "NOT_FOUND"
+      : status === 403
+        ? "FORBIDDEN"
+        : status === 400 || status === 413
+          ? "VALIDATION"
+          : status === 401
+            ? "FORBIDDEN"
+            : "INTERNAL";
+  return jsonError(new AppError(code, error, status), { headers: NO_STORE });
 }
 
-function statusForError(code: ScratchDraftErrorCode): number {
-  switch (code) {
-    case "NOT_FOUND":
-      return 404;
-    case "TOO_LARGE":
-      return 413;
-    case "NOT_CODING":
-    case "INVALID_INPUT":
-    case "INVALID_FORMAT":
-      return 400;
-  }
-}
 
 /** 提交 .sb3 快照并返回自动检查结果 / 建议评分 */
 export async function POST(
@@ -37,6 +32,8 @@ export async function POST(
   },
 ) {
   const { questionId } = await ctx.params;
+  const auth = await apiLearner();
+  if (!auth.ok) return auth.response;
   const attemptId = new URL(request.url).searchParams.get("attemptId") ?? "";
   if (!attemptId) {
     return errorResponse("缺少作答记录标识", 400);
@@ -49,7 +46,7 @@ export async function POST(
   try {
     const buffer = await request.arrayBuffer();
     const meta = await scratchSubmissionRepository.submit(
-      getCurrentUserId(),
+      auth.user.id,
       attemptId,
       questionId,
       new Uint8Array(buffer),
@@ -70,10 +67,7 @@ export async function POST(
       { headers: NO_STORE },
     );
   } catch (err) {
-    if (err instanceof ScratchDraftError) {
-      return errorResponse(err.message, statusForError(err.code));
-    }
     console.error("[scratch-submission] 提交失败", err);
-    return errorResponse("提交评分失败，请稍后重试", 500);
+    return jsonError(err, { headers: NO_STORE, fallbackMessage: "提交评分失败，请稍后重试" });
   }
 }

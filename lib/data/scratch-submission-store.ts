@@ -47,6 +47,13 @@ export const scratchSubmissionStore = {
     return storageKey;
   },
 
+  async remove(userId: string, storageKey: string): Promise<void> {
+    const file = resolveSubmissionPath(userId, storageKey);
+    await unlink(file).catch((err: NodeJS.ErrnoException) => {
+      if (err.code !== "ENOENT") throw err;
+    });
+  },
+
   async read(userId: string, storageKey: string): Promise<Uint8Array | null> {
     const file = resolveSubmissionPath(userId, storageKey);
     try {

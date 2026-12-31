@@ -2,7 +2,7 @@ import Link from "next/link";
 import { removeFavoriteAction } from "@/app/actions";
 import { Icon } from "@/components/Icon";
 import { StudyCard } from "@/components/StudyCard";
-import { CURRENT_USER } from "@/lib/auth";
+import { requirePageRole } from "@/lib/auth";
 import { studyRepository } from "@/lib/data";
 import { toStudyCard } from "@/lib/view/adapters";
 import { accentTheme, SEMANTIC } from "@/lib/view/theme";
@@ -10,7 +10,8 @@ import { accentTheme, SEMANTIC } from "@/lib/view/theme";
 export const dynamic = "force-dynamic";
 
 export default async function FavoritesPage() {
-  const cards = (await studyRepository.listFavorites(CURRENT_USER.id)).map(toStudyCard);
+  const user = await requirePageRole(["learner"], "/favorites");
+  const cards = (await studyRepository.listFavorites(user.id)).map(toStudyCard);
 
   return (
     <main
@@ -61,7 +62,11 @@ export default async function FavoritesPage() {
               key={card.id}
               card={card}
               footer={
-                <form action={removeFavoriteAction.bind(null, card.id)}>
+                <form
+                  action={async () => {
+                    await removeFavoriteAction(card.id);
+                  }}
+                >
                   <button className="min-h-8 rounded-full border border-line px-3 text-xs text-muted">
                     取消收藏
                   </button>

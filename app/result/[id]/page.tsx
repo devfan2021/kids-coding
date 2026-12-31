@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { requirePageRole } from "@/lib/auth";
 import { Blocks } from "@/components/Blocks";
 import { CodingScoreForm } from "@/components/CodingScoreForm";
 import { Icon } from "@/components/Icon";
 import { QuestionReportButton } from "@/components/QuestionReportButton";
-import { getCurrentUserId } from "@/lib/auth";
 import { BASE_PATH } from "@/lib/base-path";
 import {
   attemptRepository,
@@ -28,16 +28,16 @@ export const dynamic = "force-dynamic";
 
 export default async function ResultPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const attempt = await attemptRepository.get(id);
+  const user = await requirePageRole(["learner"], `/result/${id}`);
+  const attempt = await attemptRepository.get(user.id, id);
   if (!attempt) notFound();
 
   const paper = await paperRepository.get(attempt.paperId);
   if (!paper) notFound();
 
-  const rows = await attemptRepository.answersOf(id);
+  const rows = await attemptRepository.answersOf(user.id, id);
   const map = Object.fromEntries(rows.map((r) => [r.questionId, r]));
-  const userId = getCurrentUserId();
-  const submissions = await scratchSubmissionRepository.listForAttempt(userId, id);
+  const submissions = await scratchSubmissionRepository.listForAttempt(user.id, id);
   const submissionMap: Record<string, ResultSubmissionInput> = {};
   for (const s of submissions) {
     if (submissionMap[s.questionId]) continue;
@@ -50,7 +50,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
       createdAt: s.createdAt,
     };
   }
-  const pythonSubmissions = await pythonSubmissionRepository.listForAttempt(userId, id);
+  const pythonSubmissions = await pythonSubmissionRepository.listForAttempt(user.id, id);
   const pythonSubmissionMap: Record<string, {
     id: string;
     sizeBytes: number;
@@ -72,16 +72,26 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
       createdAt: s.createdAt,
     };
   }
-  const reportRows = await questionReportRepository.listForUserPaper(userId, paper.id);
+  const reportRows = await questionReportRepository.listForUserPaper(user.id, paper.id);
   const reportsByQuestion = groupQuestionReportsByQuestion(reportRows);
-  const questions = toResultQuestions(paper, map, submissionMap, pythonSubmissionMap);
+  const questions = toResultQuestions(
+    paper,
+    map,
+    submissionMap,
+    pythonSubmissionMap,
+    attempt.snapshot,
+  );
   const typeStats = buildTypeStats(questions);
 
   const objective = questions.filter((q) => q.objective);
   const codingQuestions = questions.filter((q) => !q.objective);
   const codingScored = codingQuestions.filter((q) => q.status === "scored").length;
   const pendingCoding = questions.filter((q) => q.status === "pending");
-  const maxScore = paper.questions.reduce((s, q) => s + q.score, 0);
+  const maxScore = questions.reduce((s, q) => s + q.score, 0);
+  const paperUpdatedAfterSubmit =
+    Boolean(attempt.paperSnapshotKey) &&
+    Boolean(paper.contentHash) &&
+    attempt.paperSnapshotKey !== paper.contentHash;
   const accuracy = objective.length
     ? Math.round((attempt.correctCount / objective.length) * 100)
     : 0;
@@ -122,6 +132,12 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
         </div>
         <ResultToolbar />
       </div>
+
+      {paperUpdatedAfterSubmit && (
+        <p className="mt-3 rounded-lg border border-warn/40 bg-warn/5 px-3 py-2 text-xs text-warn">
+          题库已在交卷后更新，本卷成绩按交卷时的判定保留，不重算。
+        </p>
+      )}
 
       <section className="mt-4 rounded-2xl border border-line bg-white p-5">
         <div className="flex items-end gap-2">

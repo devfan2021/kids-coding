@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { StudyCard } from "@/components/StudyCard";
-import { CURRENT_USER } from "@/lib/auth";
+import { requirePageRole } from "@/lib/auth";
 import { studyRepository } from "@/lib/data";
 import { toStudyCard } from "@/lib/view/adapters";
 import { accentTheme, SEMANTIC } from "@/lib/view/theme";
@@ -9,7 +9,8 @@ import { accentTheme, SEMANTIC } from "@/lib/view/theme";
 export const dynamic = "force-dynamic";
 
 export default async function WrongPage() {
-  const cards = (await studyRepository.listWrong(CURRENT_USER.id)).map(toStudyCard);
+  const user = await requirePageRole(["learner"], "/wrong");
+  const cards = (await studyRepository.listWrong(user.id)).map(toStudyCard);
   // 按试卷聚合错题，供一键进入顺序练习重练（practice 模式不计入错题本，避免重复累加）
   const retryGroups = new Map<
     string,

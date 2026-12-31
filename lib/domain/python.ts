@@ -1,5 +1,7 @@
 /** Python 在线编程与代码存档相关的纯逻辑常量，可被服务端与浏览器端共用 */
 
+import { AppError } from "./errors";
+
 export const MAX_PYTHON_CODE_BYTES = 100 * 1024;
 export const MAX_PYTHON_STDIN_BYTES = 10 * 1024;
 export const MAX_PYTHON_OUTPUT_BYTES = 20 * 1024;
@@ -73,13 +75,13 @@ export type PythonCodeErrorCode =
   | "NOT_FOUND"
   | "NOT_CODING";
 
-export class PythonCodeError extends Error {
-  readonly code: PythonCodeErrorCode;
+export class PythonCodeError extends AppError {
+  readonly legacyCode: PythonCodeErrorCode;
 
   constructor(code: PythonCodeErrorCode, message: string) {
-    super(message);
+    super(code === "NOT_FOUND" ? "NOT_FOUND" : "VALIDATION", message, code === "TOO_LARGE" ? 413 : undefined);
     this.name = "PythonCodeError";
-    this.code = code;
+    this.legacyCode = code;
   }
 }
 

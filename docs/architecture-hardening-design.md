@@ -1,6 +1,6 @@
 # 工程加固设计文档（架构评审落地）
 
-> 状态：设计中（待评审）
+> 状态：阶段零至阶段三已全部实现（2026-12-31）；阶段四（R1/R2、D3、OPT-002）按需另排期
 > 日期：2026-12-31
 > 范围：落实 [architecture-review-2026-12-31.md](architecture-review-2026-12-31.md) 中 P0/P1/P2 风险，覆盖作答资源归属校验、交卷成绩快照不可变、仓储拆分、文件存储一致性、自动化测试、Prisma Migrate 与错误结构统一。
 > 关联文档：[architecture-review-2026-12-31.md](architecture-review-2026-12-31.md)、[review.md](review.md)、[plan.md](plan.md)、[feature-backlog.md](feature-backlog.md)、[optimization-backlog.md](optimization-backlog.md)、[deploy/README.md](../deploy/README.md)
@@ -31,10 +31,10 @@
 
 | 阶段 | 内容 | 优先级 | 依赖 | 状态 |
 |---|---|---|---|---|
-| 阶段零 | 用户账号与角色模型（见 [user-account-design.md](user-account-design.md)） | 第一优先（前置） | 无 | 待评审 |
-| 阶段一 | §3.1 归属校验（P0）、§3.2 成绩快照不可变（P1）、§3.5 测试基建（P1） | 第一优先 | 阶段零 | 待评审 |
-| 阶段二 | §3.3 仓储拆分（P1）、§3.4 文件补偿与一致性（P1） | 第二优先 | 测试基建 | 待评审 |
-| 阶段三 | §3.6 Prisma Migrate（P2）、§3.7 错误结构统一（P2） | 第二/三优先 | 阶段二 | 待评审 |
+| 阶段零 | 用户账号与角色模型（见 [user-account-design.md](user-account-design.md)） | 第一优先（前置） | 无 | 已实现 |
+| 阶段一 | §3.1 归属校验（P0）、§3.2 成绩快照不可变（P1）、§3.5 测试基建（P1） | 第一优先 | 阶段零 | 已实现 |
+| 阶段二 | §3.3 仓储拆分（P1）、§3.4 文件补偿与一致性（P1） | 第二优先 | 测试基建 | 已实现 |
+| 阶段三 | §3.6 Prisma Migrate（P2）、§3.7 错误结构统一（P2） | 第二/三优先 | 阶段二 | 已实现 |
 | 阶段四（按需） | HTML 标签渲染 + 图片 alt（对应 review R1/R2）、题目本体 ID 拆分（review D3）、Scratch 动态评分（OPT-002） | 第三优先 | 待评估 | 本设计不展开 |
 
 阶段四仅登记在案（沿用 [review.md](review.md) 既有结论与 [optimization-backlog.md](optimization-backlog.md)），本设计聚焦阶段一至三。
@@ -67,10 +67,10 @@
 1. **仓储接口强制 `userId + attemptId`**：`saveAnswer` / `submit` / `get` / `getDraft` / `answersOf` 全部改为 `(userId: string, attemptId: string, …)`。
 2. **查询统一改用 `findFirst({ where: { id: attemptId, userId } })`**；未命中时返回 `null` / 抛领域错误，**不区分「不存在」与「无权」**，避免通过报错差异枚举他人资源。
 3. **`loadGradable`（`submit()` 内部）同样接受 `userId` 并过滤**，保证交卷也走归属校验。
-4. **server action / 页面在入口解析当前用户**：`getCurrentUserId()` 从 httpOnly signed cookie 会话读当前用户 id（认证边界见 [user-account-design.md](user-account-design.md)），把 userId 传给仓储；不在前端传 userId。
+4. **server action / 页面在入口解析当前用户**：`requireLearner()` 从 httpOnly signed cookie 会话解析当前用户，把 userId 传给仓储；不在前端传 userId。
 5. **维护者角色校验边界**：在 `lib/auth.ts` 增加 `requireMaintainer()`（校验 `role === "admin"`，见用户角色设计）；`app/settings/actions.ts` 的写操作（清数据 / 备份删除 / 纠错写回 / 反馈处理）开头调用，替代「仅靠 PC 隐藏入口」。
 
-**不改**：`Attempt`、`Favorite` 继续带 `userId`（硬约束 #8），本阶段只收敛校验，不引入登录。
+`Attempt`、`Favorite` 继续带 `userId`（硬约束 #8）；账号与登录实现见 [user-account-design.md](user-account-design.md)。
 
 ### 3.2 交卷成绩快照不可变（P1）
 
@@ -100,17 +100,18 @@ toResultQuestions(paper, map, …) → 用当前题库的题干/解析/正确答
 
 **方案**
 
-按领域拆为 6 个实现文件，接口契约（`lib/data/repository.ts`）不变：
+按领域拆为领域实现文件（含阶段零新增的 user-repository），接口契约（`lib/data/repository.ts`）不变：
 
 ```text
 lib/data/
-  prisma-repository.ts        → 删除（拆分后）
+  prisma-repository.ts        → 已删除（拆分后）
   paper-repository.ts         → PaperRepository
   attempt-repository.ts       → AttemptRepository
   study-repository.ts         → StudyRepository（收藏/错题）
   question-report-repository.ts → QuestionReportRepository
   scratch-repository.ts       → ScratchDraftRepository + ScratchSubmissionRepository
   python-repository.ts        → PythonDraftRepository + PythonSubmissionRepository
+  user-repository.ts          → UserRepository（阶段零）
   shared.ts                   → PrismaClient 实例、映射助手、文件存储单例等公共部分
   index.ts                    → 唯一出口，导出各 repository 单例（页面不直接依赖实现）
 ```
@@ -126,7 +127,8 @@ lib/data/
 1. **补偿顺序**：先写文件，再写元数据；元数据写失败时回滚删除刚写入的文件（best-effort 补偿，失败仅记日志不抛错覆盖主错误）。
 2. **提交快照只在 DB 提交成功后对外可见**：`submit()` 保持「写文件 → 写 Prisma 行」顺序，但 Prisma 行创建成功后才返回 meta；文件写入失败直接抛错、不写元数据。
 3. **孤立文件周期清理**：新增 `scripts/cleanup_orphans.py`，扫描 `.uploads/`，删除未被任何 Prisma 行引用的文件；默认 `--dry-run`，加 `--apply` 才真删。
-4. **备份/恢复校验对应关系**：`scripts/backup_sqlite.py` 扩展为同时校验 SQLite 元数据与 `.uploads/` 文件的一一对应（缺失文件 / 多余文件 / 大小 sha 不符均告警）。
+4. **备份/恢复校验对应关系**：`scripts/backup_sqlite.py` 扩展 `--uploads`，同时校验 SQLite 元数据与 `.uploads/` 文件的一一对应（缺失文件 / 多余文件 / 大小 sha 不符均告警）；发布脚本备份数据库时自动传入。
+5. **实现落点**：`scratch-repository.ts` / `python-repository.ts` 在 Prisma 写入失败时 best-effort 删除刚写入文件；`scratch-submission-store.ts` / `python-file-store.ts` 补按 `storageKey` 删除单文件的 `remove()`；`scripts/cleanup_orphans.py` 支持 `--db`、`--uploads`、`--apply`（默认 dry-run，并报告缺失文件）。
 
 ### 3.5 自动化测试（P1）
 
@@ -148,10 +150,11 @@ lib/data/
 
 **方案**
 
-1. 从当前 schema 生成 baseline 迁移：`prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script` 产出 `prisma/migrations/0001_init/migration.sql`，并对现有库 `prisma migrate resolve --applied 0001_init` 标记已应用。
+1. 从当前 schema 生成 baseline 迁移：`prisma/migrations/0001_init/migration.sql` 对应初始 schema；本轮账号与快照变更单独生成 `0002_user_accounts_snapshot/migration.sql`。现有旧库在 deploy 时由脚本检测无 `_prisma_migrations` 且已有 `User` 表后执行 `prisma migrate resolve --applied 0001_init`，再由 `migrate deploy` 应用 0002+。
 2. `package.json` 增加 `"db:migrate": "prisma migrate deploy"`；`db:push` 保留给本地开发。
-3. `deploy/deploy.sh` 用 `prisma migrate deploy` 替代 `db push`，执行前先热备份。
-4. 同步 [deploy/README.md](../deploy/README.md) 定制项清单与操作步骤（硬约束 #9）。
+3. `deploy/deploy.sh` 用 `prisma migrate deploy` 替代 `db push`，执行前先热备份（并带 `--uploads .uploads` 校验）。
+4. 已同步 [deploy/README.md](../deploy/README.md) 定制项清单、首次部署、恢复与常见问题说明（硬约束 #9）。
+5. 已在临时空库与模拟旧库（含历史 `User`/`Attempt` 数据）演练：空库应用 0001+0002，旧库自动标记 0001 后应用 0002，数据保留。
 
 ### 3.7 错误结构统一（P2）
 
@@ -159,9 +162,9 @@ lib/data/
 
 **方案**
 
-1. `lib/domain/errors.ts` 定义领域错误：`AppError(code, message)`，code ∈ `NOT_FOUND / FORBIDDEN / CONFLICT / VALIDATION / INTERNAL`。
-2. 仓储层只抛 `AppError`；不向页面暴露 Prisma / 文件系统原始错误。
-3. server action 统一返回结构化结果 `{ ok: boolean; data?: T; error?: { code; message } }`；route handler 统一返回同构 JSON（`{ error: { code, message } }` + 对应 HTTP 状态码）。
+1. `lib/domain/errors.ts` 定义领域错误：`AppError(code, message, httpStatus?)`，code ∈ `NOT_FOUND / FORBIDDEN / CONFLICT / VALIDATION / INTERNAL`；`toAppError` 把未知异常归一为 `INTERNAL` 且不回显原始异常信息；`ScratchDraftError` / `PythonCodeError` 继承 `AppError`（保留 `legacyCode` 与 413 语义）。
+2. 仓储层只抛 `AppError`；user-repository 将 Prisma `P2002` 映射为 `CONFLICT`；不向页面暴露 Prisma / 文件系统原始错误。
+3. server action 统一返回结构化结果 `{ ok: true, data } | { ok: false, error: { code, message } }`（`ActionResult<T>`）；已有按阶段返回的保存/反馈结果也补 `error` 字段兼容现有 UI；route handler 统一返回 `{ error: { code, message } }` + 对应 HTTP 状态码，客户端用 `readApiErrorMessage` 兼容读取新旧格式。
 
 ---
 
@@ -220,27 +223,33 @@ model Attempt {
 
 **阶段一**
 
-- [ ] 任意不属于当前用户的 `attemptId` 调用 `saveAnswer / submit / get / getDraft / answersOf / elapsed` 均被拒绝（返回 null 或 FORBIDDEN），且不泄露资源是否存在。
-- [ ] 结果页 / 答题页 / 计时 / 编程评分 / 纠错反馈全链路通过 userId 校验后可用，正常作答闭环不回归。
-- [ ] 交卷后 `Attempt.snapshotJson` 非空且与 `Attempt.score / correctCount` 一致；题库纠错并重新 seed 后，已交卷结果页展示不变，仅出现「题库已更新」提示条。
-- [ ] `vitest run` 通过，覆盖并发交卷幂等、跨用户拒绝、判分快照一致性、`htmlToBlocks` 渲染、scoring 规则。
-- [ ] `npx prisma db push`、`npx tsc --noEmit`、`npm run build`、`npm run validate:data` 通过。
+- [x] 任意不属于当前用户的 `attemptId` 调用 `saveAnswer / submit / get / getDraft / answersOf / elapsed` 均被拒绝（返回 null 或 FORBIDDEN），且不泄露资源是否存在。
+- [x] 结果页 / 答题页 / 计时 / 编程评分 / 纠错反馈全链路通过 userId 校验后可用，正常作答闭环不回归。
+- [x] 交卷后 `Attempt.snapshotJson` 非空且与 `Attempt.score / correctCount` 一致；题库纠错并重新 seed 后，已交卷结果页展示不变，仅出现「题库已更新」提示条。
+- [x] `vitest run` 通过，覆盖并发交卷幂等、跨用户拒绝、判分快照一致性、`htmlToBlocks` 渲染、scoring 规则。
+- [x] `npx prisma db push`、`npx tsc --noEmit`、`npm run build`、`npm run validate:data` 通过。
 
 **阶段二**
 
-- [ ] `lib/data/` 拆为 6 个领域仓储 + shared，`index.ts` 唯一出口，页面无直接依赖具体实现；测试与构建不回归。
-- [ ] 草稿/提交写文件失败不产生可被查询的元数据；孤立文件清理脚本 `--dry-run` 可列出、`--apply` 可删除；备份校验 SQLite 与 `.uploads/` 对应关系。
+- [x] `lib/data/` 拆为 6 个领域仓储 + shared，`index.ts` 唯一出口，页面无直接依赖具体实现；测试与构建不回归。
+- [x] 草稿/提交写文件失败不产生可被查询的元数据；孤立文件清理脚本 `--dry-run` 可列出、`--apply` 可删除；备份校验 SQLite 与 `.uploads/` 对应关系。
 
 **阶段三**
 
-- [ ] `prisma/migrations/` 存在 baseline；`prisma migrate deploy` 在空库与现有库均可执行；deploy.sh 改为迁移前备份 + `migrate deploy`。
-- [ ] 仓储抛 `AppError`，server action 与 route handler 返回统一结构化错误，不暴露内部异常。
+- [x] `prisma/migrations/` 存在 baseline；`prisma migrate deploy` 在空库与现有库均可执行；deploy.sh 改为迁移前备份 + `migrate deploy`。
+- [x] 仓储抛 `AppError`，server action 与 route handler 返回统一结构化错误，不暴露内部异常。
+
+**验证记录（2026-12-31）**
+
+- `npx tsc --noEmit` 通过；`npm run validate:data` 通过（考级 0 错误 19 条已知人工复核提示、信息素养 23 套、家长规划 2 份）；`npm run build` 通过。
+- `npx vitest run`：4 个测试文件、18 个用例全通过（`scoring` / `adapters` / `errors` / 临时 SQLite 仓储集成测试：跨用户拒绝、并发交卷幂等、题库漂移后快照不变、编程评分回写快照、收藏幂等）。
+- `prisma migrate deploy` 在临时空库与模拟旧库上通过；`deploy/deploy.sh` 通过 `bash -n`；`cleanup_orphans.py` 与 `backup_sqlite.py --uploads` 通过 `py_compile` 与本地演练。
 
 ---
 
 ## 7. 非目标（本期不做）
 
-- 登录、注册、多用户、权限后台、Postgres（二期，见 [feature-backlog.md](feature-backlog.md)）。
+- 公开注册、找回密码、Postgres 与完整 RBAC 权限后台（不在本阶段范围内）。
 - 题库知识点 `kpCode` 标注与按知识点聚合（依赖题库补标，另排期）。
 - Scratch 运行态动态评分（OPT-002，触发条件评估见 [optimization-backlog.md](optimization-backlog.md)）。
 - HTML 标签渲染与图片 alt 的完整实现（R1/R2，阶段四按需）。

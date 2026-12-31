@@ -1,7 +1,7 @@
 # 少儿编程等级考试真题练习站 · 一期规划
 
 > 目标读者：本人（开发者 + 使用者）。
-> 本期定位：**自用为主**，但数据层、权限层按「未来开放给其他孩子」设计，避免二期返工。
+> 当前定位：**家庭自用、账号分配制**；公开注册与公网开放仍需另行评估。
 > 文档状态：**2026-12-31 已按当前实现同步** §3 / §7.1 / §7.3 / §11 / §12；§10 保留为原分期规划，实际完成状态以 §12 与 `feature-backlog.md` 为准。
 
 ---
@@ -12,8 +12,8 @@
 |---|---|
 | 核心场景 | 孩子在 Pad / 电脑上刷少儿编程等级考试真题，按卷模考、按题练习、看解析、刷错题 |
 | 一期范围 | 中国电子学会 · Scratch · 1–4 级 · 2025.03–2026.03 考期 |
-| 一期形态 | 单账号自用，本地/单机部署；**桌面 + 手机 + Pad 三端都要能正常答题** |
-| 二期形态 | 多用户注册登录、数据隔离、公网部署 |
+| 一期形态 | 家庭账号分配制，本地/单机部署；**桌面 + 手机 + Pad 三端都要能正常答题** |
+| 后续形态 | 按需评估公开注册、找回密码与公网部署 |
 | 三期形态 | 扩展 CCF 与其他科目、录题后台 |
 | 非目标 | 不做在线 Scratch 编程运行环境；不做自动判分的编程题；不做社交/排行 |
 
@@ -66,7 +66,7 @@
 | 科目 | Scratch | Python、C/C++、机器人 |
 | 等级 | 1–4 级分类入口，1 级题库完整 | 2–4 级题库 |
 | 模式 | 真题模考、顺序练习 | 随机组卷、专项练 |
-| 账号 | 单账号（本地登录或免登录） | 注册、找回密码 |
+| 账号 | 管理者分配 learner / parent / admin；访客只读 | 公开注册、自助找回密码 |
 | 判分 | 客观题自动判分 | 编程题 |
 | 终端 | 桌面、手机、Pad（横竖屏、触控、PWA） | 原生 App |
 
@@ -332,7 +332,7 @@ export const BOARDS = [
    ▼
    │  ④ 提升为正式 data/，npm run db:seed（前置校验 + 幂等 upsert）
    ▼
-SQLite（一期单用户）
+SQLite（账号分配制）
 ```
 
 为什么中间要有 JSON：Word 原文无法 diff，JSON 可以版本化、可以回滚、可以只改错的那一道题重跑。
@@ -448,8 +448,8 @@ SQLite（一期单用户）
 | 框架 | Next.js（App Router）+ TypeScript | 页面与接口同仓，SSR 有利于首屏与分享链接 |
 | 样式 | Tailwind + shadcn/ui | 快速出可用的移动端组件，不引入重设计系统 |
 | ORM | Prisma | 一期 SQLite，二期换 Postgres 只改 provider |
-| 数据库 | SQLite（一期）→ Postgres（二期） | 自用零依赖；多用户/公网必须 Postgres |
-| 鉴权 | Auth.js | 一期可先免登录，二期开邮箱/邀请码 |
+| 数据库 | SQLite | 账号量与并发仍适合单机；规模变化后再单独评估，不默认迁 Postgres |
+| 鉴权 | httpOnly HMAC signed cookie；scrypt 密码哈希 | `lib/auth.ts` 集中解析身份与角色，不开放注册 |
 | 题库 | JSON 源文件 + 导入脚本 | 可 diff、可回滚、可批量重跑 |
 | 图片 | 本地 `public/media` → 二期对象存储 | 一期量小，不做 CDN |
 | 部署 | 本地 / Docker → 二期 Vercel 或自建 | 按使用人数切 |
@@ -477,10 +477,10 @@ app/
   sw.js/route.ts               PWA Service Worker
 components/                    Blocks / StudyCard / ContestPaperCard / ParentPlanCard 等
 lib/
-  domain/                      纯逻辑：types、scoring、format、python
-  data/                        repository 接口 + Prisma 实现
+  domain/                      纯逻辑：types、scoring、format、python、errors、result-snapshot、paper-hash
+  data/                        领域仓储（paper/attempt/study/question-report/scratch/python/user）+ shared
   view/adapters.ts             领域对象 → 视图模型（含 HTML 拆块）
-  auth.ts                      当前用户（二期换 Auth.js）
+  auth.ts                      signed cookie 会话、用户与角色校验
 config/
   exams.ts / modules.ts        考级分类与模块配置
 data/
@@ -490,8 +490,11 @@ data/
   media/<slug>/*               题图（当前 PNG；webp 为后续压缩目标）
 scripts/
   import_exam.py / import_contest.py / validate_*.py
+  backup_sqlite.py / cleanup_orphans.py
+tests/                         vitest：scoring / adapters / errors / 临时 SQLite 仓储
 prisma/
   schema.prisma
+  migrations/                  0001_init、0002_user_accounts_snapshot
   seed.ts                      JSON → SQLite（幂等）
 ```
 
@@ -567,8 +570,8 @@ Pad 不是「后续适配」，而是一期的并列终端：答题页第一版�
 
 | 关注点 | 一期做法 | 二期动作 |
 |---|---|---|
-| 身份 | 免登录或单账号，`userId` 固定 | 接入 Auth.js，注册/邀请码 |
-| 数据隔离 | 所有用户数据表带 `userId` | 加行级过滤，无需改表 |
+| 身份 | 账号分配制、learner/parent/admin；访客只读 | 评估公开注册、找回密码 |
+| 数据隔离 | 答题、结果、草稿、提交与编程评分按服务端 userId 校验；交卷成绩快照不可变 | 已有 vitest 仓储集成测试覆盖跨用户拒绝、并发交卷幂等与快照不漂移，持续补齐 |
 | 题库归属 | 全局共享，只读 | 不变 |
 | 角色 | `learner` / `admin` | 可加 `parent` 只读视图 |
 | 统计口径 | 只算自己 | 按 user 聚合，加「已练人数」 |
@@ -607,9 +610,9 @@ Pad 不是「后续适配」，而是一期的并列终端：答题页第一版�
 - 按知识点聚合的薄弱项
 - Pad 走查：横竖屏旋转、双栏滚动、灯箱缩放、触控命中区
 
-### P4 二期：多用户
-- Auth.js 登录、数据隔离验证
-- 公网部署、已练人数等统计口径切换
+### P4 后续：开放式多用户（按需）
+- 评估公开注册、找回密码、速率限制与规模化权限管理
+- 按实际并发与运维需求评估公网部署和数据库演进
 
 ### P5 三期：科目与工具
 - 扩展 CCF / Python / C++（结构已就绪，只需加配置与题库）
@@ -650,5 +653,7 @@ Pad 不是「后续适配」，而是一期的并列终端：答题页第一版�
 - [x] 缺题的卷在列表与答题页显示「缺 N 题」标记，补题重跑后状态转为 `complete`
 - [x] 题库 JSON 改动后可重跑导入，不产生重复卷/重复题
 - [x] 设置入口（仅 PC）可清理做题记录（二次确认）、生成并下载备份、在线纠错题目并写回 JSON 校验入库
+- [x] 交卷成绩快照不可变，题库纠错重新 seed 后旧结果页判分不漂移并提示题库更新
+- [x] 工程加固：领域仓储拆分、文件补偿与孤儿清理/备份校验、Prisma Migrate、统一错误结构、vitest 自动化测试（`npm test`）
 
 > 状态说明（2026-12-31）：以上勾选按当前实现与已完成的自动化/页面走查记录同步；真实 Pad 真机体验仍按 §8 单独走查。未完成项与后续评估见 `docs/feature-backlog.md`、`docs/optimization-backlog.md`。
