@@ -110,7 +110,7 @@ export default async function HardwareWeekPage({
           </div>
         )}
 
-        {!week.demo && week.blocks && week.blocks.length > 0 && (
+        {!week.lesson && week.blocks && week.blocks.length > 0 && (
           <div className="mt-2 rounded-lg bg-page px-3 py-2">
             <p className="text-xs leading-5">
               <span className="text-ink">积木步骤：</span>
@@ -168,13 +168,21 @@ export default async function HardwareWeekPage({
               <Icon name="lightbulb" size={13} className="text-warn" />
               收工前问孩子 {week.ask.length} 个问题
             </p>
-            <ul className="mt-1 space-y-0.5">
-              {week.ask.map((question) => (
-                <li key={question} className="flex gap-1.5 text-[11px] leading-5 text-muted">
-                  <span className="text-warn" aria-hidden>
-                    ·
-                  </span>
-                  <span>{question}</span>
+            <ul className="mt-1 space-y-1">
+              {week.ask.map((item) => (
+                <li key={item.q} className="text-[11px] leading-5 text-muted">
+                  <p className="flex gap-1.5">
+                    <span className="text-warn" aria-hidden>
+                      ·
+                    </span>
+                    <span>{item.q}</span>
+                  </p>
+                  <details className="ml-3 mt-0.5">
+                    <summary className="cursor-pointer text-[11px] text-brand">看答案（家长参考）</summary>
+                    <p className="mt-1 rounded-lg bg-page px-2 py-1.5 text-[11px] leading-5 text-ink">
+                      {item.a}
+                    </p>
+                  </details>
                 </li>
               ))}
             </ul>

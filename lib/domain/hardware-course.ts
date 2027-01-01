@@ -11,12 +11,18 @@ export interface HardwareKitTodo extends HardwareKitItem {
 }
 
 /** 演示类型：接线示意图与积木运行动画的 key，图与交互在 components/hardware 下实现 */
-export type HardwareDemoKind = "led-blink" | "button-led";
+export type HardwareDemoKind = "led-blink" | "button-led" | "light-sensor";
 
 /** 分步教学：一步一个动作，正文用口语，别写成文档 */
 export interface HardwareLessonStep {
   title: string;
   text: string;
+}
+
+/** 复盘问题 + 给家长的参考答案（页面默认折叠） */
+export interface HardwareAsk {
+  q: string;
+  a: string;
 }
 
 export interface HardwareWeek {
@@ -31,8 +37,8 @@ export interface HardwareWeek {
   goal?: string;
   /** 可选：分步详细教学，只有第 1、2 周试点 */
   lesson?: HardwareLessonStep[];
-  /** 可选：复盘时问孩子的问题 */
-  ask?: string[];
+  /** 可选：复盘时问孩子的问题（含折叠答案） */
+  ask?: HardwareAsk[];
   /** 可选：给家长的术语对照（GPIO / 单位等），正文用孩子的说法，术语收在这里 */
   parentNotes?: string[];
   /** 可选：图解 + 动画演示；有 demo 的周不再重复渲染 blocks 列表 */
@@ -90,7 +96,7 @@ export function estimateTodoBudget(course: HardwareCourse): number {
   }, 0);
 }
 
-const DEMO_KINDS: HardwareDemoKind[] = ["led-blink", "button-led"];
+const DEMO_KINDS: HardwareDemoKind[] = ["led-blink", "button-led", "light-sensor"];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -136,6 +142,17 @@ export function validateCourse(value: unknown): HardwareCourse {
       }
       if (week.demo !== undefined && !DEMO_KINDS.includes(week.demo)) {
         fail(`${label} 的 demo 值非法：${String(week.demo)}`);
+      }
+      if (!Array.isArray(week.blocks)) {
+        fail(`${label} 缺 blocks`);
+      }
+      if (week.ask !== undefined) {
+        if (!Array.isArray(week.ask)) fail(`${label} 的 ask 应为数组`);
+        week.ask.forEach((item) => {
+          if (!isRecord(item) || typeof item.q !== "string" || typeof item.a !== "string") {
+            fail(`${label} 的 ask 每项都需要 q / a`);
+          }
+        });
       }
     });
   });

@@ -190,12 +190,63 @@ function assertNever(value: never): never {
   throw new Error(`未知的硬件演示类型：${String(value)}`);
 }
 
+/** 第 3 周：光敏读数小于阈值就点灯 —— 用手挡住/移开切换输入 */
+function LightSensorDemo() {
+  const [dark, setDark] = useState(false);
+  const value = dark ? 320 : 950;
+  const on = value < 800;
+
+  return (
+    <Shell
+      footer={
+        <>
+          <button
+            type="button"
+            aria-pressed={dark}
+            onClick={() => setDark((d) => !d)}
+            className="rounded-full border border-brand/50 bg-brand-soft px-3 py-1 text-[11px] font-medium text-brand"
+          >
+            {dark ? "把手移开" : "用手挡住"}
+          </button>
+          <span className="ml-auto text-[11px] text-muted">
+            800 只是起始值，按实际读数取中间数
+          </span>
+        </>
+      }
+    >
+      <div className="space-y-1">
+        <div className={HAT}>当 Arduino 启动</div>
+        <div className={LOOP}>重复执行</div>
+        <div className="ml-2 space-y-1 border-l-2 border-brand/20 pl-2">
+          <div className={cx(BLOCK, on ? ACTIVE : IDLE)}>如果 模拟输入 1 &lt; 800 那么</div>
+          <div className={cx(BLOCK, "ml-2", on ? ACTIVE : IDLE)}>数字输出 4 = 高</div>
+          <div className={cx(BLOCK, !on ? ACTIVE : IDLE)}>否则</div>
+          <div className={cx(BLOCK, "ml-2", !on ? ACTIVE : IDLE)}>数字输出 4 = 低</div>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-3">
+        <Led on={on} />
+        <p className="text-[11px] text-muted">
+          1 号口读数 ={" "}
+          <span className={on ? "font-medium text-amber-600" : "font-medium text-ink"}>{value}</span>
+        </p>
+        <p className="text-xs font-medium text-ink">
+          灯：{on ? "亮" : "灭"}（{dark ? "天黑了" : "天还亮"}）
+        </p>
+      </div>
+    </Shell>
+  );
+}
+
 export function BlockDemo({ kind }: { kind: HardwareDemoKind }) {
   switch (kind) {
     case "led-blink":
       return <BlinkDemo />;
     case "button-led":
       return <ButtonDemo />;
+    case "light-sensor":
+      return <LightSensorDemo />;
     default:
       return assertNever(kind);
   }
