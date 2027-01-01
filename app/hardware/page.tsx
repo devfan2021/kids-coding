@@ -2,8 +2,6 @@ import Link from "next/link";
 import { hardwareRepository } from "@/lib/data";
 import { estimateTodoBudget, weekCount } from "@/lib/domain/hardware-course";
 import { Icon } from "@/components/Icon";
-import { HardwareDiagram } from "@/components/hardware/HardwareDiagram";
-import { BlockDemo } from "@/components/hardware/BlockDemo";
 
 export const dynamic = "force-dynamic";
 
@@ -124,118 +122,49 @@ export default async function HardwarePage() {
             </p>
           </div>
 
-          <div className="mt-3 space-y-3">
+          <div className="mt-3 space-y-2">
             {stage.weeks.map((week) => (
-              <article key={week.no} className="rounded-xl border border-line bg-white p-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-medium text-white">
-                    {week.no}
-                  </span>
-                  <h3 className="text-sm font-medium">{week.title}</h3>
-                  <span className="ml-auto text-[11px] text-muted">{week.minutes} 分钟</span>
-                </div>
-
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {week.devices.map((d) => (
-                    <span
-                      key={d}
-                      className="rounded-full bg-page px-2 py-0.5 text-[11px] text-muted"
-                    >
-                      {d}
-                    </span>
-                  ))}
-                </div>
-
-                {week.goal && (
-                  <p className="mt-2 rounded-lg bg-brand-soft/60 px-2.5 py-2 text-xs leading-5">
-                    <span className="font-medium text-brand">本周目标：</span>
-                    <span className="text-ink">{week.goal}</span>
-                  </p>
-                )}
-
-                <p className="mt-2 text-xs leading-5 text-muted">
-                  <span className="text-ink">接线：</span>
-                  {week.wiring}
-                </p>
-
-                {week.demo && <HardwareDiagram kind={week.demo} />}
-                {week.demo && <BlockDemo kind={week.demo} />}
-
-                {week.lesson && week.lesson.length > 0 && (
-                  <div className="mt-2 rounded-lg bg-page px-3 py-2">
-                    <p className="text-xs leading-5">
-                      <span className="text-ink">一步一步怎么做：</span>
-                    </p>
-                    <ol className="mt-1 space-y-1.5">
-                      {week.lesson.map((step, index) => (
-                        <li key={step.title} className="flex gap-1.5 text-xs leading-5">
-                          <span className="mt-px shrink-0 text-[11px] text-muted">
-                            {index + 1}.
-                          </span>
-                          <span>
-                            <span className="font-medium text-ink">{step.title}：</span>
-                            <span className="text-muted">{step.text}</span>
-                          </span>
-                        </li>
-                      ))}
-                    </ol>
+              <Link
+                key={week.no}
+                href={`/hardware/${week.no}`}
+                className="group flex items-start gap-3 rounded-xl border border-line bg-white p-3.5 transition-colors hover:border-brand/40 hover:bg-brand-soft/30"
+              >
+                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-medium text-brand">
+                  {week.no}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline gap-x-2">
+                    <h3 className="text-sm font-medium transition-colors group-hover:text-brand">
+                      {week.title}
+                    </h3>
+                    <span className="text-[11px] text-muted">{week.minutes} 分钟</span>
+                    {week.demo && (
+                      <span className="rounded-full bg-warn/10 px-1.5 py-0.5 text-[10px] text-warn">
+                        图解 + 动画
+                      </span>
+                    )}
                   </div>
-                )}
-
-                {!week.demo && week.blocks.length > 0 && (
-                  <div className="mt-2 rounded-lg bg-page px-3 py-2">
-                    <p className="text-xs leading-5">
-                      <span className="text-ink">积木步骤：</span>
-                      <span className="text-muted">按顺序拖，拖完就能看到动作</span>
-                    </p>
-                    <ol className="mt-1 space-y-1">
-                      {week.blocks.map((block, index) => (
-                        <li key={block} className="flex gap-1.5 text-xs leading-5 text-ink">
-                          <span className="mt-px shrink-0 text-[11px] text-muted">
-                            {index + 1}.
-                          </span>
-                          <span>{block}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                )}
-
-                <p className="mt-2 flex gap-1.5 text-xs leading-5">
-                  <Icon name="check-circle" size={13} className="mt-1 shrink-0 text-emerald-600" />
-                  <span>
-                    <span className="text-ink">验收：</span>
+                  <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-muted">
+                    <span className="text-ink/70">验收：</span>
                     {week.verify}
-                  </span>
-                </p>
-
-                <p className="mt-1.5 flex gap-1.5 rounded-lg bg-warn/5 px-2.5 py-2 text-[11px] leading-5 text-muted">
-                  <Icon name="flag" size={13} className="mt-0.5 shrink-0 text-warn" />
-                  <span>
-                    <span className="text-ink">易错：</span>
-                    {week.pitfall}
-                  </span>
-                </p>
-
-                {week.ask && week.ask.length > 0 && (
-                  <div className="mt-2 rounded-lg border border-line bg-white px-2.5 py-2">
-                    <p className="flex items-center gap-1 text-[11px] font-medium text-ink">
-                      <Icon name="lightbulb" size={13} className="text-warn" />
-                      收工前问孩子 {week.ask.length} 个问题
-                    </p>
-                    <ul className="mt-1 space-y-0.5">
-                      {week.ask.map((question) => (
-                        <li key={question} className="flex gap-1.5 text-[11px] leading-5 text-muted">
-                          <span className="text-warn" aria-hidden>
-                            ·
-                          </span>
-                          <span>{question}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap gap-1">
+                    {week.devices.map((d) => (
+                      <span
+                        key={d}
+                        className="rounded-full bg-page px-1.5 py-0.5 text-[10px] text-muted"
+                      >
+                        {d}
+                      </span>
+                    ))}
                   </div>
-                )}
-              </article>
+                </div>
+                <Icon
+                  name="arrow-right"
+                  size={14}
+                  className="mt-1 shrink-0 text-muted transition-colors group-hover:text-brand"
+                />
+              </Link>
             ))}
           </div>
         </section>

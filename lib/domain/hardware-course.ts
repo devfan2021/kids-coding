@@ -65,6 +65,21 @@ export function weekCount(course: HardwareCourse): number {
   return course.stages.reduce((sum, stage) => sum + stage.weeks.length, 0);
 }
 
+/** 周次 + 所属阶段：详情页导航与列表跳转都要用 */
+export interface HardwareWeekRef {
+  week: HardwareWeek;
+  stage: HardwareStage;
+}
+
+/** 把 stages[].weeks[] 摊平成按周次排列的顺序表，页面不再自己写查找逻辑 */
+export function allWeeks(course: HardwareCourse): HardwareWeekRef[] {
+  return course.stages.flatMap((stage) => stage.weeks.map((week) => ({ week, stage })));
+}
+
+export function findWeek(course: HardwareCourse, no: number): HardwareWeekRef | null {
+  return allWeeks(course).find((ref) => ref.week.no === no) ?? null;
+}
+
 /** 待补器材总价下限估算（只解析“约 N 元”里的数字，用于给家长一个量级） */
 export function estimateTodoBudget(course: HardwareCourse): number {
   return course.kit.todo.reduce((sum, item) => {
