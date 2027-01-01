@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { hardwareRepository } from "@/lib/data";
 import { estimateTodoBudget, weekCount } from "@/lib/domain/hardware-course";
+import { accentTheme } from "@/lib/view/theme";
+import { HARDWARE_MODULE } from "@/config/modules";
 import { Icon } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +24,10 @@ export default async function HardwarePage() {
   const budget = estimateTodoBudget(course);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-10 pt-6 md:max-w-4xl md:px-6 md:pt-10">
+    <main
+      className="mx-auto w-full max-w-3xl px-4 pb-10 pt-6 md:max-w-4xl md:px-6 md:pt-10"
+      style={accentTheme(HARDWARE_MODULE.color)}
+    >
       <Link
         href="/"
         className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-brand"
@@ -33,10 +38,7 @@ export default async function HardwarePage() {
 
       <header className="mt-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl"
-            style={{ backgroundColor: "#f59e0b14", color: "#f59e0b" }}
-          >
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand">
             <Icon name="bot" size={18} />
           </span>
           <h1 className="text-xl font-semibold md:text-2xl">{course.title}</h1>

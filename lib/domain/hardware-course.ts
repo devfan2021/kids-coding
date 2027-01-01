@@ -25,8 +25,8 @@ export interface HardwareWeek {
   minutes: number;
   devices: string[];
   wiring: string;
-  /** 图形化积木步骤：按顺序拖出来即可，不写代码 */
-  blocks: string[];
+  /** 图形化积木步骤：按顺序拖出来即可，不写代码；有 demo 的周省略（以动画演示为准） */
+  blocks?: string[];
   /** 可选：一句话教学目标（孩子视角），有详细教学的周使用 */
   goal?: string;
   /** 可选：分步详细教学，只有第 1、2 周试点 */
@@ -86,4 +86,57 @@ export function estimateTodoBudget(course: HardwareCourse): number {
     const m = item.price.match(/(\d+(?:\.\d+)?)/);
     return sum + (m ? Number(m[1]) : 0);
   }, 0);
+}
+
+const DEMO_KINDS: HardwareDemoKind[] = ["led-blink", "button-led"];
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function fail(message: string): never {
+  throw new Error(`course.json 校验失败：${message}`);
+}
+
+/**
+ * 读取后的运行时校验：字段缺失或类型错误直接抛错，
+ * 避免页面把 undefined 渲染成空白且不报错。
+ */
+export function validateCourse(value: unknown): HardwareCourse {
+  if (!isRecord(value)) fail("顶层应为对象");
+  const course = value as unknown as HardwareCourse;
+
+  if (!Array.isArray(course.stages) || course.stages.length === 0) {
+    fail("stages 应为非空数组");
+  }
+  if (!isRecord(course.kit) || !Array.isArray(course.kit.owned) || !Array.isArray(course.kit.todo)) {
+    fail("kit.owned / kit.todo 应为数组");
+  }
+
+  course.stages.forEach((stage, si) => {
+    if (!stage || typeof stage.id !== "string" || typeof stage.name !== "string") {
+      fail(`第 ${si + 1} 个阶段缺 id / name`);
+    }
+    if (!Array.isArray(stage.weeks) || stage.weeks.length === 0) {
+      fail(`阶段「${stage.name}」的 weeks 应为非空数组`);
+    }
+
+    stage.weeks.forEach((week, wi) => {
+      const label = `阶段「${stage.name}」第 ${wi + 1} 周`;
+      if (!week || typeof week.no !== "number" || typeof week.title !== "string") {
+        fail(`${label} 缺 no / title`);
+      }
+      if (!Array.isArray(week.devices) || typeof week.wiring !== "string") {
+        fail(`${label} 缺 devices / wiring`);
+      }
+      if (typeof week.verify !== "string" || typeof week.pitfall !== "string") {
+        fail(`${label} 缺 verify / pitfall`);
+      }
+      if (week.demo !== undefined && !DEMO_KINDS.includes(week.demo)) {
+        fail(`${label} 的 demo 值非法：${String(week.demo)}`);
+      }
+    });
+  });
+
+  return course;
 }

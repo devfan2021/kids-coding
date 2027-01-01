@@ -137,6 +137,9 @@ export const MODULES: ModuleConfig[] = [
 export const CONTEST_MODULE: ModuleConfig =
   MODULES.find((m) => m.code === "contest") ?? MODULES[0];
 
+export const HARDWARE_MODULE: ModuleConfig =
+  MODULES.find((m) => m.code === "hardware") ?? MODULES[0];
+
 export const CONTEST_GROUPS = [
   { code: "primary-low", name: "小学组 1-3 年级", short: "小学低年级" },
   { code: "primary-high", name: "小学组 4-6 年级", short: "小学高年级" },

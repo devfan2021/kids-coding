@@ -186,6 +186,17 @@ function ButtonDemo() {
   );
 }
 
+function assertNever(value: never): never {
+  throw new Error(`未知的硬件演示类型：${String(value)}`);
+}
+
 export function BlockDemo({ kind }: { kind: HardwareDemoKind }) {
-  return kind === "led-blink" ? <BlinkDemo /> : <ButtonDemo />;
+  switch (kind) {
+    case "led-blink":
+      return <BlinkDemo />;
+    case "button-led":
+      return <ButtonDemo />;
+    default:
+      return assertNever(kind);
+  }
 }

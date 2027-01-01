@@ -62,7 +62,7 @@
 }
 ```
 
-`blocks` 是**积木步骤的字符串数组**（v1 的 `code` 字段已废弃）：页面按有序列表渲染，一条一个动作，孩子照着拖。
+`blocks` 是**积木步骤的字符串数组**（v1 的 `code` 字段已废弃）：页面按有序列表渲染，一条一个动作，孩子照着拖；带 `demo` 的周不写 `blocks`（动画即唯一来源，类型上为可选）。仓库读取 JSON 后调用 `validateCourse` 做运行时结构校验，字段缺失或 `demo` 枚举非法时直接抛错，不再把 `undefined` 渲染到页面。
 
 阶段划分与教学目标：
 
@@ -85,7 +85,8 @@
 
 - **不引入视频、GIF 与外部资源**：纯 SVG + React 状态，离线与 PWA 都不缺图，也不产生几百 KB 素材；矢量在 Pad 上不会糊。
 - 数据只存 `demo` key（`led-blink` / `button-led`），图形与交互写在组件里；新增一周的演示只需再加一个 key 与一个分支，不改数据结构。
-- 有 `demo` 的周**不再单独渲染 `blocks` 列表**，避免「动画里已经演示过的积木」再重复列一遍。
+- 有 `demo` 的周**不再单独渲染 `blocks` 列表**，避免「动画里已经演示过的积木」再重复列一遍；`BlockDemo` 与 `HardwareDiagram` 用 `switch` + `assertNever` 穷尽 `HardwareDemoKind`，新增 key 漏分支会在编译期报错。
+- 两个硬件页面通过 `accentTheme(HARDWARE_MODULE.color)` 应用模块色（琥珀 `#f59e0b`），颜色源统一取 `config/modules.ts`。
 - 闪烁动画默认播放、可暂停；按键演示必须孩子按住才亮，避免「灯自己在闪＝已经会了」的错觉。
 
 

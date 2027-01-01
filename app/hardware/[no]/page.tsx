@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hardwareRepository } from "@/lib/data";
-import { allWeeks, findWeek } from "@/lib/domain/hardware-course";
+import { allWeeks } from "@/lib/domain/hardware-course";
+import { accentTheme } from "@/lib/view/theme";
+import { HARDWARE_MODULE } from "@/config/modules";
 import { Icon } from "@/components/Icon";
 import { HardwareDiagram } from "@/components/hardware/HardwareDiagram";
 import { BlockDemo } from "@/components/hardware/BlockDemo";
@@ -27,17 +29,21 @@ export default async function HardwareWeekPage({
   }
 
   const weekNo = Number(no);
-  const ref = Number.isInteger(weekNo) ? findWeek(course, weekNo) : null;
-  if (!ref) notFound();
-
-  const { week, stage } = ref;
   const order = allWeeks(course);
-  const index = order.findIndex((item) => item.week.no === week.no);
+  const index = Number.isInteger(weekNo)
+    ? order.findIndex((item) => item.week.no === weekNo)
+    : -1;
+  if (index < 0) notFound();
+
+  const { week, stage } = order[index];
   const prev = index > 0 ? order[index - 1] : null;
   const next = index < order.length - 1 ? order[index + 1] : null;
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-12 pt-6 md:px-6 md:pt-8">
+    <main
+      className="mx-auto w-full max-w-3xl px-4 pb-12 pt-6 md:px-6 md:pt-8"
+      style={accentTheme(HARDWARE_MODULE.color)}
+    >
       <Link
         href="/hardware"
         className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-brand"
@@ -104,7 +110,7 @@ export default async function HardwareWeekPage({
           </div>
         )}
 
-        {!week.demo && week.blocks.length > 0 && (
+        {!week.demo && week.blocks && week.blocks.length > 0 && (
           <div className="mt-2 rounded-lg bg-page px-3 py-2">
             <p className="text-xs leading-5">
               <span className="text-ink">积木步骤：</span>

@@ -136,6 +136,21 @@ const CAPTION: Record<HardwareDemoKind, string> = {
   "button-led": "按键一端接 GPIO5，另一端接 GND；按键没有正负极，接反也能用。按下去管脚 5 就变成 0。",
 };
 
+function assertNever(value: never): never {
+  throw new Error(`未知的硬件演示类型：${String(value)}`);
+}
+
+function wiringFor(kind: HardwareDemoKind) {
+  switch (kind) {
+    case "led-blink":
+      return <LedWiring />;
+    case "button-led":
+      return <ButtonWiring />;
+    default:
+      return assertNever(kind);
+  }
+}
+
 export function HardwareDiagram({ kind }: { kind: HardwareDemoKind }) {
   return (
     <figure className="mt-2 rounded-lg border border-line bg-white p-3">
@@ -150,7 +165,7 @@ export function HardwareDiagram({ kind }: { kind: HardwareDemoKind }) {
         role="img"
         aria-label={`接线示意图：${CAPTION[kind]}`}
       >
-        {kind === "led-blink" ? <LedWiring /> : <ButtonWiring />}
+        {wiringFor(kind)}
       </svg>
       <p className="text-[11px] leading-5 text-muted">{CAPTION[kind]}</p>
     </figure>
