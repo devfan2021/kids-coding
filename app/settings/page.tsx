@@ -46,8 +46,8 @@ export default async function SettingsPage() {
 
       <DesktopOnlyGate>
         <p className="mt-4 rounded-xl border border-brand/20 bg-brand-soft/40 px-3.5 py-2.5 text-xs leading-5 text-muted">
-          这里放本机数据维护与题库纠错：清理做题记录、数据备份、题目纠错审核与重新入库。题库唯一事实来源仍是
-          data/ 下的 JSON，纠错只写 JSON 再校验入库，不会直接改数据库。
+          这里放本机数据维护与题库维护：清理做题记录、数据备份、试卷信息与题目内容修正。题库唯一事实来源仍是
+          data/ 下的 JSON，所有修改只写 JSON 再校验入库，不会直接改数据库。
         </p>
 
         <section className="mt-5">
@@ -82,9 +82,9 @@ export default async function SettingsPage() {
                 <Icon name="pencil" size={18} />
               </span>
               <div>
-                <h3 className="text-sm font-medium">题目纠错审核与重新入库</h3>
+                <h3 className="text-sm font-medium">题库维护</h3>
                 <p className="mt-1 text-xs leading-5 text-muted">
-                  浏览考级与信息素养题库，在线修正题干 / 选项 / 答案 / 解析后写回 JSON，自动校验并重新入库。
+                  进入试卷工作台：修改标题、标签等基本信息，或逐题修正题干 / 选项 / 答案 / 解析；写回 JSON 后自动校验并重新入库。
                 </p>
               </div>
             </div>

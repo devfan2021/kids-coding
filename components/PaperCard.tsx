@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { groupName, roundName } from "@/config/modules";
 import type { PaperCardView } from "@/lib/view/adapters";
+import { splitPaperTags } from "@/lib/view/paper-tags";
 
 interface Props {
   card: PaperCardView;
@@ -80,12 +81,12 @@ export function PaperCard({
   const showGroup = Boolean(card.groupCode) && card.paperKind !== "drill";
   const showRound = Boolean(card.roundCode) && card.paperKind === "real";
   const showSet = Boolean(card.setCode) && card.paperKind !== "drill";
-  const hiddenTags = new Set<string>([
-    ...(card.paperKind === "mock" ? ["模拟卷"] : []),
-    ...(showGroup ? [groupName(card.groupCode)] : []),
-    ...(showYear ? [`${card.year}年`] : []),
-  ]);
-  const visibleTags = card.tags.filter((tag) => !hiddenTags.has(tag));
+  const { visible: visibleTags } = splitPaperTags({
+    paperKind: card.paperKind,
+    year: card.year,
+    groupCode: card.groupCode,
+    tags: card.tags,
+  });
 
   return (
     <article className="rounded-xl border border-line bg-white transition-colors hover:border-brand/40">

@@ -65,8 +65,8 @@ export default async function SettingsReviewQuestionPage({
     <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-5 md:px-6">
       <header className="flex items-center gap-3">
         <Link
-          href={`/settings/review/${slug}`}
-          aria-label="返回题目列表"
+          href={`/settings/review/${slug}?tab=questions`}
+          aria-label="返回题目内容"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted"
         >
           <Icon name="chevron-left" size={18} />
@@ -79,7 +79,7 @@ export default async function SettingsReviewQuestionPage({
             编辑第 {no} 题
           </h1>
           <p className="font-mono text-[11px] text-muted">
-            {meta.slug} · 题号 no 锁定不可改
+            题目内容编辑 · {meta.slug} · 题号 no 锁定不可改
           </p>
         </div>
       </header>

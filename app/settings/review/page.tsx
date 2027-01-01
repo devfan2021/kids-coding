@@ -53,7 +53,7 @@ export default async function SettingsReviewPage() {
         </Link>
         <div className="min-w-0 flex-1">
           <p className="text-xs tracking-wide text-muted">设置 · 内容维护</p>
-          <h1 className="mt-0.5 text-base font-medium md:text-lg">题目纠错审核</h1>
+          <h1 className="mt-0.5 text-base font-medium md:text-lg">题库维护</h1>
           <p className="text-[11px] text-muted">
             共 {papers.length} 套题库 JSON
             {pendingReports.length > 0 ? ` · ${pendingReports.length} 条待处理反馈` : ""} · 仅电脑端
@@ -63,7 +63,7 @@ export default async function SettingsReviewPage() {
 
       <DesktopOnlyGate>
         <p className="mt-4 rounded-xl border border-brand/20 bg-brand-soft/40 px-3.5 py-2.5 text-xs leading-5 text-muted">
-          结果页与答题页提交的纠错反馈统一汇总在这里。选择试卷进入题目列表，可修改题干、选项、答案、解析等；题号 no 恒定不可改。保存后先写回 data 下 JSON，再跑对应校验器；校验失败自动恢复原文件，通过后执行 seed 入库并生成本地 git commit，同时把该题的待处理反馈标记为已修正。
+          进入试卷工作台后：基本信息分区修改标题、标签等简单信息；题目内容分区逐题修改题干、选项、答案、解析等复杂内容；纠错反馈分区查看结果页与答题页提交的反馈。保存后先写回 data 下 JSON，再跑对应校验器；校验失败自动恢复原文件，通过后执行 seed 入库并生成本地 git commit。
         </p>
 
         {pendingReports.length > 0 && (
