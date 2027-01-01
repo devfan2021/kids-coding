@@ -65,7 +65,7 @@ app/settings/
   page.tsx                    设置总览：数据板块 + 内容板块（PC only 提示）
   actions.ts                  server actions：清理、备份、纠错读写与入库
   review/
-    page.tsx                  题库维护：卷列表（按 moduleCode / paperKind 分组）
+    page.tsx                  题库维护首页：tab=papers（分类入口）/ tab=reports（纠错反馈队列）
     [paperSlug]/
       page.tsx                试卷工作台：?tab=basic（基本信息）/ questions（题目内容）/ reports（纠错反馈）
       [no]/
@@ -197,6 +197,14 @@ clearUserData(userId: string): Promise<{ attempts: number; drafts: number; submi
 #### 4.3.3 学生纠错反馈整合（2026-12-31 增补）
 
 结果页与答题页新增「纠错」入口，用户提交的反馈进入 `QuestionReport` 表；维护者在 `/settings/review` 汇总队列、试卷页与单题页查看并处理。处理方式复用本节既有编辑/写回/校验/seed 链路：保存成功同时将该题待处理反馈标为 `resolved`，或选择「标记无需修改」归档为 `dismissed` 并记录说明，可重新打开。详见 [question-correction-design.md](question-correction-design.md)。
+
+#### 4.3.6 题库维护首页分区与分类入口（2027-01-01 增补）
+
+`/settings/review` 首页不再平铺全部试卷，也不再混合反馈队列与题目维护：
+
+- 顶部分区 tab：`试卷维护`（默认）与 `纠错反馈`（带待处理数量角标），通过 `?tab=papers|reports` 切换。
+- `试卷维护` 默认展示分类入口卡（等级考试 · 真题 / 信息素养 · 真题 / 刷题集 / 模拟卷），每类显示套数、待处理反馈数、缺题套数；点击进入 `?category=<module>:<kind>` 后只列出该分类试卷（含分类切换 pills 与返回全部分类），再点击进入具体试卷工作台。
+- `纠错反馈` 只展示待处理反馈，并按试卷归组（组头可跳到该卷工作台 `?tab=reports` 查看全部反馈）；已处理反馈仍在试卷工作台纠错反馈分区查看。
 
 #### 4.3.4 与 `/admin/import` 的关系
 

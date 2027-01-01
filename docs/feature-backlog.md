@@ -62,7 +62,7 @@
 | FEAT-013 | 收藏移除语义修正 | `removeFavoriteAction` 实际调用 `toggleFavorite`，收藏已删时再次触发会反向新增 | 已拆分为幂等的 `addFavorite` / `removeFavorite`（review F4） | 已完成 |
 | FEAT-014 | 设置入口（仅 PC） | 清理做题记录（全量 + 二次确认）、数据备份与下载、题目纠错审核与在线入库 | 已在 `/settings` 上线；入口为首页齿轮 icon（≥1024px 显示），设计见 [settings-module-design.md](settings-module-design.md) | 已完成 |
 | FEAT-015 | 题目纠错反馈闭环 | 学生在结果页/答题页提交纠错，维护者在后台看到带来源的待处理队列，修复题目后自动标记已修正或归档无需修改 | 新增 `QuestionReport` 数据模型与反馈组件；处理复用 `saveQuestionAction` 同一套 JSON 写回/校验/seed 流程，设计见 [question-correction-design.md](question-correction-design.md) | 已完成 |
-| FEAT-017 | 试卷基本信息在线编辑与工作台重构 | 管理员改标题、标签、年份/组别/赛程/套数/时长等试卷级信息需手改 JSON；试卷页简单信息与复杂题目编辑混在一起 | `/settings/review/[slug]` 改为三 tab 工作台（基本信息 / 题目内容 / 纠错反馈），基本信息表单走写 JSON → 校验 → seed → commit 链路，失败回滚；设计见 [paper-editor-design.md](paper-editor-design.md) | 已完成 |
+| FEAT-017 | 试卷基本信息在线编辑与工作台重构 | 管理员改标题、标签、年份/组别/赛程/套数/时长等试卷级信息需手改 JSON；试卷页简单信息与复杂题目编辑混在一起；题库维护首页平铺且反馈与维护混杂 | `/settings/review` 首页拆为「试卷维护（分类入口 → 分类试卷列表）」与「纠错反馈（按卷归组）」；`/settings/review/[slug]` 改为三 tab 工作台（基本信息 / 题目内容 / 纠错反馈），基本信息表单走写 JSON → 校验 → seed → commit 链路，失败回滚；设计见 [paper-editor-design.md](paper-editor-design.md) 与 [settings-module-design.md](settings-module-design.md) | 已完成 |
 | FEAT-016 | 工程加固阶段一至三 | 交卷成绩不可随题库纠错漂移；仓储超大单例；文件与元数据不一致；schema 无迁移历史；错误结构不统一；缺少自动化测试 | 交卷快照 + `Paper.contentHash`、`lib/data` 领域仓储拆分、文件补偿 + `cleanup_orphans.py` + 备份 `--uploads` 校验、Prisma Migrate（0001/0002）、`AppError`/`ActionResult` 统一错误、vitest（4 文件 18 用例）；设计见 [architecture-hardening-design.md](architecture-hardening-design.md) | 已完成 |
 
 ### 验收要点（已完成项）
