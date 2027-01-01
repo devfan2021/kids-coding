@@ -149,7 +149,7 @@ export function PaperBasicForm({ initial }: { initial: PaperBasicInitial }) {
     }
 
     if (next.title !== base.title) patch.title = next.title;
-    if (isContest && JSON.stringify(next.tags) !== JSON.stringify(base.tags)) {
+    if (JSON.stringify(next.tags) !== JSON.stringify(base.tags)) {
       patch.tags = next.tags;
     }
     if (next.year !== base.year) patch.year = year;
@@ -197,8 +197,10 @@ export function PaperBasicForm({ initial }: { initial: PaperBasicInitial }) {
     JSON.stringify(normalizeValues(values)) !== JSON.stringify(normalizeValues(baseline));
 
   const preview = splitPaperTags({
+    moduleCode: initial.moduleCode,
     paperKind: initial.paperKind,
     year: Number(values.year) || 0,
+    month: Number(values.month) || 0,
     groupCode: values.groupCode,
     tags: values.tags,
   });
@@ -321,8 +323,7 @@ export function PaperBasicForm({ initial }: { initial: PaperBasicInitial }) {
         </label>
       </div>
 
-      {isContest && (
-        <div className="mt-4">
+      <div className="mt-4">
           <p className={labelClass}>试卷标签</p>
           <p className="mt-1 text-[10px] leading-5 text-muted">
             标签写入题库 JSON 的 paper.tags；回车或逗号可连续添加，点击 × 删除。年份、组别等卡片已展示的信息无需重复写进标签。
@@ -396,12 +397,11 @@ export function PaperBasicForm({ initial }: { initial: PaperBasicInitial }) {
             </div>
             {preview.hidden.length > 0 && (
               <p className="mt-1.5 text-[10px] leading-5 text-muted">
-                已按卡片规则自动隐藏：{preview.hidden.join("、")}（与左侧徽标或年份元信息重复）
+                已按卡片规则自动隐藏：{preview.hidden.join("、")}（与左侧徽标或年份/月份等元信息重复）
               </p>
             )}
           </div>
         </div>
-      )}
 
       {error && (
         <div

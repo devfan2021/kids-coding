@@ -423,12 +423,11 @@ function normalizePaperBasic(
   const isContest = meta.moduleCode === "contest";
   if (
     !isContest &&
-    (patch.tags !== undefined ||
-      patch.groupCode !== undefined ||
+    (patch.groupCode !== undefined ||
       patch.roundCode !== undefined ||
       patch.setCode !== undefined)
   ) {
-    throw new QuestionBankError("考级卷不支持修改标签 / 组别 / 赛程 / 套数");
+    throw new QuestionBankError("考级卷不支持修改组别 / 赛程 / 套数");
   }
 
   const next: BankPaper["paper"] = { ...existing };

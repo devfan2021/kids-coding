@@ -82,8 +82,10 @@ export function PaperCard({
   const showRound = Boolean(card.roundCode) && card.paperKind === "real";
   const showSet = Boolean(card.setCode) && card.paperKind !== "drill";
   const { visible: visibleTags } = splitPaperTags({
+    moduleCode: card.moduleCode,
     paperKind: card.paperKind,
     year: card.year,
+    month: card.month,
     groupCode: card.groupCode,
     tags: card.tags,
   });
