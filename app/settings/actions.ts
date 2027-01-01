@@ -10,12 +10,15 @@ import {
   type RunBackupResult,
 } from "@/lib/data/maintenance";
 import {
+  commitPaperChange,
   commitQuestionChange,
   QuestionBankError,
   reseedDatabase,
   restoreQuestionBackup,
+  updatePaperBasic,
   updateQuestion,
   validateBankPaper,
+  type PaperBasicPatchInput,
   type QuestionPatchInput,
 } from "@/lib/data/question-bank";
 import { QUESTION_REPORT_NOTE_MAX } from "@/lib/domain/question-report";
@@ -189,6 +192,93 @@ export async function saveQuestionAction(
     }
     const failure = actionFailure(err, "保存失败");
     return { ok: false, stage: "update", message: failure.error.message, error: failure.error };
+  }
+}
+
+export interface SavePaperBasicResult {
+  ok: boolean;
+  stage?: "update" | "validate" | "seed";
+  message: string;
+  warning?: string;
+  error?: ErrorPayload;
+}
+
+export async function savePaperBasicAction(
+  slug: string,
+  patch: PaperBasicPatchInput,
+): Promise<SavePaperBasicResult> {
+  await requireMaintainer();
+  try {
+    const updated = await updatePaperBasic(slug, patch);
+    if (!updated.changed) {
+      return { ok: true, message: "内容无变化，无需保存" };
+    }
+
+    const validated = await validateBankPaper(updated.meta);
+    if (!validated.ok) {
+      await restoreQuestionBackup(slug, updated.backupPath);
+      const message = validated.output || "题库校验失败，已恢复修改前文件";
+      return {
+        ok: false,
+        stage: "validate",
+        message,
+        error: { code: "VALIDATION", message },
+      };
+    }
+
+    const seeded = await reseedDatabase();
+    if (!seeded.ok) {
+      await restoreQuestionBackup(slug, updated.backupPath);
+      const message = seeded.output || "入库失败，已恢复修改前 JSON";
+      return {
+        ok: false,
+        stage: "seed",
+        message,
+        error: { code: "INTERNAL", message },
+      };
+    }
+
+    const committed = await commitPaperChange(updated.relPath, slug);
+    for (const path of [
+      "/",
+      "/papers",
+      "/exam",
+      "/contest",
+      "/contest/papers",
+      "/contest/mock",
+      "/contest/drill",
+      "/me",
+      "/settings/review",
+    ]) {
+      revalidatePath(path);
+    }
+    revalidatePath("/settings/review", "layout");
+    revalidatePath(`/settings/review/${slug}`);
+    revalidatePath(`/practice/${slug}`);
+    return {
+      ok: true,
+      message: "校验通过，已重新入库",
+      warning: committed.ok
+        ? undefined
+        : `已入库但本地 git 提交失败：${committed.output}`,
+    };
+  } catch (err) {
+    if (err instanceof QuestionBankError) {
+      const failure = actionFailure(new AppError("VALIDATION", err.message));
+      return {
+        ok: false,
+        stage: "update",
+        message: failure.error.message,
+        error: failure.error,
+      };
+    }
+    const failure = actionFailure(err, "保存失败");
+    return {
+      ok: false,
+      stage: "update",
+      message: failure.error.message,
+      error: failure.error,
+    };
   }
 }
 
