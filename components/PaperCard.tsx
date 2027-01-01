@@ -150,6 +150,11 @@ export function PaperCard({
                   缺 {card.missingCount} 题
                 </span>
               )}
+              {showProgress && p.inProgressAttemptId && p.inProgressMode === "practice" && (
+                <span className="rounded border border-line px-1.5 py-0.5 text-muted">
+                  顺序练习
+                </span>
+              )}
               {showProgress && p.submittedCount > 0 && p.bestAccuracy !== null && (
                 <span className="rounded border border-brand/30 bg-brand/5 px-1.5 py-0.5 text-brand">
                   最高正确率 {p.bestAccuracy}%
@@ -171,33 +176,23 @@ export function PaperCard({
         </span>
       </Link>
 
-      {showProgress && (
+      {hasSubmitted && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-3.5 py-2 text-[11px] text-muted md:px-4">
-          {p.submittedCount === 0 && !p.inProgressAttemptId && <span>未开始</span>}
-          {p.inProgressAttemptId && (
-            <span className="rounded bg-brand-soft px-1.5 py-0.5 text-brand">
-              进行中{p.inProgressMode === "practice" ? " · 顺序练习" : ""}
-            </span>
-          )}
-          {hasSubmitted && (
-            <>
-              <Link
-                href={`/records/${card.id}`}
-                className="inline-flex items-center gap-1 text-muted hover:text-brand"
-              >
-                <Icon name="history" size={13} />
-                作答记录
-              </Link>
-              <Link
-                href={startHref}
-                prefetch={false}
-                className="inline-flex items-center gap-1 text-muted hover:text-brand"
-              >
-                <Icon name="rotate-ccw" size={13} />
-                重新答题
-              </Link>
-            </>
-          )}
+          <Link
+            href={`/records/${card.id}`}
+            className="inline-flex items-center gap-1 text-muted hover:text-brand"
+          >
+            <Icon name="history" size={13} />
+            作答记录
+          </Link>
+          <Link
+            href={startHref}
+            prefetch={false}
+            className="inline-flex items-center gap-1 text-muted hover:text-brand"
+          >
+            <Icon name="rotate-ccw" size={13} />
+            重新答题
+          </Link>
         </div>
       )}
     </article>
