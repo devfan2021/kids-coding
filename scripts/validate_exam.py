@@ -171,6 +171,24 @@ def validate_paper(doc, data_dir, json_path, report):
         report.error("paper.month", "$.paper.month", "月份必须在 1..12")
     if paper.get("questionCount") != len(questions):
         report.error("paper.questionCount", "$.paper.questionCount", "必须等于 questions 数组长度")
+    if "tags" in paper:
+        tags = paper["tags"]
+        if not isinstance(tags, list):
+            report.error("paper.tags.type", "$.paper.tags", "必须是字符串数组")
+        else:
+            seen_tags = set()
+            for idx, raw_tag in enumerate(tags):
+                tag_path = f"$.paper.tags[{idx}]"
+                if not isinstance(raw_tag, str):
+                    report.error("paper.tags.item", tag_path, "标签必须是字符串")
+                    continue
+                tag = raw_tag.strip()
+                if not tag:
+                    report.error("paper.tags.empty", tag_path, "标签不能为空")
+                elif tag in seen_tags:
+                    report.error("paper.tags.duplicate", tag_path, f"标签重复：{tag}")
+                else:
+                    seen_tags.add(tag)
 
     extraction = expect_dict(required(paper, "extraction", "$.paper", report), "$.paper.extraction", report)
     if extraction is not None:

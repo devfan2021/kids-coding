@@ -1,6 +1,6 @@
 # 真题 Word 结构化解析：实施与校验规范
 
-> 版本：1.5
+> 版本：1.6
 > 状态：一期执行标准，可交付外部模型独立执行
 > 参考实现：[import_exam.py](../scripts/import_exam.py)
 > 独立校验器：[validate_exam.py](../scripts/validate_exam.py)
@@ -35,7 +35,8 @@
 
 ```bash
 # 1) 解析到候选目录（不要直接写 data/）
-python3 scripts/import_exam.py "<file>" --out .import/run1
+#    --tags 可选：提供时写入 paper.tags（逗号分隔，自动去空白/去重）；不提供则输出不含 tags 字段
+python3 scripts/import_exam.py "<file>" --out .import/run1 [--tags "高频考点,含编程题"]
 
 # 2) 独立校验：结构 + 图片 + 完整性；有 fixture 时同时跑基线
 python3 scripts/validate_exam.py \
@@ -256,6 +257,7 @@ data/
     "passScore": 60,
     "source": "official",
     "status": "draft",
+    "tags": ["高频考点", "含编程题"],
     "sections": [],
     "questionCount": 35,
     "dropped": [],
@@ -274,6 +276,7 @@ data/
 | `level/year/month` | 从标题提取；无法可靠提取时必须报错或显式人工提供 |
 | `totalScore` | 卷面声明总分，不能用有效题分值反填 |
 | `questionCount` | 必须等于 `questions.length` |
+| `tags` | 可选；若提供必须是字符串数组，元素去空白后非空且不重复；允许空数组；不提供则不输出该字段。重新导入会覆盖目标 JSON，原卷已有标签时需带 `--tags` 或重新在后台补录 |
 | `sections[].count` | 卷面小节声明题量，不随实际解析数量篡改 |
 | `sections[].actualCount` | 按有效题重新统计 |
 | `sections[].scorePer` | 卷面每题分值 |

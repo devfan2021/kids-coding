@@ -1025,11 +1025,23 @@ def write_preview(doc, path, media_prefix):
         f.write(html)
 
 
+def parse_tags_arg(raw):
+    tags, seen = [], set()
+    for part in re.split(r"[,，]", raw or ""):
+        tag = part.strip()
+        if not tag or tag in seen:
+            continue
+        seen.add(tag)
+        tags.append(tag)
+    return tags
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("source")
     ap.add_argument("--out", default="data")
     ap.add_argument("--no-media", action="store_true")
+    ap.add_argument("--tags", default=None, help="可选试卷标签，逗号分隔，如 高频考点,含编程题")
     args = ap.parse_args()
 
     src = Source(args.source).load()
@@ -1046,6 +1058,8 @@ def main():
         paper, questions = parser.parse()
 
     paper = derive_meta(paper)
+    if args.tags is not None:
+        paper["tags"] = parse_tags_arg(args.tags)
     paper["sourceFile"] = os.path.basename(args.source)
     paper["parsedAt"] = datetime.now().isoformat(timespec="seconds")
     paper["dropped"] = dropped
@@ -1073,7 +1087,7 @@ def main():
     paper["extraction"] = {
         "format": "mhtml",
         "parser": "scripts/import_exam.py",
-        "parserVersion": "1.5",
+        "parserVersion": "1.6",
         "sourceSha256": src.sha256,
         "attachmentCount": len(src.images),
         "referencedImageCount": len(parser.media_plan),
