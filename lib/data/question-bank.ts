@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, sep } from "node:path";
+import { CONTEST_GROUPS, CONTEST_ROUNDS } from "../../config/modules";
 import { runCommand } from "./run-command";
 
 const ROOT = process.cwd();
@@ -71,6 +72,8 @@ export interface BankPaperMeta {
   roundCode: string;
   setCode: string;
   totalScore: number;
+  durationMin: number;
+  tags: string[];
   questionCount: number;
   expectedCount: number;
   completeness: string;
@@ -118,6 +121,8 @@ function metaOf(doc: BankPaper, source: BankSource, absPath: string): BankPaperM
     roundCode: String(p.roundCode ?? ""),
     setCode: String(p.setCode ?? ""),
     totalScore: Number(p.totalScore ?? 0),
+    durationMin: Number(p.durationMin ?? 0),
+    tags: Array.isArray(p.tags) ? p.tags.map((t) => String(t)) : [],
     questionCount: doc.questions.length,
     expectedCount: doc.questions.length + missing,
     completeness: p.completeness?.status ?? "unknown",
@@ -324,11 +329,11 @@ async function atomicWriteJson(absPath: string, doc: BankPaper): Promise<void> {
   await rename(tmp, absPath);
 }
 
-async function backupJson(absPath: string, slug: string): Promise<string> {
+async function backupJson(absPath: string, slug: string, prefix = "question"): Promise<string> {
   const dir = join(ROOT, "backups", "question-json");
   await mkdir(dir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
-  const dest = join(dir, `${slug}-${stamp}.json`);
+  const dest = join(dir, `${prefix}-${slug}-${stamp}.json`);
   const body = await readFile(absPath, "utf-8");
   await writeFile(dest, body, "utf-8");
   return dest;
@@ -387,6 +392,183 @@ export async function restoreQuestionBackup(slug: string, backupPath: string): P
   await rename(tmp, record.absPath);
 }
 
+export interface PaperBasicPatchInput {
+  title?: string;
+  tags?: string[];
+  year?: number;
+  month?: number;
+  groupCode?: string;
+  roundCode?: string;
+  setCode?: string;
+  durationMin?: number;
+}
+
+export interface UpdatePaperBasicResult {
+  meta: BankPaperMeta;
+  doc: BankPaper;
+  backupPath: string;
+  relPath: string;
+  changed: boolean;
+}
+
+const CONTEST_GROUP_CODES = new Set<string>(CONTEST_GROUPS.map((g) => g.code));
+const CONTEST_ROUND_CODES = new Set<string>(CONTEST_ROUNDS.map((r) => r.code));
+
+function normalizePaperBasic(
+  existing: BankPaper["paper"],
+  patch: PaperBasicPatchInput,
+  meta: BankPaperMeta,
+  paperKind: "real" | "drill" | "mock",
+): { next: BankPaper["paper"]; changed: boolean } {
+  const isContest = meta.moduleCode === "contest";
+  if (
+    !isContest &&
+    (patch.tags !== undefined ||
+      patch.groupCode !== undefined ||
+      patch.roundCode !== undefined ||
+      patch.setCode !== undefined)
+  ) {
+    throw new QuestionBankError("考级卷不支持修改标签 / 组别 / 赛程 / 套数");
+  }
+
+  const next: BankPaper["paper"] = { ...existing };
+
+  if (patch.title !== undefined) {
+    if (typeof patch.title !== "string") throw new QuestionBankError("标题必须是字符串");
+    const title = patch.title.trim();
+    if (!title) throw new QuestionBankError("标题不能为空");
+    next.title = title;
+  }
+
+  if (patch.tags !== undefined) {
+    if (!Array.isArray(patch.tags)) throw new QuestionBankError("标签必须是字符串数组");
+    const seen = new Set<string>();
+    const cleaned: string[] = [];
+    for (const raw of patch.tags) {
+      if (typeof raw !== "string") throw new QuestionBankError("标签只能包含字符串");
+      const tag = raw.trim();
+      if (!tag) throw new QuestionBankError("标签不能包含空内容");
+      if (seen.has(tag)) throw new QuestionBankError(`标签重复：${tag}`);
+      seen.add(tag);
+      cleaned.push(tag);
+    }
+    if ((paperKind === "drill" || paperKind === "mock") && cleaned.length === 0) {
+      throw new QuestionBankError("刷题集 / 模拟卷至少需要保留 1 个标签");
+    }
+    next.tags = cleaned;
+  }
+
+  if (patch.year !== undefined) {
+    if (!Number.isInteger(patch.year) || patch.year < 0) {
+      throw new QuestionBankError("年份必须是非负整数");
+    }
+    if (meta.moduleCode === "exam" || paperKind !== "drill") {
+      if (patch.year <= 0) throw new QuestionBankError("年份必须是正整数");
+    }
+    next.year = patch.year;
+  }
+
+  if (patch.month !== undefined) {
+    if (!Number.isInteger(patch.month)) throw new QuestionBankError("月份必须是整数");
+    if (isContest) {
+      if (patch.month < 0 || patch.month > 12) {
+        throw new QuestionBankError("月份必须在 0–12 之间");
+      }
+    } else if (patch.month < 1 || patch.month > 12) {
+      throw new QuestionBankError("月份必须在 1–12 之间");
+    }
+    next.month = patch.month;
+  }
+
+  if (patch.groupCode !== undefined) {
+    if (typeof patch.groupCode !== "string") throw new QuestionBankError("组别必须是字符串");
+    const group = patch.groupCode.trim();
+    if (group && !CONTEST_GROUP_CODES.has(group)) {
+      throw new QuestionBankError(`组别取值非法：${group}`);
+    }
+    if ((paperKind === "real" || paperKind === "mock") && !group) {
+      throw new QuestionBankError("真题 / 模拟卷必须选择组别");
+    }
+    next.groupCode = group;
+  }
+
+  if (patch.roundCode !== undefined) {
+    if (typeof patch.roundCode !== "string") throw new QuestionBankError("赛程必须是字符串");
+    const round = patch.roundCode.trim();
+    if (round && !CONTEST_ROUND_CODES.has(round)) {
+      throw new QuestionBankError(`赛程取值非法：${round}`);
+    }
+    if (paperKind === "real" && !round) throw new QuestionBankError("真题必须选择赛程");
+    next.roundCode = round;
+  }
+
+  if (patch.setCode !== undefined) {
+    if (typeof patch.setCode !== "string") throw new QuestionBankError("套数必须是字符串");
+    next.setCode = patch.setCode.trim();
+  }
+
+  if (patch.durationMin !== undefined) {
+    if (!Number.isInteger(patch.durationMin) || patch.durationMin <= 0) {
+      throw new QuestionBankError("考试时长必须是正整数");
+    }
+    next.durationMin = patch.durationMin;
+  }
+
+  const keys: (keyof PaperBasicPatchInput)[] = [
+    "title",
+    "tags",
+    "year",
+    "month",
+    "groupCode",
+    "roundCode",
+    "setCode",
+    "durationMin",
+  ];
+  const changed = keys.some(
+    (key) =>
+      patch[key] !== undefined &&
+      JSON.stringify(next[key] ?? "") !== JSON.stringify(existing[key] ?? ""),
+  );
+  return { next, changed };
+}
+
+/** 写回试卷基本信息（原子写 + 写入前备份）；白名单字段以外的内容不在此修改 */
+export async function updatePaperBasic(
+  slug: string,
+  patch: PaperBasicPatchInput,
+): Promise<UpdatePaperBasicResult> {
+  if (!SLUG_RE.test(slug)) throw new QuestionBankError("非法试卷标识");
+  const record = await getBankPaper(slug);
+  if (!record) throw new QuestionBankError("试卷不存在");
+
+  const { next, changed } = normalizePaperBasic(
+    record.doc.paper,
+    patch,
+    record.meta,
+    record.meta.paperKind,
+  );
+  if (!changed) {
+    return {
+      meta: record.meta,
+      doc: record.doc,
+      backupPath: "",
+      relPath: record.meta.relPath,
+      changed: false,
+    };
+  }
+
+  const backupPath = await backupJson(record.absPath, slug, "paper");
+  const nextDoc: BankPaper = { ...record.doc, paper: next };
+  await atomicWriteJson(record.absPath, nextDoc);
+  return {
+    meta: metaOf(nextDoc, { dir: "", moduleCode: record.meta.moduleCode, paperKind: record.meta.paperKind }, record.absPath),
+    doc: nextDoc,
+    backupPath,
+    relPath: record.meta.relPath,
+    changed: true,
+  };
+}
+
 export interface CommandOutcome {
   ok: boolean;
   output: string;
@@ -437,6 +619,34 @@ export async function commitQuestionChange(
   const commit = await runCommand(
     "git",
     ["commit", "-m", `fix(question): 修正 ${slug} 第 ${no} 题`],
+    { cwd: ROOT },
+  );
+  const output = [commit.stdout, commit.stderr].filter(Boolean).join("\n").trim();
+  if (commit.code === 0) return { ok: true, output };
+  if (
+    output.includes("nothing to commit") ||
+    output.includes("no changes added to commit") ||
+    output.includes("无文件要提交")
+  ) {
+    return { ok: true, output: "内容无变化，无需提交" };
+  }
+  return { ok: false, output: output || "git commit 失败" };
+}
+
+/** 试卷基本信息入库成功后自动本地 commit */
+export async function commitPaperChange(relPath: string, slug: string): Promise<CommandOutcome> {
+  const unstaged = await runCommand("git", ["diff", "--quiet", "--", relPath], { cwd: ROOT });
+  const staged = await runCommand("git", ["diff", "--cached", "--quiet", "--", relPath], { cwd: ROOT });
+  if (unstaged.code === 0 && staged.code === 0) {
+    return { ok: true, output: "内容无变化，无需提交" };
+  }
+  const add = await runCommand("git", ["add", "--", relPath], { cwd: ROOT });
+  if (add.code !== 0) {
+    return { ok: false, output: (add.stderr || add.stdout || "git add 失败").trim() };
+  }
+  const commit = await runCommand(
+    "git",
+    ["commit", "-m", `fix(paper): 更新 ${slug} 基本信息`],
     { cwd: ROOT },
   );
   const output = [commit.stdout, commit.stderr].filter(Boolean).join("\n").trim();
