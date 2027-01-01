@@ -16,7 +16,8 @@ export interface HardwareWeek {
   minutes: number;
   devices: string[];
   wiring: string;
-  code: string[];
+  /** 图形化积木步骤：按顺序拖出来即可，不写代码 */
+  blocks: string[];
   verify: string;
   pitfall: string;
 }

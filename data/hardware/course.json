@@ -1,246 +1,209 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "ESP32 硬件自学课",
-  "summary": "用家里已有的 ESP32-S3 起步，先让板子亮起来，再让它看见世界，最后让它动起来。每周一次、90 分钟，每次只交付一个能亲眼验证的结论。",
-  "board": "ESP32-S3",
-  "environment": ["MicroPython 固件", "Thonny 编辑器", "面包板 + 杜邦线"],
+  "summary": "二年级、只会图形化也能做。全程拖积木不写代码，每周一次 45–60 分钟，每次只做成一件看得见的小事：灯亮了、响了、车动了。",
+  "board": "ESP32",
+  "environment": ["Mixly 或 Mind+（图形化）", "ESP32 开发板模式", "面包板 + 杜邦线"],
   "kit": {
     "owned": [
-      { "name": "ESP32-S3 核心开发板", "note": "主力板，套件自带面包板与杜邦线，本期所有课程都用它" },
-      { "name": "ESP32 38Pin 扩展板", "note": "纯底板，需插入 38pin 模块才可用；本期先收起，讲多设备时再用" },
-      { "name": "ESP8266 串口模块", "note": "内存小，留作第二节点，做“两台设备通信”时出场" },
-      { "name": "传感器、面包板、连接线", "note": "光敏、温湿度、超声波等，按周按需取用" }
+      { "name": "ESP32 开发板", "note": "套件自带面包板与杜邦线，本期所有课程都用它" },
+      { "name": "传感器、面包板、连接线", "note": "光敏、按键、超声波等，按周按需取用" },
+      { "name": "ESP32 38Pin 扩展板、ESP8266 模块", "note": "本期先收起，讲“两块板互相说话”时再出场" }
     ],
     "todo": [
-      { "name": "TB6612 电机驱动板", "price": "约 10 元", "reason": "H 桥原理全靠它，这是课程小车拆开后的样子" },
-      { "name": "TT 减速电机 + 轮子 ×2", "price": "约 15 元", "reason": "带码盘更好，为以后讲测速留余地" },
-      { "name": "亚克力双层底盘 + 铜柱", "price": "约 15 元", "reason": "双层才放得下驱动板与电池" },
-      { "name": "4 节 AA 电池盒", "price": "约 5 元", "reason": "电机必须独立供电；不要用 18650，需要专用充电器与保护板" }
+      { "name": "L298N 电机驱动板", "price": "约 8 元", "reason": "图形化里积木最全，拖两块就能让轮子转" },
+      { "name": "TT 减速电机 + 轮子 ×2", "price": "约 15 元", "reason": "小车跑起来的前提" },
+      { "name": "小车底盘 + 铜柱", "price": "约 15 元", "reason": "把电机、驱动板、电池固定在一起" },
+      { "name": "4 节 AA 电池盒", "price": "约 5 元", "reason": "电机要自己供电；不要用 18650，需要专用充电器" }
     ]
   },
   "rules": [
-    "只开一块板：三块同时上会让孩子分不清哪块在跑程序，其余两块收进盒子",
-    "引脚输出是 3.3V，不是 5V：接 5V 继电器或老模块要加电平转换",
-    "模拟输入用 ADC1：S3 上是 GPIO1–10；开 Wi-Fi 后 ADC2 会失效",
-    "电机单独供电并共地：USB 带不动电机，一启动就掉压重启，最容易被误判成板子坏了"
+    "只拖积木，不写代码：这一阶段的目标是“我让它动”，不是“我会编程”",
+    "每次只做一件事：灯、响、动，做完就收，不要一次讲三个新东西",
+    "接线由家长先插好、孩子检查：正负极接反会烧模块，先讲清楚哪根是电源",
+    "引脚电压是 3.3V，不是 5V：接继电器这类 5V 模块要家长确认"
   ],
   "stages": [
     {
       "id": "boot",
-      "name": "一、把板子点亮",
-      "goal": "确认工具链可用，理解“代码 → 电平 → 灯亮”这条链路",
+      "name": "一、先让板子听我的",
+      "goal": "把积木和真实世界连起来：我拖一块，灯就变",
       "weeks": [
         {
           "no": 1,
-          "title": "烧固件、连 REPL、点灯",
-          "minutes": 90,
-          "devices": ["ESP32-S3", "LED + 220Ω 电阻", "面包板"],
+          "title": "让灯一闪一闪",
+          "minutes": 45,
+          "devices": ["ESP32", "LED + 220Ω 电阻", "面包板"],
           "wiring": "LED 长脚接 GPIO4，短脚经 220Ω 接地",
-          "code": [
-            "from machine import Pin",
-            "from time import sleep",
-            "",
-            "led = Pin(4, Pin.OUT)",
-            "while True:",
-            "    led.value(1)",
-            "    sleep(0.5)",
-            "    led.value(0)",
-            "    sleep(0.5)"
+          "blocks": [
+            "拖「当 Arduino 启动」作为开头",
+            "拖「数字输出 管脚 4 设为 高」",
+            "拖「延时 500 毫秒」",
+            "再拖「设为 低」和「延时 500 毫秒」",
+            "把这些积木整个放进「重复执行」里"
           ],
-          "verify": "Thonny 里敲 print(1+1) 回 2，灯每秒闪一次",
-          "pitfall": "S3 固件变体要选对：板子背面有 N16R8 这类丝印就选带 SPIRAM 的版本；两个 Type-C 口要确认烧录与 REPL 走同一个"
+          "verify": "灯自己一闪一闪；把 500 改成 100，看它闪得更快",
+          "pitfall": "灯不亮先看长短脚：长脚是正极，接错不会坏但不会亮"
         },
         {
           "no": 2,
-          "title": "按键输入与上拉",
-          "minutes": 90,
-          "devices": ["按键", "LED", "面包板"],
+          "title": "按一下才亮",
+          "minutes": 45,
+          "devices": ["按键", "LED"],
           "wiring": "按键一端接 GPIO5，另一端接地；LED 同第 1 周",
-          "code": [
-            "from machine import Pin",
-            "",
-            "btn = Pin(5, Pin.IN, Pin.PULL_UP)",
-            "led = Pin(4, Pin.OUT)",
-            "",
-            "while True:",
-            "    led.value(0 if btn.value() == 0 else 1)"
+          "blocks": [
+            "拖「如果…那么」放进「重复执行」",
+            "条件用「数字输入 管脚 5」",
+            "如果等于 0，就让管脚 4 输出 高，否则输出 低"
           ],
-          "verify": "按下灯灭、松开灯亮；把 PULL_UP 去掉后观察读数乱跳",
-          "pitfall": "按键抖动会让孩子以为程序写错了，先用“按住才亮”避开，讲到循环时再补去抖"
+          "verify": "按住灯亮、松开灯灭；问孩子“为什么按下去是 0 而不是 1”",
+          "pitfall": "接反了会一直是某个状态，让孩子自己拔下来换个方向试试"
         }
       ]
     },
     {
       "id": "sense",
-      "name": "二、让它看见世界",
-      "goal": "掌握模拟量、设备通信与时序三类输入，最后把数据送出板子",
+      "name": "二、让板子看见外面",
+      "goal": "认识“输入”：光有多亮、前面有多远，都能变成积木里的数字",
       "weeks": [
         {
           "no": 3,
-          "title": "模拟量：光敏与阈值",
-          "minutes": 90,
+          "title": "天黑自动亮灯",
+          "minutes": 60,
           "devices": ["光敏模块（AO）", "LED"],
-          "wiring": "光敏 AO 接 GPIO1（ADC1），VCC 接 3V3，GND 共地",
-          "code": [
-            "from machine import ADC, Pin",
-            "",
-            "light = ADC(Pin(1))",
-            "light.atten(ADC.ATTN_11DB)",
-            "",
-            "while True:",
-            "    print(light.read())"
+          "wiring": "光敏 AO 接 GPIO1，VCC 接 3V3，GND 共地",
+          "blocks": [
+            "拖「串口打印」+「模拟输入 管脚 1」，先只看数字",
+            "用手挡住传感器，观察数字怎么变",
+            "加「如果 模拟输入 < 800 那么 灯亮」",
+            "把 800 换成自己测到的中间值"
           ],
-          "verify": "手挡住传感器数值明显变化；设阈值后暗处自动亮灯",
-          "pitfall": "必须用 ADC1（GPIO1–10）：接了 ADC2 的脚，一旦开 Wi-Fi 读数就废了"
+          "verify": "手一挡灯就亮，松开就灭；孩子能说出“数字小代表暗”",
+          "pitfall": "阈值不要抄，让孩子自己挡住和不挡各读一次，取中间那个数"
         },
         {
           "no": 4,
-          "title": "I2C：OLED 显示温湿度",
-          "minutes": 90,
-          "devices": ["OLED（I2C）", "温湿度模块"],
-          "wiring": "SDA 接 GPIO8，SCL 接 GPIO9，VCC 3V3，GND 共地",
-          "code": [
-            "from machine import I2C, Pin",
-            "",
-            "i2c = I2C(0, scl=Pin(9), sda=Pin(8), freq=400000)",
-            "print(i2c.scan())",
-            "# 返回 [60] 说明 OLED 地址是 0x3C"
+          "title": "前面有东西会叫",
+          "minutes": 60,
+          "devices": ["HC-SR04 超声波", "蜂鸣器"],
+          "wiring": "Trig 接 GPIO6，Echo 接 GPIO7，VCC 接 5V，GND 共地",
+          "blocks": [
+            "用「超声波测距」积木读距离，串口打印出来",
+            "拿尺子量 10cm、30cm，对照屏幕上的数字",
+            "加「如果 距离 < 20 那么 蜂鸣器响」"
           ],
-          "verify": "scan() 能扫到地址，屏幕上看到实时温湿度",
-          "pitfall": "先 scan 再写显示代码：扫不到地址多半是 SDA/SCL 接反或没共地"
+          "verify": "手靠近就叫；孩子能说出屏幕数字和尺子读数差不多",
+          "pitfall": "蜂鸣器分有源无源，无源的只给高低电平不会响，换有源的更省事"
         },
         {
           "no": 5,
-          "title": "时序：超声波测距与蜂鸣器",
-          "minutes": 90,
-          "devices": ["HC-SR04 超声波", "蜂鸣器"],
-          "wiring": "Trig 接 GPIO6，Echo 接 GPIO7，VCC 5V，GND 与板子共地",
-          "code": [
-            "from machine import Pin, time_pulse_us",
-            "from time import sleep_us, sleep",
-            "",
-            "trig = Pin(6, Pin.OUT)",
-            "echo = Pin(7, Pin.IN)",
-            "",
-            "trig.value(1); sleep_us(10); trig.value(0)",
-            "cm = time_pulse_us(echo, 1) / 58",
-            "print(round(cm, 1), 'cm')"
+          "title": "会呼吸的灯",
+          "minutes": 45,
+          "devices": ["LED"],
+          "wiring": "沿用第 1 周，管脚 4",
+          "blocks": [
+            "用「模拟输出 管脚 4」代替「数字输出」",
+            "数值从 0 开始，每次加 5，到 255 再往回减",
+            "放进「重复执行」，用变量记录当前亮度"
           ],
-          "verify": "手在 20cm 处报警；把测距结果和卷尺读数对比，说明误差来源",
-          "pitfall": "Echo 用 5V 输出，直连 3.3V 引脚有风险，加两个电阻分压更稳妥"
-        },
-        {
-          "no": 6,
-          "title": "Wi-Fi：把数据送到手机上",
-          "minutes": 90,
-          "devices": ["ESP32-S3 自带 Wi-Fi", "手机"],
-          "wiring": "无需接线，只需与手机在同一 Wi-Fi 下",
-          "code": [
-            "import network, socket",
-            "",
-            "sta = network.WLAN(network.STA_IF)",
-            "sta.active(True)",
-            "sta.connect('你的WiFi', '密码')",
-            "print(sta.ifconfig())  # 拿到 IP",
-            "",
-            "# 板子起一个网页，手机访问这个 IP 就能看数据"
-          ],
-          "verify": "手机浏览器打开板子 IP，看到实时传感器数值",
-          "pitfall": "这是 ESP32 相对 micro:bit 最大的教学价值，别赶进度，让孩子自己拿手机刷新看到数字跳动"
+          "verify": "灯慢慢变亮再慢慢变暗，像呼吸一样",
+          "pitfall": "这一步是后面调车速的伏笔：亮度的 0–255 就是速度的 0–255"
         }
       ]
     },
     {
       "id": "move",
-      "name": "三、让它动起来",
-      "goal": "从“电机为什么转”讲到“车为什么会拐弯”，把前两阶段的输入输出合起来",
+      "name": "三、让它跑起来",
+      "goal": "从“轮子为什么转”到“车会拐弯、会躲开墙”，把前两阶段的输入输出合起来",
       "weeks": [
         {
+          "no": 6,
+          "title": "电池直接接电机",
+          "minutes": 45,
+          "devices": ["TT 电机", "电池盒"],
+          "wiring": "电机两根线直接接电池盒，不经过开发板",
+          "blocks": ["本周不拖积木，只做实验：接上、换方向、看轮子"],
+          "verify": "孩子自己说出“两根线换一下，轮子就反着转”",
+          "pitfall": "这一周是为了让他明白“为什么中间要加一块驱动板”，别急着接板子"
+        },
+        {
           "no": 7,
-          "title": "电机为什么会转",
-          "minutes": 90,
-          "devices": ["TT 电机 ×2", "电池盒"],
-          "wiring": "电机两根线直接接电池盒（不经过开发板），试正反接",
-          "code": ["# 本周不写代码，只做实验", "# 记录：反接线之后轮子转向变了"],
-          "verify": "孩子自己说出“电机两根线反接就反转”，并解释为什么不能直接接开发板引脚",
-          "pitfall": "电流不够会烧引脚，这一周先把“为什么需要驱动板”问明白，再进下一周"
+          "title": "用车把轮子转起来",
+          "minutes": 60,
+          "devices": ["L298N 驱动板", "TT 电机 ×2", "底盘"],
+          "wiring": "IN1 GPIO12、IN2 GPIO13、IN3 GPIO14、IN4 GPIO15；驱动板电源接电池",
+          "blocks": [
+            "拖「电机」类积木，选左电机、正转",
+            "两个电机都正转，看车往前跑",
+            "一个正转一个反转，看车原地打转"
+          ],
+          "verify": "车能往前走，也能原地转圈",
+          "pitfall": "所有 GND 必须共地；车轮装反了车会倒着跑，让孩子自己发现"
         },
         {
           "no": 8,
-          "title": "H 桥与 PWM 调速",
-          "minutes": 90,
-          "devices": ["TB6612 驱动板", "TT 电机 ×2", "底盘"],
-          "wiring": "PWMA GPIO11，AIN1 GPIO12，AIN2 GPIO13；PWMB GPIO14，BIN1 GPIO15，BIN2 GPIO16",
-          "code": [
-            "from machine import Pin, PWM",
-            "",
-            "pwm = PWM(Pin(11), freq=1000, duty_u16=30000)",
-            "ain1 = Pin(12, Pin.OUT)",
-            "ain2 = Pin(13, Pin.OUT)",
-            "ain1.value(1); ain2.value(0)  # 一个方向"
+          "title": "做四个自己的积木",
+          "minutes": 60,
+          "devices": ["整车"],
+          "wiring": "沿用第 7 周",
+          "blocks": [
+            "用「定义积木」分别做「前进」「后退」「左转」「右转」",
+            "每个积木里只放电机积木",
+            "主程序里依次调用，让车走一个正方形"
           ],
-          "verify": "duty 从 10000 调到 50000，轮速肉眼可见变化；交换 AIN1/AIN2 转向反转",
-          "pitfall": "TB6612 的 VM 接电池、VCC 接 3V3，两者别接反；所有 GND 必须共地"
+          "verify": "车走完一个正方形回到出发点附近",
+          "pitfall": "走不直很正常，两个电机转速不可能完全一样，这正是后面“校准”的话题"
         },
         {
           "no": 9,
-          "title": "封装动作：前进、后退、转弯",
-          "minutes": 90,
+          "title": "慢一点、快一点",
+          "minutes": 45,
           "devices": ["整车"],
-          "wiring": "沿用第 8 周",
-          "code": [
-            "def forward(speed=30000):",
-            "    pwm_a.duty_u16(speed); pwm_b.duty_u16(speed)",
-            "    ain1.value(1); ain2.value(0)",
-            "    bin1.value(1); bin2.value(0)",
-            "",
-            "def turn_left(speed=30000):",
-            "    pwm_a.duty_u16(0); pwm_b.duty_u16(speed)"
+          "wiring": "沿用第 7 周",
+          "blocks": [
+            "把电机积木的速度改成 100、150、255 各试一次",
+            "用第 5 周的呼吸灯思路，让车“慢慢加速”"
           ],
-          "verify": "用 forward() / turn_left() 走出一个正方形",
-          "pitfall": "两个电机转速永远不完全一样，走直线会偏，这正是“校准”概念的入口"
+          "verify": "能说出“255 最快、0 不动”，并让车用两种速度走同一段距离",
+          "pitfall": "速度太小电机会只响不转，这是正常现象，正好用来讲“启动电流”"
         },
         {
           "no": 10,
-          "title": "红外循迹",
-          "minutes": 90,
+          "title": "跟着黑线走",
+          "minutes": 60,
           "devices": ["红外循迹模块 ×2"],
-          "wiring": "左 GPIO17，右 GPIO18；数字输出，黑线返回不同电平",
-          "code": [
-            "left = Pin(17, Pin.IN)",
-            "right = Pin(18, Pin.IN)",
-            "",
-            "if left.value() == 0 and right.value() == 1:",
-            "    turn_left()",
-            "elif left.value() == 1 and right.value() == 0:",
-            "    turn_right()"
+          "wiring": "左 GPIO17，右 GPIO18",
+          "blocks": [
+            "先串口打印两路数字，在黑线和白纸上各看一次",
+            "加两个「如果」：左边偏了就左转，右边偏了就右转",
+            "两边都在线上就直行"
           ],
-          "verify": "车能沿黑线跑完一个圆；故意把传感器抬高看失效",
-          "pitfall": "黑白反射率差是原理，先用 print 把两路电平打出来看，再写判断"
+          "verify": "车能沿黑线跑完一圈",
+          "pitfall": "传感器离地太高就分不清黑白，先调高度再改积木"
         },
         {
           "no": 11,
-          "title": "超声波避障",
-          "minutes": 90,
+          "title": "看到墙就拐弯",
+          "minutes": 60,
           "devices": ["HC-SR04", "整车"],
-          "wiring": "在第 5 周基础上把超声波装到车头",
-          "code": [
-            "cm = measure()",
-            "if cm < 20:",
-            "    back(); turn_right(); "
+          "wiring": "把第 4 周的超声波装到车头",
+          "blocks": [
+            "把第 4 周的距离积木搬进主循环",
+            "如果距离 < 20：后退一下，再右转",
+            "否则继续前进"
           ],
-          "verify": "车在墙前 20cm 停下并转向，能绕过一个障碍",
-          "pitfall": "测距函数要放进主循环，sleep 别写太久，否则反应迟钝"
+          "verify": "车在墙前停下并绕开，能连续躲过两个障碍",
+          "pitfall": "转弯时间太短会转不过去，让孩子自己调那个延时"
         },
         {
           "no": 12,
-          "title": "综合与复盘",
-          "minutes": 90,
-          "devices": ["整车", "手机"],
+          "title": "给爸爸妈妈演示",
+          "minutes": 60,
+          "devices": ["整车"],
           "wiring": "沿用前几周",
-          "code": ["# 循迹 + 避障 + 上报速度，把三个阶段串起来"],
-          "verify": "录一段完整跑圈视频，孩子能讲清每一步用到了哪个器件、哪几行代码",
-          "pitfall": "这周的产出是“能讲明白”，不是“跑得更快”；讲不清就回看对应那一周"
+          "blocks": ["把循迹和避障拼在一起，录一段跑圈视频"],
+          "verify": "孩子能指着车讲清楚：哪个是传感器、哪个是驱动板、哪块积木让它转弯",
+          "pitfall": "这周的成果是“能讲明白”，不是“跑得更快”；讲不清就回看对应那一周"
         }
       ]
     }

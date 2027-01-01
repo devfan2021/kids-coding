@@ -149,9 +149,24 @@ export default async function HardwarePage() {
                   {week.wiring}
                 </p>
 
-                <pre className="mt-2 overflow-x-auto rounded-lg border border-line bg-slate-900 px-3 py-2 font-mono text-[12px] leading-6 text-slate-100">
-                  {week.code.join("\n")}
-                </pre>
+                {week.blocks.length > 0 && (
+                  <div className="mt-2 rounded-lg bg-page px-3 py-2">
+                    <p className="text-xs leading-5">
+                      <span className="text-ink">积木步骤：</span>
+                      <span className="text-muted">按顺序拖，拖完就能看到动作</span>
+                    </p>
+                    <ol className="mt-1 space-y-1">
+                      {week.blocks.map((block, index) => (
+                        <li key={block} className="flex gap-1.5 text-xs leading-5 text-ink">
+                          <span className="mt-px shrink-0 text-[11px] text-muted">
+                            {index + 1}.
+                          </span>
+                          <span>{block}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
 
                 <p className="mt-2 flex gap-1.5 text-xs leading-5">
                   <Icon name="check-circle" size={13} className="mt-1 shrink-0 text-emerald-600" />
