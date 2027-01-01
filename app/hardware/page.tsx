@@ -2,6 +2,8 @@ import Link from "next/link";
 import { hardwareRepository } from "@/lib/data";
 import { estimateTodoBudget, weekCount } from "@/lib/domain/hardware-course";
 import { Icon } from "@/components/Icon";
+import { HardwareDiagram } from "@/components/hardware/HardwareDiagram";
+import { BlockDemo } from "@/components/hardware/BlockDemo";
 
 export const dynamic = "force-dynamic";
 
@@ -144,12 +146,43 @@ export default async function HardwarePage() {
                   ))}
                 </div>
 
+                {week.goal && (
+                  <p className="mt-2 rounded-lg bg-brand-soft/60 px-2.5 py-2 text-xs leading-5">
+                    <span className="font-medium text-brand">本周目标：</span>
+                    <span className="text-ink">{week.goal}</span>
+                  </p>
+                )}
+
                 <p className="mt-2 text-xs leading-5 text-muted">
                   <span className="text-ink">接线：</span>
                   {week.wiring}
                 </p>
 
-                {week.blocks.length > 0 && (
+                {week.demo && <HardwareDiagram kind={week.demo} />}
+                {week.demo && <BlockDemo kind={week.demo} />}
+
+                {week.lesson && week.lesson.length > 0 && (
+                  <div className="mt-2 rounded-lg bg-page px-3 py-2">
+                    <p className="text-xs leading-5">
+                      <span className="text-ink">一步一步怎么做：</span>
+                    </p>
+                    <ol className="mt-1 space-y-1.5">
+                      {week.lesson.map((step, index) => (
+                        <li key={step.title} className="flex gap-1.5 text-xs leading-5">
+                          <span className="mt-px shrink-0 text-[11px] text-muted">
+                            {index + 1}.
+                          </span>
+                          <span>
+                            <span className="font-medium text-ink">{step.title}：</span>
+                            <span className="text-muted">{step.text}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+
+                {!week.demo && week.blocks.length > 0 && (
                   <div className="mt-2 rounded-lg bg-page px-3 py-2">
                     <p className="text-xs leading-5">
                       <span className="text-ink">积木步骤：</span>
@@ -183,6 +216,25 @@ export default async function HardwarePage() {
                     {week.pitfall}
                   </span>
                 </p>
+
+                {week.ask && week.ask.length > 0 && (
+                  <div className="mt-2 rounded-lg border border-line bg-white px-2.5 py-2">
+                    <p className="flex items-center gap-1 text-[11px] font-medium text-ink">
+                      <Icon name="lightbulb" size={13} className="text-warn" />
+                      收工前问孩子 {week.ask.length} 个问题
+                    </p>
+                    <ul className="mt-1 space-y-0.5">
+                      {week.ask.map((question) => (
+                        <li key={question} className="flex gap-1.5 text-[11px] leading-5 text-muted">
+                          <span className="text-warn" aria-hidden>
+                            ·
+                          </span>
+                          <span>{question}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -190,7 +242,7 @@ export default async function HardwarePage() {
       ))}
 
       <p className="mt-6 rounded-xl border border-line bg-white p-4 text-[11px] leading-5 text-muted">
-        每周只做一件事：写完、跑通、让孩子自己说出这周验证了什么结论。讲不清就回看对应那一周，不要往前赶。
+        每周只做一件事：拖完、跑通、让孩子自己说出这周验证了什么结论。讲不清就回看对应那一周，不要往前赶。
       </p>
     </main>
   );
