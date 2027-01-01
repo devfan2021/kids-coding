@@ -33,6 +33,8 @@ export interface HardwareWeek {
   lesson?: HardwareLessonStep[];
   /** 可选：复盘时问孩子的问题 */
   ask?: string[];
+  /** 可选：给家长的术语对照（GPIO / 单位等），正文用孩子的说法，术语收在这里 */
+  parentNotes?: string[];
   /** 可选：图解 + 动画演示；有 demo 的周不再重复渲染 blocks 列表 */
   demo?: HardwareDemoKind;
   verify: string;

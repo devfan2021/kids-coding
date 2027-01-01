@@ -145,6 +145,23 @@ export default async function HardwareWeekPage({
           </span>
         </p>
 
+        {week.parentNotes && week.parentNotes.length > 0 && (
+          <div className="mt-2 rounded-lg border border-line bg-page px-2.5 py-2">
+            <p className="flex items-center gap-1 text-[11px] font-medium text-ink">
+              <Icon name="shield" size={13} className="text-muted" />
+              家长参考（术语对照）
+            </p>
+            <ul className="mt-1 space-y-0.5">
+              {week.parentNotes.map((note) => (
+                <li key={note} className="flex gap-1.5 text-[11px] leading-5 text-muted">
+                  <span aria-hidden>·</span>
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {week.ask && week.ask.length > 0 && (
           <div className="mt-2 rounded-lg border border-line bg-white px-2.5 py-2">
             <p className="flex items-center gap-1 text-[11px] font-medium text-ink">

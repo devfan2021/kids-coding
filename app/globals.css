@@ -86,3 +86,37 @@ a {
     text-decoration: none !important;
   }
 }
+
+/* 硬件课接线示意图：电流沿导线流动 + 灯珠发光，用来说明「电在跑」 */
+.current-flow {
+  stroke-dasharray: 9 7;
+  animation: current-flow 1.1s linear infinite;
+}
+
+@keyframes current-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.led-glow {
+  animation: led-glow 1.4s ease-in-out infinite;
+}
+
+@keyframes led-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .current-flow,
+  .led-glow {
+    animation: none;
+  }
+}
+
