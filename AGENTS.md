@@ -14,7 +14,7 @@
 | 辅助脚本 | Python 3.8+ 标准库，负责真题解析与题库校验 |
 | 数据链路 | 官方真题 `.doc`（实为 MHTML）→ 结构化 JSON + 独立图片 → 独立校验 → 幂等入库 |
 | 部署形态 | nginx 子路径反代 → Node 常驻进程（pm2）→ SQLite |
-| 已上线 | 选考试、真题列表、答题（答题卡/计时/续答）、成绩解析、错题本与重练、收藏、练习记录、Scratch/Python 在线编程与代码存档、PWA、信息素养、家长规划、设置（清理记录/备份/题目纠错入库） |
+| 已上线 | 选考试、真题列表、答题（答题卡/计时/续答）、成绩解析、错题本与重练、收藏、练习记录、Scratch/Python 在线编程与代码存档、PWA、信息素养、家长规划、设置（清理记录/备份/试卷基本信息与题目内容维护） |
 | 部署与迁移 | [deploy/README.md](deploy/README.md)：定制项清单、首次部署、数据迁移、备份恢复 |
 
 ---
@@ -123,7 +123,7 @@ python3 scripts/backup_sqlite.py --source prisma/dev.db --dest backups/dev-xxx.d
 - **信息素养练习入口**：分为「刷题」组（真题练习 / 刷题 / 模拟题）与「赛事资料」组（赛事说明 / 规则解读视频 / 官方文件）；`paperKind` 区分 real / drill / mock，`Paper.tags` 持久化整套标签；`data/contest/papers` 现有 9 套真题，`drill/` 现有 9 套 2024 复赛集训刷题集，`mock/` 现有 5 套 2026 小高组挑战题模拟卷；2025 小低组初赛真卷待补资料（`data/contest/pending.json`），导入契约见 `docs/contest-practice-design.md`、`docs/contest-import-spec.md`
 - **家长规划**：首页右上角「家长入口」进入 `/parent` 总览与 `/parent/plans/[slug]`；首期只读展示 2027 信息素养备赛规划（`contest-2027.json`）与 2027 年 3 月电子学会 Scratch 一级规划（`exam-cie-scratch-l1-2027-03.json`），含每周节奏与双线重叠安排，由 `scripts/validate_parent_plans.py` 校验；契约见 `docs/parent-module-design.md`
 - **UI 视觉改版（P0–P2 完成）**：引入 `lucide-react` 图标体系（统一出口 `components/Icon.tsx`，stroke 1.8 与旧齿轮 SVG 一致）；模块色 / 科目色 / 图标沉淀进 `config/modules.ts`、`config/exams.ts`（对齐硬约束 #7）；`lib/view/theme.ts` 的 `accentTheme()` 按模块/科目色覆盖主题变量，信息素养统一青色、考级按科目色（Scratch 橙 / Python 蓝 / C++ 靛 / 机器人绿）、错题 rose、收藏 amber；首页、`/exam`、信息素养、答题、结果、记录/错题/收藏、设置、家长规划与在线编程均已图标化 + 色彩语义化；设计契约见 `docs/ui-design.md`
-- **已完成补齐**：练习记录 `/me`、PWA（manifest / 图标 / Service Worker / 离线页 / 注册）、结果页题型统计与打印/导出 PDF、错题重练、`practice` 模式、同卷编程题切换、SQLite 在线热备份与定时备份模板、`BASE_PATH` 单一配置源、设置入口 `/settings`（仅 PC：全量清理做题记录、数据备份与下载、题目纠错审核与在线入库）均已上线；学生题目纠错反馈（结果页/答题页提交，`QuestionReport` 表，`/settings/review/**` 汇总处理并复用 `saveQuestionAction` 写回/校验/seed 链路）已上线，设计见 `docs/question-correction-design.md`
+- **已完成补齐**：练习记录 `/me`、PWA（manifest / 图标 / Service Worker / 离线页 / 注册）、结果页题型统计与打印/导出 PDF、错题重练、`practice` 模式、同卷编程题切换、SQLite 在线热备份与定时备份模板、`BASE_PATH` 单一配置源、设置入口 `/settings`（仅 PC：全量清理做题记录、数据备份与下载、题库维护）均已上线；学生题目纠错反馈（结果页/答题页提交，`QuestionReport` 表，`/settings/review/**` 汇总处理并复用 `saveQuestionAction` 写回/校验/seed 链路）已上线，设计见 `docs/question-correction-design.md`；`/settings/review/[slug]` 已重构为三 tab 试卷工作台（基本信息 / 题目内容 / 纠错反馈），支持标题、标签、年份/组别/赛程/套数/时长等试卷级字段在线写回 JSON（校验/seed/本地 commit，失败回滚），设计见 `docs/paper-editor-design.md`
 - **用户态与权限基础（已实现）**：账号分配制登录（learner / parent / admin）、signed httpOnly cookie、密码修改、管理者账号分配/停用/角色与家长关联；访客只读预览；答题、结果、草稿、提交与编程评分均校验当前 learner 归属。历史 `local` 数据由 `user:bootstrap` 保留并提升为初始 admin
 - **工程加固阶段一至三（已实现，见 [docs/architecture-hardening-design.md](docs/architecture-hardening-design.md)）**：交卷成绩快照不可变（`Attempt.snapshotJson` + `Paper.contentHash`，结果页按交卷时判定展示并提示题库更新，历史空快照回退当前题库）；vitest 测试基建（`npm test`，4 文件 18 用例覆盖 scoring/adapters/errors/临时 SQLite 仓储）；`lib/data` 拆为领域仓储 + `shared.ts`（`prisma-repository.ts` 已删除）；草稿/提交写文件失败补偿、`scripts/cleanup_orphans.py` 孤立文件清理、`backup_sqlite.py --uploads` 一致性校验；Prisma Migrate（`prisma/migrations/0001_init` + `0002_user_accounts_snapshot`，deploy 自动处理旧库 baseline 并 `migrate deploy`）；统一 `lib/domain/errors.ts` 的 `AppError` / `ActionResult` / 结构化 HTTP 错误
 - **未实现 / 待补**：可视化导入新卷校对页 `/admin/import`（设置页已支持已入库题目的纠错写回与重新入库）；按知识点聚合的薄弱项（题库 `kpCode` 未标注，当前仅题型统计）；2025 小低组初赛真卷（扫描件缺文本与答案）；C++ 等其他科目在线编程；真实 Pad 主屏/双指缩放人工验收
@@ -137,7 +137,7 @@ python3 scripts/backup_sqlite.py --source prisma/dev.db --dest backups/dev-xxx.d
 app/            页面与 server actions（只做取数编排与渲染）
   practice/     答题页与客户端交互
   result/  wrong/  favorites/  me/  复盘与记录
-  settings/     设置（仅 PC）：清理/备份/题目纠错反馈审核与重新入库
+  settings/     设置（仅 PC）：清理/备份/试卷基本信息编辑、题目内容修正与纠错反馈处理
   lab/          在线编程（Scratch / Python）
   contest/      信息素养（真题 / 刷题 / 模拟题 / 资料 / 视频）
   parent/       家长规划

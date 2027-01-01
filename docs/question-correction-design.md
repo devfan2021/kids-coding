@@ -75,7 +75,7 @@
 ### 4.2 维护者端（仅 PC）
 
 - `/settings/review`：新增全局「待处理反馈」区块（类型、来源、卷名、题号、描述、时间、去处理链接）；卷列表显示各卷待处理数量，标题显示待处理总数。
-- `/settings/review/[slug]`：新增「本卷待处理反馈」区块；题目列表每题显示待处理/已处理反馈数量。
+- `/settings/review/[slug]`：重构为试卷工作台（基本信息 / 题目内容 / 纠错反馈三个 tab，见 [paper-editor-design.md](paper-editor-design.md)）；`?tab=questions` 题目列表每题显示待处理/已处理反馈数量并支持只看待处理，`?tab=reports` 展示本卷全部反馈与处理说明。
 - `/settings/review/[slug]/[no]`：新增「用户纠错反馈」区块，按待处理优先展示全部反馈（状态、类型、来源、时间、描述、处理说明），每条提供「标记无需修改」（可填说明）或「重新打开」。
 - `components/QuestionEditor.tsx`：新增 `pendingReportIds` 属性；有 pending 反馈时展示处理说明输入框，保存调用 `saveQuestionAction` 时携带 `reportIds` 与 `resolutionNote`，保存成功即批量标为「已修正」。
 
@@ -97,7 +97,7 @@
 
 - [x] 结果页与答题页每题可打开纠错弹窗，选择类型并填写描述后提交成功；提交后弹窗自动关闭并弹出成功 toast；可看到已提交反馈及状态；打印时按钮隐藏。
 - [x] 提交校验阻止空描述、超长描述、来源/类型非法、题目与试卷不匹配、伪造 attemptId。
-- [x] `/settings/review` 显示待处理总数与全局队列、各卷待处理数量；`/settings/review/[slug]` 与单题页显示反馈详情。
+- [x] `/settings/review` 显示待处理总数与全局队列、各卷待处理数量；`/settings/review/[slug]` 的纠错反馈 tab 与单题页显示反馈详情。
 - [x] 在单题页保存修正：写回 JSON → 校验 → seed → commit 流程不变；成功后该题 pending 反馈标为 `resolved` 并写入处理说明，页面复核后待处理数下降。
 - [x] 校验失败时 JSON 回滚且反馈保持 `pending`。
 - [x] 「标记无需修改」可填写说明并归档，可重新打开回到 `pending`。

@@ -1,6 +1,6 @@
 # 试卷基本信息编辑与内容维护界面重构设计
 
-> 状态：待评审（评审通过后实施）
+> 状态：已实现（2027-01-01）
 > 日期：2027-01-01
 > 范围：维护者后台「内容维护」信息架构重构；新增试卷基本信息（标题、标签等）的在线编辑与入库；区分简单元数据编辑与复杂题目内容修正。
 > 关联文档：[settings-module-design.md](settings-module-design.md)、[question-correction-design.md](question-correction-design.md)、[ui-design.md](ui-design.md)、[contest-import-spec.md](contest-import-spec.md)

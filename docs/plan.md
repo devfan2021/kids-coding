@@ -87,8 +87,8 @@
 /lab                     在线编程（Scratch / Python）
 /parent                  家长规划总览（首页右上角入口）
 /parent/plans/[slug]     家长规划详情
-/settings                设置（仅 PC：清理记录 / 备份 / 题目纠错入库）
-/settings/review         题目纠错审核（用户反馈队列 + 按卷与题）
+/settings                设置（仅 PC：清理记录 / 备份 / 题库维护）
+/settings/review         题库维护（按卷列表 → 工作台：基本信息 / 题目内容 / 纠错反馈）
 /admin/import            题库导入与校对（仅 admin，暂未实现）
 ```
 
@@ -470,7 +470,7 @@ app/
   lab/                         在线编程：Scratch iframe + Python Pyodide
   contest/                     信息素养：真题 / 刷题 / 模拟题 / 资料 / 视频
   parent/                      家长规划总览与详情
-  settings/                    设置（仅 PC）：清理记录、备份、题目纠错审核与重新入库
+  settings/                    设置（仅 PC）：清理记录、备份、题库维护（试卷基本信息 / 题目内容 / 纠错反馈）
   actions.ts                   收藏 / 编程人工评分 server actions
   api/                         elapsed、Scratch/Python 草稿与提交文件 Route Handler
   media/[...path]/route.ts     题图直读 data/media
@@ -499,7 +499,7 @@ prisma/
 ```
 
 > 已实现：选考试、真题/信息素养列表、答题（exam / practice）、结果与题型统计、错题本与重练、收藏、练习记录 `/me`、在线编程 `/lab`、PWA、家长规划、信息素养资料与视频。
-> 尚未实现：可视化导入新卷校对页 `/admin/import`、按知识点聚合的薄弱项（题库 `kpCode` 待标注）；题目纠错已在 `/settings/review` 上线，学生可在结果页/答题页提交纠错反馈并在后台统一处理（见 `docs/question-correction-design.md`）；信息素养模拟卷已入库 5 套 2026 小高组挑战题模拟卷。
+> 尚未实现：可视化导入新卷校对页 `/admin/import`、按知识点聚合的薄弱项（题库 `kpCode` 待标注）；`/settings/review` 已升级为题库维护工作台（基本信息 / 题目内容 / 纠错反馈），支持试卷标题标签等基本信息在线写回与单题纠错入库（见 `docs/paper-editor-design.md`、`docs/question-correction-design.md`）；信息素养模拟卷已入库 5 套 2026 小高组挑战题模拟卷。
 
 
 ### 7.2 数据与结构分离（硬约束）

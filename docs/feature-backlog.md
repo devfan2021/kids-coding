@@ -62,6 +62,7 @@
 | FEAT-013 | 收藏移除语义修正 | `removeFavoriteAction` 实际调用 `toggleFavorite`，收藏已删时再次触发会反向新增 | 已拆分为幂等的 `addFavorite` / `removeFavorite`（review F4） | 已完成 |
 | FEAT-014 | 设置入口（仅 PC） | 清理做题记录（全量 + 二次确认）、数据备份与下载、题目纠错审核与在线入库 | 已在 `/settings` 上线；入口为首页齿轮 icon（≥1024px 显示），设计见 [settings-module-design.md](settings-module-design.md) | 已完成 |
 | FEAT-015 | 题目纠错反馈闭环 | 学生在结果页/答题页提交纠错，维护者在后台看到带来源的待处理队列，修复题目后自动标记已修正或归档无需修改 | 新增 `QuestionReport` 数据模型与反馈组件；处理复用 `saveQuestionAction` 同一套 JSON 写回/校验/seed 流程，设计见 [question-correction-design.md](question-correction-design.md) | 已完成 |
+| FEAT-017 | 试卷基本信息在线编辑与工作台重构 | 管理员改标题、标签、年份/组别/赛程/套数/时长等试卷级信息需手改 JSON；试卷页简单信息与复杂题目编辑混在一起 | `/settings/review/[slug]` 改为三 tab 工作台（基本信息 / 题目内容 / 纠错反馈），基本信息表单走写 JSON → 校验 → seed → commit 链路，失败回滚；设计见 [paper-editor-design.md](paper-editor-design.md) | 已完成 |
 | FEAT-016 | 工程加固阶段一至三 | 交卷成绩不可随题库纠错漂移；仓储超大单例；文件与元数据不一致；schema 无迁移历史；错误结构不统一；缺少自动化测试 | 交卷快照 + `Paper.contentHash`、`lib/data` 领域仓储拆分、文件补偿 + `cleanup_orphans.py` + 备份 `--uploads` 校验、Prisma Migrate（0001/0002）、`AppError`/`ActionResult` 统一错误、vitest（4 文件 18 用例）；设计见 [architecture-hardening-design.md](architecture-hardening-design.md) | 已完成 |
 
 ### 验收要点（已完成项）
@@ -71,6 +72,7 @@
 - **FEAT-013**：取消收藏接口幂等，重复调用不会重新收藏；收藏页状态与数据库一致。
 - **FEAT-014**：设置入口仅 PC 可见；清理做题记录需输入确认且保留收藏；备份可生成/下载；题目纠错写回 JSON 后经校验与 seed 入库，失败自动回滚。
 - **FEAT-015**：结果页与答题页每题可提交纠错反馈（来源、类型、描述、已提交状态）；后台 `/settings/review` 汇总待处理队列与各卷/各题数量；单题页保存修正后对应 pending 反馈标为已修正并记录处理说明，校验失败时反馈保持待处理；可标记无需修改并重新打开；清理做题记录不删除反馈。
+- **FEAT-017**：`/settings/review/[slug]` 三 tab 可用 URL 直达；基本信息仅白名单字段可改，slug/module/kind/completeness/status/totalScore 只读；标签预览与卡片实际展示一致；保存失败恢复原 JSON、成功入库并生成本地 commit；无变更不提交。
 - **FEAT-016**：跨用户 `attemptId` 被拒；重复交卷幂等；题库修改重新 seed 后历史结果页分数与解析不变并提示题库更新；`npm test` 通过；草稿/提交元数据写失败不留可查询记录；孤立文件可预览/清理，备份校验 `.uploads` 对应关系；空库与旧库均可 `prisma migrate deploy`；server action 与 route handler 统一返回 `{ code, message }` 错误。
 
 ## 已完成补充（2026-12-31）
