@@ -2,7 +2,7 @@
 
 import type { IconName } from "@/components/Icon";
 
-export type ModuleCode = "exam" | "contest";
+export type ModuleCode = "exam" | "contest" | "hardware";
 
 export interface ModuleMenuItem {
   code: string;
@@ -111,7 +111,27 @@ export const MODULES: ModuleConfig[] = [
       },
     ],
   },
-
+  {
+    code: "hardware",
+    name: "硬件自学",
+    short: "硬件",
+    tagline: "ESP32 · MicroPython",
+    description: "用家里已有的 ESP32 起步，每周一次从点亮 LED 走到循迹避障，每次只交付一个能亲手验证的结论。",
+    entryPath: "/hardware",
+    filters: [],
+    icon: "bot",
+    color: "#f59e0b",
+    menu: [
+      {
+        code: "course",
+        name: "自学课程",
+        description: "器材清单、开工约定与每周安排",
+        path: "/hardware",
+        kind: "content",
+        icon: "book-open",
+      },
+    ],
+  },
 ];
 
 export const CONTEST_MODULE: ModuleConfig =

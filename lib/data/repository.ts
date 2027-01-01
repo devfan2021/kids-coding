@@ -1,4 +1,5 @@
 import type { ParentPlan } from "@/lib/domain/parent-plan";
+import type { HardwareCourse } from "@/lib/domain/hardware-course";
 import type { UserRole } from "@/lib/domain/user";
 import type {
   CreateQuestionReportInput,
@@ -32,6 +33,11 @@ export interface PaperFilter {
 export interface PlanRepository {
   list(): Promise<ParentPlan[]>;
   get(slug: string): Promise<ParentPlan | null>;
+}
+
+/** 硬件自学课：读取 data/hardware/course.json，只读展示 */
+export interface HardwareRepository {
+  course(): Promise<HardwareCourse | null>;
 }
 
 export interface UserAccount {

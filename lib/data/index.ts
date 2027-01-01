@@ -16,8 +16,10 @@ export {
 } from "./python-repository";
 export { userRepository } from "./user-repository";
 export { planRepository } from "./plan-repository";
+export { hardwareRepository } from "./hardware-repository";
 export type {
   PlanRepository,
+  HardwareRepository,
   UserRepository,
   UserAccount,
   AuthAccount,
