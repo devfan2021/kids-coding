@@ -215,7 +215,7 @@ clearUserData(userId: string): Promise<{ attempts: number; drafts: number; submi
 
 为区分简单元数据与复杂题目内容，`/settings/review/[slug]` 重构为三 tab 试卷工作台（详见 [paper-editor-design.md](paper-editor-design.md)）：
 
-- `?tab=basic`（默认）**基本信息**：只读展示试卷状态（slug、模块/类型、题目/分值、完整性、路径）；结构化表单编辑白名单字段——标题、标签（信息素养卷 chips 编辑器）、年份、月份、组别、赛程、套数、时长。标签下方按 `lib/view/paper-tags.ts` 与卡片共用的隐藏规则实时预览最终可见标签。保存走 `savePaperBasicAction`：备份 → `updatePaperBasic` 原子写 JSON → 校验 → seed → `commitPaperChange`，失败自动恢复；`slug`、`moduleCode`、`paperKind`、`completeness`、`status`、`totalScore` 等只读。
+- `?tab=basic`（默认）**基本信息**：只读展示试卷状态（slug、模块/类型、题目/分值、完整性、路径）；结构化表单编辑白名单字段——标题、标签（考级与信息素养卷 chips 编辑器）、年份、月份、组别、赛程、套数、时长。标签下方按 `lib/view/paper-tags.ts` 与卡片共用的隐藏规则实时预览最终可见标签。保存走 `savePaperBasicAction`：备份 → `updatePaperBasic` 原子写 JSON → 校验 → seed → `commitPaperChange`，失败自动恢复；`slug`、`moduleCode`、`paperKind`、`completeness`、`status`、`totalScore` 等只读。
 - `?tab=questions` **题目内容**：题目列表（全部 / 待处理反馈筛选），点击进入既有 `/settings/review/[slug]/[no]` 单题编辑器；题干/选项/答案/解析等复杂编辑仍只在单题页完成。
 - `?tab=reports` **纠错反馈**：本卷全部反馈（待处理优先）与处理说明，点击进入对应题目编辑器。
 

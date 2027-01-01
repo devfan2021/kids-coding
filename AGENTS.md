@@ -118,7 +118,7 @@ python3 scripts/backup_sqlite.py --source prisma/dev.db --dest backups/dev-xxx.d
   - `cie-scratch-l3-202606`：31 题 / 有效 101 分 / `complete`，但原卷小节分值全为 0（按同系列补 2/2/15）且 3 道问答无参考程序，两项均需人工确认
   - `cie-scratch-l4-202609`：24 题 / 100 分 / `complete`（10 单选 + 10 判断 + 4 问答，题量结构与 1/3 级不同）
   - `cie-python-l1-202606` / `cie-python-l1-202609`：各 37 题 / 100 分 / `complete`（25 单选 + 10 判断 + 2 编程，代码以 `<pre>` 保留换行）
-- **解析器版本** 1.5，支持 MHTML 模板、答案区/解析区图片、选项标号「A、」与「A：」两种写法、按标题识别科目（Scratch/Python/C++/机器人）、`<pre>` 代码块保留换行、被源文档压平的 Python 代码按语句还原为逐行 `<pre>`
+- **解析器版本** 1.6，支持 MHTML 模板、答案区/解析区图片、选项标号「A、」与「A：」两种写法、按标题识别科目（Scratch/Python/C++/机器人）、`<pre>` 代码块保留换行、被源文档压平的 Python 代码按语句还原为逐行 `<pre>`；考级卷支持可选 `paper.tags`（`--tags` 写入，后台基本信息可编辑，卡片按共用隐藏规则展示）
 - **在线编程**：Scratch（自托管 scratch-gui）与 Python（浏览器内 Pyodide 0.28.2 + Web Worker + Canvas turtle，服务端不执行用户代码）已接入 `/lab`；草稿自动保存、提交快照、结果页下载与人工确认评分均已上线
 - **信息素养练习入口**：分为「刷题」组（真题练习 / 刷题 / 模拟题）与「赛事资料」组（赛事说明 / 规则解读视频 / 官方文件）；`paperKind` 区分 real / drill / mock，`Paper.tags` 持久化整套标签；`data/contest/papers` 现有 9 套真题，`drill/` 现有 9 套 2024 复赛集训刷题集，`mock/` 现有 5 套 2026 小高组挑战题模拟卷；2025 小低组初赛真卷待补资料（`data/contest/pending.json`），导入契约见 `docs/contest-practice-design.md`、`docs/contest-import-spec.md`
 - **家长规划**：首页右上角「家长入口」进入 `/parent` 总览与 `/parent/plans/[slug]`；首期只读展示 2027 信息素养备赛规划（`contest-2027.json`）与 2027 年 3 月电子学会 Scratch 一级规划（`exam-cie-scratch-l1-2027-03.json`），含每周节奏与双线重叠安排，由 `scripts/validate_parent_plans.py` 校验；契约见 `docs/parent-module-design.md`

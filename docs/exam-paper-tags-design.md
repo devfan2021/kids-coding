@@ -1,6 +1,6 @@
 # 等级考试卷自定义标签设计
 
-> 状态：待评审（评审通过后实施）
+> 状态：已实现（2027-01-01）
 > 日期：2027-01-01
 > 范围：为等级考试卷（`data/papers/*.json`）增加可选 `paper.tags` 字段；在校验器、导入器、维护者基本信息编辑与列表卡片中打通；不新增数据库表/字段、不改变判分与答题逻辑。
 > 关联文档：[paper-editor-design.md](paper-editor-design.md)、[settings-module-design.md](settings-module-design.md)、[exam-import-spec.md](exam-import-spec.md)、[ui-design.md](ui-design.md)
