@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const user = await getCurrentUser();
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 md:max-w-4xl md:px-6 md:pt-12">
+    <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 pb-6 pt-8 md:max-w-4xl md:px-6 md:pt-12">
       <header>
         <div className="flex items-center justify-between gap-3">
           <p className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] tracking-wide text-muted">
@@ -86,57 +86,49 @@ export default async function HomePage() {
         ))}
       </section>
 
-      {user?.role === "learner" && <div className="mt-4 grid grid-cols-2 gap-3">
-        <Link
-          href="/me"
-          className="col-span-2 flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px] transition-colors hover:border-brand/40"
-        >
-          <span className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-soft text-brand">
-              <Icon name="history" size={15} />
-            </span>
-            练习记录
-          </span>
-          <Icon name="arrow-right" size={14} className="text-muted" />
-        </Link>
-        <Link
-          href="/wrong"
-          className="flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px] transition-colors hover:border-brand/40"
-        >
-          <span className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500/10 text-rose-500">
-              <Icon name="x-circle" size={15} />
-            </span>
-            错题本
-          </span>
-          <Icon name="arrow-right" size={14} className="text-muted" />
-        </Link>
-        <Link
-          href="/favorites"
-          className="flex min-h-11 items-center justify-between rounded-xl border border-line bg-white px-4 text-[13px] transition-colors hover:border-brand/40"
-        >
-          <span className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-warn/10 text-warn">
-              <Icon name="star" size={15} />
-            </span>
-            收藏夹
-          </span>
-          <Icon name="arrow-right" size={14} className="text-muted" />
-        </Link>
-      </div>}
+      {user?.role === "learner" && (
+        <nav aria-label="我的学习" className="mt-4">
+          <p className="mb-1.5 text-[11px] font-medium text-muted">我的学习</p>
+          <div className="grid grid-cols-3 divide-x divide-line overflow-hidden rounded-xl border border-line bg-white">
+            <Link
+              href="/me"
+              className="flex min-h-12 items-center justify-center gap-1.5 px-2 text-xs text-ink transition-colors hover:bg-page/70"
+            >
+              <Icon name="history" size={15} className="shrink-0 text-brand" />
+              练习记录
+            </Link>
+            <Link
+              href="/wrong"
+              className="flex min-h-12 items-center justify-center gap-1.5 px-2 text-xs text-ink transition-colors hover:bg-page/70"
+            >
+              <Icon name="x-circle" size={15} className="shrink-0 text-rose-500" />
+              错题本
+            </Link>
+            <Link
+              href="/favorites"
+              className="flex min-h-12 items-center justify-center gap-1.5 px-2 text-xs text-ink transition-colors hover:bg-page/70"
+            >
+              <Icon name="star" size={15} className="shrink-0 text-warn" />
+              收藏夹
+            </Link>
+          </div>
+        </nav>
+      )}
 
-      <section
-        aria-label="免责声明"
-        className="mt-5 rounded-xl border border-line bg-white p-4 text-[11px] leading-5 text-muted"
-      >
-        <h2 className="flex items-center gap-1.5 text-xs font-medium text-ink">
-          <Icon name="shield" size={13} className="text-muted" />
-          免责声明
-        </h2>
-        <p className="mt-1.5">
-          本站为个人自用学习工具，非官方站点，不用于任何商业用途或盈利。题目、图片、视频及相关资料均来源于公开渠道，仅供个人学习与复习参考；如相关权利方认为内容存在侵权或利益冲突，请联系网站维护者，我们将及时核实并下架相关内容。
-        </p>
-      </section>
+      <div className="mt-auto pt-5">
+        <section
+          aria-label="免责声明"
+          className="rounded-xl border border-line bg-white p-4 text-[11px] leading-5 text-muted"
+        >
+          <h2 className="flex items-center gap-1.5 text-xs font-medium text-ink">
+            <Icon name="shield" size={13} className="text-muted" />
+            免责声明
+          </h2>
+          <p className="mt-1.5">
+            本站为个人自用学习工具，非官方站点，不用于任何商业用途或盈利。题目、图片、视频及相关资料均来源于公开渠道，仅供个人学习与复习参考；如相关权利方认为内容存在侵权或利益冲突，请联系网站维护者，我们将及时核实并下架相关内容。
+          </p>
+        </section>
+      </div>
     </main>
   );
 }
