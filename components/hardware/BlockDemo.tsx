@@ -239,6 +239,203 @@ function LightSensorDemo() {
   );
 }
 
+/** 第 4 周：手离得近就叫 —— 拖动改变距离，蜂鸣器跟着响或不响 */
+function UltrasonicDemo() {
+  const [distance, setDistance] = useState(35);
+  const near = distance < 20;
+  const [beeped, setBeeped] = useState(false);
+
+  function playBeep() {
+    const Ctx =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "square";
+    osc.frequency.value = 1200;
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.2);
+    osc.onended = () => void ctx.close();
+    setBeeped(true);
+    window.setTimeout(() => setBeeped(false), 400);
+  }
+
+  return (
+    <Shell
+      footer={
+        <>
+          <label htmlFor="sonar-distance" className="text-[11px] text-muted">
+            手离得远近
+          </label>
+          <input
+            id="sonar-distance"
+            type="range"
+            min={5}
+            max={60}
+            step={1}
+            value={distance}
+            onChange={(e) => setDistance(Number(e.target.value))}
+            className="h-1.5 w-full max-w-[220px] accent-amber-600"
+          />
+          <span className="text-[11px] font-medium text-ink">{distance} 厘米</span>
+          <button
+            type="button"
+            onClick={playBeep}
+            disabled={!near}
+            className={cx(
+              "rounded-full border px-2.5 py-1 text-[11px] transition-colors",
+              near ? chipOn : "border-line bg-white text-muted opacity-60",
+            )}
+          >
+            听听叫声
+          </button>
+          <span className="ml-auto text-[11px] text-muted">20 厘米以内会叫</span>
+        </>
+      }
+    >
+      <div className="space-y-1">
+        <div className={HAT}>当 Arduino 启动</div>
+        <div className={LOOP}>重复执行</div>
+        <div className="ml-2 space-y-1 border-l-2 border-brand/20 pl-2">
+          <div className={cx(BLOCK, IDLE)}>距离 = 超声波测距 6 / 7 号口</div>
+          <div className={cx(BLOCK, near ? ACTIVE : IDLE)}>如果 距离 &lt; 20 那么</div>
+          <div className={cx(BLOCK, "ml-2", near ? ACTIVE : IDLE)}>蜂鸣器 响</div>
+          <div className={cx(BLOCK, !near ? ACTIVE : IDLE)}>否则</div>
+          <div className={cx(BLOCK, "ml-2", !near ? ACTIVE : IDLE)}>蜂鸣器 不响</div>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-3">
+        <p className="text-[11px] text-muted">
+          量出来 ={" "}
+          <span className={cx("font-medium", near ? "text-amber-600" : "text-ink")}>{distance}</span> 厘米
+        </p>
+        <div className="relative flex h-12 w-12 items-center justify-center">
+          {near && (
+            <>
+              <span className="absolute inset-0 animate-ping rounded-full bg-amber-300/40" />
+              <span className="absolute inset-1 rounded-full bg-amber-300/50" />
+            </>
+          )}
+          <span
+            aria-hidden
+            className={cx(
+              "relative block h-7 w-7 rounded-full border-2 transition-colors",
+              near ? "border-amber-500 bg-amber-400" : "border-line bg-slate-200",
+            )}
+          />
+        </div>
+        <p className="text-xs font-medium text-ink">
+          蜂鸣器：{near ? "叫" : "安静"}
+          {beeped ? " · 哔" : ""}
+        </p>
+      </div>
+    </Shell>
+  );
+}
+
+/** 第 5 周：亮度 0→255→0 慢慢变，灯跟着从暗到亮再到暗 */
+function BreathingDemo() {
+  const [value, setValue] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [rising, setRising] = useState(true);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(() => {
+      setValue((v) => {
+        const next = rising ? v + 5 : v - 5;
+        if (next >= 255) {
+          setRising(false);
+          return 255;
+        }
+        if (next <= 0) {
+          setRising(true);
+          return 0;
+        }
+        return next;
+      });
+    }, 45);
+    return () => clearTimeout(timer);
+  }, [value, playing, rising]);
+
+  const ratio = value / 255;
+  // 碰壁时高亮「掉头」那两块，其余时间高亮正在改亮度的那块
+  const active = value >= 250 ? 1 : value <= 5 ? 2 : 0;
+
+  return (
+    <Shell
+      footer={
+        <>
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            className={cx(chip, playing ? chipOff : chipOn)}
+          >
+            {playing ? "暂停" : "继续"}
+          </button>
+          <label htmlFor="led-brightness" className="ml-1 text-[11px] text-muted">
+            自己试着调
+          </label>
+          <input
+            id="led-brightness"
+            type="range"
+            min={0}
+            max={255}
+            step={1}
+            value={value}
+            onChange={(e) => {
+              setPlaying(false);
+              setValue(Number(e.target.value));
+            }}
+            className="h-1.5 w-full max-w-[200px] accent-amber-600"
+          />
+          <span className="text-[11px] font-medium text-ink">{value}</span>
+          <span className="ml-auto text-[11px] text-muted">0 = 不亮，255 = 最亮</span>
+        </>
+      }
+    >
+      <div className="space-y-1">
+        <div className={HAT}>当 Arduino 启动</div>
+        <div className={LOOP}>重复执行</div>
+        <div className="ml-2 space-y-1 border-l-2 border-brand/20 pl-2">
+          <div className={cx(BLOCK, active === 0 ? ACTIVE : IDLE)}>亮度 = 亮度 + 方向 × 5</div>
+          <div className={cx(BLOCK, active === 0 ? ACTIVE : IDLE)}>模拟输出 4 = 亮度</div>
+          <div className={cx(BLOCK, IDLE)}>延时 30 毫秒</div>
+          <div className={cx(BLOCK, active === 1 ? ACTIVE : IDLE)}>如果 亮度 ≥ 255 那么 方向 = -1</div>
+          <div className={cx(BLOCK, active === 2 ? ACTIVE : IDLE)}>如果 亮度 ≤ 0 那么 方向 = 1</div>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-3">
+        <span
+          aria-hidden
+          className="block h-9 w-9 rounded-full border-2 border-amber-500 transition-[background-color,box-shadow] duration-75"
+          style={{
+            backgroundColor: `rgba(251, 191, 36, ${0.08 + ratio * 0.92})`,
+            boxShadow: `0 0 ${4 + ratio * 22}px ${1 + ratio * 5}px rgba(251, 191, 36, ${0.15 + ratio * 0.5})`,
+          }}
+        />
+        <div className="h-2 w-full max-w-[168px] overflow-hidden rounded-full bg-slate-100">
+          <div
+            className="h-full rounded-full bg-amber-400 transition-[width] duration-75"
+            style={{ width: `${Math.max(2, ratio * 100)}%` }}
+          />
+        </div>
+        <p className="text-[11px] text-muted">
+          4 号口 = <span className="font-medium text-ink">{value}</span> / 255
+        </p>
+      </div>
+    </Shell>
+  );
+}
+
 export function BlockDemo({ kind }: { kind: HardwareDemoKind }) {
   switch (kind) {
     case "led-blink":
@@ -247,6 +444,10 @@ export function BlockDemo({ kind }: { kind: HardwareDemoKind }) {
       return <ButtonDemo />;
     case "light-sensor":
       return <LightSensorDemo />;
+    case "ultrasonic-buzzer":
+      return <UltrasonicDemo />;
+    case "breathing-led":
+      return <BreathingDemo />;
     default:
       return assertNever(kind);
   }

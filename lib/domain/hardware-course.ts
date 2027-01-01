@@ -11,7 +11,12 @@ export interface HardwareKitTodo extends HardwareKitItem {
 }
 
 /** 演示类型：接线示意图与积木运行动画的 key，图与交互在 components/hardware 下实现 */
-export type HardwareDemoKind = "led-blink" | "button-led" | "light-sensor";
+export type HardwareDemoKind =
+  | "led-blink"
+  | "button-led"
+  | "light-sensor"
+  | "ultrasonic-buzzer"
+  | "breathing-led";
 
 /** 分步教学：一步一个动作，正文用口语，别写成文档 */
 export interface HardwareLessonStep {
@@ -96,7 +101,13 @@ export function estimateTodoBudget(course: HardwareCourse): number {
   }, 0);
 }
 
-const DEMO_KINDS: HardwareDemoKind[] = ["led-blink", "button-led", "light-sensor"];
+const DEMO_KINDS: HardwareDemoKind[] = [
+  "led-blink",
+  "button-led",
+  "light-sensor",
+  "ultrasonic-buzzer",
+  "breathing-led",
+];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;

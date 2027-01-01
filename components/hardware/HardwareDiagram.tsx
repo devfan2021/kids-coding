@@ -9,6 +9,7 @@ import type { HardwareDemoKind } from "@/lib/domain/hardware-course";
  */
 
 const SIGNAL = "#d97706";
+const ECHO = "#059669";
 const GROUND = "#111827";
 const POWER = "#dc2626";
 const BOARD = "#4b3fe3";
@@ -167,6 +168,127 @@ function LightSensorWiring() {
   );
 }
 
+/** 第 4 周：超声波模块四条线 + 喊出去的声音遇到东西再弹回来 */
+function UltrasonicWiring() {
+  const stubs = [
+    { y: 130, color: POWER },
+    { y: 170, color: SIGNAL },
+    { y: 205, color: ECHO },
+    { y: 240, color: GROUND },
+  ];
+
+  return (
+    <>
+      <DevBoard />
+      <Pad y={130} label="电源" color={POWER} />
+      <Pad y={170} label="6 号口" color={SIGNAL} />
+      <Pad y={205} label="7 号口" color={ECHO} />
+      <Pad y={240} label="地" color={GROUND} />
+
+      <rect x="470" y="104" width="132" height="150" rx="10" fill="#e8f0fe" stroke="#3b82f6" strokeWidth="1.5" />
+      <text x="536" y="94" textAnchor="middle" fontSize="11" fill={LABEL}>
+        超声波模块
+      </text>
+      <circle cx="556" cy="150" r="17" fill="#bfdbfe" stroke="#2563eb" strokeWidth="1.5" />
+      <circle cx="556" cy="196" r="17" fill="#bfdbfe" stroke="#2563eb" strokeWidth="1.5" />
+      <text x="556" y="155" textAnchor="middle" fontSize="10" fill="#1d4ed8">
+        发
+      </text>
+      <text x="556" y="201" textAnchor="middle" fontSize="10" fill="#1d4ed8">
+        收
+      </text>
+
+      {stubs.map((stub) => (
+        <rect key={stub.y} x="458" y={stub.y - 4} width="20" height="8" rx="2" fill={stub.color} />
+      ))}
+
+      <path d="M242 130 H470" stroke={POWER} strokeWidth="2" fill="none" />
+      <path d="M242 170 H470" stroke={SIGNAL} strokeWidth="2" fill="none" />
+      <path d="M242 205 H470" stroke={ECHO} strokeWidth="2" fill="none" />
+      <path d="M242 240 H470" stroke={GROUND} strokeWidth="2" fill="none" />
+      <path d="M242 170 H470" stroke="#f59e0b" strokeWidth="3" fill="none" opacity="0.85" className="current-flow" />
+      <circle r="5" fill={SIGNAL} opacity="0.9">
+        <animateMotion dur="2.4s" repeatCount="indefinite" path="M242 170 H470" />
+      </circle>
+
+      <rect x="650" y="112" width="44" height="134" rx="8" fill="#f3f4f6" stroke="#d1d5db" />
+      <text x="668" y="266" textAnchor="middle" fontSize="10" fill={LABEL}>
+        东西
+      </text>
+      {[610, 622, 634].map((x, i) => (
+        <path
+          key={x}
+          d={`M${x} 134 q12 22 0 44`}
+          fill="none"
+          stroke={SIGNAL}
+          strokeWidth="2"
+          strokeLinecap="round"
+          className="sonar-wave"
+          style={{ animationDelay: `${i * 0.4}s` }}
+        />
+      ))}
+      <circle cx="556" cy="196" r="23" fill={ECHO} opacity="0.18" className="led-glow" />
+
+      <line x1="604" y1="290" x2="648" y2="290" stroke="#9ca3af" strokeDasharray="4 3" />
+      <line x1="604" y1="284" x2="604" y2="296" stroke="#9ca3af" />
+      <line x1="648" y1="284" x2="648" y2="296" stroke="#9ca3af" />
+      <text x="626" y="280" textAnchor="middle" fontSize="10" fill={LABEL}>
+        25 厘米
+      </text>
+    </>
+  );
+}
+
+/** 第 5 周：不画接线（沿用第 1 周），画「0–255 一共 256 档」的亮度对照 */
+function BrightnessScale() {
+  const columns = [
+    { x: 160, value: "0", label: "不亮", fill: "#e5e7eb", stroke: "#9ca3af", glow: 0.1, text: "0" },
+    { x: 360, value: "128", label: "一半亮", fill: "#fcd34d", stroke: "#d97706", glow: 0.32, text: "128" },
+    { x: 560, value: "255", label: "最亮", fill: "#fbbf24", stroke: "#d97706", glow: 0.55, text: "255" },
+  ];
+
+  return (
+    <>
+      <text x="360" y="60" textAnchor="middle" fontSize="11" fill={LABEL}>
+        4 号口的亮度
+      </text>
+      {columns.map((col) => (
+        <g key={col.value}>
+          <circle cx={col.x} cy="150" r="46" fill="#fbbf24" opacity={col.glow} />
+          <circle cx={col.x} cy="150" r="30" fill={col.fill} stroke={col.stroke} strokeWidth="1.5" />
+          <text x={col.x} y="100" textAnchor="middle" fontSize="14" fontWeight="600" fill={LABEL}>
+            {col.value}
+          </text>
+          <text x={col.x} y="214" textAnchor="middle" fontSize="11" fill={LABEL}>
+            {col.label}
+          </text>
+          <line x1={col.x} y1="228" x2={col.x} y2="244" stroke="#e5e7eb" strokeWidth="2" />
+        </g>
+      ))}
+
+      <line x1="80" y1="258" x2="640" y2="258" stroke="#d1d5db" strokeWidth="2" strokeLinecap="round" />
+      {columns.map((col) => (
+        <circle key={`${col.value}-dot`} cx={col.x} cy="258" r="3" fill="#9ca3af" />
+      ))}
+      <text x="80" y="284" fontSize="10" fill="#9ca3af">
+        亮度档位
+      </text>
+      <text x="160" y="284" textAnchor="middle" fontSize="10" fill={LABEL}>
+        0
+      </text>
+      <text x="360" y="284" textAnchor="middle" fontSize="10" fill={LABEL}>
+        128
+      </text>
+      <text x="560" y="284" textAnchor="middle" fontSize="10" fill={LABEL}>
+        255
+      </text>
+      <text x="660" y="284" textAnchor="end" fontSize="10" fill="#9ca3af">
+        一共 256 档
+      </text>
+    </>
+  );
+}
+
 const CAPTION: Record<HardwareDemoKind, string> = {
   "led-blink":
     "灯珠两条腿插在下面那排孔里：长腿（＋）先经过电阻接 4 号口，短腿（－）回到地。黄点在跑 = 电流在跑，跑满一整圈灯才会亮。",
@@ -174,26 +296,67 @@ const CAPTION: Record<HardwareDemoKind, string> = {
     "按键模块只有两根有用的线：一头接 5 号口，一头接地。按住的时候两根线连上，5 号口就被拉到 0。",
   "light-sensor":
     "光敏模块三根线：红线上电源、黄线上 1 号口（读数）、黑线回地。手挡住时读数变小，程序就用这个数字判断「天黑」。",
+  "ultrasonic-buzzer":
+    "超声波模块四根线：红线电源、黄线 6 号口（喊一声）、绿线 7 号口（听回声）、黑线回地。声音跑一趟要花时间，跑得越久东西越远，板子就是靠这个算出距离的。",
+  "breathing-led":
+    "第 1 周 4 号口只有「高」和「低」两档，像电灯开关；现在能停在中间任何一档，0 到 255 一共 256 档，所以灯可以慢慢地亮起来、再慢慢暗下去。",
+};
+
+interface LegendItem {
+  color: string;
+  text: string;
+}
+
+const LEGEND: Record<HardwareDemoKind, LegendItem[]> = {
+  "led-blink": [
+    { color: SIGNAL, text: "黄线 = 信号" },
+    { color: GROUND, text: "黑线 = 地" },
+  ],
+  "button-led": [
+    { color: SIGNAL, text: "黄线 = 信号" },
+    { color: GROUND, text: "黑线 = 地" },
+  ],
+  "light-sensor": [
+    { color: POWER, text: "红线 = 电源" },
+    { color: SIGNAL, text: "黄线 = 信号" },
+    { color: GROUND, text: "黑线 = 地" },
+  ],
+  "ultrasonic-buzzer": [
+    { color: POWER, text: "红线 = 电源" },
+    { color: SIGNAL, text: "黄线 = 喊一声" },
+    { color: ECHO, text: "绿线 = 听回声" },
+    { color: GROUND, text: "黑线 = 地" },
+  ],
+  "breathing-led": [],
 };
 
 export function HardwareDiagram({ kind }: { kind: HardwareDemoKind }) {
   return (
     <figure className="mt-2 rounded-lg border border-line bg-white p-3">
-      <figcaption className="flex flex-wrap items-center gap-x-2 text-[11px] text-muted">
-        <span className="text-ink">接线示意图</span>
-        <span>黄线 = 信号</span>
-        <span>黑线 = 地</span>
-        {kind === "light-sensor" && <span>红线 = 电源</span>}
+      <figcaption className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
+        <span className="text-ink">{kind === "breathing-led" ? "亮度对照" : "接线示意图"}</span>
+        {LEGEND[kind].map((item) => (
+          <span key={item.text} className="inline-flex items-center gap-1">
+            <span
+              aria-hidden
+              className="inline-block h-[2px] w-3 rounded-full"
+              style={{ backgroundColor: item.color }}
+            />
+            {item.text}
+          </span>
+        ))}
       </figcaption>
       <svg
         viewBox="0 0 720 340"
         className="mt-1 h-auto w-full"
         role="img"
-        aria-label={`接线示意图：${CAPTION[kind]}`}
+        aria-label={`${kind === "breathing-led" ? "亮度对照" : "接线示意图"}：${CAPTION[kind]}`}
       >
         {kind === "led-blink" && <BreadboardLedWiring />}
         {kind === "button-led" && <ButtonModuleWiring />}
         {kind === "light-sensor" && <LightSensorWiring />}
+        {kind === "ultrasonic-buzzer" && <UltrasonicWiring />}
+        {kind === "breathing-led" && <BrightnessScale />}
       </svg>
       <p className="text-[11px] leading-5 text-muted">{CAPTION[kind]}</p>
     </figure>
