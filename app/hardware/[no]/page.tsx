@@ -73,11 +73,47 @@ export default async function HardwareWeekPage({
             </span>
           ))}
         </div>
+        <div className="mt-2 rounded-lg border border-brand/15 bg-brand-soft/40 px-2.5 py-2 text-xs leading-5">
+          <span className="font-medium text-brand">本周能做出：</span>
+          <span className="text-ink">{week.output}</span>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1">
+          {week.concepts.map((concept) => (
+            <span
+              key={concept}
+              className="rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-medium text-brand"
+            >
+              {concept}
+            </span>
+          ))}
+        </div>
       </header>
 
+      {week.guide && (
+        <Link
+          href="/hardware/guide"
+          className="group mt-3 flex items-center justify-between gap-3 rounded-xl border border-brand/20 bg-brand-soft/40 px-3 py-2.5 text-xs transition-colors hover:border-brand/50"
+        >
+          <span className="flex items-center gap-1.5 font-medium text-brand">
+            <Icon name="lightbulb" size={14} />
+            家长引导图：一张图看懂怎么陪孩子完成这个作品
+          </span>
+          <Icon
+            name="arrow-right"
+            size={14}
+            className="shrink-0 text-brand transition-transform group-hover:translate-x-0.5"
+          />
+        </Link>
+      )}
+
       <article className="mt-4 rounded-xl border border-line bg-white p-4">
+        <p className="rounded-lg border border-warn/15 bg-warn/5 px-2.5 py-2 text-xs leading-5">
+          <span className="font-medium text-warn">先想一个问题：</span>
+          <span className="text-ink">{week.problem}</span>
+        </p>
+
         {week.goal && (
-          <p className="rounded-lg bg-brand-soft/60 px-2.5 py-2 text-xs leading-5">
+          <p className="mt-2 rounded-lg bg-brand-soft/60 px-2.5 py-2 text-xs leading-5">
             <span className="font-medium text-brand">本周目标：</span>
             <span className="text-ink">{week.goal}</span>
           </p>
@@ -144,6 +180,14 @@ export default async function HardwareWeekPage({
             {week.pitfall}
           </span>
         </p>
+
+        <div className="mt-2 rounded-lg bg-brand-soft/50 px-2.5 py-2 text-xs leading-5">
+          <p className="flex items-center gap-1 text-[11px] font-medium text-brand">
+            <Icon name="lightbulb" size={13} />
+            回家还能怎么改
+          </p>
+          <p className="mt-1 text-ink">{week.home}</p>
+        </div>
 
         {week.parentNotes && week.parentNotes.length > 0 && (
           <div className="mt-2 rounded-lg border border-line bg-page px-2.5 py-2">

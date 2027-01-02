@@ -125,7 +125,7 @@ export const MODULES: ModuleConfig[] = [
       {
         code: "course",
         name: "自学课程",
-        description: "器材清单、开工约定与每周安排",
+        description: "器材清单、家长参考与 12 周安排",
         path: "/hardware",
         kind: "content",
         icon: "book-open",

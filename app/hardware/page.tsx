@@ -59,6 +59,27 @@ export default async function HardwarePage() {
         </div>
       </header>
 
+      <Link
+        href="/hardware/guide"
+        className="group mt-4 flex items-center gap-3 rounded-xl border border-brand/20 bg-brand-soft/40 p-3.5 transition-colors hover:border-brand/50"
+      >
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand">
+          <Icon name="lightbulb" size={17} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-medium text-ink transition-colors group-hover:text-brand">
+            作品引导图：一张图看懂怎么陪孩子做出测距提醒器
+          </span>
+          <span className="mt-0.5 block text-[11px] leading-5 text-muted">
+            以第 4 周为例：发现问题 → 设计 → 拖积木 → 接线 → 测试 → 分享，每一步家长怎么问都写好了
+          </span>
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium text-brand">
+          看引导图
+          <Icon name="arrow-right" size={13} />
+        </span>
+      </Link>
+
       <section aria-label="器材清单" className="mt-6 grid gap-3 md:grid-cols-2">
         <div className="rounded-xl border border-line bg-white p-4">
           <h2 className="flex items-center gap-1.5 text-sm font-medium">
@@ -103,7 +124,10 @@ export default async function HardwarePage() {
       <section aria-label="开工前的约定" className="mt-3 rounded-xl border border-line bg-white p-4">
         <h2 className="flex items-center gap-1.5 text-sm font-medium">
           <Icon name="shield" size={14} className="text-muted" />
-          开工前的四条约定
+          开工前的约定
+          <span className="ml-auto text-[11px] font-normal text-muted">
+            {course.rules.length} 条
+          </span>
         </h2>
         <ul className="mt-2 space-y-1.5">
           {course.rules.map((rule) => (
@@ -122,6 +146,20 @@ export default async function HardwarePage() {
             <p className="text-[11px] text-muted">
               第 {stage.weeks[0]?.no}–{stage.weeks[stage.weeks.length - 1]?.no} 周 · {stage.goal}
             </p>
+          </div>
+          <div className="mt-2 rounded-xl border border-brand/15 bg-brand-soft/40 px-3 py-2 text-[11px] leading-5">
+            <span className="font-medium text-brand">阶段成果：</span>
+            <span className="text-ink">{stage.outcome}</span>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1">
+            {stage.concepts.map((concept) => (
+              <span
+                key={concept}
+                className="rounded-full border border-line bg-white px-1.5 py-0.5 text-[10px] text-muted"
+              >
+                {concept}
+              </span>
+            ))}
           </div>
 
           <div className="mt-3 space-y-2">
@@ -146,20 +184,27 @@ export default async function HardwarePage() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-muted">
+                  <p className="mt-1 text-[11px] leading-5 text-ink/80">
+                    <span className="text-muted">本周能做出：</span>
+                    {week.output}
+                  </p>
+                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-5 text-muted">
                     <span className="text-ink/70">验收：</span>
                     {week.verify}
                   </p>
-                  <div className="mt-1.5 flex flex-wrap gap-1">
-                    {week.devices.map((d) => (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                    {week.concepts.map((concept) => (
                       <span
-                        key={d}
-                        className="rounded-full bg-page px-1.5 py-0.5 text-[10px] text-muted"
+                        key={concept}
+                        className="rounded-full bg-brand-soft px-1.5 py-0.5 text-[10px] text-brand"
                       >
-                        {d}
+                        {concept}
                       </span>
                     ))}
                   </div>
+                  <p className="mt-1 text-[10px] leading-4 text-muted">
+                    器件：{week.devices.join(" · ")}
+                  </p>
                 </div>
                 <Icon
                   name="arrow-right"
@@ -171,6 +216,46 @@ export default async function HardwarePage() {
           </div>
         </section>
       ))}
+
+      <section
+        aria-label="家长参考"
+        className="mt-6 rounded-2xl border border-line bg-white p-4 md:p-5"
+      >
+        <h2 className="flex items-center gap-1.5 text-sm font-medium">
+          <Icon name="users" size={14} className="text-brand" />
+          家长参考
+        </h2>
+        <p className="mt-1 text-[11px] leading-5 text-muted">
+          不需要家长会编程：只负责安全把关和追问「为什么」，把动手和思考留给孩子。
+        </p>
+
+        <h3 className="mt-3 text-xs font-medium text-ink">家长怎么陪</h3>
+        <ul className="mt-1.5 space-y-1">
+          {course.parentTips.map((tip) => (
+            <li key={tip} className="flex gap-2 text-xs leading-5 text-muted">
+              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-brand" aria-hidden />
+              <span>{tip}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-4 border-t border-line pt-3">
+          <h3 className="text-xs font-medium text-ink">家长常问</h3>
+          <div className="mt-2 space-y-1.5">
+            {course.parentFaq.map((item) => (
+              <details
+                key={item.q}
+                className="rounded-lg border border-line bg-page/50 px-3 py-2"
+              >
+                <summary className="cursor-pointer text-xs font-medium leading-5 text-ink">
+                  {item.q}
+                </summary>
+                <p className="mt-1.5 text-[11px] leading-5 text-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <p className="mt-6 rounded-xl border border-line bg-white p-4 text-[11px] leading-5 text-muted">
         每周只做一件事：拖完、跑通、让孩子自己说出这周验证了什么结论。讲不清就回看对应那一周，不要往前赶。
