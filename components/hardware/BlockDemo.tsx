@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from "react";
 import type { HardwareDemoKind } from "@/lib/domain/hardware-course";
+import { Owl, StarBurst, useCelebrate } from "@/components/hardware/Owl";
+import { playClick, playDing, playHoot } from "@/components/hardware/sound";
 
 /**
  * 积木运行动画：左边高亮「正在执行的积木」，右边让元件状态跟着变。
- * 目的不是炫技，是让孩子看见「积木顺序 → 灯亮灭」这条因果。
+ * 目的不是炫技，是让孩子看见「积木顺序 → 灯亮灭」这条因果；
+ * 第 1–3 课另配猫头鹰小搭档、音效与星星奖励（见 Owl.tsx / sound.ts）。
  */
 
 const BLOCK = "rounded-md border px-2 py-1 text-[11px] leading-4 transition-colors duration-150";
@@ -63,6 +66,7 @@ function BlinkDemo() {
   const [speed, setSpeed] = useState(500);
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const { burst, happy, celebrate } = useCelebrate();
 
   useEffect(() => {
     if (!playing) return;
@@ -71,6 +75,13 @@ function BlinkDemo() {
   }, [step, playing, speed]);
 
   const on = step === 0 || step === 1;
+
+  const pickSpeed = (s: number) => {
+    setSpeed(s);
+    setStep(0);
+    playDing();
+    celebrate();
+  };
 
   return (
     <Shell
@@ -83,19 +94,17 @@ function BlinkDemo() {
           >
             {playing ? "暂停" : "继续"}
           </button>
-          <span className="ml-1 text-[11px] text-muted">延时</span>
+          <span className="ml-1 text-[11px] text-muted">眨眼速度</span>
           {speeds.map((s) => (
             <button
               key={s}
               type="button"
               aria-pressed={speed === s}
-              onClick={() => {
-                setSpeed(s);
-                setStep(0);
-              }}
+              onClick={() => pickSpeed(s)}
               className={cx(chip, speed === s ? chipOn : chipOff)}
             >
-              {s} 毫秒
+              {s === 100 ? "快快眨" : "慢慢眨"}
+              <span className="ml-1 text-[10px] opacity-70">{s} 毫秒</span>
             </button>
           ))}
           <span className="ml-auto text-[11px] text-muted">改成 100 毫秒，看它闪得更快</span>
@@ -114,6 +123,10 @@ function BlinkDemo() {
       </div>
 
       <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-4">
+        <div className="relative">
+          <StarBurst trigger={burst} />
+          <Owl state={happy ? "happy" : on ? "awake" : "sleepy"} />
+        </div>
         <Led on={on} />
         <p className="text-[11px] text-muted">
           管脚 4 ={" "}
@@ -128,6 +141,14 @@ function BlinkDemo() {
 /** 第 2 周：按住按键 → 管脚 5 = 0 → 灯亮；松开变 1 → 灯灭 */
 function ButtonDemo() {
   const [pressed, setPressed] = useState(false);
+  const { burst, happy, celebrate } = useCelebrate();
+
+  const press = () => {
+    setPressed(true);
+    playClick();
+    celebrate();
+  };
+  const release = () => setPressed(false);
 
   return (
     <Shell
@@ -149,6 +170,10 @@ function ButtonDemo() {
       </div>
 
       <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-3">
+        <div className="relative">
+          <StarBurst trigger={burst} />
+          <Owl state={happy ? "happy" : pressed ? "awake" : "sleepy"} />
+        </div>
         <Led on={pressed} />
         <p className="text-[11px] text-muted">
           管脚 5 ={" "}
@@ -159,18 +184,18 @@ function ButtonDemo() {
         <button
           type="button"
           aria-pressed={pressed}
-          onPointerDown={() => setPressed(true)}
-          onPointerUp={() => setPressed(false)}
-          onPointerLeave={() => setPressed(false)}
-          onPointerCancel={() => setPressed(false)}
+          onPointerDown={press}
+          onPointerUp={release}
+          onPointerLeave={release}
+          onPointerCancel={release}
           onKeyDown={(e) => {
             if (e.key === " " || e.key === "Enter") {
               e.preventDefault();
-              setPressed(true);
+              press();
             }
           }}
-          onKeyUp={() => setPressed(false)}
-          onBlur={() => setPressed(false)}
+          onKeyUp={release}
+          onBlur={release}
           onContextMenu={(e) => e.preventDefault()}
           className={cx(
             "h-12 w-full max-w-[168px] touch-none select-none rounded-xl border-2 text-xs font-medium transition-all",
@@ -195,6 +220,18 @@ function LightSensorDemo() {
   const [dark, setDark] = useState(false);
   const value = dark ? 320 : 950;
   const on = value < 800;
+  const { burst, happy, celebrate } = useCelebrate();
+
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    if (next) {
+      playHoot();
+      celebrate();
+    } else {
+      playClick();
+    }
+  };
 
   return (
     <Shell
@@ -203,7 +240,7 @@ function LightSensorDemo() {
           <button
             type="button"
             aria-pressed={dark}
-            onClick={() => setDark((d) => !d)}
+            onClick={toggle}
             className="rounded-full border border-brand/50 bg-brand-soft px-3 py-1 text-[11px] font-medium text-brand"
           >
             {dark ? "把手移开" : "用手挡住"}
@@ -226,6 +263,10 @@ function LightSensorDemo() {
       </div>
 
       <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-3">
+        <div className="relative">
+          <StarBurst trigger={burst} />
+          <Owl state={happy ? "happy" : on ? "awake" : "sleepy"} />
+        </div>
         <Led on={on} />
         <p className="text-[11px] text-muted">
           1 号口读数 ={" "}
